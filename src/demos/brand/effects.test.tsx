@@ -48,7 +48,7 @@ test('團隊照片跟著跨過畫面中線的段落切換', () => {
   crossMiddle('美容師')
 
   expect(visible()).toEqual([false, true, false])
-  expect(screen.getAllByRole('img').map((image) => image.getAttribute('alt'))).toEqual(['美容師敷上面膜'])
+  expect(screen.getAllByRole('img').map((image) => image.getAttribute('alt'))).toEqual(['美容師為客人敷面膜'])
 
   // 往回捲要換回第一張
   crossMiddle('美容師', false)
@@ -57,14 +57,18 @@ test('團隊照片跟著跨過畫面中線的段落切換', () => {
   expect(visible()).toEqual([true, false, false])
 })
 
-test('一般情況：橫幅固定並拉長捲動距離，換圖有色塊轉場', () => {
-  const { container } = render(
-    <>
-      <Showcase />
-      <Team />
-    </>,
-  )
+test('一般情況：橫幅固定並拉長捲動距離', () => {
+  const { container } = render(<Showcase />)
 
-  expect(container.querySelector('section')!.classList.contains('h-[240vh]')).toBe(true)
-  expect(screen.getByTestId('curtain')).toBeTruthy()
+  expect(container.querySelector('section')!.classList.contains('h-[180vh]')).toBe(true)
+})
+
+test('團隊換圖用淡入，照片上沒有色塊蓋住', () => {
+  const { container } = render(<Team />)
+
+  const images = [...container.querySelectorAll('img')]
+  for (const image of images) {
+    expect(image.classList.contains('motion-safe:transition-opacity')).toBe(true)
+  }
+  expect([...images[0].parentElement!.children]).toEqual(images)
 })

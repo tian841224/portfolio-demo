@@ -1,8 +1,8 @@
 import { MotionConfig, motion } from 'motion/react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router'
-import { Orbits, Showcase, Team } from './effects.tsx'
-import { BookNow, Journal, Reviews, Values } from './sections.tsx'
+import { Showcase, Team } from './effects.tsx'
+import { Journal, Reviews, Values } from './sections.tsx'
 import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
 
 const categories = [
@@ -29,7 +29,7 @@ const footerLinks = [
 ]
 
 export default function SalonPage() {
-  const [message, setMessage] = useState<string | null>(null)
+  const [dialog, setDialog] = useState<{ message: string; title?: string } | null>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
   const confirm = useRef<HTMLButtonElement | null>(null)
 
@@ -37,18 +37,18 @@ export default function SalonPage() {
     document.documentElement.scrollTop = 0
   }, [])
 
-  const openDialog = (event: MouseEvent<HTMLButtonElement>, text: string) => {
+  const openDialog = (event: MouseEvent<HTMLButtonElement>, message: string, title?: string) => {
     trigger.current = event.currentTarget
-    setMessage(text)
+    setDialog({ message, title })
   }
   const closeDialog = () => {
-    setMessage(null)
+    setDialog(null)
     trigger.current?.focus()
   }
 
   // 焦點可能因點擊空白處移到 body，按鍵要掛在 document
   useEffect(() => {
-    if (!message) return
+    if (!dialog) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeDialog()
       // 彈窗只有一個按鈕：Tab 一律停在它上面，焦點不跑到背後頁面
@@ -59,7 +59,7 @@ export default function SalonPage() {
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [message])
+  }, [dialog])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -72,19 +72,19 @@ export default function SalonPage() {
           <strong className="text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
         </header>
 
-        <header className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[560px] flex-col items-center overflow-hidden pt-[6vh] bg-linear-to-b from-[#17122B] via-[#4B3A66] to-[#E9C9D9]">
+        <header className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[560px] flex-col items-center overflow-hidden bg-[#17122B] pt-[6vh] md:flex-row md:pt-0">
           <motion.div
-            className="absolute inset-0"
+            className="absolute inset-0 md:left-[42%]"
             initial={{ scale: 1.12, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.8, ease: 'easeOut' }}
           >
-            <img src={photo('hero.webp')} alt="閉眼微笑的女性" className="h-full w-full object-cover object-[50%_6%]" />
-            {/* 上方壓暗，標題在照片上才讀得清楚 */}
-            <div className="absolute inset-0 bg-linear-to-b from-[#17122B]/85 via-[#17122B]/40 to-[#17122B]/10" />
+            <img src={photo('hero.webp')} alt="閉眼微笑的女性" className="h-full w-full object-cover object-[50%_20%]" />
+            {/* 手機壓暗上方，寬螢幕讓左緣融進底色 */}
+            <div className="absolute inset-0 bg-linear-to-b from-[#17122B]/85 via-[#17122B]/35 to-transparent md:bg-linear-to-r md:from-[#17122B] md:via-[#17122B]/10" />
           </motion.div>
-          <Reveal className="relative flex flex-col items-center gap-6 px-4 text-center">
-            <h1 className="text-[clamp(32px,8.5vw,88px)] leading-tight font-light tracking-[2px] whitespace-nowrap text-[#F6CFE3] drop-shadow-lg">
+          <Reveal className="relative flex flex-col items-center gap-6 px-4 text-center md:w-1/2 md:gap-10">
+            <h1 className="text-[clamp(32px,8.5vw,88px)] md:text-[clamp(32px,4.6vw,68px)] leading-tight font-light tracking-[2px] whitespace-nowrap text-[#F6CFE3] drop-shadow-lg">
               與霧白一起，
               <br />
               綻放自然魅力
@@ -101,28 +101,13 @@ export default function SalonPage() {
         </header>
 
         <div className="relative z-10 bg-[#F7ECF2]">
-          <div className="relative flex h-56 items-center justify-center gap-5 overflow-hidden bg-[#17122B] text-[#F7ECF2]">
-            <Orbits className="top-1/2 left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#7E6AA8]/40" />
-            {['Instagram', 'Facebook'].map((name) => (
-              <button
-                key={name}
-                type="button"
-                aria-label={name}
-                className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#F7ECF2]/40 text-xs font-bold"
-                onClick={(event) => openDialog(event, `展示版本，不會開啟 ${name}。`)}
-              >
-                {name === 'Instagram' ? 'IG' : 'FB'}
-              </button>
-            ))}
-          </div>
-
           <section id="intro" className="scroll-mt-16 px-5 py-28 sm:px-10">
             <Reveal className="mx-auto flex max-w-[1080px] flex-col gap-12">
               <h2 className={`${eyebrow} text-[#3B2A6B]`}>服務介紹</h2>
               <div className="relative h-[560px] overflow-hidden bg-[#17122B] md:h-[520px]">
                 <motion.img
-                  src={photo('intro.webp')}
-                  alt="設計師正在為客人剪髮"
+                  src={photo('room.webp')}
+                  alt="安靜的護理室"
                   loading="lazy"
                   className="h-full w-full object-cover"
                   initial={{ scale: 1.25 }}
@@ -172,13 +157,14 @@ export default function SalonPage() {
           <Team />
           <Reviews />
           <Values />
-          <BookNow />
           <Journal onDemo={openDialog} />
 
           <section id="contact" className="scroll-mt-16 px-6 py-32 text-center">
             <Reveal className="flex flex-col items-center gap-8">
               <h2 className={`${eyebrow} text-[#3B2A6B]`}>聯絡我們</h2>
               <p className="leading-loose">
+                留一段時間給自己，來電或傳 LINE 預約。
+                <br />
                 台北市大安區示範路 18 號
                 <br />
                 週二至週日 11:00–20:00
@@ -214,14 +200,16 @@ export default function SalonPage() {
                 </button>
               ))}
             </nav>
+            <Link to="/">返回作品集</Link>
             <span>霧白 ATELIER（示範品牌）</span>
           </footer>
         </div>
 
-        {message && (
+        {dialog && (
           <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-6">
-            <div role="dialog" aria-modal="true" aria-label="展示版說明" className="flex max-w-sm flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center">
-              <p className="text-lg">{message}</p>
+            <div role="dialog" aria-modal="true" aria-label={dialog.title ?? '展示版說明'} className="flex max-w-sm flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center">
+              {dialog.title && <strong className="text-xl">{dialog.title}</strong>}
+              <p className="text-lg">{dialog.message}</p>
               <button ref={confirm} type="button" autoFocus className={`${pill} bg-[#17122B] text-white`} onClick={closeDialog}>
                 知道了
               </button>

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef, useState } from 'react'
-import { eyebrow, photo, scrollTo } from './shared.tsx'
+import { eyebrow, photo } from './shared.tsx'
 
 /** 緩慢旋轉的橢圓線條，純裝飾 */
 export function Orbits({ className = '' }: { className?: string }) {
@@ -15,19 +15,18 @@ export function Orbits({ className = '' }: { className?: string }) {
   )
 }
 
-/** 捲動時畫面固定：大字做 3D 傾斜上移，中間的小圖由下方浮起 */
+/** 捲動時畫面固定：大字由傾斜轉正 */
 export function Showcase() {
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const titleY = useTransform(scrollYProgress, [0, 1], ['32vh', '-6vh'])
-  const imageY = useTransform(scrollYProgress, [0.15, 0.85], ['90vh', '0vh'])
-  const rotateX = useTransform(scrollYProgress, [0, 0.8], [18, 0])
-  const rotateY = useTransform(scrollYProgress, [0, 0.8], [-14, 0])
+  const titleY = useTransform(scrollYProgress, [0, 1], ['6vh', '-6vh'])
+  const rotateX = useTransform(scrollYProgress, [0, 0.7], [18, 0])
+  const rotateY = useTransform(scrollYProgress, [0, 0.7], [-14, 0])
   const scale = useTransform(scrollYProgress, [0, 1], [1.15, 1])
 
   return (
-    <section ref={ref} className={`relative bg-[#17122B] ${reduced ? '' : 'h-[240vh]'}`}>
+    <section ref={ref} className={`relative bg-[#17122B] ${reduced ? '' : 'h-[180vh]'}`}>
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[520px] items-center justify-center overflow-hidden">
         <motion.img
           src={photo('band.webp')}
@@ -36,20 +35,13 @@ export function Showcase() {
           className="absolute inset-0 h-full w-full object-cover opacity-45"
           style={reduced ? undefined : { scale }}
         />
-        <motion.img
-          src={photo('hair.webp')}
-          alt=""
-          loading="lazy"
-          className="absolute h-[46vh] w-[min(240px,60vw)] object-cover shadow-2xl"
-          style={reduced ? undefined : { y: imageY }}
-        />
         <div className="relative [perspective:900px]">
           <motion.h2
-            className="flex flex-col items-center gap-2 text-[clamp(44px,10vw,128px)] leading-tight font-light tracking-[0.3em] whitespace-nowrap text-white"
+            className="flex flex-col items-center gap-2 pl-[0.3em] text-[clamp(44px,9vw,112px)] leading-tight font-light tracking-[0.3em] whitespace-nowrap text-white drop-shadow-lg"
             style={reduced ? undefined : { y: titleY, rotateX, rotateY }}
           >
             <span>滋養</span>
-            <span className="text-white/55">保濕</span>
+            <span>保濕</span>
             <span>修護</span>
           </motion.h2>
         </div>
@@ -58,21 +50,22 @@ export function Showcase() {
   )
 }
 
+// 職稱對應上方三個護理項目
 const roles = [
   { name: '髮型設計師', note: '先聊你的作息與整理習慣，再決定剪法。', image: 'intro.webp', alt: '髮型設計師修剪髮尾' },
-  { name: '美容師', note: '每次護理前重新看膚況，不套固定流程。', image: 'skin.webp', alt: '美容師敷上面膜' },
-  { name: '彩妝師', note: '依場合調整濃淡，保留你原本的樣子。', image: 'makeup.webp', alt: '彩妝師畫眼妝' },
+  { name: '美容師', note: '每次護理前重新看膚況，不套固定流程。', image: 'skin.webp', alt: '美容師為客人敷面膜' },
+  { name: '芳療師', note: '依當天的疲勞部位，調整精油與手法力道。', image: 'article-serum.webp', alt: '芳療師取用精油' },
 ]
 
-/** 左側圖片固定，右側文字捲到哪一段就換哪一張，換圖時色塊向上收起 */
+/** 左側圖片固定，右側文字捲到哪一段就淡入對應的照片 */
 export function Team() {
   const [active, setActive] = useState(0)
-  const reduced = useReducedMotion()
 
   return (
     <section id="team" className="scroll-mt-16 bg-linear-to-b from-[#F7ECF2] to-[#F3D9E6] px-5 py-24 sm:px-10">
       <div className="mx-auto grid max-w-[1080px] gap-x-16 md:grid-cols-2">
-        <div className="sticky top-16 z-10 h-[38vh] self-start overflow-hidden md:top-24 md:h-[640px] md:max-h-[calc(100svh-8rem)]">
+        {/* 兩個上限取小：11rem 是段落高度 480px 的一半減頁首 64px；100svh-6rem 讓矮視窗下緣不超出畫面 */}
+        <div className="sticky top-16 z-10 h-[38vh] self-start overflow-hidden md:top-24 md:h-[560px] md:max-h-[min(calc(50svh+11rem),calc(100svh-6rem))]">
           {roles.map((role, index) => (
             <img
               key={role.image}
@@ -80,20 +73,9 @@ export function Team() {
               alt={role.alt}
               aria-hidden={index !== active}
               loading="lazy"
-              className={`absolute inset-0 h-full w-full object-cover ${index === active ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute inset-0 h-full w-full object-cover duration-700 motion-safe:transition-opacity ${index === active ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
-          {!reduced && (
-            <motion.div
-              key={active}
-              aria-hidden="true"
-              data-testid="curtain"
-              className="absolute inset-0 origin-top bg-[#A9C4CB]"
-              initial={{ scaleY: 1 }}
-              whileInView={{ scaleY: 0 }}
-              transition={{ duration: 0.9, ease: [0.77, 0, 0.18, 1] }}
-            />
-          )}
         </div>
         <div className="text-center">
           <h2 className={`${eyebrow} pt-16 text-[#3B2A6B]`}>團隊介紹</h2>
@@ -101,7 +83,7 @@ export function Team() {
           {roles.map((role, index) => (
             <motion.div key={role.name} viewport={{ margin: '-50% 0px -50% 0px' }} onViewportEnter={() => setActive(index)}>
               <motion.div
-                className="mx-auto flex min-h-[46vh] max-w-xs flex-col items-center justify-center gap-4 md:min-h-[520px]"
+                className="mx-auto flex min-h-[46vh] max-w-xs flex-col items-center justify-center gap-4 md:min-h-[480px]"
                 initial={{ opacity: 0.25 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ amount: 0.6 }}
@@ -114,9 +96,6 @@ export function Team() {
               </motion.div>
             </motion.div>
           ))}
-          <button type="button" className="cursor-pointer bg-[#A9C4CB] px-10 py-4 text-xs font-bold tracking-[4px] text-[#17122B]" onClick={() => scrollTo('intro')}>
-            關於我們
-          </button>
         </div>
       </div>
     </section>

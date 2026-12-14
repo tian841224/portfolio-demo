@@ -1,14 +1,14 @@
 import type { MouseEvent } from 'react'
 import { Orbits } from './effects.tsx'
-import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
+import { eyebrow, Reveal } from './shared.tsx'
 
-type OpenDialog = (event: MouseEvent<HTMLButtonElement>, message: string) => void
+type OpenDialog = (event: MouseEvent<HTMLButtonElement>, message: string, title?: string) => void
 
 // 虛構的示範內容，卡片上標明，也不搭配真人肖像
 const reviews = [
-  { text: '整個過程很安靜，做完肩膀輕了不少。', name: '王小姐', image: 'body.webp' },
-  { text: '設計師有先問我平常怎麼整理，剪完很好照顧。', name: '林小姐', image: 'intro.webp' },
-  { text: '環境乾淨，時間抓得很準，不會被一直推銷。', name: '陳先生', image: 'room.webp' },
+  { text: '整個過程很安靜，做完肩膀輕了不少。', name: '王小姐' },
+  { text: '設計師有先問我平常怎麼整理，剪完很好照顧。', name: '林小姐' },
+  { text: '環境乾淨，時間抓得很準，不會被一直推銷。', name: '陳先生' },
 ]
 
 export function Reviews() {
@@ -20,10 +20,7 @@ export function Reviews() {
         <div className="grid gap-6 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Reveal key={review.name} delay={index * 0.15}>
-              <figure
-                className="flex aspect-[3/4] flex-col justify-end gap-4 bg-cover bg-center p-7 text-center text-white"
-                style={{ backgroundImage: `linear-gradient(to top, rgb(23 18 43 / .95) 20%, rgb(23 18 43 / .25)), url(${photo(review.image)})` }}
-              >
+              <figure className="flex h-full flex-col items-center justify-between gap-6 bg-[#2A2140] p-8 text-center text-white">
                 <blockquote className="leading-loose">{review.text}</blockquote>
                 <figcaption className="text-[#F6CFE3]">{review.name}</figcaption>
                 <span className="self-center border border-white/50 px-3 py-0.5 text-xs">示範評價</span>
@@ -37,10 +34,10 @@ export function Reviews() {
 }
 
 const values = [
-  { name: '植物配方', note: '挑選植萃成分為主的產品，氣味溫和。' },
-  { name: '健康', note: '工具每次使用後清潔消毒。' },
-  { name: '氣色', note: '讓改變看起來自然，而不是刻意。' },
-  { name: '環境', note: '座位之間保有距離，可以安心休息。' },
+  { name: '植物成分', note: '挑選植萃成分為主的產品，氣味溫和。' },
+  { name: '衛生', note: '工具每次使用後清潔消毒。' },
+  { name: '自然氣色', note: '讓改變看起來自然，而不是刻意。' },
+  { name: '舒適空間', note: '座位之間保有距離，可以安心休息。' },
 ]
 
 export function Values() {
@@ -62,25 +59,11 @@ export function Values() {
   )
 }
 
-export function BookNow() {
-  return (
-    <section className="relative overflow-hidden bg-[#3B2A6B] px-6 py-40 text-center text-white">
-      <Orbits className="top-1/2 left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/15" />
-      <Reveal className="relative flex flex-col items-center gap-8">
-        <h2 className="text-[clamp(30px,5vw,60px)] font-light tracking-[4px]">留一段時間給自己</h2>
-        <button type="button" className={`${pill} bg-[#F6CFE3] text-[#17122B]`} onClick={() => scrollTo('contact')}>
-          預約時間
-        </button>
-      </Reveal>
-    </section>
-  )
-}
-
 // 文章卡照參考版型只放標籤與標題，不放圖
 const articles = [
-  { title: '換季時，肌膚需要的三件事', tag: '護膚' },
-  { title: '在家也能維持的髮絲光澤', tag: '髮型' },
-  { title: '第一次做臉前可以先知道的事', tag: '新客' },
+  { title: '換季時，肌膚需要的三件事', tag: '護膚', summary: '先加強保濕、暫停去角質，白天記得防曬。皮膚穩定後再慢慢加回原本的保養。' },
+  { title: '在家也能維持的髮絲光澤', tag: '髮型', summary: '洗髮水溫不要太高，吹乾時由髮根往髮尾，最後用少量髮油收尾。' },
+  { title: '第一次做臉前可以先知道的事', tag: '新客', summary: '前三天避免去角質與曬傷，當天素顏或淡妝前來，有過敏史請先告訴我們。' },
 ]
 
 export function Journal({ onDemo }: { onDemo: OpenDialog }) {
@@ -98,7 +81,7 @@ export function Journal({ onDemo }: { onDemo: OpenDialog }) {
                   type="button"
                   aria-label={`閱讀：${article.title}`}
                   className="cursor-pointer border-b border-current pb-1 text-sm tracking-[3px]"
-                  onClick={(event) => onDemo(event, '展示版本，尚未提供文章內容。')}
+                  onClick={(event) => onDemo(event, article.summary, article.title)}
                 >
                   閱讀 →
                 </button>

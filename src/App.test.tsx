@@ -36,14 +36,13 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
     'H2 團隊介紹',
     'H3 髮型設計師',
     'H3 美容師',
-    'H3 彩妝師',
+    'H3 芳療師',
     'H2 顧客回饋',
     'H2 護理理念',
-    'H3 植物配方',
-    'H3 健康',
-    'H3 氣色',
-    'H3 環境',
-    'H2 留一段時間給自己',
+    'H3 植物成分',
+    'H3 衛生',
+    'H3 自然氣色',
+    'H3 舒適空間',
     'H2 美學專欄',
     'H3 換季時，肌膚需要的三件事',
     'H3 在家也能維持的髮絲光澤',
@@ -55,14 +54,13 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
   expect(screen.queryByText(/NT\$/)).toBeNull()
 })
 
-test.each([
-  ['閱讀：換季時，肌膚需要的三件事', '展示版本，尚未提供文章內容。'],
-])('按「%s」只顯示展示版說明', async (button, message) => {
+test('按「閱讀」顯示該篇文章的標題與摘要', async () => {
   open('/demos/brand')
 
-  fireEvent.click(await screen.findByRole('button', { name: button }))
+  fireEvent.click(await screen.findByRole('button', { name: '閱讀：換季時，肌膚需要的三件事' }))
 
-  expect(screen.getByRole('dialog').textContent).toContain(message)
+  expect(screen.getByRole('dialog', { name: '換季時，肌膚需要的三件事' }).textContent).toContain('先加強保濕')
+  expect(screen.getByRole('dialog').textContent).toContain('換季時，肌膚需要的三件事')
 })
 
 test.each([
@@ -115,8 +113,6 @@ test.each([
 
 test.each([
   ['往下看介紹', 'intro'],
-  ['關於我們', 'intro'],
-  ['預約時間', 'contact'],
 ])('按「%s」捲到對應段落', async (button, target) => {
   const scrolled: string[] = []
   Element.prototype.scrollIntoView = function () {
@@ -169,14 +165,14 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
   // 非作用中的團隊照片是 aria-hidden，這裡連隱藏的一起檢查網址
   expect(screen.getAllByRole('img', { hidden: true }).filter((image) => image.tagName === 'IMG').map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([
     ['閉眼微笑的女性', '/sub/salon/hero.webp'],
-    ['設計師正在為客人剪髮', '/sub/salon/intro.webp'],
+    ['安靜的護理室', '/sub/salon/room.webp'],
     ['柔順的長捲髮', '/sub/salon/hair.webp'],
     ['敷臉護理中的客人', '/sub/salon/skin.webp'],
     ['熱石按摩', '/sub/salon/body.webp'],
     ['手上滴上精華油', '/sub/salon/band.webp'],
     ['髮型設計師修剪髮尾', '/sub/salon/intro.webp'],
-    ['美容師敷上面膜', '/sub/salon/skin.webp'],
-    ['彩妝師畫眼妝', '/sub/salon/makeup.webp'],
+    ['美容師為客人敷面膜', '/sub/salon/skin.webp'],
+    ['芳療師取用精油', '/sub/salon/article-serum.webp'],
   ])
   vi.unstubAllEnvs()
 })
@@ -204,17 +200,6 @@ test('上方只有店名標題，沒有導覽按鈕', async () => {
   expect(screen.queryByRole('navigation', { name: '主選單' })).toBeNull()
 })
 
-test.each([
-  ['Instagram', '展示版本，不會開啟 Instagram。'],
-  ['Facebook', '展示版本，不會開啟 Facebook。'],
-])('社群按鈕「%s」只顯示展示版說明', async (button, message) => {
-  open('/demos/brand')
-
-  fireEvent.click(await screen.findByRole('button', { name: button }))
-
-  expect(screen.getByRole('dialog').textContent).toContain(message)
-})
-
 test('按「了解更多」捲到護理項目', async () => {
   const scrolled: string[] = []
   Element.prototype.scrollIntoView = function () {
@@ -234,4 +219,32 @@ test('主視覺固定在原位，後面的內容往上蓋過它', async () => {
 
   expect(hero.classList.contains('sticky')).toBe(true)
   expect(hero.nextElementSibling!.classList.contains('z-10')).toBe(true)
+})
+
+test('沒有多餘的社群帶、關於我們與重複的預約區塊', async () => {
+  open('/demos/brand')
+  await screen.findByRole('heading', { level: 1 })
+
+  for (const name of ['Instagram', 'Facebook', '關於我們', '預約時間']) {
+    expect(screen.queryByRole('button', { name })).toBeNull()
+  }
+})
+
+test('捲到頁尾也能返回作品集', async () => {
+  open('/demos/brand')
+
+  const footer = await screen.findByRole('contentinfo')
+  fireEvent.click(within(footer).getByRole('link', { name: '返回作品集' }))
+
+  expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
+})
+
+test('顧客回饋卡不放照片，聯絡區帶預約標語', async () => {
+  open('/demos/brand')
+  await screen.findByRole('heading', { level: 1 })
+
+  const reviews = document.getElementById('reviews')!
+  expect(reviews.querySelector('img')).toBeNull()
+  expect(reviews.querySelector('[style*="url("]')).toBeNull()
+  expect(document.getElementById('contact')!.textContent).toContain('留一段時間給自己')
 })
