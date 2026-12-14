@@ -6,7 +6,7 @@ import css from './thumbnails.css?raw'
 
 afterEach(cleanup)
 
-const demoIds = ['shop', 'brand', 'pos', 'ordering', 'ai-chat', 'booking']
+const demoIds = ['shop', 'brand', 'product', 'pos', 'ordering', 'ai-chat', 'booking']
 
 test('每張卡片的縮圖都有模擬游標，且游標在 hover 時有動畫', () => {
   render(<PortalPage />, { wrapper: MemoryRouter })

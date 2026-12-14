@@ -5,6 +5,7 @@ import { PortalPage } from './portal/PortalPage.tsx'
 
 // 各 Demo 分開載入，看首頁時不下載 Demo 的程式與動畫套件
 const SalonPage = lazy(() => import('./demos/brand/SalonPage.tsx'))
+const ProductPage = lazy(() => import('./demos/product/ProductPage.tsx'))
 
 export function App() {
   const { pathname } = useLocation()
@@ -16,6 +17,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<PortalPage />} />
           <Route path="/demos/brand" element={<SalonPage />} />
+          <Route path="/demos/product" element={<ProductPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </ErrorBoundary>

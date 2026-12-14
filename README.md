@@ -1,6 +1,6 @@
 # studio.demo 作品集
 
-純前端的展示網站，沒有後端，也不儲存任何資料。目前開放作品集首頁與「形象網站」（美業）Demo，其餘五個尚未實作。
+純前端的展示網站，沒有後端，也不儲存任何資料。目前開放作品集首頁、美業形象網站與產品形象網站，其餘五個尚未實作。
 
 ## 指令
 
@@ -16,6 +16,8 @@ npm run preview  # 預覽 build 結果
 
 - `src/portal/`：作品集首頁與卡片縮圖
 - `src/demos/brand/`：美業形象網站（React Router 換頁、Motion 進場動畫）
+- `src/demos/product/`：產品形象網站（虛構耳機「聆 One」）
+- `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件；首頁縮圖用 `node scripts/render-product.mjs public/product/thumb 360 3 hero-silver hero-night hero-sand`
 - `src/demos/registry.ts`：Demo 清單，新增作品時在這裡加一筆並補上縮圖；開放體驗時填 `path`，並在 `src/App.tsx` 註冊同一個路由
 
 `dist/` 可部署到任何靜態主機，支援子路徑。

@@ -16,7 +16,7 @@ test('Demo 下載完成前保留首頁，不出現空白畫面', async () => {
   )
 
   await act(async () => {
-    fireEvent.click(screen.getByRole('link', { name: '體驗 形象網站' }))
+    fireEvent.click(screen.getByRole('link', { name: '體驗 美業形象網站' }))
   })
 
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()

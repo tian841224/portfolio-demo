@@ -1,9 +1,10 @@
 import { MotionConfig, motion } from 'motion/react'
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { Showcase, Team } from './effects.tsx'
 import { Journal, Reviews, Values } from './sections.tsx'
-import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
+import { pill, Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
+import { eyebrow, photo } from './shared.tsx'
 
 const categories = [
   { name: '髮型', note: '剪出好整理的弧度，染出耐看的光澤。', photo: 'hair.webp', alt: '柔順的長捲髮' },
@@ -29,37 +30,11 @@ const footerLinks = [
 ]
 
 export default function SalonPage() {
-  const [dialog, setDialog] = useState<{ message: string; title?: string } | null>(null)
-  const trigger = useRef<HTMLButtonElement | null>(null)
-  const confirm = useRef<HTMLButtonElement | null>(null)
+  const { openDialog, dialogElement } = useDemoDialog('bg-[#17122B] text-white', 'text-[#17122B]')
 
   useEffect(() => {
     document.documentElement.scrollTop = 0
   }, [])
-
-  const openDialog = (event: MouseEvent<HTMLButtonElement>, message: string, title?: string) => {
-    trigger.current = event.currentTarget
-    setDialog({ message, title })
-  }
-  const closeDialog = () => {
-    setDialog(null)
-    trigger.current?.focus()
-  }
-
-  // 焦點可能因點擊空白處移到 body，按鍵要掛在 document
-  useEffect(() => {
-    if (!dialog) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeDialog()
-      // 彈窗只有一個按鈕：Tab 一律停在它上面，焦點不跑到背後頁面
-      if (event.key === 'Tab') {
-        event.preventDefault()
-        confirm.current?.focus()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [dialog])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -205,17 +180,7 @@ export default function SalonPage() {
           </footer>
         </div>
 
-        {dialog && (
-          <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-6">
-            <div role="dialog" aria-modal="true" aria-label={dialog.title ?? '展示版說明'} className="flex max-w-sm flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center">
-              {dialog.title && <strong className="text-xl">{dialog.title}</strong>}
-              <p className="text-lg">{dialog.message}</p>
-              <button ref={confirm} type="button" autoFocus className={`${pill} bg-[#17122B] text-white`} onClick={closeDialog}>
-                知道了
-              </button>
-            </div>
-          </div>
-        )}
+        {dialogElement}
       </div>
     </MotionConfig>
   )

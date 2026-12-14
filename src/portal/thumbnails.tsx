@@ -76,6 +76,21 @@ function BrandThumbnail() {
   )
 }
 
+function ProductThumbnail() {
+  const image = (color: string) => `${import.meta.env.BASE_URL}product/thumb/hero-${color}.png`
+  return (
+    <Stage background="bg-black">
+      <img src={image('silver')} alt="" className="absolute top-3 left-[70px] w-[180px]" />
+      <img src={image('night')} alt="" className="anim-product-night absolute top-3 left-[70px] w-[180px] opacity-0" />
+      <img src={image('sand')} alt="" className="anim-product-sand absolute top-3 left-[70px] w-[180px] opacity-0" />
+      {['left-[118px] bg-[#C7C7CC]', 'left-[149px] bg-[#3A4C70]', 'left-[180px] bg-[#C9A87E]'].map((dot) => (
+        <div key={dot} className={`absolute top-[184px] h-[22px] w-[22px] rounded-full ${dot}`} />
+      ))}
+      <Cursor demo="product" />
+    </Stage>
+  )
+}
+
 function PosThumbnail() {
   const tiles = ['top-[22px] left-5', 'top-[22px] left-[112px]', 'top-[116px] left-5', 'top-[116px] left-[112px]']
   return (
@@ -162,6 +177,7 @@ function BookingThumbnail() {
 export const thumbnails: Record<DemoId, () => ReactNode> = {
   shop: ShopThumbnail,
   brand: BrandThumbnail,
+  product: ProductThumbnail,
   pos: PosThumbnail,
   ordering: OrderingThumbnail,
   'ai-chat': AssistantThumbnail,

@@ -1,8 +1,7 @@
-import type { MouseEvent } from 'react'
 import { Orbits } from './effects.tsx'
-import { eyebrow, Reveal } from './shared.tsx'
+import { Reveal, type OpenDialog } from '../shared.tsx'
+import { eyebrow } from './shared.tsx'
 
-type OpenDialog = (event: MouseEvent<HTMLButtonElement>, message: string, title?: string) => void
 
 // 虛構的示範內容，卡片上標明，也不搭配真人肖像
 const reviews = [

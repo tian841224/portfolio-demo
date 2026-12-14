@@ -60,6 +60,15 @@
   article:hover .anim-ai-chat-chip {
     animation: ai-chat-chip 4s ease-in-out infinite;
   }
+  article:hover .anim-product-cursor {
+    animation: product-cursor 4s ease-in-out infinite;
+  }
+  article:hover .anim-product-night {
+    animation: product-night 4s ease-in-out infinite;
+  }
+  article:hover .anim-product-sand {
+    animation: product-sand 4s ease-in-out infinite;
+  }
   article:hover .anim-booking-cursor {
     animation: booking-cursor 4s ease-in-out infinite;
   }
@@ -488,6 +497,73 @@
   }
   67%, 92% {
     opacity: 1; transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes product-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(260px, 200px) scale(1);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(260px, 200px) scale(1);
+  }
+  27% {
+    opacity: 1;
+    transform: translate(155px, 192px) scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(155px, 192px) scale(0.75);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(155px, 192px) scale(1);
+  }
+  57% {
+    opacity: 1;
+    transform: translate(186px, 192px) scale(1);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(186px, 192px) scale(0.75);
+  }
+  64%, 92% {
+    opacity: 1;
+    transform: translate(186px, 192px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(186px, 192px) scale(1);
+  }
+}
+
+@keyframes product-night {
+  0%, 30% {
+    opacity: 0;
+    background: transparent;
+  }
+  34%, 60% {
+    opacity: 1;
+    background: #000000;
+  }
+  64%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes product-sand {
+  0%, 60% {
+    opacity: 0;
+    background: transparent;
+  }
+  64%, 92% {
+    opacity: 1;
+    background: #000000;
   }
   100% {
     opacity: 0;

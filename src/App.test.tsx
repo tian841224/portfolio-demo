@@ -12,11 +12,11 @@ const open = (path: string) =>
     </MemoryRouter>,
   )
 
-test('首頁的形象網站卡片可以點進美業頁面，其他卡片仍是即將推出', async () => {
+test('首頁的美業形象網站卡片可以點進美業頁面，其他卡片仍是即將推出', async () => {
   open('/')
 
   expect(screen.getAllByText('即將推出')).toHaveLength(5)
-  fireEvent.click(screen.getByRole('link', { name: '體驗 形象網站' }))
+  fireEvent.click(screen.getByRole('link', { name: '體驗 美業形象網站' }))
 
   expect(await screen.findByRole('heading', { level: 1, name: '與霧白一起，綻放自然魅力' })).toBeTruthy()
 })
@@ -72,6 +72,7 @@ test.each([
   const trigger = await screen.findByRole('button', { name: button })
   fireEvent.click(trigger)
   expect(screen.getByRole('dialog').textContent).toContain(message)
+  expect(screen.getByRole('dialog').classList.contains('text-[#17122B]')).toBe(true)
 
   fireEvent.click(screen.getByRole('button', { name: '知道了' }))
   expect(screen.queryByRole('dialog')).toBeNull()
@@ -139,7 +140,7 @@ test('聯絡彈窗可用 Esc 關閉，焦點回到原按鈕', async () => {
 test('首頁形象網站卡片顯示「體驗」，縮圖是美業頁面', () => {
   open('/')
 
-  const card = screen.getByRole('link', { name: '體驗 形象網站' }).closest('article')!
+  const card = screen.getByRole('link', { name: '體驗 美業形象網站' }).closest('article')!
   expect(card.textContent).toContain('體驗 →')
   expect(card.textContent).toContain('與霧白一起，綻放自然魅力')
 })
