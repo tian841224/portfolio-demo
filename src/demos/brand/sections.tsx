@@ -1,58 +1,8 @@
 import type { MouseEvent } from 'react'
+import { Orbits } from './effects.tsx'
 import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
 
 type OpenDialog = (event: MouseEvent<HTMLButtonElement>, message: string) => void
-
-const block = 'cursor-pointer bg-[#A9C4CB] px-10 py-4 text-xs font-bold tracking-[4px] text-[#17122B]'
-
-export function Band() {
-  return (
-    <section className="relative flex min-h-[640px] items-center justify-center overflow-hidden bg-[#17122B] px-4 py-24">
-      <img src={photo('band.webp')} alt="手上滴上精華油" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />
-      <Reveal className="relative">
-        <h2 className="flex flex-col items-center gap-4 text-[clamp(36px,8vw,96px)] font-light tracking-[0.3em] text-white">
-          <span>滋養</span>
-          <span className="text-white/70">保濕</span>
-          <span className="text-white/45">修護</span>
-        </h2>
-      </Reveal>
-    </section>
-  )
-}
-
-const roles = [
-  { name: '髮型設計師', note: '先聊你的作息與整理習慣，再決定剪法。' },
-  { name: '美容師', note: '每次護理前重新看膚況，不套固定流程。' },
-  { name: '彩妝師', note: '依場合調整濃淡，保留你原本的樣子。' },
-]
-
-export function Team() {
-  return (
-    <section id="team" className="scroll-mt-16 bg-linear-to-b from-[#F7ECF2] to-[#F3D9E6] px-5 py-28 sm:px-10">
-      <div className="mx-auto grid max-w-[1080px] gap-12 md:grid-cols-2">
-        <div className="flex flex-col gap-6">
-          <img src={photo('room.webp')} alt="安靜的護理室" loading="lazy" className="aspect-[3/4] w-full object-cover" />
-          <img src={photo('makeup.webp')} alt="彩妝師畫眼妝" loading="lazy" className="aspect-[3/4] w-full object-cover" />
-        </div>
-        <Reveal className="flex flex-col items-center gap-14 self-center text-center">
-          <h2 className={`${eyebrow} text-[#3B2A6B]`}>團隊介紹</h2>
-          {roles.map((role) => (
-            <div key={role.name} className="flex max-w-xs flex-col items-center gap-3">
-              <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full border border-[#B77B9C] text-[#B77B9C]">
-                ✦
-              </span>
-              <h3 className="text-2xl font-light tracking-[3px] text-[#3B2A6B]">{role.name}</h3>
-              <p className="leading-loose text-[#4F4568]">{role.note}</p>
-            </div>
-          ))}
-          <button type="button" className={block} onClick={() => scrollTo('intro')}>
-            關於我們
-          </button>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
 
 // 虛構的示範內容，卡片上標明，也不搭配真人肖像
 const reviews = [
@@ -63,8 +13,9 @@ const reviews = [
 
 export function Reviews() {
   return (
-    <section id="reviews" className="scroll-mt-16 bg-[#F3D9E6] px-5 py-28 sm:px-10">
-      <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
+    <section id="reviews" className="relative scroll-mt-16 overflow-hidden bg-[#F3D9E6] px-5 py-28 sm:px-10">
+      <Orbits className="top-1/2 left-1/2 w-[1200px] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#C98BAE]/30" />
+      <div className="relative mx-auto flex max-w-[1080px] flex-col gap-12">
         <h2 className={`${eyebrow} text-[#3B2A6B]`}>顧客回饋</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {reviews.map((review, index) => (
@@ -113,8 +64,9 @@ export function Values() {
 
 export function BookNow() {
   return (
-    <section className="bg-[#3B2A6B] px-6 py-28 text-center text-white">
-      <Reveal className="flex flex-col items-center gap-8">
+    <section className="relative overflow-hidden bg-[#3B2A6B] px-6 py-40 text-center text-white">
+      <Orbits className="top-1/2 left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/15" />
+      <Reveal className="relative flex flex-col items-center gap-8">
         <h2 className="text-[clamp(30px,5vw,60px)] font-light tracking-[4px]">留一段時間給自己</h2>
         <button type="button" className={`${pill} bg-[#F6CFE3] text-[#17122B]`} onClick={() => scrollTo('contact')}>
           預約時間
@@ -124,30 +76,33 @@ export function BookNow() {
   )
 }
 
+// 文章卡照參考版型只放標籤與標題，不放圖
 const articles = [
-  { title: '換季時，肌膚需要的三件事', image: 'article-serum.webp', alt: '手持精華瓶' },
-  { title: '在家也能維持的髮絲光澤', image: 'article-tools.webp', alt: '吹風機與梳子' },
-  { title: '第一次做臉前可以先知道的事', image: 'skin.webp', alt: '敷臉護理' },
+  { title: '換季時，肌膚需要的三件事', tag: '護膚' },
+  { title: '在家也能維持的髮絲光澤', tag: '髮型' },
+  { title: '第一次做臉前可以先知道的事', tag: '新客' },
 ]
 
 export function Journal({ onDemo }: { onDemo: OpenDialog }) {
   return (
-    <section id="journal" className="scroll-mt-16 bg-[#F7ECF2] px-5 py-28 sm:px-10">
+    <section id="journal" className="scroll-mt-16 bg-[#20193D] px-5 py-28 text-[#F6CFE3] sm:px-10">
       <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
-        <h2 className={`${eyebrow} text-[#3B2A6B]`}>美學專欄</h2>
-        <div className="grid gap-8 md:grid-cols-3">
+        <h2 className={eyebrow}>美學專欄</h2>
+        <div className="grid gap-6 md:grid-cols-3">
           {articles.map((article, index) => (
-            <Reveal key={article.title} delay={index * 0.15} className="flex flex-col items-start gap-4">
-              <img src={photo(article.image)} alt={article.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-              <h3 className="text-xl leading-relaxed font-medium">{article.title}</h3>
-              <button
-                type="button"
-                aria-label={`閱讀：${article.title}`}
-                className="cursor-pointer border-b border-[#17122B] pb-1 text-sm tracking-[3px]"
-                onClick={(event) => onDemo(event, '展示版本，尚未提供文章內容。')}
-              >
-                閱讀 →
-              </button>
+            <Reveal key={article.title} delay={index * 0.15} className="flex">
+              <div className="flex min-h-64 flex-1 flex-col items-center justify-center gap-6 border border-[#F6CFE3]/20 p-8 text-center duration-500 hover:bg-[#F6CFE3]/10 motion-safe:transition">
+                <span className="text-xs tracking-[4px] text-[#C9BFDD]">{article.tag}</span>
+                <h3 className="text-xl leading-loose font-light">{article.title}</h3>
+                <button
+                  type="button"
+                  aria-label={`閱讀：${article.title}`}
+                  className="cursor-pointer border-b border-current pb-1 text-sm tracking-[3px]"
+                  onClick={(event) => onDemo(event, '展示版本，尚未提供文章內容。')}
+                >
+                  閱讀 →
+                </button>
+              </div>
             </Reveal>
           ))}
         </div>

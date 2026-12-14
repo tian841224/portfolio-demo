@@ -1,7 +1,8 @@
 import { MotionConfig, motion } from 'motion/react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router'
-import { Band, BookNow, Journal, Reviews, Team, Values } from './sections.tsx'
+import { Orbits, Showcase, Team } from './effects.tsx'
+import { BookNow, Journal, Reviews, Values } from './sections.tsx'
 import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
 
 const categories = [
@@ -71,7 +72,7 @@ export default function SalonPage() {
           <strong className="text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
         </header>
 
-        <header className="relative flex h-[calc(100svh-4rem)] min-h-[560px] flex-col items-center overflow-hidden pt-[6vh] bg-linear-to-b from-[#17122B] via-[#4B3A66] to-[#E9C9D9]">
+        <header className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[560px] flex-col items-center overflow-hidden pt-[6vh] bg-linear-to-b from-[#17122B] via-[#4B3A66] to-[#E9C9D9]">
           <motion.div
             className="absolute inset-0"
             initial={{ scale: 1.12, opacity: 0 }}
@@ -84,7 +85,9 @@ export default function SalonPage() {
           </motion.div>
           <Reveal className="relative flex flex-col items-center gap-6 px-4 text-center">
             <h1 className="text-[clamp(32px,8.5vw,88px)] leading-tight font-light tracking-[2px] whitespace-nowrap text-[#F6CFE3] drop-shadow-lg">
-              美，不必用力。
+              與霧白一起，
+              <br />
+              綻放自然魅力
             </h1>
             <button
               type="button"
@@ -97,95 +100,123 @@ export default function SalonPage() {
           </Reveal>
         </header>
 
-        <section id="intro" className="scroll-mt-16 px-5 py-28 sm:px-10">
-          <Reveal className="mx-auto flex max-w-[1080px] flex-col gap-12">
-            <h2 className={`${eyebrow} text-[#3B2A6B]`}>服務介紹</h2>
-            <div className="grid overflow-hidden bg-[#17122B] md:grid-cols-[3fr_2fr]">
-              <div className="h-[320px] md:h-[520px]">
-                <img src={photo('intro.webp')} alt="設計師正在為客人剪髮" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <div className="flex p-4">
-                <div className="flex flex-1 flex-col justify-center gap-6 bg-[#F7ECF2]/70 p-8">
+        <div className="relative z-10 bg-[#F7ECF2]">
+          <div className="relative flex h-56 items-center justify-center gap-5 overflow-hidden bg-[#17122B] text-[#F7ECF2]">
+            <Orbits className="top-1/2 left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#7E6AA8]/40" />
+            {['Instagram', 'Facebook'].map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-label={name}
+                className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#F7ECF2]/40 text-xs font-bold"
+                onClick={(event) => openDialog(event, `展示版本，不會開啟 ${name}。`)}
+              >
+                {name === 'Instagram' ? 'IG' : 'FB'}
+              </button>
+            ))}
+          </div>
+
+          <section id="intro" className="scroll-mt-16 px-5 py-28 sm:px-10">
+            <Reveal className="mx-auto flex max-w-[1080px] flex-col gap-12">
+              <h2 className={`${eyebrow} text-[#3B2A6B]`}>服務介紹</h2>
+              <div className="relative h-[560px] overflow-hidden bg-[#17122B] md:h-[520px]">
+                <motion.img
+                  src={photo('intro.webp')}
+                  alt="設計師正在為客人剪髮"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                  initial={{ scale: 1.25 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 2.4, ease: 'easeOut' }}
+                />
+                {/* 毛玻璃文字板壓在圖片右側 */}
+                <div className="absolute inset-x-3 bottom-3 flex flex-col justify-center gap-5 bg-[#F7ECF2]/70 p-8 backdrop-blur-xl md:inset-y-4 md:right-4 md:left-auto md:w-[38%]">
                   <p className="text-3xl font-light">安靜地變美</p>
                   <p className="leading-loose">
                     霧白是一間預約制的小型沙龍。一次只接待少數客人，從諮詢、洗護到完成，都由同一位夥伴陪你。
                   </p>
+                  <button type="button" className="cursor-pointer self-start bg-[#A9C4CB] px-8 py-3 text-xs font-bold tracking-[4px]" onClick={() => scrollTo('care')}>
+                    了解更多
+                  </button>
                 </div>
               </div>
+            </Reveal>
+          </section>
+
+          <section id="care" className="scroll-mt-16 bg-[#17122B] px-5 py-28 sm:px-10">
+            <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
+              <h2 className={`${eyebrow} text-[#F6CFE3]`}>護理項目</h2>
+              <div className="grid gap-8 md:grid-cols-3">
+                {categories.map((category, index) => (
+                  <Reveal key={category.name} delay={index * 0.15}>
+                    <div className="group relative h-[480px] overflow-hidden bg-[#2A2140] text-center text-[#F7ECF2]">
+                      <img
+                        src={photo(category.photo)}
+                        alt={category.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover duration-1000 motion-safe:transition motion-safe:group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 flex flex-col justify-end gap-4 bg-linear-to-t from-[#17122B] via-[#17122B]/40 to-transparent p-7">
+                        <h3 className="text-2xl font-light tracking-[6px]">{category.name}</h3>
+                        <p className="leading-relaxed text-[#E3D8EE]">{category.note}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
-          </Reveal>
-        </section>
+          </section>
 
-        <section className="bg-[#17122B] px-5 py-28 sm:px-10">
-          <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
-            <h2 className={`${eyebrow} text-[#F6CFE3]`}>護理項目</h2>
-            <div className="grid gap-8 md:grid-cols-3">
-              {categories.map((category, index) => (
-                <Reveal key={category.name} delay={index * 0.15} className="flex flex-col gap-5 text-center text-[#F7ECF2]">
-                  <div className="group h-[440px] overflow-hidden bg-[#2A2140]">
-                    <img
-                      src={photo(category.photo)}
-                      alt={category.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover duration-700 motion-safe:transition motion-safe:group-hover:scale-110"
-                    />
-                  </div>
-                  <h3 className="text-2xl font-light tracking-[6px]">{category.name}</h3>
-                  <p className="px-2 leading-relaxed text-[#C9BFDD]">{category.note}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+          <Showcase />
+          <Team />
+          <Reviews />
+          <Values />
+          <BookNow />
+          <Journal onDemo={openDialog} />
 
-        <Band />
-        <Team />
-        <Reviews />
-        <Values />
-        <BookNow />
-        <Journal onDemo={openDialog} />
+          <section id="contact" className="scroll-mt-16 px-6 py-32 text-center">
+            <Reveal className="flex flex-col items-center gap-8">
+              <h2 className={`${eyebrow} text-[#3B2A6B]`}>聯絡我們</h2>
+              <p className="leading-loose">
+                台北市大安區示範路 18 號
+                <br />
+                週二至週日 11:00–20:00
+              </p>
+              <div className="flex w-full max-w-md flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
+                {contacts.map((contact) => (
+                  <button
+                    key={contact.label}
+                    type="button"
+                    className={`${pill} ${contact.style}`}
+                    onClick={(event) => openDialog(event, contact.message)}
+                  >
+                    {contact.label}
+                  </button>
+                ))}
+              </div>
+            </Reveal>
+            <iframe
+              title="店家位置地圖"
+              src={mapUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="mx-auto mt-14 block h-[420px] w-full max-w-[1080px] border-0"
+            />
+          </section>
 
-        <section id="contact" className="scroll-mt-16 px-6 py-32 text-center">
-          <Reveal className="flex flex-col items-center gap-8">
-            <h2 className={`${eyebrow} text-[#3B2A6B]`}>聯絡我們</h2>
-            <p className="leading-loose">
-              台北市大安區示範路 18 號
-              <br />
-              週二至週日 11:00–20:00
-            </p>
-            <div className="flex w-full max-w-md flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
-              {contacts.map((contact) => (
-                <button
-                  key={contact.label}
-                  type="button"
-                  className={`${pill} ${contact.style}`}
-                  onClick={(event) => openDialog(event, contact.message)}
-                >
-                  {contact.label}
+          <footer className="flex flex-col items-center gap-8 bg-[#17122B] px-6 py-16 text-center text-sm tracking-[3px] text-[#C9BFDD]">
+            <strong className="text-lg font-medium tracking-[10px] text-[#F7ECF2]">霧白 ATELIER</strong>
+            <nav aria-label="頁尾選單" className="flex flex-wrap justify-center gap-6">
+              {footerLinks.map(([id, label]) => (
+                <button key={id} type="button" className="cursor-pointer" onClick={() => scrollTo(id)}>
+                  {label}
                 </button>
               ))}
-            </div>
-          </Reveal>
-          <iframe
-            title="店家位置地圖"
-            src={mapUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="mx-auto mt-14 block h-[420px] w-full max-w-[1080px] border-0"
-          />
-        </section>
-
-        <footer className="flex flex-col items-center gap-8 bg-[#17122B] px-6 py-16 text-center text-sm tracking-[3px] text-[#C9BFDD]">
-          <strong className="text-lg font-medium tracking-[10px] text-[#F7ECF2]">霧白 ATELIER</strong>
-          <nav aria-label="頁尾選單" className="flex flex-wrap justify-center gap-6">
-            {footerLinks.map(([id, label]) => (
-              <button key={id} type="button" className="cursor-pointer" onClick={() => scrollTo(id)}>
-                {label}
-              </button>
-            ))}
-          </nav>
-          <span>霧白 ATELIER（示範品牌）</span>
-        </footer>
+            </nav>
+            <span>霧白 ATELIER（示範品牌）</span>
+          </footer>
+        </div>
 
         {message && (
           <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-6">

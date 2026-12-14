@@ -18,7 +18,7 @@ test('首頁的形象網站卡片可以點進美業頁面，其他卡片仍是�
   expect(screen.getAllByText('即將推出')).toHaveLength(5)
   fireEvent.click(screen.getByRole('link', { name: '體驗 形象網站' }))
 
-  expect(await screen.findByRole('heading', { level: 1, name: '美，不必用力。' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: '與霧白一起，綻放自然魅力' })).toBeTruthy()
 })
 
 test('美業頁面依序呈現參考版型的所有區塊', async () => {
@@ -26,7 +26,7 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
 
   await screen.findByRole('heading', { level: 1 })
   expect(screen.getAllByRole('heading').map((heading) => `${heading.tagName} ${heading.textContent}`)).toEqual([
-    'H1 美，不必用力。',
+    'H1 與霧白一起，綻放自然魅力',
     'H2 服務介紹',
     'H2 護理項目',
     'H3 髮型',
@@ -145,7 +145,7 @@ test('首頁形象網站卡片顯示「體驗」，縮圖是美業頁面', () =>
 
   const card = screen.getByRole('link', { name: '體驗 形象網站' }).closest('article')!
   expect(card.textContent).toContain('體驗 →')
-  expect(card.textContent).toContain('美，不必用力。')
+  expect(card.textContent).toContain('與霧白一起，綻放自然魅力')
 })
 
 test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗', async () => {
@@ -166,18 +166,17 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
   open('/demos/brand')
 
   await screen.findByRole('heading', { level: 1 })
-  expect(screen.getAllByRole('img').map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([
+  // 非作用中的團隊照片是 aria-hidden，這裡連隱藏的一起檢查網址
+  expect(screen.getAllByRole('img', { hidden: true }).filter((image) => image.tagName === 'IMG').map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([
     ['閉眼微笑的女性', '/sub/salon/hero.webp'],
     ['設計師正在為客人剪髮', '/sub/salon/intro.webp'],
     ['柔順的長捲髮', '/sub/salon/hair.webp'],
     ['敷臉護理中的客人', '/sub/salon/skin.webp'],
     ['熱石按摩', '/sub/salon/body.webp'],
     ['手上滴上精華油', '/sub/salon/band.webp'],
-    ['安靜的護理室', '/sub/salon/room.webp'],
+    ['髮型設計師修剪髮尾', '/sub/salon/intro.webp'],
+    ['美容師敷上面膜', '/sub/salon/skin.webp'],
     ['彩妝師畫眼妝', '/sub/salon/makeup.webp'],
-    ['手持精華瓶', '/sub/salon/article-serum.webp'],
-    ['吹風機與梳子', '/sub/salon/article-tools.webp'],
-    ['敷臉護理', '/sub/salon/skin.webp'],
   ])
   vi.unstubAllEnvs()
 })
@@ -203,4 +202,36 @@ test('上方只有店名標題，沒有導覽按鈕', async () => {
   expect(bar.textContent).toBe('霧白 ATELIER')
   expect(within(bar).queryByRole('button')).toBeNull()
   expect(screen.queryByRole('navigation', { name: '主選單' })).toBeNull()
+})
+
+test.each([
+  ['Instagram', '展示版本，不會開啟 Instagram。'],
+  ['Facebook', '展示版本，不會開啟 Facebook。'],
+])('社群按鈕「%s」只顯示展示版說明', async (button, message) => {
+  open('/demos/brand')
+
+  fireEvent.click(await screen.findByRole('button', { name: button }))
+
+  expect(screen.getByRole('dialog').textContent).toContain(message)
+})
+
+test('按「了解更多」捲到護理項目', async () => {
+  const scrolled: string[] = []
+  Element.prototype.scrollIntoView = function () {
+    scrolled.push(this.id)
+  }
+  open('/demos/brand')
+
+  fireEvent.click(await screen.findByRole('button', { name: '了解更多' }))
+
+  expect(scrolled).toEqual(['care'])
+})
+
+test('主視覺固定在原位，後面的內容往上蓋過它', async () => {
+  open('/demos/brand')
+
+  const hero = (await screen.findByRole('heading', { level: 1 })).closest('header')!
+
+  expect(hero.classList.contains('sticky')).toBe(true)
+  expect(hero.nextElementSibling!.classList.contains('z-10')).toBe(true)
 })

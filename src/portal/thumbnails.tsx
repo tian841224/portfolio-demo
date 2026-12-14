@@ -58,7 +58,11 @@ function BrandThumbnail() {
     <Stage background="bg-[#17122B]">
       <div className="anim-brand-page absolute inset-x-0 top-0 px-7">
         <div className="flex h-[220px] flex-col items-center justify-center gap-6">
-          <div className="text-[30px] font-light text-[#F6CFE3]">美，不必用力。</div>
+          <div className="text-center text-[24px] leading-snug font-light text-[#F6CFE3]">
+            與霧白一起，
+            <br />
+            綻放自然魅力
+          </div>
           <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F6CFE3]/60 text-[#F6CFE3]">↓</div>
         </div>
         <div className="grid grid-cols-3 gap-3">
