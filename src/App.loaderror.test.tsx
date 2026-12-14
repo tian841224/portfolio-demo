@@ -13,7 +13,7 @@ afterEach(cleanup)
 test('Demo 載入失敗時顯示重新整理，回到首頁後恢復正常', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   render(
-    <MemoryRouter initialEntries={['/demos/brand']}>
+    <MemoryRouter initialEntries={['/demos/brand/salon']}>
       <Link to="/">回首頁</Link>
       <App />
     </MemoryRouter>,

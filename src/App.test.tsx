@@ -12,17 +12,20 @@ const open = (path: string) =>
     </MemoryRouter>,
   )
 
-test('首頁的美業形象網站卡片可以點進美業頁面，其他卡片仍是即將推出', async () => {
+test('首頁的形象網站卡片先進選單，再點進美業頁面', async () => {
   open('/')
 
   expect(screen.getAllByText('即將推出')).toHaveLength(5)
+  expect(screen.queryByText('美業形象網站')).toBeNull()
+  fireEvent.click(screen.getByRole('link', { name: '體驗 形象網站' }))
+  expect(screen.getAllByRole('article').map((card) => within(card).getByRole('heading').textContent)).toEqual(['美業形象網站', '產品形象網站'])
   fireEvent.click(screen.getByRole('link', { name: '體驗 美業形象網站' }))
 
   expect(await screen.findByRole('heading', { level: 1, name: '與霧白一起，綻放自然魅力' })).toBeTruthy()
 })
 
 test('美業頁面依序呈現參考版型的所有區塊', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   await screen.findByRole('heading', { level: 1 })
   expect(screen.getAllByRole('heading').map((heading) => `${heading.tagName} ${heading.textContent}`)).toEqual([
@@ -55,7 +58,7 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
 })
 
 test('按「閱讀」顯示該篇文章的標題與摘要', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   fireEvent.click(await screen.findByRole('button', { name: '閱讀：換季時，肌膚需要的三件事' }))
 
@@ -67,7 +70,7 @@ test.each([
   ['手機 0900-000-000', '展示版本，不會撥打電話。'],
   ['LINE 諮詢', '展示版本，不會開啟 LINE。'],
 ])('按聯絡按鈕「%s」只顯示展示版說明，可以關閉', async (button, message) => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   const trigger = await screen.findByRole('button', { name: button })
   fireEvent.click(trigger)
@@ -80,7 +83,7 @@ test.each([
 })
 
 test('美業頁面可以返回作品集', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   fireEvent.click(await screen.findByRole('link', { name: '← 返回作品集' }))
 
@@ -104,7 +107,7 @@ test.each([
   Element.prototype.scrollIntoView = function () {
     scrolled.push(this.id)
   }
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   const nav = await screen.findByRole('navigation', { name: menu })
   fireEvent.click(within(nav).getByRole('button', { name: button }))
@@ -119,7 +122,7 @@ test.each([
   Element.prototype.scrollIntoView = function () {
     scrolled.push(this.id)
   }
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   fireEvent.click(await screen.findByRole('button', { name: button }))
 
@@ -127,7 +130,7 @@ test.each([
 })
 
 test('聯絡彈窗可用 Esc 關閉，焦點回到原按鈕', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
   const trigger = await screen.findByRole('button', { name: 'LINE 諮詢' })
 
   fireEvent.click(trigger)
@@ -140,13 +143,13 @@ test('聯絡彈窗可用 Esc 關閉，焦點回到原按鈕', async () => {
 test('首頁形象網站卡片顯示「體驗」，縮圖是美業頁面', () => {
   open('/')
 
-  const card = screen.getByRole('link', { name: '體驗 美業形象網站' }).closest('article')!
+  const card = screen.getByRole('link', { name: '體驗 形象網站' }).closest('article')!
   expect(card.textContent).toContain('體驗 →')
   expect(card.textContent).toContain('與霧白一起，綻放自然魅力')
 })
 
 test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
   fireEvent.click(await screen.findByRole('button', { name: 'LINE 諮詢' }))
   ;(document.activeElement as HTMLElement).blur()
 
@@ -160,7 +163,7 @@ test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗
 test('美業頁面的照片網址跟著 base 走，且都有替代文字', async () => {
   // 模擬部署在子路徑：照片網址必須跟著 base 走
   vi.stubEnv('BASE_URL', '/sub/')
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   await screen.findByRole('heading', { level: 1 })
   // 非作用中的團隊照片是 aria-hidden，這裡連隱藏的一起檢查網址
@@ -179,7 +182,7 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
 })
 
 test('沒有訂閱區塊，聯絡我們放 Google 地圖', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   const map = await screen.findByTitle('店家位置地圖')
   const url = new URL(map.getAttribute('src')!)
@@ -192,7 +195,7 @@ test('沒有訂閱區塊，聯絡我們放 Google 地圖', async () => {
 })
 
 test('上方只有店名標題，沒有導覽按鈕', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   const bar = (await screen.findByText('霧白 ATELIER', { selector: 'header strong' })).closest('header')!
 
@@ -206,7 +209,7 @@ test('按「了解更多」捲到護理項目', async () => {
   Element.prototype.scrollIntoView = function () {
     scrolled.push(this.id)
   }
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   fireEvent.click(await screen.findByRole('button', { name: '了解更多' }))
 
@@ -214,7 +217,7 @@ test('按「了解更多」捲到護理項目', async () => {
 })
 
 test('主視覺固定在原位，後面的內容往上蓋過它', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   const hero = (await screen.findByRole('heading', { level: 1 })).closest('header')!
 
@@ -223,7 +226,7 @@ test('主視覺固定在原位，後面的內容往上蓋過它', async () => {
 })
 
 test('沒有多餘的社群帶、關於我們與重複的預約區塊', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
   await screen.findByRole('heading', { level: 1 })
 
   for (const name of ['Instagram', 'Facebook', '關於我們', '預約時間']) {
@@ -232,7 +235,7 @@ test('沒有多餘的社群帶、關於我們與重複的預約區塊', async ()
 })
 
 test('捲到頁尾也能返回作品集', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
 
   const footer = await screen.findByRole('contentinfo')
   fireEvent.click(within(footer).getByRole('link', { name: '返回作品集' }))
@@ -241,11 +244,26 @@ test('捲到頁尾也能返回作品集', async () => {
 })
 
 test('顧客回饋卡不放照片，聯絡區帶預約標語', async () => {
-  open('/demos/brand')
+  open('/demos/brand/salon')
   await screen.findByRole('heading', { level: 1 })
 
   const reviews = document.getElementById('reviews')!
   expect(reviews.querySelector('img')).toBeNull()
   expect(reviews.querySelector('[style*="url("]')).toBeNull()
   expect(document.getElementById('contact')!.textContent).toContain('留一段時間給自己')
+})
+
+test('形象網站選單可以返回作品集', () => {
+  open('/demos/brand')
+
+  fireEvent.click(screen.getByRole('link', { name: '← 返回作品集' }))
+
+  expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
+})
+
+test('進入形象網站選單時捲回頁首', () => {
+  document.documentElement.scrollTop = 600
+  open('/demos/brand')
+
+  expect(document.documentElement.scrollTop).toBe(0)
 })

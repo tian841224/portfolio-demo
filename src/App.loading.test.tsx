@@ -8,9 +8,9 @@ vi.mock('./demos/brand/SalonPage.tsx', () => new Promise(() => {}))
 
 afterEach(cleanup)
 
-test('Demo 下載完成前保留首頁，不出現空白畫面', async () => {
+test('Demo 下載完成前保留原畫面，不出現空白畫面', async () => {
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={['/demos/brand']}>
       <App />
     </MemoryRouter>,
   )
@@ -19,5 +19,5 @@ test('Demo 下載完成前保留首頁，不出現空白畫面', async () => {
     fireEvent.click(screen.getByRole('link', { name: '體驗 美業形象網站' }))
   })
 
-  expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: '形象網站版型' })).toBeTruthy()
 })

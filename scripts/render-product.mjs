@@ -1,12 +1,14 @@
 // 產品頁用圖的原始檔：原創耳罩耳機的 SDF 光線步進渲染器
-// 用法：node scripts/render-product.mjs public/product 1400 3 hero-silver hero-night hero-sand front detail
+// 用法（主圖與特寫的寬度不同，對應 src/demos/product/assets.ts）：
+//   node scripts/render-product.mjs public/product 1600 3 hero-silver hero-night hero-sand
+//   node scripts/render-product.mjs public/product 1200 3 front detail crown canopy cushion arm
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'
 import { deflateSync } from 'node:zlib'
 import { writeFileSync } from 'node:fs'
 import os from 'node:os'
 
 const colors = {
-  silver: { shell: [0.68, 0.69, 0.72], metal: [0.9, 0.91, 0.93], cushion: [0.16, 0.16, 0.17] },
+  silver: { shell: [0.56, 0.57, 0.6], metal: [0.8, 0.81, 0.84], cushion: [0.16, 0.16, 0.17] },
   night: { shell: [0.055, 0.09, 0.18], metal: [0.16, 0.22, 0.36], cushion: [0.03, 0.035, 0.05] },
   sand: { shell: [0.66, 0.5, 0.32], metal: [0.86, 0.68, 0.46], cushion: [0.2, 0.14, 0.09] },
 }
@@ -16,6 +18,10 @@ const shots = {
   'hero-sand': { color: 'sand', eye: [3.0, 0.9, 6.4], at: [0, 0.02, 0], fov: 26 },
   front: { color: 'silver', eye: [0, 0.35, 7.2], at: [0, 0.02, 0], fov: 25 },
   detail: { color: 'silver', eye: [4.6, 0.25, 2.3], at: [0.85, -0.45, 0], fov: 22 },
+  crown: { color: 'silver', eye: [3.4, 1.9, 2.6], at: [1.08, 0.08, 0.14], fov: 15 },
+  canopy: { color: 'silver', eye: [1.6, 3.6, 4.2], at: [0, 1.08, 0], fov: 20 },
+  cushion: { color: 'silver', eye: [-2.6, 0.2, 3.9], at: [0.72, -0.48, 0], fov: 18 },
+  arm: { color: 'silver', eye: [4.4, 1.0, 3.0], at: [1.1, 0.12, 0], fov: 17 },
 }
 
 const len = Math.hypot
@@ -53,7 +59,7 @@ function band(x, y, z, R, cy, thick, width, r, fromY) {
   return Math.min(Math.max(a, b), 0) + len(Math.max(a, 0), Math.max(b, 0)) - r
 }
 
-// 回傳 [距離, 材質]；材質 0 外殼 1 金屬 2 軟墊
+// 回傳 [距離, 材質]；材質 0 外殼 1 金屬 2 耳墊織布 3 頭帶編織網
 function map(x, y, z) {
   const ax = Math.abs(x)
   // 耳罩整體往內微傾
@@ -74,14 +80,18 @@ function map(x, y, z) {
   // 伸縮桿與轉軸
   const stem = capsule(ax, y, z, 1.128, 0.29, 0, 1.13, 0.02, 0, 0.042)
   const hinge = capsule(ax, y, z, 1.12, 0.1, 0, 1.11, 0.16, 0, 0.072)
-  const button = capsule(x, y, z, 1.17, 0.13, 0.2, 1.25, 0.12, 0.2, 0.034)
+  // 旋鈕：邊緣刻紋
+  const kx = x - 1.1, kz = z - 0.24
+  const ridge = 0.004 * Math.sin(Math.atan2(kz, kx) * 40)
+  const qr = len(kx, kz) - (0.085 + ridge) + 0.018, qh = Math.abs(y - 0.14) - 0.055 + 0.018
+  const button = Math.min(Math.max(qr, qh), 0) + len(Math.max(qr, 0), Math.max(qh, 0)) - 0.018
   let d = shell, m = 0
   if (plate < d) { d = plate; m = 1 }
   if (top < d) { d = top; m = 0 }
   const metal = smin(Math.min(stem, button), hinge, 0.03)
   if (metal < d) { d = metal; m = 1 }
-  const soft = Math.min(ring, pad)
-  if (soft < d) { d = soft; m = 2 }
+  if (ring < d) { d = ring; m = 2 }
+  if (pad < d) { d = pad; m = 3 }
   if (mesh < d) { d = mesh; m = 2 }
   return [d, m]
 }
@@ -128,11 +138,11 @@ function shadow(p, l) {
 function studio(r, rough) {
   const soft = 0.08 + rough * 0.6
   const box = (v, c, w) => clamp((w + soft - Math.abs(v - c)) / (2 * soft), 0, 1)
-  let e = 0.1 + 0.28 * clamp(r[1] * 0.5 + 0.5, 0, 1)
-  e += 1.5 * box(r[1], 0.85, 0.22)
+  let e = 0.05 + 0.24 * clamp(r[1] * 0.5 + 0.5, 0, 1)
+  e += 1.7 * box(r[1], 0.85, 0.2)
   const az = Math.atan2(r[0], r[2])
-  e += 1.1 * box(az, -1.15, 0.2) * box(r[1], 0.15, 0.55)
-  e += 0.7 * box(az, 1.5, 0.12) * box(r[1], 0.1, 0.5)
+  e += 1.5 * box(az, -1.15, 0.16) * box(r[1], 0.15, 0.6)
+  e += 1.1 * box(az, 1.5, 0.09) * box(r[1], 0.1, 0.55)
   e += 0.5 * box(az, 2.7, 0.3)
   return e
 }
@@ -141,12 +151,22 @@ const lights = [
   { dir: norm([0.85, 0.25, 0.35]), i: 0.45 },
   { dir: norm([0.2, 0.45, -0.9]), i: 0.8 },
 ]
+// 織紋：用法線擾動做出布料與編織網的顆粒
+function weave(p, n, freq, depth) {
+  const [sx, sy, sz] = p.map((v) => Math.sin(v * freq)), [cx, cy, cz] = p.map((v) => Math.cos(v * freq))
+  return norm(add(n, mul([cx * sy * sz, sx * cy * sz, sx * sy * cz], depth)))
+}
 function shade(p, rd, m, col) {
-  const n = normal(p)
+  let n = normal(p)
+  if (m === 2) n = weave(p, n, 170, 0.28)
+  if (m === 3) n = weave(p, n, 95, 0.75)
+  const fabric = m >= 2
   const v = mul(rd, -1)
-  const base = m === 0 ? col.shell : m === 1 ? col.metal : col.cushion
-  const rough = m === 0 ? 0.34 : m === 1 ? 0.14 : 0.85
-  const metalness = m === 2 ? 0 : m === 1 ? 0.9 : 0.65
+  // 金屬件帶一點髮絲紋
+  const brushed = m === 1 ? 1 + 0.05 * Math.sin(len(p[1] + 0.5, p[2]) * 420) : 1
+  const base = (m === 0 ? col.shell : m === 1 ? col.metal : col.cushion).map((v) => v * brushed)
+  const rough = m === 0 ? 0.3 : m === 1 ? 0.12 : 0.85
+  const metalness = fabric ? 0 : m === 1 ? 0.92 : 0.7
   const occ = ao(p, n)
   let diff = 0.22 * (0.6 + 0.4 * n[1]) * occ, spec = 0
   lights.forEach((light, index) => {
@@ -156,14 +176,14 @@ function shade(p, rd, m, col) {
     diff += ndl * light.i * 0.62 * sh
     const h = norm(add(light.dir, v))
     const gloss = 2 / (rough * rough * rough + 0.004)
-    spec += Math.pow(Math.max(dot(n, h), 0), gloss) * light.i * sh * (m === 2 ? 0.02 : 0.55)
+    spec += Math.pow(Math.max(dot(n, h), 0), gloss) * light.i * sh * (fabric ? 0.04 : 0.6)
   })
   const r = sub(rd, mul(n, 2 * dot(rd, n)))
-  const env = studio(r, rough) * (m === 2 ? 0.05 : 1) * (0.45 + 0.55 * occ)
+  const env = studio(r, rough) * (fabric ? 0.05 : 1.1) * (0.45 + 0.55 * occ)
   const fres = Math.pow(1 - clamp(dot(n, v), 0, 1), 5)
   return base.map((b) => {
     const f0 = 0.04 * (1 - metalness) + b * metalness
-    const reflect = (f0 + (1 - f0) * fres * (m === 2 ? 0.12 : 0.75)) * env
+    const reflect = (f0 + (1 - f0) * fres * (fabric ? 0.12 : 0.78)) * env
     return b * diff * (1 - metalness * 0.55) + reflect + spec * (0.3 + 0.7 * f0)
   })
 }

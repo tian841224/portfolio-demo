@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from './demos/ErrorBoundary.tsx'
+import { BrandMenu } from './portal/BrandMenu.tsx'
 import { PortalPage } from './portal/PortalPage.tsx'
 
 // 各 Demo 分開載入，看首頁時不下載 Demo 的程式與動畫套件
@@ -16,8 +17,9 @@ export function App() {
       <ErrorBoundary key={pathname}>
         <Routes>
           <Route path="/" element={<PortalPage />} />
-          <Route path="/demos/brand" element={<SalonPage />} />
-          <Route path="/demos/product" element={<ProductPage />} />
+          <Route path="/demos/brand" element={<BrandMenu />} />
+          <Route path="/demos/brand/salon" element={<SalonPage />} />
+          <Route path="/demos/brand/product" element={<ProductPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </ErrorBoundary>

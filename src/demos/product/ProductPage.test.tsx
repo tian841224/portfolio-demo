@@ -1,78 +1,164 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from '../../App.tsx'
+import { Highlights } from './Highlights.tsx'
 
 afterEach(() => {
   cleanup()
   vi.unstubAllEnvs()
 })
 
-const open = (path = '/demos/product') =>
+const open = (path = '/demos/brand/product') =>
   render(
     <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   )
 
-test('首頁的產品形象網站卡片可以點進產品頁', async () => {
-  open('/')
+test('形象網站選單的產品卡片可以點進產品頁', async () => {
+  open('/demos/brand')
 
   fireEvent.click(screen.getByRole('link', { name: '體驗 產品形象網站' }))
 
-  expect(await screen.findByRole('heading', { level: 1, name: '聆 One' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: '聆聽，重新打磨。' })).toBeTruthy()
 })
 
-test('產品頁依序呈現特色、降噪、功能卡、顏色、規格與預購', async () => {
+test('產品頁照版型依序呈現各段落', async () => {
   open()
 
   await screen.findByRole('heading', { level: 1 })
   expect(screen.getAllByRole('heading').map((heading) => `${heading.tagName} ${heading.textContent}`)).toEqual([
-    'H1 聆 One',
-    'H2 主動降噪。吵雜留在外面。',
-    'H3 聲音',
-    'H3 續航',
-    'H3 觸控',
-    'H3 舒適',
-    'H2 挑一個你的顏色。',
+    'H1 聆聽，重新打磨。',
+    'H2 重點一次看。',
+    'H2 仔細看看。',
+    'H2 聲音，藏在細節裡。',
+    'H2 讓噪音退場。',
+    'H2 毫不費力。',
     'H2 規格',
     'H2 聆 One',
   ])
   expect(screen.getByRole('contentinfo').textContent).toContain('虛構示範產品')
 })
 
-test('點色票會換成該顏色的產品圖', async () => {
-  vi.stubEnv('BASE_URL', '/sub/')
-  open()
-  await screen.findByRole('heading', { level: 1 })
-  const picked = () => within(document.getElementById('color')!).getByRole('img')
-  expect(picked().getAttribute('src')).toBe('/sub/product/hero-silver.png')
+const current = () => screen.getAllByRole('listitem').findIndex((card) => card.getAttribute('aria-current') === 'true')
 
-  fireEvent.click(screen.getByRole('button', { name: '深海藍' }))
+test('重點輪播會自動換張，可以暫停，也能用圓點指定', () => {
+  vi.useFakeTimers()
+  render(
+    <MemoryRouter>
+      <Highlights />
+    </MemoryRouter>,
+  )
+  expect(current()).toBe(0)
 
-  expect(picked().getAttribute('src')).toBe('/sub/product/hero-night.png')
-  expect(picked().getAttribute('alt')).toBe('聆 One 深海藍')
-  expect(screen.getByRole('button', { name: '深海藍' }).getAttribute('aria-pressed')).toBe('true')
+  act(() => vi.advanceTimersByTime(4500))
+  expect(current()).toBe(1)
 
-  fireEvent.click(screen.getByRole('button', { name: '暖沙' }))
+  fireEvent.click(screen.getByRole('button', { name: '暫停自動播放' }))
+  act(() => vi.advanceTimersByTime(20000))
+  expect(current()).toBe(1)
 
-  expect(picked().getAttribute('src')).toBe('/sub/product/hero-sand.png')
+  fireEvent.click(screen.getByRole('button', { name: '第 5 張' }))
+  expect(current()).toBe(4)
+
+  // 恢復播放後從最後一張回到第一張
+  fireEvent.click(screen.getByRole('button', { name: '自動播放' }))
+  act(() => vi.advanceTimersByTime(4500))
+  expect(current()).toBe(0)
+  vi.useRealTimers()
+})
+
+test('輪播換張與視窗尺寸改變時都把目前這張捲到中央', () => {
+  const scroll = vi.fn()
+  Element.prototype.scrollTo = scroll
+  render(
+    <MemoryRouter>
+      <Highlights />
+    </MemoryRouter>,
+  )
+  // jsdom 不做版面配置：清單寬 1000，每張寬 800、相隔 820
+  const size = (node: Element, key: string, value: number) => Object.defineProperty(node, key, { configurable: true, value })
+  const cards = screen.getAllByRole('listitem')
+  const list = cards[0].parentElement!
+  size(list, 'clientWidth', 1000)
+  cards.forEach((card, index) => {
+    size(card, 'clientWidth', 800)
+    size(card, 'offsetLeft', 100 + index * 820)
+  })
+
+  fireEvent.click(screen.getByRole('button', { name: '第 3 張' }))
+  expect(scroll).toHaveBeenLastCalledWith({ left: 1640, behavior: 'smooth' })
+
+  size(list, 'clientWidth', 900)
+  fireEvent(window, new Event('resize'))
+  expect(scroll).toHaveBeenLastCalledWith({ left: 1690, behavior: 'smooth' })
 })
 
 test.each([
-  ['特色', 'highlight'],
-  ['顏色', 'color'],
+  ['控制旋鈕', 'crown', '轉動調整音量'],
+  ['頭帶', 'canopy', '透氣的編織網'],
+  ['耳墊', 'cushion', '記憶泡棉'],
+  ['耳罩', 'detail', '金屬飾板'],
+  ['伸縮臂', 'arm', '合適長度'],
+])('仔細看看：點「%s」展開說明並換成對應特寫', async (name, file, note) => {
+  vi.stubEnv('BASE_URL', '/sub/')
+  open()
+  await screen.findByRole('heading', { level: 1 })
+  const closer = () => document.getElementById('closer')!
+  expect(within(closer()).getByRole('img').getAttribute('src')).toBe('/sub/product/hero-silver.png')
+
+  fireEvent.click(screen.getByRole('button', { name }))
+
+  expect(within(closer()).getByRole('img').getAttribute('src')).toBe(`/sub/product/${file}.png`)
+  expect(screen.getByRole('button', { name }).getAttribute('aria-expanded')).toBe('true')
+  expect(closer().textContent).toContain(note)
+})
+
+test('仔細看看的顏色：三色色票換產品圖', async () => {
+  vi.stubEnv('BASE_URL', '/sub/')
+  open()
+  await screen.findByRole('heading', { level: 1 })
+  const stage = () => within(document.getElementById('closer')!).getByRole('img')
+
+  for (const [name, file] of [
+    ['深海藍', 'night'],
+    ['暖沙', 'sand'],
+    ['月光銀', 'silver'],
+  ]) {
+    fireEvent.click(screen.getByRole('button', { name }))
+    expect(stage().getAttribute('src')).toBe(`/sub/product/hero-${file}.png`)
+    expect(stage().getAttribute('alt')).toBe(`聆 One ${name}`)
+    expect(screen.getByRole('button', { name }).getAttribute('aria-pressed')).toBe('true')
+  }
+})
+
+test('降噪與通透模式可以切換', async () => {
+  open()
+  await screen.findByRole('heading', { level: 1 })
+  const section = () => document.getElementById('noise')!.textContent
+
+  expect(section()).toContain('把捷運與冷氣的聲音壓到最低')
+  fireEvent.click(screen.getByRole('button', { name: '通透模式' }))
+
+  expect(section()).toContain('讓周遭的聲音自然傳進來')
+  expect(screen.getByRole('button', { name: '通透模式' }).getAttribute('aria-pressed')).toBe('true')
+})
+
+test.each([
+  ['總覽', 'highlights'],
+  ['外觀', 'closer'],
   ['規格', 'spec'],
   ['購買', 'buy'],
-  ['了解特色', 'highlight'],
-])('按「%s」捲到對應段落', async (button, target) => {
+])('產品選單按「%s」捲到對應段落', async (button, target) => {
   const scrolled: string[] = []
   Element.prototype.scrollIntoView = function () {
     scrolled.push(this.id)
   }
   open()
 
-  fireEvent.click(await screen.findByRole('button', { name: button }))
+  const nav = await screen.findByRole('navigation', { name: '產品選單' })
+  fireEvent.click(within(nav).getByRole('button', { name: button }))
 
   expect(scrolled).toEqual([target])
 })
@@ -99,47 +185,21 @@ test('可以從產品頁返回作品集', async () => {
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })
 
-test('敘述與外殼特寫排在主視覺之後、降噪之前', async () => {
-  open()
-  await screen.findByRole('heading', { level: 1 })
-
-  const nodes = [
-    screen.getByRole('heading', { level: 1 }),
-    screen.getByText('戴上的瞬間，'),
-    screen.getByRole('img', { name: '耳罩外側的金屬飾板' }),
-    screen.getByRole('heading', { name: '主動降噪。吵雜留在外面。' }),
-    screen.getByRole('heading', { name: '聲音' }),
-  ]
-  for (let index = 1; index < nodes.length; index++) {
-    expect(nodes[index - 1].compareDocumentPosition(nodes[index]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-  }
-})
-
-test('一般情況：敘述段固定在畫面上，文字尚未捲到前是淡的', async () => {
-  open()
-  await screen.findByRole('heading', { level: 1 })
-
-  const section = document.getElementById('highlight')!
-  expect(section.classList.contains('h-[220vh]')).toBe(true)
-  expect(section.querySelector('.sticky')).not.toBeNull()
-  expect(screen.getByText('每一個細節都回到耳邊。').style.opacity).toBe('0.18')
-  expect(screen.getByRole('img', { name: '耳罩外側的金屬飾板' }).style.transform).toContain('scale')
-})
-
 test('產品圖都帶原始尺寸，載入前不會讓版面位移', async () => {
   open()
   await screen.findByRole('heading', { level: 1 })
 
   const images = screen.getAllByRole('img').filter((node) => node.tagName === 'IMG')
-  expect(images).toHaveLength(5)
+  expect(images.length).toBeGreaterThan(6)
   for (const image of images) {
-    expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(['1400', '1260'])
+    // 主圖 1600 寬、特寫 1200 寬，長寬比都是 10:9
+    expect(Number(image.getAttribute('width')) * 9).toBe(Number(image.getAttribute('height')) * 10)
   }
 })
 
-test('首頁產品卡片縮圖載入小尺寸圖', () => {
+test('選單的產品卡片縮圖載入小尺寸圖', () => {
   vi.stubEnv('BASE_URL', '/sub/')
-  open('/')
+  open('/demos/brand')
 
   const card = screen.getByRole('link', { name: '體驗 產品形象網站' }).closest('article')!
   expect([...card.querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual([
@@ -147,4 +207,18 @@ test('首頁產品卡片縮圖載入小尺寸圖', () => {
     '/sub/product/thumb/hero-night.png',
     '/sub/product/thumb/hero-sand.png',
   ])
+})
+
+test('主視覺有價格，按「立即選購」捲到購買段落', async () => {
+  const scrolled: string[] = []
+  Element.prototype.scrollIntoView = function () {
+    scrolled.push(this.id)
+  }
+  open()
+
+  const hero = (await screen.findByRole('heading', { level: 1 })).closest('header')!
+  expect(hero.textContent).toContain('NT$ 6,990')
+  fireEvent.click(within(hero).getByRole('button', { name: '立即選購' }))
+
+  expect(scrolled).toEqual(['buy'])
 })

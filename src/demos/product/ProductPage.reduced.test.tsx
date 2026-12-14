@@ -1,6 +1,6 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, beforeAll, expect, test } from 'vitest'
+import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 import ProductPage from './ProductPage.tsx'
 
 // Motion 會快取偏好設定，所以減少動態的情況放在獨立檔案
@@ -17,13 +17,16 @@ beforeAll(() => {
 
 afterEach(cleanup)
 
-test('系統減少動態時：敘述段不固定、文字不淡化，圖片不做捲動縮放', () => {
+test('系統減少動態時：輪播不自動換張，圖片不做捲動縮放', () => {
+  vi.useFakeTimers()
   render(<ProductPage />, { wrapper: MemoryRouter })
 
-  const section = document.getElementById('highlight')!
-  expect(section.classList.contains('h-[220vh]')).toBe(false)
-  expect(section.querySelector('.sticky')).toBeNull()
-  expect(screen.getByText('每一個細節都回到耳邊。').getAttribute('style')).toBeNull()
-  expect(screen.getByRole('img', { name: '耳罩外側的金屬飾板' }).getAttribute('style')).toBeNull()
-  expect(screen.getByRole('img', { name: '聆 One 耳罩耳機' }).parentElement!.getAttribute('style')).toBeNull()
+  act(() => vi.advanceTimersByTime(20000))
+
+  expect(screen.getAllByRole('listitem')[0].getAttribute('aria-current')).toBe('true')
+  expect(screen.queryByRole('button', { name: /自動播放/ })).toBeNull()
+  for (const name of ['聆 One 耳罩耳機', '耳罩外側的金屬飾板']) {
+    expect(screen.getByRole('img', { name }).parentElement!.getAttribute('style')).toBeNull()
+  }
+  vi.useRealTimers()
 })
