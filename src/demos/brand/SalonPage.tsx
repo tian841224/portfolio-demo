@@ -1,7 +1,7 @@
 import { MotionConfig, motion } from 'motion/react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router'
-import { Band, BookNow, Journal, Newsletter, Reviews, Team, Values } from './sections.tsx'
+import { Band, BookNow, Journal, Reviews, Team, Values } from './sections.tsx'
 import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
 
 const categories = [
@@ -10,14 +10,14 @@ const categories = [
   { name: '身體', note: '溫熱的精油與手技，把肩頸慢慢鬆開。', photo: 'body.webp', alt: '熱石按摩' },
 ]
 
+// 示範地址只定位到行政區；正式網站換成店家完整地址
+const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('台北市大安區')}&z=15&output=embed`
+
 // 示範資料：正式網站換成店家的號碼與 LINE 連結
 const contacts = [
   { label: '手機 0900-000-000', message: '這是展示版本，不會撥打電話。', style: 'bg-[#17122B] text-[#F7ECF2]' },
   { label: 'LINE 諮詢', message: '這是展示版本，不會開啟 LINE。', style: 'bg-[#06C755] text-[#08210F]' },
 ]
-
-const sideBlock = 'w-20 shrink-0 cursor-pointer bg-[#D9EAF0] text-xs font-bold tracking-[3px] text-[#17122B] sm:w-28'
-const navLink = 'hidden cursor-pointer text-xs tracking-[3px] md:block'
 
 const footerLinks = [
   ['intro', '介紹'],
@@ -67,23 +67,9 @@ export default function SalonPage() {
           <Link to="/">← 返回作品集</Link>
           <span>展示版，資料不會儲存</span>
         </div>
-        <nav aria-label="主選單" className="sticky top-0 z-20 flex h-16 items-stretch justify-between bg-[#17122B]/90 text-[#F7ECF2] backdrop-blur">
-          <button type="button" className={sideBlock} onClick={() => scrollTo('intro')}>
-            介紹
-          </button>
-          <div className="flex flex-1 items-center justify-evenly">
-            <button type="button" className={navLink} onClick={() => scrollTo('care')}>
-              護理項目
-            </button>
-            <strong className="text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
-            <button type="button" className={navLink} onClick={() => scrollTo('contact')}>
-              立即預約
-            </button>
-          </div>
-          <button type="button" className={sideBlock} onClick={() => scrollTo('contact')}>
-            聯絡
-          </button>
-        </nav>
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-center bg-[#17122B]/90 text-[#F7ECF2] backdrop-blur">
+          <strong className="text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
+        </header>
 
         <header className="relative flex h-[calc(100svh-4rem)] min-h-[560px] flex-col items-center overflow-hidden pt-[6vh] bg-linear-to-b from-[#17122B] via-[#4B3A66] to-[#E9C9D9]">
           <motion.div
@@ -130,7 +116,7 @@ export default function SalonPage() {
           </Reveal>
         </section>
 
-        <section id="care" className="scroll-mt-16 bg-[#17122B] px-5 py-28 sm:px-10">
+        <section className="bg-[#17122B] px-5 py-28 sm:px-10">
           <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
             <h2 className={`${eyebrow} text-[#F6CFE3]`}>護理項目</h2>
             <div className="grid gap-8 md:grid-cols-3">
@@ -157,7 +143,6 @@ export default function SalonPage() {
         <Reviews />
         <Values />
         <BookNow />
-        <Newsletter onDemo={openDialog} />
         <Journal onDemo={openDialog} />
 
         <section id="contact" className="scroll-mt-16 px-6 py-32 text-center">
@@ -181,6 +166,13 @@ export default function SalonPage() {
               ))}
             </div>
           </Reveal>
+          <iframe
+            title="店家位置地圖"
+            src={mapUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mx-auto mt-14 block h-[420px] w-full max-w-[1080px] border-0"
+          />
         </section>
 
         <footer className="flex flex-col items-center gap-8 bg-[#17122B] px-6 py-16 text-center text-sm tracking-[3px] text-[#C9BFDD]">

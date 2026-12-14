@@ -124,24 +124,6 @@ export function BookNow() {
   )
 }
 
-export function Newsletter({ onDemo }: { onDemo: OpenDialog }) {
-  return (
-    <section className="bg-[#D9EAF0] px-6 py-24 text-center">
-      <div className="mx-auto flex max-w-lg flex-col items-center gap-5">
-        <h2 className={`${eyebrow} text-[#17122B]`}>訂閱消息</h2>
-        <p>新的護理項目與檔期，每月整理一次。</p>
-        {/* 展示版不收集資料，所以不做 form 送出 */}
-        <div className="flex w-full flex-col gap-3 sm:flex-row">
-          <input type="email" aria-label="電子郵件" placeholder="your@email.com" className="h-14 min-w-0 flex-1 rounded-full border border-[#17122B]/20 bg-white px-6" />
-          <button type="button" className={`${pill} bg-[#17122B] text-white`} onClick={(event) => onDemo(event, '展示版本，不會收集或寄送任何電子郵件。')}>
-            訂閱
-          </button>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 const articles = [
   { title: '換季時，肌膚需要的三件事', image: 'article-serum.webp', alt: '手持精華瓶' },
   { title: '在家也能維持的髮絲光澤', image: 'article-tools.webp', alt: '吹風機與梳子' },

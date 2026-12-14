@@ -44,7 +44,6 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
     'H3 氣色',
     'H3 環境',
     'H2 留一段時間給自己',
-    'H2 訂閱消息',
     'H2 美學專欄',
     'H3 換季時，肌膚需要的三件事',
     'H3 在家也能維持的髮絲光澤',
@@ -57,7 +56,6 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
 })
 
 test.each([
-  ['訂閱', '展示版本，不會收集或寄送任何電子郵件。'],
   ['閱讀：換季時，肌膚需要的三件事', '展示版本，尚未提供文章內容。'],
 ])('按「%s」只顯示展示版說明', async (button, message) => {
   open('/demos/brand')
@@ -97,10 +95,6 @@ test('不存在的網址回到作品集', () => {
 })
 
 test.each([
-  ['主選單', '介紹', 'intro'],
-  ['主選單', '護理項目', 'care'],
-  ['主選單', '立即預約', 'contact'],
-  ['主選單', '聯絡', 'contact'],
   ['頁尾選單', '介紹', 'intro'],
   ['頁尾選單', '聯絡方式', 'contact'],
   ['頁尾選單', '團隊', 'team'],
@@ -186,4 +180,27 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
     ['敷臉護理', '/sub/salon/skin.webp'],
   ])
   vi.unstubAllEnvs()
+})
+
+test('沒有訂閱區塊，聯絡我們放 Google 地圖', async () => {
+  open('/demos/brand')
+
+  const map = await screen.findByTitle('店家位置地圖')
+  const url = new URL(map.getAttribute('src')!)
+  expect(url.origin + url.pathname).toBe('https://www.google.com/maps')
+  expect(url.searchParams.get('output')).toBe('embed')
+  expect(url.searchParams.get('q')).toBe('台北市大安區')
+  expect(map.closest('section')!.id).toBe('contact')
+  expect(screen.queryByRole('textbox')).toBeNull()
+  expect(screen.queryByRole('button', { name: '訂閱' })).toBeNull()
+})
+
+test('上方只有店名標題，沒有導覽按鈕', async () => {
+  open('/demos/brand')
+
+  const bar = (await screen.findByText('霧白 ATELIER', { selector: 'header strong' })).closest('header')!
+
+  expect(bar.textContent).toBe('霧白 ATELIER')
+  expect(within(bar).queryByRole('button')).toBeNull()
+  expect(screen.queryByRole('navigation', { name: '主選單' })).toBeNull()
 })
