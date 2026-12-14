@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans TC', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+body {
+  background: #f5f6f8;
+  color: #12141a;
+}
