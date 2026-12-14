@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
@@ -21,32 +21,50 @@ test('首頁的形象網站卡片可以點進美業頁面，其他卡片仍是�
   expect(await screen.findByRole('heading', { level: 1, name: '美，不必用力。' })).toBeTruthy()
 })
 
-test('美業頁面只有介紹與聯絡方式', async () => {
+test('美業頁面依序呈現參考版型的所有區塊', async () => {
   open('/demos/brand')
 
   await screen.findByRole('heading', { level: 1 })
-  expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
-    '服務介紹',
-    '護理項目',
-    '聯絡我們',
+  expect(screen.getAllByRole('heading').map((heading) => `${heading.tagName} ${heading.textContent}`)).toEqual([
+    'H1 美，不必用力。',
+    'H2 服務介紹',
+    'H2 護理項目',
+    'H3 髮型',
+    'H3 護膚',
+    'H3 身體',
+    'H2 滋養保濕修護',
+    'H2 團隊介紹',
+    'H3 髮型設計師',
+    'H3 美容師',
+    'H3 彩妝師',
+    'H2 顧客回饋',
+    'H2 護理理念',
+    'H3 植物配方',
+    'H3 健康',
+    'H3 氣色',
+    'H3 環境',
+    'H2 留一段時間給自己',
+    'H2 訂閱消息',
+    'H2 美學專欄',
+    'H3 換季時，肌膚需要的三件事',
+    'H3 在家也能維持的髮絲光澤',
+    'H3 第一次做臉前可以先知道的事',
+    'H2 聯絡我們',
   ])
-  expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
-    '髮型',
-    '護膚',
-    '身體',
-  ])
-  expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual([
-    '美，不必用力。',
-    '服務介紹',
-    '護理項目',
-    '髮型',
-    '護膚',
-    '身體',
-    '聯絡我們',
-  ])
+  expect(screen.getAllByText('示範評價')).toHaveLength(3)
   expect(screen.getByRole('contentinfo').textContent).toContain('霧白 ATELIER（示範品牌）')
   expect(screen.queryByText(/NT\$/)).toBeNull()
-  expect(screen.queryByText(/設計師/)).toBeNull()
+})
+
+test.each([
+  ['訂閱', '展示版本，不會收集或寄送任何電子郵件。'],
+  ['閱讀：換季時，肌膚需要的三件事', '展示版本，尚未提供文章內容。'],
+])('按「%s」只顯示展示版說明', async (button, message) => {
+  open('/demos/brand')
+
+  fireEvent.click(await screen.findByRole('button', { name: button }))
+
+  expect(screen.getByRole('dialog').textContent).toContain(message)
 })
 
 test.each([
@@ -79,9 +97,32 @@ test('不存在的網址回到作品集', () => {
 })
 
 test.each([
-  ['介紹', 'intro'],
-  ['聯絡', 'contact'],
+  ['主選單', '介紹', 'intro'],
+  ['主選單', '護理項目', 'care'],
+  ['主選單', '立即預約', 'contact'],
+  ['主選單', '聯絡', 'contact'],
+  ['頁尾選單', '介紹', 'intro'],
+  ['頁尾選單', '聯絡方式', 'contact'],
+  ['頁尾選單', '團隊', 'team'],
+  ['頁尾選單', '顧客回饋', 'reviews'],
+  ['頁尾選單', '美學專欄', 'journal'],
+])('%s按「%s」捲到對應段落', async (menu, button, target) => {
+  const scrolled: string[] = []
+  Element.prototype.scrollIntoView = function () {
+    scrolled.push(this.id)
+  }
+  open('/demos/brand')
+
+  const nav = await screen.findByRole('navigation', { name: menu })
+  fireEvent.click(within(nav).getByRole('button', { name: button }))
+
+  expect(scrolled).toEqual([target])
+})
+
+test.each([
   ['往下看介紹', 'intro'],
+  ['關於我們', 'intro'],
+  ['預約時間', 'contact'],
 ])('按「%s」捲到對應段落', async (button, target) => {
   const scrolled: string[] = []
   Element.prototype.scrollIntoView = function () {
@@ -125,7 +166,7 @@ test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗
   expect(screen.queryByRole('dialog')).toBeNull()
 })
 
-test('美業頁面用五張實拍照片，且都有替代文字', async () => {
+test('美業頁面的照片網址跟著 base 走，且都有替代文字', async () => {
   // 模擬部署在子路徑：照片網址必須跟著 base 走
   vi.stubEnv('BASE_URL', '/sub/')
   open('/demos/brand')
@@ -137,6 +178,12 @@ test('美業頁面用五張實拍照片，且都有替代文字', async () => {
     ['柔順的長捲髮', '/sub/salon/hair.webp'],
     ['敷臉護理中的客人', '/sub/salon/skin.webp'],
     ['熱石按摩', '/sub/salon/body.webp'],
+    ['手上滴上精華油', '/sub/salon/band.webp'],
+    ['安靜的護理室', '/sub/salon/room.webp'],
+    ['彩妝師畫眼妝', '/sub/salon/makeup.webp'],
+    ['手持精華瓶', '/sub/salon/article-serum.webp'],
+    ['吹風機與梳子', '/sub/salon/article-tools.webp'],
+    ['敷臉護理', '/sub/salon/skin.webp'],
   ])
   vi.unstubAllEnvs()
 })

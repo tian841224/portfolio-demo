@@ -1,15 +1,14 @@
 import { MotionConfig, motion } from 'motion/react'
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router'
+import { Band, BookNow, Journal, Newsletter, Reviews, Team, Values } from './sections.tsx'
+import { eyebrow, photo, pill, Reveal, scrollTo } from './shared.tsx'
 
 const categories = [
   { name: '髮型', note: '剪出好整理的弧度，染出耐看的光澤。', photo: 'hair.webp', alt: '柔順的長捲髮' },
   { name: '護膚', note: '依膚況調整手法，讓肌膚喝飽、睡飽。', photo: 'skin.webp', alt: '敷臉護理中的客人' },
   { name: '身體', note: '溫熱的精油與手技，把肩頸慢慢鬆開。', photo: 'body.webp', alt: '熱石按摩' },
 ]
-
-// 照片放在 public/salon/，相對路徑才能部署在子目錄
-const photo = (file: string) => `${import.meta.env.BASE_URL}salon/${file}`
 
 // 示範資料：正式網站換成店家的號碼與 LINE 連結
 const contacts = [
@@ -18,28 +17,15 @@ const contacts = [
 ]
 
 const sideBlock = 'w-20 shrink-0 cursor-pointer bg-[#D9EAF0] text-xs font-bold tracking-[3px] text-[#17122B] sm:w-28'
-const pill = 'inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-9 text-lg font-medium motion-safe:transition motion-safe:hover:scale-105'
-const eyebrow = 'text-center text-[clamp(24px,3vw,34px)] font-light tracking-[6px]'
+const navLink = 'hidden cursor-pointer text-xs tracking-[3px] md:block'
 
-// HashRouter 佔用了網址的 #，頁內跳轉改用捲動
-const scrollTo = (id: string) => {
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-}
-
-function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  )
-}
+const footerLinks = [
+  ['intro', '介紹'],
+  ['team', '團隊'],
+  ['reviews', '顧客回饋'],
+  ['journal', '美學專欄'],
+  ['contact', '聯絡方式'],
+]
 
 export default function SalonPage() {
   const [message, setMessage] = useState<string | null>(null)
@@ -81,11 +67,19 @@ export default function SalonPage() {
           <Link to="/">← 返回作品集</Link>
           <span>展示版，資料不會儲存</span>
         </div>
-        <nav className="sticky top-0 z-20 flex h-16 items-stretch justify-between bg-[#17122B]/90 text-[#F7ECF2] backdrop-blur">
+        <nav aria-label="主選單" className="sticky top-0 z-20 flex h-16 items-stretch justify-between bg-[#17122B]/90 text-[#F7ECF2] backdrop-blur">
           <button type="button" className={sideBlock} onClick={() => scrollTo('intro')}>
             介紹
           </button>
-          <strong className="self-center text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
+          <div className="flex flex-1 items-center justify-evenly">
+            <button type="button" className={navLink} onClick={() => scrollTo('care')}>
+              護理項目
+            </button>
+            <strong className="text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
+            <button type="button" className={navLink} onClick={() => scrollTo('contact')}>
+              立即預約
+            </button>
+          </div>
           <button type="button" className={sideBlock} onClick={() => scrollTo('contact')}>
             聯絡
           </button>
@@ -136,7 +130,7 @@ export default function SalonPage() {
           </Reveal>
         </section>
 
-        <section className="bg-[#17122B] px-5 py-28 sm:px-10">
+        <section id="care" className="scroll-mt-16 bg-[#17122B] px-5 py-28 sm:px-10">
           <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
             <h2 className={`${eyebrow} text-[#F6CFE3]`}>護理項目</h2>
             <div className="grid gap-8 md:grid-cols-3">
@@ -157,6 +151,14 @@ export default function SalonPage() {
             </div>
           </div>
         </section>
+
+        <Band />
+        <Team />
+        <Reviews />
+        <Values />
+        <BookNow />
+        <Newsletter onDemo={openDialog} />
+        <Journal onDemo={openDialog} />
 
         <section id="contact" className="scroll-mt-16 px-6 py-32 text-center">
           <Reveal className="flex flex-col items-center gap-8">
@@ -181,8 +183,16 @@ export default function SalonPage() {
           </Reveal>
         </section>
 
-        <footer className="bg-[#17122B] px-6 py-10 text-center text-sm tracking-[3px] text-[#C9BFDD]">
-          霧白 ATELIER（示範品牌）
+        <footer className="flex flex-col items-center gap-8 bg-[#17122B] px-6 py-16 text-center text-sm tracking-[3px] text-[#C9BFDD]">
+          <strong className="text-lg font-medium tracking-[10px] text-[#F7ECF2]">霧白 ATELIER</strong>
+          <nav aria-label="頁尾選單" className="flex flex-wrap justify-center gap-6">
+            {footerLinks.map(([id, label]) => (
+              <button key={id} type="button" className="cursor-pointer" onClick={() => scrollTo(id)}>
+                {label}
+              </button>
+            ))}
+          </nav>
+          <span>霧白 ATELIER（示範品牌）</span>
         </footer>
 
         {message && (

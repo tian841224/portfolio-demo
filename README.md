@@ -37,3 +37,8 @@ push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部
 - [hair](https://unsplash.com/photos/person-wearing-black-top-W6cwaL7PMSw)
 - [skin](https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU)
 - [body](https://unsplash.com/photos/person-with-hot-stones-at-spa-ZbzYDboN7fg)
+- [band](https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f)
+- [room](https://images.unsplash.com/photo-1797119993453-26e226f67a91)
+- [makeup](https://images.unsplash.com/photo-1622336889416-8d790ad807d7)
+- [article-serum](https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c)
+- [article-tools](https://images.unsplash.com/photo-1522336284037-91f7da073525)
