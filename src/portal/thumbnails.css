@@ -139,13 +139,13 @@
     opacity: 1; transform: translate(240px, 190px) scale(1);
   }
   22% {
-    opacity: 1; transform: translate(82px, 170px) scale(1);
+    opacity: 1; transform: translate(154px, 138px) scale(1);
   }
   25% {
-    opacity: 1; transform: translate(82px, 170px) scale(0.75);
+    opacity: 1; transform: translate(154px, 138px) scale(0.75);
   }
   29% {
-    opacity: 1; transform: translate(82px, 170px) scale(1);
+    opacity: 1; transform: translate(154px, 138px) scale(1);
   }
   45% {
     opacity: 1; transform: translate(250px, 150px) scale(1);

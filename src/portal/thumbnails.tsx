@@ -55,25 +55,17 @@ function ShopThumbnail() {
 
 function BrandThumbnail() {
   return (
-    <Stage background="bg-[#0E1116]">
+    <Stage background="bg-[#17122B]">
       <div className="anim-brand-page absolute inset-x-0 top-0 px-7">
-        <div className="flex h-[220px] flex-col justify-between py-9">
-          <div className="font-display text-[44px] leading-[1.1] font-bold text-white">
-            FORM &amp;
-            <br />
-            FIELD
-          </div>
-          <div className="flex gap-2.5">
-            <div className="h-9 w-[120px] rounded-full bg-[#C6F24E]" />
-            <div className="h-9 w-[90px] rounded-full border border-[#4A515E]" />
-          </div>
+        <div className="flex h-[220px] flex-col items-center justify-center gap-6">
+          <div className="text-[30px] font-light text-[#F6CFE3]">美，不必用力。</div>
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F6CFE3]/60 text-[#F6CFE3]">↓</div>
         </div>
-        <div className="flex gap-3">
-          <div className="h-[120px] flex-[2] rounded-2xl bg-[#2A323F]" />
-          <div className="h-[120px] flex-1 rounded-2xl bg-[#C6F24E]" />
+        <div className="grid grid-cols-3 gap-3">
+          <div className="h-[150px] bg-[#2A2140]" />
+          <div className="h-[150px] bg-[#4A3350]" />
+          <div className="h-[150px] bg-[#33294A]" />
         </div>
-        <div className="mt-4 h-3 w-2/3 rounded-full bg-[#333B48]" />
-        <div className="mt-3 h-3 w-1/2 rounded-full bg-[#333B48]" />
       </div>
       <Cursor demo="brand" />
     </Stage>

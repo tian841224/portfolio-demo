@@ -1,6 +1,6 @@
 # studio.demo 作品集
 
-純前端的展示網站，沒有後端，也不儲存任何資料。目前只有作品集首頁，六個 Demo 尚未實作。
+純前端的展示網站，沒有後端，也不儲存任何資料。目前開放作品集首頁與「形象網站」（美業）Demo，其餘五個尚未實作。
 
 ## 指令
 
@@ -15,7 +15,8 @@ npm run preview  # 預覽 build 結果
 ## 結構
 
 - `src/portal/`：作品集首頁與卡片縮圖
-- `src/demos/registry.ts`：Demo 清單，新增作品時在這裡加一筆並補上縮圖
+- `src/demos/brand/`：美業形象網站（React Router 換頁、Motion 進場動畫）
+- `src/demos/registry.ts`：Demo 清單，新增作品時在這裡加一筆並補上縮圖；開放體驗時填 `path`，並在 `src/App.tsx` 註冊同一個路由
 
 `dist/` 可部署到任何靜態主機，支援子路徑。
 
@@ -26,3 +27,13 @@ npm run preview  # 預覽 build 結果
 ## 部署
 
 push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部署到 GitHub Pages。
+
+## 照片
+
+`public/salon/` 的照片來自 [Unsplash](https://unsplash.com/license)（可免費商用）。圖庫不保證人像授權，客戶的正式網站請換成自己的照片。
+
+- [hero](https://unsplash.com/photos/woman-with-blonde-hair-in-sunlight-XgyuNgZEjQ4)
+- [intro](https://unsplash.com/photos/a-woman-cutting-another-womans-hair-with-scissors-V2HDOQTJh3o)
+- [hair](https://unsplash.com/photos/person-wearing-black-top-W6cwaL7PMSw)
+- [skin](https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU)
+- [body](https://unsplash.com/photos/person-with-hot-stones-at-spa-ZbzYDboN7fg)

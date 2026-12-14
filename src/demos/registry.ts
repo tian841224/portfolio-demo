@@ -3,11 +3,13 @@ export type DemoId = 'shop' | 'brand' | 'pos' | 'ordering' | 'ai-chat' | 'bookin
 export interface Demo {
   id: DemoId
   name: string
+  /** 已開放的 Demo 路由；沒有代表即將推出 */
+  path?: string
 }
 
 export const demos: Demo[] = [
   { id: 'shop', name: '購物網站' },
-  { id: 'brand', name: '形象網站' },
+  { id: 'brand', name: '形象網站', path: '/demos/brand' },
   { id: 'pos', name: 'POS 系統' },
   { id: 'ordering', name: '點餐系統' },
   { id: 'ai-chat', name: 'AI 助理' },
