@@ -4,7 +4,7 @@ import { PortalPage } from './PortalPage.tsx'
 
 afterEach(cleanup)
 
-test('首頁列出五個展示作品，且都標示即將推出', () => {
+test('首頁列出六個展示作品，且都標示即將推出', () => {
   render(<PortalPage />)
 
   const cards = screen.getAllByRole('article')
@@ -14,6 +14,7 @@ test('首頁列出五個展示作品，且都標示即將推出', () => {
     'POS 系統',
     '點餐系統',
     'AI 助理',
+    '預約系統',
   ])
   for (const card of cards) {
     expect(within(card).getByText('即將推出')).toBeTruthy()
@@ -21,18 +22,33 @@ test('首頁列出五個展示作品，且都標示即將推出', () => {
   }
 })
 
-test('購物網站與形象網站是寬卡，其餘三張是窄卡', () => {
+test('首頁不顯示主標題與說明文字', () => {
   render(<PortalPage />)
 
-  const widths = screen
-    .getAllByRole('article')
-    .map((card) => (card.classList.contains('lg:col-span-3') ? '寬' : card.classList.contains('lg:col-span-2') ? '窄' : '未設定'))
-  expect(widths).toEqual(['寬', '寬', '窄', '窄', '窄'])
+  expect(screen.queryByRole('heading', { level: 1 })).toBeNull()
+  expect(screen.queryByText(/先操作看看/)).toBeNull()
+  expect(screen.queryByText(/展示網站陸續開放/)).toBeNull()
 })
 
-test('首頁顯示主標題與資料不儲存的說明', () => {
+test('滑鼠移到卡片上會放大，系統設定減少動態時不放大', () => {
   render(<PortalPage />)
 
-  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('先操作看看，再決定怎麼做。')
-  expect(screen.getByText(/資料皆為示範，不會儲存/)).toBeTruthy()
+  for (const card of screen.getAllByRole('article')) {
+    expect([...card.classList].filter((name) => name.includes('scale-'))).toEqual(['motion-safe:hover:scale-105'])
+    expect(card.classList.contains('motion-safe:transition')).toBe(true)
+  }
+})
+
+test('卡片桌面三欄、平板兩欄、手機單欄，且寬度一致', () => {
+  render(<PortalPage />)
+
+  const grid = screen.getByRole('region', { name: '展示作品' })
+  expect(grid.classList.contains('grid')).toBe(true)
+  expect([...grid.classList].filter((name) => name.includes('grid-cols-'))).toEqual([
+    'md:grid-cols-2',
+    'lg:grid-cols-3',
+  ])
+  for (const card of screen.getAllByRole('article')) {
+    expect([...card.classList].filter((name) => name.includes('col-span-'))).toEqual([])
+  }
 })

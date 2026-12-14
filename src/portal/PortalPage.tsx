@@ -4,9 +4,7 @@ import { thumbnails } from './thumbnails.tsx'
 function DemoCard({ demo }: { demo: Demo }) {
   const Thumbnail = thumbnails[demo.id]
   return (
-    <article
-      className={`overflow-hidden rounded-3xl bg-white shadow-sm ${demo.wide ? 'lg:col-span-3' : 'lg:col-span-2'}`}
-    >
+    <article className="overflow-hidden rounded-3xl bg-white shadow-sm motion-safe:transition motion-safe:duration-300 motion-safe:hover:scale-105 hover:shadow-xl">
       <div aria-hidden="true">
         <Thumbnail />
       </div>
@@ -28,18 +26,8 @@ export function PortalPage() {
           studio<span className="text-[#4338CA]">.demo</span>
         </div>
       </header>
-      <main className="flex flex-col gap-14">
-        <section className="flex flex-col gap-5">
-          <h1 className="text-[40px] leading-tight font-black tracking-tight sm:text-[64px]">
-            先操作看看，
-            <br />
-            再決定怎麼做。
-          </h1>
-          <p className="max-w-[560px] text-[19px] leading-relaxed text-[#4A4F5C]">
-            五套展示網站陸續開放，資料皆為示範，不會儲存。
-          </p>
-        </section>
-        <section aria-label="展示作品" className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+      <main>
+        <section aria-label="展示作品" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {demos.map((demo) => (
             <DemoCard key={demo.id} demo={demo} />
           ))}
