@@ -1,56 +1,90 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
+import { demos } from '../demos/registry.ts'
 import { PortalPage } from './PortalPage.tsx'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
-test('首頁列出六個展示作品，只有形象網站已開放', () => {
-  render(<PortalPage />, { wrapper: MemoryRouter })
+const open = () => render(<PortalPage />, { wrapper: MemoryRouter })
+const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+const search = (value: string) => fireEvent.change(screen.getByRole('searchbox'), { target: { value } })
 
-  const cards = screen.getAllByRole('article')
-  expect(cards.map((card) => within(card).getByRole('heading').textContent)).toEqual([
-    '購物網站',
-    '形象網站',
-    'POS 系統',
-    '點餐系統',
-    'AI 助理',
-    '預約系統',
-  ])
-  for (const card of cards) {
-    const opened = within(card).getByRole('heading').textContent  === '形象網站'
-    expect(within(card).queryByText('即將推出') === null).toBe(opened)
-    expect(within(card).queryByRole('link') !== null).toBe(opened)
+test('展示中心只列出能直接體驗的版本，每個 ID 和路徑都唯一', () => {
+  open()
+  expect(screen.getByRole('link', { name: '互動式網站展示中心' })).toBeTruthy()
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('形象網站')
+  expect(screen.queryByText('即將推出')).toBeNull()
+  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(new Set(demos.map(demo => demo.id)).size).toBe(demos.length)
+  expect(new Set(demos.map(demo => demo.path)).size).toBe(demos.length)
+  for (const demo of demos) {
+    expect(screen.getByRole('link', { name: '體驗 ' + demo.name }).getAttribute('href')).toBe(demo.path)
   }
 })
 
-test('首頁不顯示主標題與說明文字', () => {
-  render(<PortalPage />, { wrapper: MemoryRouter })
-
-  expect(screen.queryByRole('heading', { level: 1 })).toBeNull()
-  expect(screen.queryByText(/先操作看看/)).toBeNull()
-  expect(screen.queryByText(/展示網站陸續開放/)).toBeNull()
+test('關鍵字可跨產業、品牌、功能搜尋，忽略大小寫並與類型交集', () => {
+  open()
+  search('  耳機  ONE 預購 ')
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('聆 One')
+  click('美業形象')
+  expect(screen.getByText('沒有符合條件的網站')).toBeTruthy()
+  click('清除搜尋')
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('霧白 ATELIER')
+  click('全部')
+  expect(screen.getAllByRole('article')).toHaveLength(3)
 })
 
-test('滑鼠移到卡片上會放大，系統設定減少動態時不放大', () => {
-  render(<PortalPage />, { wrapper: MemoryRouter })
+test('進階篩選可組合、收合與一次重設', () => {
+  open()
+  click('進階篩選')
+  const values = ['美容', '法式', '象牙白', '沉浸長頁', '文章閱讀']
+  const selects = screen.getAllByRole('combobox')
+  expect(selects).toHaveLength(values.length)
+  selects.forEach((select, i) => fireEvent.change(select, { target: { value: values[i] } }))
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('霧白 ATELIER')
+  fireEvent.change(selects[4], { target: { value: '模擬預購' } })
+  fireEvent.click(screen.getByRole('button', { name: /進階篩選/ }))
+  expect(screen.queryByRole('combobox')).toBeNull()
+  expect(screen.queryByRole('article')).toBeNull()
+  click('清除所有條件')
+  expect(screen.getAllByRole('article')).toHaveLength(3)
+})
 
+test('頁首只留站名連結，作品只提供體驗入口', () => {
+  open()
+  const header = within(screen.getByRole('banner'))
+  expect(header.getAllByRole('link')).toHaveLength(1)
+  expect(header.getByRole('link', { name: '互動式網站展示中心' }).getAttribute('href')).toBe('/')
+  expect(header.queryByRole('button')).toBeNull()
   for (const card of screen.getAllByRole('article')) {
-    expect([...card.classList].filter((name) => name.includes('scale-'))).toEqual(['motion-safe:hover:scale-105'])
-    expect(card.classList.contains('motion-safe:transition')).toBe(true)
+    expect(within(card).queryByRole('button')).toBeNull()
+    expect(within(card).getByRole('link').getAttribute('aria-label')).toMatch(/^體驗 /)
   }
 })
 
-test('卡片桌面三欄、平板兩欄、手機單欄，且寬度一致', () => {
-  render(<PortalPage />, { wrapper: MemoryRouter })
+test('瀏覽、搜尋和篩選不讀寫瀏覽器儲存空間', () => {
+  const read = vi.spyOn(Storage.prototype, 'getItem')
+  const write = vi.spyOn(Storage.prototype, 'setItem')
+  open()
+  search('耳機')
+  click('產品形象')
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('聆 One')
+  click('清除所有條件')
+  expect(read).not.toHaveBeenCalled()
+  expect(write).not.toHaveBeenCalled()
+})
 
-  const grid = screen.getByRole('region', { name: '展示作品' })
-  expect(grid.classList.contains('grid')).toBe(true)
-  expect([...grid.classList].filter((name) => name.includes('grid-cols-'))).toEqual([
-    'md:grid-cols-2',
-    'lg:grid-cols-3',
-  ])
-  for (const card of screen.getAllByRole('article')) {
-    expect([...card.classList].filter((name) => name.includes('col-span-'))).toEqual([])
-  }
+test('切換網站類型與清除條件後，站名仍可回到首頁', () => {
+  open()
+  fireEvent.click(screen.getByRole('link', { name: '預約系統' }))
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('預約系統')
+  fireEvent.click(screen.getByRole('link', { name: '形象網站' }))
+  click('產品形象')
+  click('清除所有條件')
+  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(screen.getByRole('link', { name: '互動式網站展示中心' }).getAttribute('href')).toBe('/')
 })

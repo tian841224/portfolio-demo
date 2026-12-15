@@ -1,0 +1,33 @@
+import { categories, demos, websiteTypes, type Demo } from '../demos/registry.ts'
+
+export const facets = [
+  ['industry', '產業'], ['style', '風格'], ['color', '配色'], ['layout', '版面'], ['features', '功能'],
+] as const
+
+export const directory = websiteTypes.map(type => ({
+  ...type,
+  entries: demos.filter(demo => type.categories.includes(demo.category)),
+  available: type.categories.filter(key => demos.some(demo => demo.category === key)),
+}))
+
+export function currentType(params: URLSearchParams) {
+  return directory.find(type => type.categories.some(key => key === params.get('category')))
+    ?? directory.find(type => type.id === params.get('type'))
+    ?? directory[0]
+}
+export const filterOptions = facets.map(([key, label]) => ({
+  key, label, values: [...new Set(demos.flatMap(demo => demo[key]))],
+}))
+
+export function matches(demo: Demo, params: URLSearchParams) {
+  const category = params.get('category')
+  if (category && category !== demo.category) return false
+  for (const [key] of facets) {
+    const value = params.get(key)
+    if (value && ![demo[key]].flat().includes(value)) return false
+  }
+  const parent = websiteTypes.find(type => type.categories.includes(demo.category))
+  const keywords = [demo.name, parent?.label, categories[demo.category][0] + '網站', ...facets.map(([key]) => demo[key])]
+    .flat().join(' ').toLowerCase()
+  return (params.get('q') ?? '').trim().toLowerCase().split(/\s+/).every(word => keywords.includes(word))
+}

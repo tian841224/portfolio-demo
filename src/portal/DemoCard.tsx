@@ -1,27 +1,18 @@
-import { Link } from 'react-router'
-import type { Demo } from '../demos/registry.ts'
-import { thumbnails } from './thumbnails.tsx'
+import { Link, useLocation } from 'react-router'
+import { categories, type Demo } from '../demos/registry.ts'
+import { Icon } from './Icon.tsx'
 
 export function DemoCard({ demo }: { demo: Demo }) {
-  const Thumbnail = thumbnails[demo.id]
+  const { search } = useLocation()
   return (
-    <article className={`relative overflow-hidden rounded-3xl bg-white shadow-sm motion-safe:transition motion-safe:duration-300 motion-safe:hover:scale-105 hover:shadow-xl`}>
-      <div aria-hidden="true">
-        <Thumbnail />
-      </div>
-      <div className="flex items-center justify-between gap-3 px-7 py-5">
-        <h2 className="text-[22px] font-bold">{demo.name}</h2>
-        {demo.path ? (
-          <span aria-hidden="true" className="shrink-0 font-bold text-[#9C5B6B]">
-            體驗 →
-          </span>
-        ) : (
-          <span className="shrink-0 rounded-full bg-[#EDEEF2] px-3 py-1 text-sm font-medium text-[#4A4F5C]">
-            即將推出
-          </span>
-        )}
-      </div>
-      {demo.path && <Link to={demo.path} aria-label={`體驗 ${demo.name}`} className="absolute inset-0 z-20 rounded-3xl focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-[#4338CA]" />}
+    <article className="portfolio-item">
+      <Link to={demo.path} state={{ portalSearch: search }} aria-label={'體驗 ' + demo.name}>
+        <demo.Preview />
+        <div className="portfolio-caption">
+          <h2>{demo.name}<Icon name="arrow" /></h2>
+          <p>{categories[demo.category][0]}<span>/</span>{demo.style.join('・')}<span>/</span>{demo.layout}</p>
+        </div>
+      </Link>
     </article>
   )
 }

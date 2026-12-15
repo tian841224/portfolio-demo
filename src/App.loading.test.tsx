@@ -16,8 +16,8 @@ test('Demo 下載完成前保留原畫面，不出現空白畫面', async () => 
   )
 
   await act(async () => {
-    fireEvent.click(screen.getByRole('link', { name: '體驗 美業形象網站' }))
+    fireEvent.click(screen.getByRole('link', { name: '體驗 霧白 ATELIER' }))
   })
 
-  expect(screen.getByRole('region', { name: '形象網站版型' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })

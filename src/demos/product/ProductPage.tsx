@@ -1,10 +1,14 @@
 import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
-import { pill, Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
-import { headline, image } from './assets.ts'
+import { Link, useLocation } from 'react-router'
+import { Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
+import { colors, image } from './assets.ts'
 import { CloserLook } from './CloserLook.tsx'
 import { Highlights } from './Highlights.tsx'
+
+import { Soundscape } from './Soundscape.tsx'
+import '@fontsource-variable/manrope'
+import './one.css'
 
 const specs = [
   ['降噪', '主動降噪＋通透模式'],
@@ -31,37 +35,32 @@ const stats = [
   ['同時', '2 台', '裝置連線', '筆電開會、手機來電，自動切換。'],
 ]
 
-/** 滿版主視覺：產品圖隨捲動拉遠，左下標語、右下價格與購買 */
 function Hero() {
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1.08, 0.8])
-  const y = useTransform(scrollYProgress, [0, 1], [0, 140])
-
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.14])
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   return (
-    <header ref={ref} className="relative flex h-[calc(100svh-3.5rem)] min-h-[620px] flex-col overflow-hidden bg-black text-[#F5F5F7]">
-      <motion.div className="flex min-h-0 flex-1 items-center justify-center pt-6" style={reduced ? undefined : { scale, y }}>
-        <motion.img
-          {...image('hero-silver')}
-          alt="聆 One 耳罩耳機"
-          className="h-full w-full max-w-[1100px] object-contain"
-          initial={{ opacity: 0, scale: 1.25 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-        />
+    <header ref={ref} className="one-hero">
+      <motion.div className="one-studio" style={reduced ? undefined : { scale, y }}>
+        <img width="1672" height="941" src={import.meta.env.BASE_URL + 'one-studio.webp'} alt="聆 One 耳罩耳機" fetchPriority="high" />
       </motion.div>
-      <div className="relative mx-auto flex w-full max-w-[1200px] flex-wrap items-end justify-between gap-5 px-6 pb-12">
-        <Reveal className="flex flex-col gap-1">
-          <p className="text-[clamp(20px,2.4vw,28px)] font-semibold">聆 One</p>
-          <h1 className="text-[clamp(38px,6.4vw,84px)] leading-[1.1] font-semibold tracking-tight">聆聽，重新打磨。</h1>
-        </Reveal>
-        <div className="flex items-center gap-4 rounded-full bg-[#1D1D1F] py-2 pr-2 pl-6">
-          <span className="text-[17px] whitespace-nowrap">NT$ 6,990</span>
-          <button type="button" className="cursor-pointer rounded-full bg-[#0071E3] px-6 py-2.5 font-medium whitespace-nowrap text-white" onClick={() => scrollTo('buy')}>
-            立即選購
-          </button>
+      <div className="one-hero-copy">
+        <span className="one-kicker">Wireless headphones</span>
+        <p>聆 <span>One</span></p>
+        <h1>聆聽，重新打磨。</h1>
+        <div className="one-order">
+          <button className="one-button" onClick={() => scrollTo('buy')}>立即選購 <span aria-hidden="true">↗</span></button>
+          NT$ 6,990
         </div>
+      </div>
+      <div className="one-bottom">
+        <button className="one-scroll" onClick={() => scrollTo('highlights')} aria-label="探索產品亮點">
+          <svg width="17" height="25" stroke="currentColor" fill="none" aria-hidden="true"><path d="M8 0v23M1 16l7 7 7-7"/></svg>
+          Explore
+        </button>
+        <Soundscape />
       </div>
     </header>
   )
@@ -72,151 +71,101 @@ function Sound() {
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1.4, 1])
-
   return (
-    <section className="overflow-hidden bg-black px-6 py-32 text-[#F5F5F7]">
-      <Reveal className="mx-auto max-w-[1080px]">
-        <h2 className={headline}>聲音，藏在細節裡。</h2>
-      </Reveal>
-      <div ref={ref} className="mx-auto max-w-[1080px]">
+    <section className="one-sound one-wrap">
+      <div className="one-detail" ref={ref}>
         <motion.div style={reduced ? undefined : { scale }}>
-          <img {...image('detail')} alt="耳罩外側的金屬飾板" loading="lazy" className="mx-auto h-auto w-full max-w-[900px]" />
+          <img width="1254" height="1254" src={import.meta.env.BASE_URL + 'one-macro.webp'} alt="耳罩外側的金屬飾板" loading="lazy" />
         </motion.div>
       </div>
-      <div className="mx-auto grid max-w-[1080px] gap-10 md:grid-cols-3">
-        {stories.map(([lead, rest], index) => (
-          <Reveal key={lead} delay={index * 0.15}>
-            <p className="text-[19px] leading-relaxed font-medium text-[#86868B]">
-              <span className="text-[#F5F5F7]">{lead}</span>
-              {rest}
-            </p>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal>
+        <span className="one-kicker">Acoustics</span>
+        <h2>聲音，藏在細節裡。</h2>
+        {stories.map(([lead, rest]) => <p key={lead}><b>{lead}</b>{rest}</p>)}
+      </Reveal>
     </section>
   )
 }
 
 function Noise() {
   const [mode, setMode] = useState(modes[0])
-
   return (
-    <section id="noise" className="bg-[#F5F5F7] px-6 py-32 text-center">
+    <section id="noise" data-mode={mode.id}>
+      <img width="1672" height="941" src={import.meta.env.BASE_URL + 'one-listener.webp'} alt="戴上聆 One，閉眼聆聽" loading="lazy" />
       <Reveal>
-        <h2 className={headline}>讓噪音退場。</h2>
+        <span className="one-kicker">Listening modes</span>
+        <h2>讓噪音退場。</h2>
+        <div className="one-modes">
+          {modes.map(option => (
+            <button key={option.id} aria-pressed={option.id === mode.id} onClick={() => setMode(option)}>{option.name}</button>
+          ))}
+        </div>
+        <p key={mode.id} aria-live="polite">{mode.note}</p>
       </Reveal>
-      <div className="relative mx-auto mt-12 flex aspect-[2/1] w-full max-w-[900px] items-center justify-center">
-        {[100, 80, 60, 40].map((size, index) => (
-          <span
-            key={size}
-            aria-hidden="true"
-            className={`absolute rounded-[50%] border-2 transition-all duration-700 motion-safe:animate-pulse ${mode.id === 'anc' ? 'border-[#0071E3]' : 'scale-75 border-dashed border-[#86868B]'}`}
-            style={{ width: `${size}%`, height: `${size}%`, opacity: 0.15 + index * 0.2, animationDelay: `${index * 0.3}s` }}
-          />
-        ))}
-        <img {...image('front')} alt="聆 One 降噪示意" loading="lazy" className="relative h-auto w-[46%]" />
-      </div>
-      <div className="mx-auto mt-10 inline-flex gap-1 rounded-full bg-[#E8E8ED] p-1">
-        {modes.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={option.id === mode.id}
-            className={`cursor-pointer rounded-full px-6 py-3 font-medium transition ${option.id === mode.id ? 'bg-white shadow' : ''}`}
-            onClick={() => setMode(option)}
-          >
-            {option.name}
-          </button>
-        ))}
-      </div>
-      <p className="mx-auto mt-6 max-w-[520px] text-[19px] leading-relaxed text-[#424245]">{mode.note}</p>
     </section>
   )
 }
 
 export default function ProductPage() {
-  const { openDialog, dialogElement } = useDemoDialog('bg-[#0071E3] text-white', 'text-[#1D1D1F]')
-
-  useEffect(() => {
-    document.documentElement.scrollTop = 0
-  }, [])
+  const { state } = useLocation()
+  const home = { pathname: '/', search: state?.portalSearch }
+  const { openDialog, dialogElement } = useDemoDialog('bg-black text-white', 'text-[#1D1D1F]')
+  const [color, setColor] = useState(colors[0])
+  const [part, setPart] = useState('color')
+  useEffect(() => { document.documentElement.scrollTop = 0 }, [])
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-white font-[Inter,'Noto_Sans_TC',sans-serif] text-[#1D1D1F]">
-        <div className="flex justify-between gap-4 bg-black px-5 py-2 text-xs text-white">
-          <Link to="/">← 返回作品集</Link>
+      <div className="one">
+        <div className="demo-strip">
+          <Link to={home}>← 返回展示中心</Link>
           <span>展示版，資料不會儲存</span>
         </div>
-        <nav aria-label="產品選單" className="sticky top-0 z-20 h-14 border-b border-black/10 bg-[#FBFBFD]/80 backdrop-blur-xl">
-          <div className="mx-auto flex h-full max-w-[1080px] items-center justify-between gap-3 px-4 text-xs">
-            <strong className="text-[21px] font-semibold whitespace-nowrap">聆 One</strong>
-            <div className="flex items-center gap-4 sm:gap-7">
-              {[
-                ['highlights', '總覽'],
-                ['closer', '外觀'],
-                ['spec', '規格'],
-              ].map(([id, label]) => (
-                <button key={id} type="button" className="cursor-pointer whitespace-nowrap" onClick={() => scrollTo(id)}>
-                  {label}
-                </button>
-              ))}
-              <button type="button" className="cursor-pointer rounded-full bg-[#0071E3] px-3 py-1 whitespace-nowrap text-white" onClick={() => scrollTo('buy')}>
-                購買
-              </button>
-            </div>
-          </div>
+        <nav aria-label="產品選單">
+          <strong>
+            <svg width="34" height="32" aria-hidden="true" viewBox="0 0 34 32" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
+              <path d="M3 16v5m5-11v16m5-21v18m5-17v22m5-18v13m5-10v5"/>
+            </svg>
+            LING
+          </strong>
+          {[['highlights', '總覽'], ['closer', '外觀'], ['spec', '規格'], ['buy', '購買']].map(([id, label]) =>
+            <button key={id} onClick={() => scrollTo(id)}>{label}</button>)}
         </nav>
-
-        <Hero />
-        <Highlights />
-        <CloserLook />
-        <Sound />
-        <Noise />
-
-        <section className="bg-white px-6 py-32">
-          <div className="mx-auto max-w-[1080px]">
-            <h2 className={`${headline} pb-16`}>毫不費力。</h2>
-            <div className="grid gap-12 md:grid-cols-3">
-              {stats.map(([before, value, after, note], index) => (
-                <Reveal key={value} delay={index * 0.15} className="flex flex-col gap-4 border-t border-[#D2D2D7] pt-8">
-                  <p className="text-[28px] leading-tight font-semibold">
-                    {before}
-                    <span className="block text-[clamp(48px,5.5vw,72px)] tracking-tight">{value}</span>
-                    {after}
-                  </p>
-                  <p className="text-[#86868B]">{note}</p>
+        <main>
+          <Hero />
+          <Highlights />
+          <CloserLook color={color} setColor={setColor} open={part} setOpen={setPart} />
+          <Sound />
+          <Noise />
+          <section className="one-wrap one-stats">
+            <span className="one-kicker">Everyday use</span>
+            <h2>毫不費力。</h2>
+            <div>
+              {stats.map(([lead, value, label, note], index) => (
+                <Reveal key={label} delay={index * .1}>
+                  {lead}<b>{value}</b>{label}<p>{note}</p>
                 </Reveal>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section id="spec" className="scroll-mt-14 bg-[#F5F5F7] px-6 py-28">
-          <Reveal className="mx-auto flex max-w-[1080px] flex-col">
-            <h2 className={`${headline} pb-10`}>規格</h2>
+          </section>
+          <section id="spec" className="one-wrap">
+            <div><span className="one-kicker">Specifications</span><h2>規格</h2></div>
             <dl>
-              {specs.map(([name, value]) => (
-                <div key={name} className="grid gap-2 border-t border-[#D2D2D7] py-7 text-[17px] sm:grid-cols-[1fr_2fr]">
-                  <dt className="font-semibold">{name}</dt>
-                  <dd className="text-[#424245]">{value}</dd>
-                </div>
-              ))}
+              {specs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
             </dl>
-          </Reveal>
-        </section>
-
-        <section id="buy" className="scroll-mt-14 px-6 py-32 text-center">
-          <Reveal className="flex flex-col items-center gap-5">
-            <h2 className={headline}>聆 One</h2>
-            <p className="text-2xl">NT$ 6,990（示範價格）</p>
-            <button type="button" className={`${pill} bg-[#0071E3] text-white`} onClick={(event) => openDialog(event, '展示版本，不會建立訂單或收款。')}>
-              立即預購
-            </button>
-          </Reveal>
-        </section>
-
-        <footer className="bg-[#F5F5F7] px-6 py-7 text-center text-xs text-[#86868B]">聆 One 為虛構示範產品，規格與價格皆為示範內容。</footer>
+          </section>
+          <section id="buy">
+            <img {...image('hero-' + color.id)} alt={color.name + '耳機預購示意'} loading="lazy" />
+            <div>
+              <span className="one-kicker">Your selection</span>
+              <h2>聆 One</h2>
+              <p>{color.name}　 /　 NT$ 6,990</p>
+              <button className="one-button" onClick={e => openDialog(e, '聆 One · ' + color.name + ' ／ NT$ 6,990。這是展示版本，不會建立訂單或收款。', '預購確認')}>立即預購</button>
+              <button className="one-edit" onClick={() => { setPart('color'); scrollTo('closer') }}>變更外觀</button>
+            </div>
+          </section>
+        </main>
+        <footer>聆 One 為虛構示範產品，規格與價格皆為示範內容。<Link to={home}>返回展示中心 ↑</Link></footer>
         {dialogElement}
       </div>
     </MotionConfig>

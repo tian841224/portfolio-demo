@@ -1,0 +1,160 @@
+.sevra {
+  --edge: 4.6vw;
+  --paper: #f6f4ef;
+  --ink: #1c242c;
+  --rule: #c1c2bc;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'Manrope Variable','Noto Sans TC',sans-serif;
+}
+.sevra button { cursor: pointer; }
+.sevra :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.sevra .demo-strip { background: #101820; padding-inline: var(--edge); }
+.sv-hero {
+  position: relative;
+  isolation: isolate;
+  height: calc(100svh - 32px);
+  min-height: 590px;
+  padding: 0 var(--edge) clamp(30px,6vh,80px);
+  display: flex;
+  flex-direction: column;
+  background: #262f47;
+  color: #fffef8;
+  overflow: hidden;
+}
+.sv-hero-img, .sv-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 61% 50%;
+  z-index: -2;
+  opacity: 0;
+}
+.sv-hero-img[aria-hidden=false] { opacity: 1; }
+.sv-hero::after {
+  content: '';
+  z-index: -1;
+  opacity: 1;
+  background: linear-gradient(180deg,#07112077,transparent 46%,transparent 59%,#050c17bf),
+    linear-gradient(120deg,#06182b4d,transparent 55%);
+}
+.sv-top, .sv-top nav, .sv-top button, .sv-brand, .sv-bottom, .sv-project p, .sv-project button,
+.sv-controls, .sv-heading, .sv-heading > div, .sv-action, .sevra footer, .sv-choices button {
+  display: flex;
+  align-items: center;
+}
+.sv-top, .sv-bottom, .sv-heading, .sv-choices button { justify-content: space-between; }
+.sv-top { height: clamp(78px,10vh,110px); border-bottom: 1px solid #fff6; }
+.sv-brand { gap: 12px; font-weight: 500; letter-spacing: .19em; }
+.sv-top nav { gap: clamp(20px,3.3vw,68px); }
+.sv-top button { gap: 6px; min-height: 44px; font-size: 14px; letter-spacing: .12em; }
+.sv-top button svg { width: 17px; }
+.sv-top button:hover, .sevra footer :is(button,a):hover { text-decoration: underline; text-underline-offset: 6px; }
+.sv-hero h1 {
+  font-size: min(15vw,26vh);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.066em;
+  margin: clamp(25px,4.5vh,80px) 0 0 -.055em;
+}
+.sv-subtitle { font-size: clamp(13px,1.2vw,24px); letter-spacing: .06em; margin: 10px 0 0 .25em; }
+.sv-bottom { margin-top: auto; gap: 20px; align-items: flex-end; }
+.sv-project p { font-size: 12px; letter-spacing: .12em; gap: 16px; }
+.sv-project p span { width: 42px; height: 1px; background: #fff9; }
+.sv-project button { gap: 20px; font-size: clamp(24px,2.45vw,50px); letter-spacing: .07em; margin: 10px 0 -5px; }
+.sv-project button em { font: italic .76em Georgia,serif; letter-spacing: 0; }
+.sv-project button:hover, .sv-action:hover { gap: 26px; }
+.sv-controls { gap: 10px; }
+.sv-controls button { width: 46px; height: 52px; display: grid; place-items: center; }
+.sv-controls button[aria-pressed] { width: clamp(66px,6.2vw,126px); height: auto; aspect-ratio: 1.45; padding: 3px; border: 1px solid transparent; opacity: .75; }
+.sv-controls button[aria-pressed=true], .sv-controls button:hover { border-color: currentColor; opacity: 1; }
+.sv-controls img { object-fit: cover; width: 100%; height: 100%; }
+.sevra main { max-width: 1900px; margin: auto; padding-inline: var(--edge); }
+.sevra section { padding-block: clamp(64px,8vw,148px); }
+.sv-heading { margin-bottom: 36px; }
+.sv-heading h2, #sv-about h2, .sevra dialog h2 { font: 400 clamp(28px,3.1vw,64px)/1.45 'Noto Serif TC',serif; }
+.sv-heading sup { font: 500 13px 'Manrope Variable',sans-serif; letter-spacing: .04em; vertical-align: 6px; }
+.sv-heading > div { gap: 24px; }
+.sv-heading button { height: 42px; font-size: 14px; border-bottom: 1px solid transparent; color: #616462; }
+.sv-heading button[aria-pressed=true] { border-color: currentColor; color: var(--ink); }
+.sv-gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 2vw; }
+.sv-gallery button, .sv-list button { display: grid; align-items: center; text-align: left; gap: 6px; }
+.sv-gallery button { grid-template-columns: 1fr auto; }
+.sv-gallery .sv-image { grid-column: 1 / -1; aspect-ratio: .89; margin-bottom: 13px; }
+.sv-image { overflow: hidden; display: block; }
+.sv-image img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+.sv-gallery button svg { grid-area: 2/2; }
+.sv-gallery strong, .sv-list strong { font-weight: 500; font-size: clamp(19px,1.6vw,32px); letter-spacing: .1em; }
+.sv-gallery button span:last-of-type, .sv-list button span:last-of-type { color: #616462; font-size: 13px; }
+.sv-list button { width: 100%; grid-template-columns: 16% 1fr 30% auto; gap: 4%; padding: 16px 0; border-top: 1px solid var(--rule); }
+.sv-list button:last-child { border-bottom: 1px solid var(--rule); }
+.sv-list .sv-image { aspect-ratio: 1.9; }
+#sv-about { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 7vw; border-top: 1px solid var(--rule); }
+#sv-about img { aspect-ratio: 1.15; object-fit: cover; width: 100%; }
+.sv-kicker { text-transform: uppercase; letter-spacing: .17em; font-size: 12px; margin-bottom: 24px; }
+#sv-about p:last-of-type, .sv-detail-text > p:last-of-type, .sv-enquiry [role=status] p { line-height: 2; max-width: 33em; margin: 22px 0; color: #4c504f; }
+.sv-action { gap: 18px; border-bottom: 1px solid; padding: 12px 0; letter-spacing: .07em; font-size: 15px; }
+.sevra footer { padding: 40px var(--edge); background: #182330; color: #fff; font-size: 13px; gap: 3vw; }
+.sevra footer span { margin-right: auto; }
+body:has(.sevra dialog[open]) { overflow: hidden; }
+.sevra dialog { position: fixed; inset: 0 0 0 auto; width: min(610px,100vw); height: 100dvh; max-width: 100vw; max-height: 100dvh; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+.sevra dialog::backdrop { background: #06131c99; }
+.sv-detail-photo { width: 100%; height: min(35vh,380px); object-fit: cover; }
+.sv-detail-text, .sv-enquiry { padding: clamp(26px,4vw,54px); }
+.sv-enquiry { padding-top: max(100px,16vh); }
+.sv-close { position: absolute; right: 20px; top: 20px; border-radius: 50%; width: 44px; height: 44px; background: #fff; color: var(--ink); font-size: 26px; }
+.sv-detail-text dl { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); gap: 20px; padding-block: 24px; }
+.sv-detail-text dt { font-size: 12px; color: #616462; margin-bottom: 4px; }
+.sv-enquiry small { display: block; margin-top: 28px; color: #616462; }
+.sv-choices { margin-block: 30px; }
+.sv-choices button { padding: 21px 16px; width: 100%; border-top: 1px solid var(--rule); }
+.sv-choices button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.sv-choices button span { font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sv-hero-img { transition: opacity .8s ease, transform 1.6s ease; transform: scale(1.05); }
+  .sv-hero-img[aria-hidden=false] { transform: scale(1); }
+  .sv-image img, .sv-controls button, .sv-project button, .sv-action { transition: .55s cubic-bezier(.2,.6,.25,1); }
+  .sevra button:hover .sv-image img { transform: scale(1.04); }
+  .sv-project, .sv-hero h1, .sv-subtitle { animation: sv-reveal .78s both; }
+  .sv-subtitle { animation-delay: .08s; }
+  .sevra dialog[open] { animation: sv-enter .4s cubic-bezier(.25,.65,.2,1); }
+  @keyframes sv-reveal { from { clip-path: inset(0 0 100%); transform: translateY(15px); } to { clip-path: inset(-10%); } }
+  @keyframes sv-enter { from { transform: translateX(100%); } }
+}
+@media (max-width: 850px) {
+  .sv-hero h1 { font-size: 20vw; }
+  .sv-bottom { flex-direction: column; align-items: flex-start; gap: 26px; }
+  .sv-controls button:first-child { margin-left: -12px; }
+  #sv-about { grid-template-columns: 1fr; }
+  #sv-about img { aspect-ratio: 1.7; }
+}
+@media (max-width: 650px) {
+  .sevra { --edge: 5vw; }
+  .sv-hero { min-height: 540px; }
+  .sv-top { height: 69px; }
+  .sv-brand { font-size: 13px; gap: 6px; letter-spacing: .08em; }
+  .sv-brand svg { width: 28px; }
+  .sv-top nav { gap: 3.5vw; }
+  .sv-top button { font-size: 12px; letter-spacing: .02em; }
+  .sv-top button svg { display: none; }
+  .sv-hero h1 { font-size: 27vw; margin-top: 5.5vh; }
+  .sv-subtitle { font-size: 12px; }
+  .sv-project button { gap: 12px; }
+  .sv-project p { font-size: 11px; }
+  .sv-controls { gap: 3px; width: 100%; justify-content: space-between; }
+  .sv-controls button[aria-pressed] { width: min(21vw,100px); }
+  .sv-gallery { grid-template-columns: 1fr; gap: 40px; }
+  .sv-gallery .sv-image { aspect-ratio: 1.23; margin-bottom: 8px; }
+  .sv-list button { grid-template-columns: 28% 1fr auto; }
+  .sv-list .sv-image { grid-row: 1/3; aspect-ratio: 1.3; }
+  .sv-list button svg { grid-area: 1/3/3/4; }
+  .sv-list strong { font-size: 17px; }
+  .sv-list button span:last-of-type { font-size: 11px; }
+  .sv-heading { margin-bottom: 24px; }
+  .sv-heading > div { gap: 16px; }
+  .sv-detail-text dl { font-size: 14px; }
+  .sevra footer { flex-wrap: wrap; gap: 18px; }
+  .sevra footer span { width: 100%; }
+}

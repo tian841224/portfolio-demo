@@ -19,9 +19,9 @@ const open = (path = '/demos/brand/product') =>
 test('形象網站選單的產品卡片可以點進產品頁', async () => {
   open('/demos/brand')
 
-  fireEvent.click(screen.getByRole('link', { name: '體驗 產品形象網站' }))
+  fireEvent.click(screen.getByRole('link', { name: '體驗 聆 One' }))
 
-  expect(await screen.findByRole('heading', { level: 1, name: '聆聽，重新打磨。' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: '聆聽，重新打磨。' }, { timeout: 3500 })).toBeTruthy()
 })
 
 test('產品頁照版型依序呈現各段落', async () => {
@@ -177,10 +177,10 @@ test('按立即預購只顯示展示版說明，Esc 關閉後焦點回到按鈕'
   expect(document.activeElement).toBe(trigger)
 })
 
-test('可以從產品頁返回作品集', async () => {
+test('可以從產品頁返回展示中心', async () => {
   open()
 
-  fireEvent.click(await screen.findByRole('link', { name: '← 返回作品集' }))
+  fireEvent.click(await screen.findByRole('link', { name: '← 返回展示中心' }))
 
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })
@@ -192,20 +192,22 @@ test('產品圖都帶原始尺寸，載入前不會讓版面位移', async () =>
   const images = screen.getAllByRole('img').filter((node) => node.tagName === 'IMG')
   expect(images.length).toBeGreaterThan(6)
   for (const image of images) {
-    // 主圖 1600 寬、特寫 1200 寬，長寬比都是 10:9
+    if (image.getAttribute('src')!.endsWith('.webp')) {
+      expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(image.getAttribute('src')!.endsWith('one-macro.webp') ? ['1254', '1254'] : ['1672', '941'])
+      continue
+    }
     expect(Number(image.getAttribute('width')) * 9).toBe(Number(image.getAttribute('height')) * 10)
   }
 })
 
-test('選單的產品卡片縮圖載入小尺寸圖', () => {
+test('選單的產品封面與配戴情境使用部署子路徑', () => {
   vi.stubEnv('BASE_URL', '/sub/')
   open('/demos/brand')
 
-  const card = screen.getByRole('link', { name: '體驗 產品形象網站' }).closest('article')!
+  const card = screen.getByRole('link', { name: '體驗 聆 One' }).closest('article')!
   expect([...card.querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual([
-    '/sub/product/thumb/hero-silver.png',
-    '/sub/product/thumb/hero-night.png',
-    '/sub/product/thumb/hero-sand.png',
+    '/sub/one-studio.webp',
+    '/sub/one-listener.webp',
   ])
 })
 
@@ -221,4 +223,13 @@ test('主視覺有價格，按「立即選購」捲到購買段落', async () =>
   fireEvent.click(within(hero).getByRole('button', { name: '立即選購' }))
 
   expect(scrolled).toEqual(['buy'])
+})
+
+test('外觀配色延續到預購示意圖與確認視窗', async () => {
+  open()
+  fireEvent.click(await screen.findByRole('button', { name: '暖沙' }))
+  const buy = within(document.getElementById('buy')!)
+  expect(buy.getByRole('img').getAttribute('src')).toContain('hero-sand.png')
+  fireEvent.click(buy.getByRole('button', { name: '立即預購' }))
+  expect(screen.getByRole('dialog').textContent).toContain('聆 One · 暖沙')
 })

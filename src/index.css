@@ -6,6 +6,24 @@
 }
 
 body {
-  background: #f5f6f8;
+  background: #fff;
   color: #12141a;
+}
+
+.demo-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+  padding-inline: 4.5%;
+  font: 11px/1.5 'Noto Sans TC', sans-serif;
+  letter-spacing: .08em;
+  background: #121214;
+  color: #e1e1e1;
+}
+.demo-strip a { padding-block: 7px; }
+.demo-strip a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-modal { animation: demo-in .32s ease-out; }
+  @keyframes demo-in { from { transform: translateY(10px); opacity: 0; } }
 }

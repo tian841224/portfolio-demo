@@ -1,12 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from './demos/ErrorBoundary.tsx'
-import { BrandMenu } from './portal/BrandMenu.tsx'
 import { PortalPage } from './portal/PortalPage.tsx'
-
-// 各 Demo 分開載入，看首頁時不下載 Demo 的程式與動畫套件
-const SalonPage = lazy(() => import('./demos/brand/SalonPage.tsx'))
-const ProductPage = lazy(() => import('./demos/product/ProductPage.tsx'))
+import { demos } from './demos/registry.ts'
 
 export function App() {
   const { pathname } = useLocation()
@@ -17,9 +13,8 @@ export function App() {
       <ErrorBoundary key={pathname}>
         <Routes>
           <Route path="/" element={<PortalPage />} />
-          <Route path="/demos/brand" element={<BrandMenu />} />
-          <Route path="/demos/brand/salon" element={<SalonPage />} />
-          <Route path="/demos/brand/product" element={<ProductPage />} />
+          <Route path="/demos/brand" element={<PortalPage />} />
+          {demos.map(({ id, path, Page }) => <Route key={id} path={path} element={<Page />} />)}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </ErrorBoundary>

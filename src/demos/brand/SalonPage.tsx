@@ -1,185 +1,148 @@
-import { MotionConfig, motion } from 'motion/react'
-import { useEffect } from 'react'
-import { Link } from 'react-router'
+import { MotionConfig } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { Showcase, Team } from './effects.tsx'
 import { Journal, Reviews, Values } from './sections.tsx'
-import { pill, Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
-import { eyebrow, photo } from './shared.tsx'
+import { Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
+import { Arrow, atelier, photo, SectionTitle, Signature } from './shared.tsx'
+import '@fontsource/noto-serif-tc/400.css'
+import './atelier.css'
 
 const categories = [
-  { name: '髮型', note: '剪出好整理的弧度，染出耐看的光澤。', photo: 'hair.webp', alt: '柔順的長捲髮' },
-  { name: '護膚', note: '依膚況調整手法，讓肌膚喝飽、睡飽。', photo: 'skin.webp', alt: '敷臉護理中的客人' },
-  { name: '身體', note: '溫熱的精油與手技，把肩頸慢慢鬆開。', photo: 'body.webp', alt: '熱石按摩' },
+  { name: '髮型', en: 'Hair', note: '依髮流調整層次，保留自然好整理的弧度。含諮詢、洗護、剪裁與居家整理教學。', price: '90 分鐘 ｜ NT$ 1,800 起', photo: 'hair.webp', alt: '柔順的長捲髮' },
+  { name: '護膚', en: 'Skin', note: '先了解最近的膚況，再選擇溫和清潔、濕敷和保濕護理。', price: '75 分鐘 ｜ NT$ 2,600 起', photo: 'skin.webp', alt: '敷臉護理中的客人' },
+  { name: '身體', en: 'Body', note: '從喜歡的香氣開始，選擇溫熱的植物油或熱石，依你的感受調整力道。', price: '90 分鐘 ｜ NT$ 3,200 起', photo: 'body.webp', alt: '熱石按摩' },
 ]
 
-// 示範地址只定位到行政區；正式網站換成店家完整地址
-const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('台北市大安區')}&z=15&output=embed`
-
-// 示範資料：正式網站換成店家的號碼與 LINE 連結
-const contacts = [
-  { label: '手機 0900-000-000', message: '這是展示版本，不會撥打電話。', style: 'bg-[#17122B] text-[#F7ECF2]' },
-  { label: 'LINE 諮詢', message: '這是展示版本，不會開啟 LINE。', style: 'bg-[#06C755] text-[#08210F]' },
+const slides = [
+  { art: 'muse', alt: '夕光下閉目、長髮微揚的女性', label: 'Hair  ·  Skin  ·  Body', first: '留一點白，', second: '給自己。', target: 'care', action: '探索護理項目' },
+  { art: 'space', alt: '午後日光照進霧白沙龍', label: 'Our private salon', first: '光影之間，', second: '自在停留。', target: 'intro', action: '走進霧白' },
+  { art: 'oil', alt: '玻璃滴管上的琥珀色精華油', label: 'The ritual', first: '從一滴油，', second: '慢慢放鬆。', target: 'contact', action: '預約專屬時光' },
 ]
 
-const footerLinks = [
-  ['intro', '介紹'],
-  ['team', '團隊'],
-  ['reviews', '顧客回饋'],
-  ['journal', '美學專欄'],
-  ['contact', '聯絡方式'],
-]
+const links = [['intro', '關於霧白'], ['care', '護理項目'], ['team', '專業團隊'], ['journal', '美學專欄']]
+const footerLinks = [['intro', '介紹'], ['team', '團隊'], ['reviews', '顧客回饋'], ['journal', '美學專欄'], ['contact', '聯絡方式']]
+
+function Cover() {
+  const [index, setIndex] = useState(0)
+  const [menu, setMenu] = useState(false)
+  const slide = slides[index]
+  const visit = (target: string) => {
+    setMenu(false)
+    scrollTo(target)
+  }
+
+  return (
+    <header className="atelier-hero" onKeyDown={e => { if (e.key === 'Escape') setMenu(false) }}>
+      {slides.map(({ art, alt }, i) =>
+        <img key={art} src={atelier(art)} alt={alt} aria-hidden={index !== i} fetchPriority={i ? 'low' : 'high'}
+          className={'atelier-backdrop ' + (index === i ? 'is-visible' : '')} />)}
+      <div className="atelier-bar">
+        <Signature />
+        <nav aria-label="主選單" id="atelier-menu" className={menu ? 'is-open' : ''}>
+          {links.map(([id, text]) => <button key={id} onClick={() => visit(id)}>{text}</button>)}
+        </nav>
+        <button className="atelier-appointment" onClick={() => visit('contact')}>預約諮詢 <Arrow angle={-40} /></button>
+        <button className="atelier-menu-toggle" aria-controls="atelier-menu" aria-expanded={menu} aria-label="切換選單" onClick={() => setMenu(!menu)}>
+          <svg width="24" height="24" aria-hidden="true" stroke="currentColor"><path d={menu ? 'M4 4L20 20M4 20L20 4' : 'M0 8H24M0 16H24'} /></svg>
+        </button>
+      </div>
+      <div className="atelier-caption" aria-live="polite">
+        <div key={index}>
+          <p className="atelier-label">{slide.label}</p>
+          <h1>{slide.first}<br />{slide.second}</h1>
+        </div>
+        <button className="atelier-line" onClick={() => visit(slide.target)}>{slide.action} <Arrow /></button>
+      </div>
+      <div className="atelier-pages">
+        <button className="atelier-scroll" aria-label="往下看介紹" onClick={() => visit('intro')}><Arrow angle={90} />Scroll</button>
+        <span>0{index + 1}</span>
+        <div className="atelier-progress"><i style={{ transform: 'translateX(' + index * 100 + '%)' }} /></div>
+        <span>03</span>
+        <button className="atelier-circle" aria-label="上一張主視覺" onClick={() => setIndex((index + slides.length - 1) % slides.length)}><Arrow angle={180} /></button>
+        <button className="atelier-circle" aria-label="下一張主視覺" onClick={() => setIndex((index + 1) % slides.length)}><Arrow /></button>
+      </div>
+    </header>
+  )
+}
 
 export default function SalonPage() {
-  const { openDialog, dialogElement } = useDemoDialog('bg-[#17122B] text-white', 'text-[#17122B]')
-
-  useEffect(() => {
-    document.documentElement.scrollTop = 0
-  }, [])
+  const { state } = useLocation()
+  const home = { pathname: '/', search: state?.portalSearch }
+  const { openDialog, dialogElement } = useDemoDialog('bg-[#423529] text-white', 'text-[#423529]')
+  const [map, setMap] = useState(false)
+  useEffect(() => { document.documentElement.scrollTop = 0 }, [])
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-[#F7ECF2] text-[#17122B]">
-        <div className="flex justify-between gap-4 bg-black px-5 py-2 text-xs text-white">
-          <Link to="/">← 返回作品集</Link>
+      <div className="atelier">
+        <div className="demo-strip">
+          <Link to={home}>← 返回展示中心</Link>
           <span>展示版，資料不會儲存</span>
         </div>
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-center bg-[#17122B]/90 text-[#F7ECF2] backdrop-blur">
-          <strong className="text-sm font-medium tracking-[6px] sm:text-lg sm:tracking-[10px]">霧白 ATELIER</strong>
-        </header>
-
-        <header className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[560px] flex-col items-center overflow-hidden bg-[#17122B] pt-[6vh] md:flex-row md:pt-0">
-          <motion.div
-            className="absolute inset-0 md:left-[42%]"
-            initial={{ scale: 1.12, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.8, ease: 'easeOut' }}
-          >
-            <img src={photo('hero.webp')} alt="閉眼微笑的女性" className="h-full w-full object-cover object-[50%_20%]" />
-            {/* 手機壓暗上方，寬螢幕讓左緣融進底色 */}
-            <div className="absolute inset-0 bg-linear-to-b from-[#17122B]/85 via-[#17122B]/35 to-transparent md:bg-linear-to-r md:from-[#17122B] md:via-[#17122B]/10" />
-          </motion.div>
-          <Reveal className="relative flex flex-col items-center gap-6 px-4 text-center md:w-1/2 md:gap-10">
-            <h1 className="text-[clamp(32px,8.5vw,88px)] md:text-[clamp(32px,4.6vw,68px)] leading-tight font-light tracking-[2px] whitespace-nowrap text-[#F6CFE3] drop-shadow-lg">
-              與霧白一起，
-              <br />
-              綻放自然魅力
-            </h1>
-            <button
-              type="button"
-              aria-label="往下看介紹"
-              className="flex h-20 w-20 cursor-pointer items-center justify-center rounded-full border border-[#F6CFE3]/60 text-2xl text-[#F6CFE3] backdrop-blur-sm motion-safe:animate-bounce"
-              onClick={() => scrollTo('intro')}
-            >
-              ↓
-            </button>
-          </Reveal>
-        </header>
-
-        <div className="relative z-10 bg-[#F7ECF2]">
-          <section id="intro" className="scroll-mt-16 px-5 py-28 sm:px-10">
-            <Reveal className="mx-auto flex max-w-[1080px] flex-col gap-12">
-              <h2 className={`${eyebrow} text-[#3B2A6B]`}>服務介紹</h2>
-              <div className="relative h-[560px] overflow-hidden bg-[#17122B] md:h-[520px]">
-                <motion.img
-                  src={photo('room.webp')}
-                  alt="安靜的護理室"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                  initial={{ scale: 1.25 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 2.4, ease: 'easeOut' }}
-                />
-                {/* 毛玻璃文字板壓在圖片右側 */}
-                <div className="absolute inset-x-3 bottom-3 flex flex-col justify-center gap-5 bg-[#F7ECF2]/70 p-8 backdrop-blur-xl md:inset-y-4 md:right-4 md:left-auto md:w-[38%]">
-                  <p className="text-3xl font-light">安靜地變美</p>
-                  <p className="leading-loose">
-                    霧白是一間預約制的小型沙龍。一次只接待少數客人，從諮詢、洗護到完成，都由同一位夥伴陪你。
-                  </p>
-                  <button type="button" className="cursor-pointer self-start bg-[#A9C4CB] px-8 py-3 text-xs font-bold tracking-[4px]" onClick={() => scrollTo('care')}>
-                    了解更多
-                  </button>
-                </div>
-              </div>
+        <Cover />
+        <main className="atelier-paper">
+          <section id="intro" className="atelier-wrap atelier-split">
+            <Reveal className="atelier-space">
+              <img src={atelier('space')} alt="霧白的拱形鏡面與沙龍座椅" loading="lazy" />
+              <em>Taipei, Da’an</em>
+            </Reveal>
+            <Reveal>
+              <SectionTitle en="The atelier">服務介紹</SectionTitle>
+              <p className="atelier-quote">坐下來，先喝一杯茶。</p>
+              <p className="atelier-text">在台北大安一隅，我們為髮型、肌膚與身體護理留出安靜的空間。每個時段只接待少數客人，從第一次對話到最後的整理，都由同一位夥伴陪你。</p>
+              <button className="atelier-line" onClick={() => scrollTo('care')}>了解更多 <Arrow /></button>
             </Reveal>
           </section>
 
-          <section id="care" className="scroll-mt-16 bg-[#17122B] px-5 py-28 sm:px-10">
-            <div className="mx-auto flex max-w-[1080px] flex-col gap-12">
-              <h2 className={`${eyebrow} text-[#F6CFE3]`}>護理項目</h2>
-              <div className="grid gap-8 md:grid-cols-3">
-                {categories.map((category, index) => (
-                  <Reveal key={category.name} delay={index * 0.15}>
-                    <div className="group relative h-[480px] overflow-hidden bg-[#2A2140] text-center text-[#F7ECF2]">
-                      <img
-                        src={photo(category.photo)}
-                        alt={category.alt}
-                        loading="lazy"
-                        className="h-full w-full object-cover duration-1000 motion-safe:transition motion-safe:group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 flex flex-col justify-end gap-4 bg-linear-to-t from-[#17122B] via-[#17122B]/40 to-transparent p-7">
-                        <h3 className="text-2xl font-light tracking-[6px]">{category.name}</h3>
-                        <p className="leading-relaxed text-[#E3D8EE]">{category.note}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+          <section id="care" className="atelier-wrap">
+            <SectionTitle en="Our rituals">護理項目</SectionTitle>
+            <div className="atelier-services">
+              {categories.map((category, index) => (
+                <Reveal key={category.name} delay={index * .1}>
+                  <div className="atelier-service">
+                    <div><img src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
+                    <h3>{category.name} <em>{category.en}</em></h3>
+                    <p>{category.price}</p>
+                    <button aria-label={category.name + '護理詳情'} onClick={event => openDialog(event, category.note + '　' + category.price + '（示範價格）', category.name + '護理')}>
+                      <Arrow angle={-40} />
+                    </button>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </section>
-
           <Showcase />
           <Team />
           <Reviews />
           <Values />
           <Journal onDemo={openDialog} />
 
-          <section id="contact" className="scroll-mt-16 px-6 py-32 text-center">
-            <Reveal className="flex flex-col items-center gap-8">
-              <h2 className={`${eyebrow} text-[#3B2A6B]`}>聯絡我們</h2>
-              <p className="leading-loose">
-                留一段時間給自己，來電或傳 LINE 預約。
-                <br />
-                台北市大安區示範路 18 號
-                <br />
-                週二至週日 11:00–20:00
-              </p>
-              <div className="flex w-full max-w-md flex-col gap-4 sm:max-w-none sm:flex-row sm:justify-center">
-                {contacts.map((contact) => (
-                  <button
-                    key={contact.label}
-                    type="button"
-                    className={`${pill} ${contact.style}`}
-                    onClick={(event) => openDialog(event, contact.message)}
-                  >
-                    {contact.label}
-                  </button>
-                ))}
+          <section id="contact" className="atelier-wrap atelier-split">
+            <Reveal>
+              <SectionTitle en="Reservations">聯絡我們</SectionTitle>
+              <p className="atelier-quote">留一段時間給自己。</p>
+              <p className="atelier-text">台北市大安區示範路 18 號<br />週二至週日 11:00–20:00　採預約制</p>
+              <div className="atelier-contact">
+                <button onClick={e => openDialog(e, '這是展示版本，不會撥打電話。')}>手機 0900-000-000</button>
+                <button onClick={e => openDialog(e, '這是展示版本，不會開啟 LINE。')}>LINE 諮詢</button>
               </div>
+              <button className="atelier-line" aria-expanded={map} onClick={() => setMap(!map)}>{map ? '收起地圖' : '查看區域地圖'} <Arrow /></button>
             </Reveal>
-            <iframe
-              title="店家位置地圖"
-              src={mapUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="mx-auto mt-14 block h-[420px] w-full max-w-[1080px] border-0"
-            />
+            {map ? (
+              <iframe title="店家位置地圖" referrerPolicy="no-referrer-when-downgrade"
+                src={'https://www.google.com/maps?q=' + encodeURIComponent('台北市大安區') + '&z=15&output=embed'} />
+            ) : <img src={atelier('space')} alt="霧白沙龍空間" loading="lazy" />}
           </section>
-
-          <footer className="flex flex-col items-center gap-8 bg-[#17122B] px-6 py-16 text-center text-sm tracking-[3px] text-[#C9BFDD]">
-            <strong className="text-lg font-medium tracking-[10px] text-[#F7ECF2]">霧白 ATELIER</strong>
-            <nav aria-label="頁尾選單" className="flex flex-wrap justify-center gap-6">
-              {footerLinks.map(([id, label]) => (
-                <button key={id} type="button" className="cursor-pointer" onClick={() => scrollTo(id)}>
-                  {label}
-                </button>
-              ))}
+          <footer>
+            <Signature />
+            <nav aria-label="頁尾選單">
+              {footerLinks.map(([id, label]) => <button key={id} onClick={() => scrollTo(id)}>{label}</button>)}
             </nav>
-            <Link to="/">返回作品集</Link>
-            <span>霧白 ATELIER（示範品牌）</span>
+            <Link to={home}>返回展示中心</Link>
+            <small>霧白 ATELIER（示範品牌）</small>
           </footer>
-        </div>
-
+        </main>
         {dialogElement}
       </div>
     </MotionConfig>

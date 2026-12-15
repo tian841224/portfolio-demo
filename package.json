@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-demo",
+  "name": "interactive-website-showcase",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,6 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/noto-serif-tc": "^5.3.2",
     "motion": "^15.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

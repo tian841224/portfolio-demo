@@ -1,11 +1,30 @@
-# studio.demo 作品集
+# 互動式網站展示中心
 
-純前端的展示網站，沒有後端，也不儲存任何資料。目前開放作品集首頁、美業形象網站與產品形象網站，其餘五個尚未實作。
+純前端的網站設計體驗平台。訪客可以搜尋風格與功能、試用虛構品牌的網站、查看模擬操作結果。操作不會發送訂單、付款或聯絡店家。展示中心不需登入，不讀寫瀏覽器的本機儲存空間。搜尋及篩選條件會反映在網址的 # 後方。
 
-## 指令
+## 目前進度
+
+目前提供三個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和功能。手機版點「網站類型」展開目錄。可以搜尋「法式 美容」或「耳機 預購」。從 Demo 返回時會保留原本的篩選條件。
+
+| 入口 | 可體驗內容 |
+| --- | --- |
+| `#/`、`#/?type=identity` | 形象網站目錄，可按美業形象、產品形象或企業形象篩選 |
+| `#/?type=shop` | 購物網站的規劃流程與版面方向，尚未開放體驗 |
+| `#/demos/brand/salon` | 霧白 ATELIER 的主視覺輪播、療程詳情、團隊、文章與模擬聯絡 |
+| `#/demos/brand/product` | 聆 One 的顏色、降噪模式、音景試聽、規格與模擬預購 |
+| `#/demos/brand/sevra` | 汐序建築 SEVRA 的作品圖集、建築案例與模擬初談清單 |
+
+目錄使用純白背景，作品保留品牌原色。原本的 `#/demos/brand` 連結會開啟同一份形象網站目錄。尚未開放的類型標示為「規劃中」，可查看預計流程與版面方向。
+
+- [產品與開發計畫](docs/roadmap.md)列出 10 個網站類型下的 12 個主題、60 款設計與開發順序。下一步先做日系生活購物網站。
+- [Demo 開發手冊](docs/demo-guide.md)說明如何加入新版本、共用功能、隔離示範資料，以及量產與驗收方式。
+
+## 本機開發
+
+使用與 CI 一致的 Node.js 24。在專案根目錄執行下列指令。
 
 ```bash
-npm install
+npm ci
 npm run dev      # 本機開發
 npm test         # 測試
 npm run build    # 型別檢查並輸出到 dist/
@@ -14,11 +33,12 @@ npm run preview  # 預覽 build 結果
 
 ## 結構
 
-- `src/portal/`：作品集首頁、形象網站選單與卡片縮圖
+- `src/portal/`：展示中心首頁、分類、搜尋、篩選與縮圖
 - `src/demos/brand/`：美業形象網站（React Router 換頁、Motion 進場動畫）
 - `src/demos/product/`：產品形象網站（虛構耳機「聆 One」）
-- `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件；形象網站選單的產品卡片縮圖用 `node scripts/render-product.mjs public/product/thumb 360 3 hero-silver hero-night hero-sand`
-- `src/demos/registry.ts`：Demo 清單，新增作品時在這裡加一筆並補上縮圖；開放體驗時填 `path`，並在 `src/App.tsx` 註冊同一個路由
+- `src/demos/studio/`：企業形象網站（虛構建築事務所「汐序建築 SEVRA」）
+- `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件。目錄封面採用各品牌的主視覺與情境照
+- `src/demos/registry.ts`：Demo 清單，首頁與 `src/App.tsx` 從這裡取得可展示的版本及延遲載入路由
 
 `dist/` 可部署到任何靜態主機，支援子路徑。
 
@@ -29,6 +49,14 @@ npm run preview  # 預覽 build 結果
 ## 部署
 
 push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部署到 GitHub Pages。
+
+## 展示素材與互動
+
+- 霧白的形象照、空間與精華油照片（`public/atelier-*.webp`）為 AI 生成的情境示意。手動切換主視覺，點擊護理卡片可查看示範時長與價格。位置地圖只在點擊時才載入 Google Maps。
+- 聆 One 的棚拍、配戴與旋鈕特寫（`public/one-*.webp`）為參考專案耳機模型生成的示意圖。細節切換與預購保留原有渲染圖，三種配色共用同一個選擇狀態。
+- 「試聽音景」透過 Web Audio 在瀏覽器合成 12 秒旋律，點擊才播放，可手動停止。切換分頁或離開頁面時停止。降噪與通透按鈕呈現視覺與文字示意，無法控制實際耳機。
+- 汐序建築的三個案例與模型照片（`public/sevra/`）皆為生成的情境示意。可用縮圖、鍵盤左右鍵或觸控滑動切換封面，從案例詳情選「洽詢相似計畫」會帶入空間類型。清單僅在畫面上顯示，關閉後清除。
+- 沙龍使用 Noto Serif TC，耳機頁使用 Manrope，皆由 Fontsource 隨專案提供。三頁均支援系統減少動態效果偏好。
 
 ## 照片
 

@@ -10,5 +10,3 @@ export function image(name: string) {
   const width = name.startsWith('hero-') ? 1600 : 1200
   return { src: `${import.meta.env.BASE_URL}product/${name}.png`, width, height: (width * 9) / 10 }
 }
-
-export const headline = 'text-[clamp(40px,6vw,80px)] leading-[1.1] font-semibold tracking-tight'

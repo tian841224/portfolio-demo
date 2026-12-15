@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { headline, image } from './assets.ts'
+import { image } from './assets.ts'
 
 const cards = [
   { title: '主動降噪，依環境自動調整。', art: 'front', alt: '聆 One 正面' },
@@ -35,43 +35,27 @@ export function Highlights() {
   }, [index, reduced])
 
   return (
-    <section id="highlights" className="scroll-mt-14 overflow-hidden bg-[#F5F5F7] py-28">
-      <h2 className={`${headline} mx-auto max-w-[1080px] px-6 pb-12`}>重點一次看。</h2>
-      <ul ref={track} className="flex gap-5 overflow-hidden px-[max(24px,calc(50%-540px))]">
+    <section id="highlights">
+      <div className="one-wrap">
+        <span className="one-kicker">Highlights</span>
+        <h2>重點一次看。</h2>
+      </div>
+      <ul ref={track}>
         {cards.map((card, position) => (
-          <li
-            key={card.art}
-            aria-current={position === index}
-            className={`flex h-[520px] w-[min(1080px,86vw)] shrink-0 flex-col justify-between overflow-hidden rounded-[28px] bg-black p-8 text-[#F5F5F7] transition-opacity duration-700 sm:h-[620px] sm:p-12 ${position === index ? 'opacity-100' : 'opacity-40'}`}
-          >
-            <p className="max-w-md text-[clamp(22px,3vw,32px)] leading-snug font-semibold">{card.title}</p>
-            <img {...image(card.art)} alt={card.alt} loading="lazy" className="mx-auto h-auto max-h-[75%] w-auto max-w-full object-contain" />
+          <li key={card.art} aria-current={position === index}>
+            <div><span>0{position + 1} / 05</span><p>{card.title}</p></div>
+            <img {...image(card.art)} alt={card.alt} loading="lazy" />
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex items-center justify-center gap-3">
-        <div className="flex h-14 items-center gap-3 rounded-full bg-[#E8E8ED] px-6">
-          {cards.map((card, position) => (
-            <button
-              key={card.art}
-              type="button"
-              aria-label={`第 ${position + 1} 張`}
-              className={`h-2 cursor-pointer rounded-full transition-all duration-500 ${position === index ? 'w-12 bg-[#1D1D1F]' : 'w-2 bg-[#86868B]'}`}
-              onClick={() => {
-                setPlaying(false)
-                setIndex(position)
-              }}
-            />
-          ))}
-        </div>
+      <div className="one-dots">
+        {cards.map((card, position) => (
+          <button key={card.art} aria-label={'第 ' + (position + 1) + ' 張'} aria-pressed={position === index}
+            onClick={() => { setPlaying(false); setIndex(position) }} />
+        ))}
         {!reduced && (
-          <button
-            type="button"
-            aria-label={playing ? '暫停自動播放' : '自動播放'}
-            className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[#E8E8ED] text-lg"
-            onClick={() => setPlaying(!playing)}
-          >
-            {playing ? '❚❚' : '▶'}
+          <button aria-label={playing ? '暫停自動播放' : '自動播放'} onClick={() => setPlaying(!playing)}>
+            {playing ? 'Ⅱ' : '▶'}
           </button>
         )}
       </div>

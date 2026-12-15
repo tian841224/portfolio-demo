@@ -12,16 +12,13 @@ const open = (path: string) =>
     </MemoryRouter>,
   )
 
-test('首頁的形象網站卡片先進選單，再點進美業頁面', async () => {
-  open('/')
+test('原形象網站選單仍可進入美業頁面', async () => {
+  open('/demos/brand')
 
-  expect(screen.getAllByText('即將推出')).toHaveLength(5)
-  expect(screen.queryByText('美業形象網站')).toBeNull()
-  fireEvent.click(screen.getByRole('link', { name: '體驗 形象網站' }))
-  expect(screen.getAllByRole('article').map((card) => within(card).getByRole('heading').textContent)).toEqual(['美業形象網站', '產品形象網站'])
-  fireEvent.click(screen.getByRole('link', { name: '體驗 美業形象網站' }))
+  expect(screen.getAllByRole('article').map((card) => within(card).getByRole('heading').textContent)).toEqual(['霧白 ATELIER', '聆 One', '汐序建築 SEVRA'])
+  fireEvent.click(screen.getByRole('link', { name: '體驗 霧白 ATELIER' }))
 
-  expect(await screen.findByRole('heading', { level: 1, name: '與霧白一起，綻放自然魅力' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { level: 1, name: '留一點白，給自己。' }, { timeout: 3500 })).toBeTruthy()
 })
 
 test('美業頁面依序呈現參考版型的所有區塊', async () => {
@@ -29,12 +26,12 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
 
   await screen.findByRole('heading', { level: 1 })
   expect(screen.getAllByRole('heading').map((heading) => `${heading.tagName} ${heading.textContent}`)).toEqual([
-    'H1 與霧白一起，綻放自然魅力',
+    'H1 留一點白，給自己。',
     'H2 服務介紹',
     'H2 護理項目',
-    'H3 髮型',
-    'H3 護膚',
-    'H3 身體',
+    'H3 髮型 Hair',
+    'H3 護膚 Skin',
+    'H3 身體 Body',
     'H2 滋養保濕修護',
     'H2 團隊介紹',
     'H3 髮型設計師',
@@ -42,10 +39,10 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
     'H3 芳療師',
     'H2 顧客回饋',
     'H2 護理理念',
-    'H3 植物成分',
-    'H3 衛生',
-    'H3 自然氣色',
-    'H3 舒適空間',
+    'H3 01. 植物成分',
+    'H3 02. 衛生',
+    'H3 03. 自然氣色',
+    'H3 04. 舒適空間',
     'H2 美學專欄',
     'H3 換季時，肌膚需要的三件事',
     'H3 在家也能維持的髮絲光澤',
@@ -54,7 +51,7 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
   ])
   expect(screen.getAllByText('示範評價')).toHaveLength(3)
   expect(screen.getByRole('contentinfo').textContent).toContain('霧白 ATELIER（示範品牌）')
-  expect(screen.queryByText(/NT\$/)).toBeNull()
+  expect(screen.getAllByText(/NT\$/)).toHaveLength(3)
 })
 
 test('按「閱讀」顯示該篇文章的標題與摘要', async () => {
@@ -75,22 +72,22 @@ test.each([
   const trigger = await screen.findByRole('button', { name: button })
   fireEvent.click(trigger)
   expect(screen.getByRole('dialog').textContent).toContain(message)
-  expect(screen.getByRole('dialog').classList.contains('text-[#17122B]')).toBe(true)
+  expect(screen.getByRole('dialog').classList.contains('text-[#423529]')).toBe(true)
 
   fireEvent.click(screen.getByRole('button', { name: '知道了' }))
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(document.activeElement).toBe(trigger)
 })
 
-test('美業頁面可以返回作品集', async () => {
+test('美業頁面可以返回展示中心', async () => {
   open('/demos/brand/salon')
 
-  fireEvent.click(await screen.findByRole('link', { name: '← 返回作品集' }))
+  fireEvent.click(await screen.findByRole('link', { name: '← 返回展示中心' }))
 
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })
 
-test('不存在的網址回到作品集', () => {
+test('不存在的網址回到展示中心', () => {
   open('/demos/nothing')
 
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
@@ -140,12 +137,12 @@ test('聯絡彈窗可用 Esc 關閉，焦點回到原按鈕', async () => {
   expect(document.activeElement).toBe(trigger)
 })
 
-test('首頁形象網站卡片顯示「體驗」，縮圖是美業頁面', () => {
-  open('/')
+test('原形象網站連結與首頁使用相同的美業封面與路由', () => {
+  open('/demos/brand')
 
-  const card = screen.getByRole('link', { name: '體驗 形象網站' }).closest('article')!
-  expect(card.textContent).toContain('體驗 →')
-  expect(card.textContent).toContain('與霧白一起，綻放自然魅力')
+  const card = screen.getByRole('link', { name: '體驗 霧白 ATELIER' }).closest('article')!
+  expect(card.querySelector('a')?.getAttribute('href')).toBe('/demos/brand/salon')
+  expect(card.querySelector('img')?.getAttribute('src')).toContain('atelier-muse.webp')
 })
 
 test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗', async () => {
@@ -168,15 +165,18 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
   await screen.findByRole('heading', { level: 1 })
   // 非作用中的團隊照片是 aria-hidden，這裡連隱藏的一起檢查網址
   expect(screen.getAllByRole('img', { hidden: true }).filter((image) => image.tagName === 'IMG').map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([
-    ['閉眼微笑的女性', '/sub/salon/hero.webp'],
-    ['安靜的護理室', '/sub/salon/room.webp'],
+    ['夕光下閉目、長髮微揚的女性', '/sub/atelier-muse.webp'],
+    ['午後日光照進霧白沙龍', '/sub/atelier-space.webp'],
+    ['玻璃滴管上的琥珀色精華油', '/sub/atelier-oil.webp'],
+    ['霧白的拱形鏡面與沙龍座椅', '/sub/atelier-space.webp'],
     ['柔順的長捲髮', '/sub/salon/hair.webp'],
     ['敷臉護理中的客人', '/sub/salon/skin.webp'],
     ['熱石按摩', '/sub/salon/body.webp'],
-    ['手上滴上精華油', '/sub/salon/band.webp'],
+    ['逆光中的精華油與玻璃瓶', '/sub/atelier-oil.webp'],
     ['髮型設計師修剪髮尾', '/sub/salon/intro.webp'],
     ['美容師為客人敷面膜', '/sub/salon/skin.webp'],
     ['芳療師取用精油', '/sub/salon/article-serum.webp'],
+    ['霧白沙龍空間', '/sub/atelier-space.webp'],
   ])
   vi.unstubAllEnvs()
 })
@@ -184,6 +184,7 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
 test('沒有訂閱區塊，聯絡我們放 Google 地圖', async () => {
   open('/demos/brand/salon')
 
+  fireEvent.click(await screen.findByRole('button', { name: '查看區域地圖' }))
   const map = await screen.findByTitle('店家位置地圖')
   const url = new URL(map.getAttribute('src')!)
   expect(url.origin + url.pathname).toBe('https://www.google.com/maps')
@@ -194,14 +195,19 @@ test('沒有訂閱區塊，聯絡我們放 Google 地圖', async () => {
   expect(screen.queryByRole('button', { name: '訂閱' })).toBeNull()
 })
 
-test('上方只有店名標題，沒有導覽按鈕', async () => {
+test('霧白的主選單與手動換頁可操作', async () => {
   open('/demos/brand/salon')
-
-  const bar = (await screen.findByText('霧白 ATELIER', { selector: 'header strong' })).closest('header')!
-
-  expect(bar.textContent).toBe('霧白 ATELIER')
-  expect(within(bar).queryByRole('button')).toBeNull()
-  expect(screen.queryByRole('navigation', { name: '主選單' })).toBeNull()
+  const nav = await screen.findByRole('navigation', { name: '主選單' })
+  expect(within(nav).getAllByRole('button')).toHaveLength(4)
+  const toggle = screen.getByRole('button', { name: '切換選單' })
+  fireEvent.click(toggle)
+  expect(toggle.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.keyDown(toggle, { key: 'Escape' })
+  expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(screen.getByRole('button', { name: '上一張主視覺' }))
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('從一滴油，慢慢放鬆。')
+  fireEvent.click(screen.getByRole('button', { name: '下一張主視覺' }))
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('留一點白，給自己。')
 })
 
 test('按「了解更多」捲到護理項目', async () => {
@@ -216,13 +222,13 @@ test('按「了解更多」捲到護理項目', async () => {
   expect(scrolled).toEqual(['care'])
 })
 
-test('主視覺固定在原位，後面的內容往上蓋過它', async () => {
+test('點開療程詳情可看時間、價格並返回原按鈕', async () => {
   open('/demos/brand/salon')
-
-  const hero = (await screen.findByRole('heading', { level: 1 })).closest('header')!
-
-  expect(hero.classList.contains('sticky')).toBe(true)
-  expect(hero.nextElementSibling!.classList.contains('z-10')).toBe(true)
+  const button = await screen.findByRole('button', { name: '護膚護理詳情' })
+  fireEvent.click(button)
+  expect(screen.getByRole('dialog').textContent).toContain('75 分鐘 ｜ NT$ 2,600 起（示範價格）')
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(document.activeElement).toBe(button)
 })
 
 test('沒有多餘的社群帶、關於我們與重複的預約區塊', async () => {
@@ -234,11 +240,11 @@ test('沒有多餘的社群帶、關於我們與重複的預約區塊', async ()
   }
 })
 
-test('捲到頁尾也能返回作品集', async () => {
+test('捲到頁尾也能返回展示中心', async () => {
   open('/demos/brand/salon')
 
   const footer = await screen.findByRole('contentinfo')
-  fireEvent.click(within(footer).getByRole('link', { name: '返回作品集' }))
+  fireEvent.click(within(footer).getByRole('link', { name: '返回展示中心' }))
 
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })
@@ -253,10 +259,10 @@ test('顧客回饋卡不放照片，聯絡區帶預約標語', async () => {
   expect(document.getElementById('contact')!.textContent).toContain('留一段時間給自己')
 })
 
-test('形象網站選單可以返回作品集', () => {
+test('形象網站選單可以返回展示中心', () => {
   open('/demos/brand')
 
-  fireEvent.click(screen.getByRole('link', { name: '← 返回作品集' }))
+  fireEvent.click(screen.getByRole('link', { name: '← 返回展示中心' }))
 
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })
@@ -266,4 +272,22 @@ test('進入形象網站選單時捲回頁首', () => {
   open('/demos/brand')
 
   expect(document.documentElement.scrollTop).toBe(0)
+})
+
+test('從首頁直達美業，返回後仍套用原先的搜尋與類別', async () => {
+  open('/?category=brand&q=atelier')
+  fireEvent.click(screen.getByRole('link', { name: '體驗 霧白 ATELIER' }))
+  fireEvent.click(await screen.findByRole('link', { name: '← 返回展示中心' }))
+  expect(screen.getByRole('searchbox')).toHaveProperty('value', 'atelier')
+  expect(screen.getByRole('button', { name: '美業形象' }).getAttribute('aria-pressed')).toBe('true')
+  expect(screen.getAllByRole('article')).toHaveLength(1)
+})
+
+test.each(['/roadmap', '/?view=saved'])('舊網址 %s 仍可瀏覽目錄與切換分類', path => {
+  open(path)
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('形象網站')
+  expect(screen.getAllByRole('article')).toHaveLength(3)
+  fireEvent.click(screen.getByRole('link', { name: '購物網站' }))
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('購物網站')
+  expect(screen.queryByText(/開發藍圖|我的收藏/)).toBeNull()
 })

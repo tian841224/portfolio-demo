@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 // HashRouter 佔用了網址的 #，頁內跳轉改用捲動
@@ -11,10 +11,11 @@ export const pill =
   'inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-9 text-lg font-medium motion-safe:transition motion-safe:hover:scale-105'
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  const reduced = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 40 }}
+      initial={reduced ? false : { opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -57,8 +58,8 @@ export function useDemoDialog(buttonClass: string, textClass: string) {
   }, [dialog])
 
   const dialogElement = dialog && (
-    <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-6">
-      <div role="dialog" aria-modal="true" aria-label={dialog.title ?? '展示版說明'} className={`flex max-w-sm flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center ${textClass}`}>
+    <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-6 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" aria-label={dialog.title ?? '展示版說明'} className={`demo-modal flex max-w-sm flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center ${textClass}`}>
         {dialog.title && <strong className="text-xl">{dialog.title}</strong>}
         <p className="text-lg">{dialog.message}</p>
         <button ref={confirm} type="button" autoFocus className={`${pill} ${buttonClass}`} onClick={closeDialog}>
