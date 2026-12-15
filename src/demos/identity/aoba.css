@@ -41,3 +41,14 @@
   #aoba-visit, #aoba-faq { padding-block: 52px; }
   .aoba .aoba-button { padding-inline: 20px; }
 }
+
+.aoba-first { display: grid; grid-template-columns: 2fr 3fr; gap: 7vw; margin: 0 3vw clamp(54px,6vw,120px); padding: 6vw; border-radius: 32px 96px 32px 32px; background: var(--mint); }
+.aoba-first h2 { margin-bottom: 22px; }
+.aoba-first li { position: relative; padding-left: 3.8em; counter-increment: steps; }
+.aoba-first li::before { content: counter(steps, decimal-leading-zero); position: absolute; left: 0; color: #276150; font: italic 25px Georgia,serif; }
+.aoba-first li + li { margin-top: 30px; padding-top: 30px; border-top: 1px solid #154d4838; }
+.aoba main p { max-width: 35em; font-size: clamp(16px,1.12vw,21px); }
+@media (max-width:860px) {
+  .aoba-first { grid-template-columns: 1fr; padding-block: 50px; border-top-right-radius: 52px; }
+  .aoba-first li { padding-left: 2.8em; }
+}

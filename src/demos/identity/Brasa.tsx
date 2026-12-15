@@ -3,8 +3,10 @@ import './brasa.css'
 
 const menus = [
   { name: '炭火晚餐', art: 'chef', alt: '主廚在開放式廚房為晚餐擺盤',
+    note: '小卷來自東北角，離火後才淋上檸檬汁。接著換一盤厚切肋眼，配慢慢熬到濃稠的黑蒜肉汁，留半塊麵包剛好能把盤底抹乾淨。',
     courses: ['番茄清湯・羅勒油', '炭烤小卷・白豆泥', '熟成肋眼・黑蒜肉汁', '煙燻海鹽焦糖布丁'] },
   { name: '田園晚餐', art: 'table', alt: '餐桌上的季節料理與搭餐葡萄酒',
+    note: '茭白筍連殼埋進餘燼，剝開時才聞得到藏在裡頭的甜。主菜把牛肝菌切成厚片炙烤，底下墊著吸飽菇汁的薏仁。',
     courses: ['青豆冷湯・薄荷', '直火茭白筍・檸檬皮', '爐烤牛肝菌・薏仁燉飯', '炙燒鳳梨與椰子雪酪'] },
 ]
 
@@ -28,6 +30,13 @@ export default function Brasa() {
         </div>
       </header>
       <main>
+        <section className="brasa-origin">
+          <div><small>FROM THE HEARTH</small><h2>晚餐從午後三點生火</h2></div>
+          <div>
+            <p>第一批龍眼木在下午送進爐裡。明火最旺的時候，我們先把番茄和洋蔥烤出焦邊，讓它們在湯鍋裡待上兩小時。傍晚客人抵達時，爐床已經鋪滿紅炭。</p>
+            <p>炭室的兩份晚餐共用這一爐火。靠近火心的位置給海鮮和肉，外圈慢慢烘蔬菜，最後一點餘溫留給鳳梨和焦糖。</p>
+          </div>
+        </section>
         <div id="brasa-menu">
           {menus.map((menu, index) => (
             <section key={menu.art} className="brasa-course">
@@ -36,6 +45,7 @@ export default function Brasa() {
                 <small>0{index + 1}　/　THE TASTING MENU</small>
                 <h2>{menu.name}</h2>
                 <ol>{menu.courses.map((dish, i) => <li key={dish}><i>0{i+1}</i>{dish}</li>)}</ol>
+                <p>{menu.note}</p>
               </Reveal>
             </section>
           ))}
@@ -47,6 +57,13 @@ export default function Brasa() {
             <h2>長窗邊的晚餐</h2>
             <p>廚房與餐桌只隔著一道矮牆。從窗邊望進去，能看見主廚把龍眼木撥開，將火候最柔和的位置留給最後一道甜點。</p>
           </Reveal>
+        </section>
+        <section className="brasa-pairing">
+          <div><small>AT THE TABLE</small><h2>餐桌上的兩壺茶</h2></div>
+          <div>
+            <p>開席先倒一杯冰鎮金萱，搭配番茄的酸和青豆的清甜。主菜上桌時換成溫熱的炭焙烏龍，焙火的香氣與爐邊的木頭味正好接得上。</p>
+            <p>完整用餐約兩小時。菜色會依當日漁獲與農園採收更換。兩份菜單共用爐台，料理可能含有海鮮、乳製品與堅果。</p>
+          </div>
         </section>
       </main>
     </Site>

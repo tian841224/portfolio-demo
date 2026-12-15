@@ -25,6 +25,14 @@ export default function Luma() {
         </div>
       </header>
       <main>
+        <section className="luma-origin">
+          <h2>一棟朝海的老房子</h2>
+          <div>
+            <p>恆春半島的風</p>
+            <p>第一次來看這棟房子，是落山風最強的一天。推開院門，路上的風聲忽然小了，兩排屋舍之間的中庭裡，有人正安安穩穩地曬著床單。</p>
+            <p>改建時，我們保留了這座避風的院子。客房之間的走廊向它敞開，早上端著咖啡走過去，總能聞到廚房裡剛出爐的麵包。</p>
+          </div>
+        </section>
         <section id="luma-rooms">
           <p>01　/　THE ROOMS</p>
           <h2>在海邊住幾晚</h2>
@@ -46,6 +54,14 @@ export default function Luma() {
             </div>
           </section>
         </Reveal>
+        <section id="luma-stay">
+          <div><p>03　/　A DAY AT LUMA</p><h2>從早餐到晚風</h2></div>
+          <dl>
+            <div><dt>07:30</dt><dd><h3>中庭早餐</h3>長桌供餐到十點。果醬用鄰近果園的當季水果熬製，麵包和煎蛋則從一旁的開放廚房端出來。</dd></div>
+            <div><dt>15:00</dt><dd><h3>露台與水池</h3>入住後可在一樓領取浴巾。露台向西，太陽移到屋簷外時，靠近棕櫚樹的躺椅仍有一片樹蔭。</dd></div>
+            <div><dt>19:30</dt><dd><h3>半島散步圖</h3>客廳有一疊手繪地圖，標出漁港邊的麵攤和回程的老冰店。晚上十點以後，中庭留給房客安靜休息。</dd></div>
+          </dl>
+        </section>
       </main>
     </Site>
   )

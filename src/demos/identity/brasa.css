@@ -38,3 +38,17 @@
   .brasa-course:nth-child(even) > div { grid-area: auto; }
   .brasa section > img { height: 52vw; min-height: 260px; }
 }
+
+.brasa main p { line-height: 2.05; max-width: 34em; font-size: clamp(16px,1.18vw,20px); }
+.brasa main p + p { margin-top: 1em; }
+.brasa .brasa-origin, .brasa .brasa-pairing {
+  padding: clamp(60px,7vw,130px) var(--edge);
+  grid-template-columns: 44% 46%; gap: 10%;
+  background: #eadeca; color: #4d1917;
+}
+.brasa .brasa-pairing { background: #3c1414; color: inherit; }
+@media (max-width: 900px) {
+  .brasa .brasa-origin, .brasa .brasa-pairing { grid-template-columns: 1fr; gap: 0; }
+  .brasa-course + .brasa-course { margin-top: 52px; }
+  #brasa-menu { padding-block: 58px; }
+}

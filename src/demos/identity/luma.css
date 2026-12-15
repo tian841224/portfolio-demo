@@ -34,3 +34,20 @@
   #luma-rooms, #luma-day { padding-block: 58px; gap: 35px; }
   .luma-gallery { grid-template-columns: 1fr; gap: 36px; }
 }
+
+.luma section p:not(:first-child), .luma dd { font-size: clamp(16px,1.2vw,20px); }
+.luma .luma-origin, #luma-stay { padding: clamp(58px,7vw,140px) var(--edge); margin: 0; }
+.luma .luma-origin { background: #e1e9e3; }
+.luma-origin h2 { letter-spacing: .06em; }
+.luma-origin p + p { margin-top: 1em; max-width: 34em; }
+#luma-stay { background: #214947; color: #f6f5ef; align-items: baseline; }
+#luma-stay dl > div { display: grid; grid-template-columns: 5em 1fr; gap: 1em; align-items: baseline; padding-block: 1.7em; }
+#luma-stay dl > div + div { border-top: 1px solid #f6f5ef55; }
+#luma-stay dt { font: italic 23px Georgia,serif; }
+#luma-stay h3 { margin-top: 0; }
+#luma-stay dd { line-height: 1.95; max-width: 32em; }
+@media (max-width: 700px) {
+  .luma .luma-origin, #luma-stay { gap: 0; }
+  #luma-stay dl > div { grid-template-columns: 3.7em 1fr; }
+  #luma-stay dt { font-size: 19px; }
+}

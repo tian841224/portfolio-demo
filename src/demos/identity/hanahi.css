@@ -37,3 +37,10 @@
   .hanahi-album > div:nth-child(2) { margin-top: 0; }
   #hanahi-story img { aspect-ratio: 1.4; }
 }
+
+.hanahi main p { font-size: clamp(16px,1.2vw,21px); }
+.hanahi .hanahi-care { background: #612b3d; color: #fff1e5; grid-template-columns: 3fr 4fr; gap: 7vw; }
+.hanahi-care h2 { margin-bottom: 0; }
+.hanahi-care p { max-width: 34em; line-height: 2.1; }
+.hanahi-care p + p { margin-top: 1em; }
+@media (max-width:850px) { .hanahi .hanahi-care { grid-template-columns: 1fr; } }

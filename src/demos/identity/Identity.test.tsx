@@ -39,12 +39,12 @@ test.each([
 })
 
 test.each([
-  [Brasa, 'brasa', ['番茄清湯・羅勒油', '青豆冷湯・薄荷']],
-  [Luma, 'luma', ['潮聲雙人房', '樹影雙人房', '暖木家庭套房']],
-  [Aoba, 'aoba', ['林禾安', '周以晴', '徐樹文', '初診須知']],
-  [Pace, 'pace', ['日落輕鬆跑', '操場間歇跑', '晨光跑姿課', '長坡耐力跑']],
-  [Hanahi, 'hanahi', ['暮粉', '朝陽', '莓果']],
-  [Arc, 'arc', ['Panamera', 'R8', 'Huracán']],
+  [Brasa, 'brasa', ['番茄清湯・羅勒油', '青豆冷湯・薄荷', '晚餐從午後三點生火']],
+  [Luma, 'luma', ['潮聲雙人房', '樹影雙人房', '暖木家庭套房', '半島散步圖']],
+  [Aoba, 'aoba', ['林禾安', '周以晴', '徐樹文', '初診須知', '先約好暫停的手勢']],
+  [Pace, 'pace', ['日落輕鬆跑', '操場間歇跑', '晨光跑姿課', '長坡耐力跑', '小柏的最後一圈']],
+  [Hanahi, 'hanahi', ['暮粉', '朝陽', '莓果', '緞帶拆開以後']],
+  [Arc, 'arc', ['Panamera', 'R8', 'Huracán', '從側面讀一輛車']],
 ] as const)('%s 進站就能閱讀各項介紹和聯絡資料', (Page, slug, copy) => {
   render(<Page />, { wrapper: MemoryRouter })
   const main = screen.getByRole('main')

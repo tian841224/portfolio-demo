@@ -151,3 +151,20 @@ body:has(.sevra dialog[open]) { overflow: hidden; }
   .sevra footer { flex-wrap: wrap; gap: 18px; }
   .sevra footer .brand-contact { width: 100%; }
 }
+
+.sevra #sv-notes, .sv-method { border-top: 1px solid var(--rule); }
+#sv-notes .sv-heading p { margin: 0; }
+.sv-notes { display: grid; grid-template-columns: repeat(3,1fr); gap: 4vw; }
+.sv-notes > div { padding-top: 20px; border-top: 1px solid var(--rule); }
+.sv-notes h3 { font: 400 clamp(22px,1.8vw,36px)/1.5 'Noto Serif TC',serif; margin-bottom: 16px; }
+.sv-notes p:last-child, .sv-method dd { line-height: 2.05; font-size: clamp(16px,1.17vw,21px); color: #4c504f; max-width: 35em; }
+.sv-method { display: grid; grid-template-columns: 2fr 3fr; gap: 5vw; align-items: baseline; }
+.sv-method h2 { font: 400 clamp(28px,3.1vw,64px)/1.45 'Noto Serif TC',serif; }
+.sv-method dl > div { display: grid; grid-template-columns: 7em 1fr; gap: 2vw; padding-block: 1.7em; }
+.sv-method dl > div + div { border-top: 1px solid var(--rule); }
+.sv-method dt { font-weight: 550; line-height: 2; }
+@media (max-width: 850px) {
+  .sv-notes, .sv-method, .sv-method dl > div { grid-template-columns: 1fr; }
+  .sv-notes { gap: 36px; }
+  .sv-method dl > div:last-child { padding-bottom: 0; }
+}

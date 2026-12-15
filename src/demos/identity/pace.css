@@ -37,3 +37,18 @@
   .pace-row img { grid-column: span 2; aspect-ratio: 2.2; }
   .pace-row strong { align-self: start; }
 }
+
+.pace-intro, .pace-crew, .pace-kit { padding: clamp(56px,7vw,150px) 6vw; }
+.pace-intro, .pace-kit, .pace-crew > div { display: grid; grid-template-columns: 2fr 3fr; gap: 6vw; }
+.pace-intro h2 { line-height: 1.34; color: var(--acid); font-size: clamp(46px,5vw,98px); }
+.pace-intro p, .pace-kit p, .pace-crew p { font-size: clamp(16px,1.24vw,22px); max-width: 34em; line-height: 2; }
+.pace-intro p + p { margin-top: 1em; }
+.pace-crew > div { grid-template-columns: 1fr 1fr; margin-top: 3em; }
+.pace-crew > div > div { border-top: 1px solid #fff6; padding-top: 2em; }
+.pace-crew small { color: var(--acid); letter-spacing: .1em; }
+.pace-crew h3, .pace-kit strong { margin-block: .6em; font-size: clamp(23px,2vw,38px); font-weight: 750; }
+.pace-kit { background: var(--acid); color: #10110e; align-items: center; padding-block: 46px; }
+@media (max-width:750px) {
+  .pace-intro, .pace-kit, .pace-crew > div { grid-template-columns: 1fr; gap: 26px; }
+  .pace-kit strong { margin: 0; }
+}

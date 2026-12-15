@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import { Contact, scrollTo } from '../shared.tsx'
+import { Contact, Reveal, scrollTo } from '../shared.tsx'
 import { photo, projects, type Project } from './projects.ts'
 import './studio.css'
 
@@ -133,6 +133,18 @@ export default function StudioPage() {
             ))}
           </div>
         </section>
+        <section id="sv-notes">
+          <div className="sv-heading"><h2>現場手記</h2><p className="sv-kicker">Field notes</p></div>
+          <div className="sv-notes">
+            {projects.map((project, i) => (
+              <Reveal key={project.id}>
+                <p className="sv-kicker">{order(i)}　/　{project.name}</p>
+                <h3>{project.observation}</h3>
+                <p>{project.note}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
         <section id="sv-about">
           <img src={photo('model')} alt="汐序團隊製作潮界之屋的等高線模型" loading="lazy" />
           <div>
@@ -140,6 +152,14 @@ export default function StudioPage() {
             <h2>把一年的風向，<br />畫進第一張平面圖。</h2>
             <p>汐序是位於臺北的建築與空間設計團隊。我們從踏查開始，記錄基地的風、日照和人們走過的路，再用一座座手工模型推敲開窗與屋簷的位置。</p>
           </div>
+        </section>
+        <section className="sv-method">
+          <h2>從基地到落成</h2>
+          <dl>
+            <div><dt>測繪與訪談</dt><dd>沿著使用者每天進出的路走一遍，記錄不同時段的光線和停留的位置。第一份圖面會同時標上基地條件與日常活動。</dd></div>
+            <div><dt>比例模型</dt><dd>從研究周圍量體的街廓模型，逐步放大到一扇窗的剖面。把不同開口放在同一束光下，對照陰影落在室內的深度。</dd></div>
+            <div><dt>現場與回訪</dt><dd>施工期間與工班一起打樣，確認材料交接與尺度。入住一季後，我們回去看看哪些門窗經常打開，哪些角落多了一把椅子。</dd></div>
+          </dl>
         </section>
       </main>
       <footer id="contact">

@@ -43,6 +43,15 @@ test('封面支援向前循環、鍵盤、縮圖與觸控滑動', () => {
   expect(screen.getByRole('button', { name: '查看赤土迴廊' })).toBeTruthy()
 })
 
+test('不開啟案例也能讀到三篇現場手記和設計流程', () => {
+  open()
+  const main = screen.getByRole('main')
+  for (const text of ['坐下以後的海平線', '雨落在哪一片石板上', '院牆上的六塊土樣', '測繪與訪談', '現場與回訪']) {
+    expect(main.textContent).toContain(text)
+  }
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
 test('清單開啟案例後直接呈現設計資料，仍可切回圖集', () => {
   open()
   click('清單')

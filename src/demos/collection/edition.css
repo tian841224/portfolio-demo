@@ -23,7 +23,7 @@
 .edition nav button { padding-block: 10px; }
 .edition nav button:last-child { border-bottom: 1px solid; }
 .edition footer { border-top: 1px solid var(--line); padding-block: 46px; }
-.edition :is(nav button:first-of-type,footer button,footer a):hover { text-decoration: underline; text-underline-offset: 6px; }
+.edition :is(nav button:not(:last-child),footer button,footer a):hover { text-decoration: underline; text-underline-offset: 6px; }
 .ed-kicker,.ed-caption { font: 600 clamp(11px,.9vw,15px)/1.6 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
 .ed-stage { position: relative; isolation: isolate; }
 .ed-visual { position: relative; overflow: hidden; }
@@ -152,7 +152,7 @@
 .ed-subject { font: 500 clamp(14px,1.15vw,20px)/1.8 var(--sans); letter-spacing: .11em; margin-top: 2em; text-wrap: balance; }
 :is(.fmt-press,.fmt-gallery) .ed-heading .ed-subject { margin-left: auto; }
 .fmt-marquee .ed-subject { margin-top: 0; }
-:is(.fmt-press,.fmt-marquee,.fmt-gallery) .ed-story { border-top: 1px solid var(--line); background: var(--shade); }
+:is(.fmt-press,.fmt-marquee,.fmt-gallery) .ed-story { border-top: 1px solid var(--line); }
 .fmt-panel .ed-story { padding-inline: var(--pad); }
 .fmt-poster .ed-copy .ed-kicker { color: var(--ink); border-left: 8px solid var(--accent); padding-left: 15px; }
 .fmt-cinema .ed-copy { padding-block: 5vw; }
@@ -188,7 +188,7 @@
 @media (max-width: 760px) {
   .edition { --pad: 6vw; font-size: 14px; }
   .edition :is(nav,footer) { min-height: 76px; font-size: 13px; }
-  .edition nav button:first-of-type { display: none; }
+  .edition nav .ed-story-link { display: none; }
   .edition .edition-mark { font-size: 1.35rem; }
   .edition footer { flex-wrap: wrap; gap: 18px; padding-block: 28px; }
   .edition footer .edition-mark { width: 100%; }
@@ -249,4 +249,9 @@
   .fmt-cinema .ed-copy { padding-block: 0; }
   .ed-chapter p { max-width: none; }
   .ed-story h2 { margin-block: 16px; }
+}
+@media (max-width: 440px) {
+  .edition nav { font-size: 12px; gap: 3.4vw; }
+  .edition nav .edition-mark { font-size: 1.12rem; }
+  .edition nav .ed-kicker { font-size: 10px; letter-spacing: .06em; }
 }

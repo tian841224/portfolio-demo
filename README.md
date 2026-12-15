@@ -12,13 +12,13 @@
 | `#/?type=shop` | 購物網站的規劃流程與版面方向，尚未開放體驗 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的護理項目、團隊、文章與店址 |
 | `#/demos/brand/product` | 聆 One 的五張亮點圖、部件特寫、音景、規格與三款配色 |
-| `#/demos/brand/sevra` | 汐序建築 SEVRA 的作品圖集、案例詳情與事務所介紹 |
-| `#/demos/brand/brasa` | 炭室 BRASA 的兩份當季菜單與餐廳空間 |
-| `#/demos/brand/luma` | 澄隅 LUMA 的三種海岸客房與島上日常 |
-| `#/demos/brand/pace` | 序速 PACE CLUB 的每週課表、路線與集合地點 |
-| `#/demos/brand/aoba` | 青禾牙醫 Aoba 的診療項目、醫師與初診須知 |
-| `#/demos/brand/hanahi` | 枝日 Hanahi 的季節花束與花室故事 |
-| `#/demos/brand/arc` | 弧線 ARC / GT 的車系圖集與規格比較 |
+| `#/demos/brand/sevra` | 汐序建築 SEVRA 的作品圖集、案例詳情、現場手記與設計流程 |
+| `#/demos/brand/brasa` | 炭室 BRASA 的爐火故事、兩份當季菜單與餐茶搭配 |
+| `#/demos/brand/luma` | 澄隅 LUMA 的改建故事、海岸客房與入住指南 |
+| `#/demos/brand/pace` | 序速 PACE CLUB 的每週課表、隊員筆記與集合指引 |
+| `#/demos/brand/aoba` | 青禾牙醫 Aoba 的診療項目、醫師、看診流程與初診須知 |
+| `#/demos/brand/hanahi` | 枝日 Hanahi 的季節花束、花室故事與鮮花照顧 |
+| `#/demos/brand/arc` | 弧線 ARC / GT 的車系圖集、規格比較、車身設計與攝影展 |
 
 新增 30 款的[網址、展示內容與生成圖片清單](docs/collection.md)可依類別查閱。從目錄開啟這批作品後，按「返回展示中心」會捲回原本的作品。
 
@@ -46,7 +46,7 @@ npm run preview  # 預覽 build 結果
 - `src/demos/product/`：產品形象網站（虛構耳機「聆 One」）
 - `src/demos/studio/`：企業形象網站（虛構建築事務所「汐序建築 SEVRA」）
 - `src/demos/identity/` 收錄餐飲、旅宿、運動、醫療、花藝與汽車頁面，共用品牌識別和頁尾資訊。
-- `src/demos/collection/` 收錄新增的 30 款形象網站，共用十種首屏版面與品牌故事結構。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
+- `src/demos/collection/` 收錄新增的 30 款形象網站，使用十種首屏版面，搭配品牌專文、專屬線稿、圖文介紹、主題指南和實用資訊。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
 - `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件。目錄封面採用各品牌的主視覺與情境照
 - `src/demos/registry.ts`：Demo 清單，首頁與 `src/App.tsx` 從這裡取得可展示的版本及延遲載入路由
 

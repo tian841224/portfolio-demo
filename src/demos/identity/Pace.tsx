@@ -25,6 +25,13 @@ export default function Pace() {
       </header>
       <main>
         <div className="pace-line">TUE　/　THU　/　SAT　/　SUN <span>TAIPEI CITY RUNNING CLUB</span></div>
+        <section className="pace-intro">
+          <h2>第一公里，<br />一起暖身。</h2>
+          <div>
+            <p>序速從大稻埕碼頭的週二夜跑開始。最早只有四個人，跑到第一座橋就停下來等剛下班的朋友。現在多了操場課和週末山路，週二的集合點還在老地方。</p>
+            <p>每次出發都有人領跑、有人在隊尾陪跑。前段跑得快的夥伴會在折返點回頭，陪後面的隊友一起跑完最後一段。</p>
+          </div>
+        </section>
         <section id="pace-list">
           <h2>每週課表</h2>
           {sessions.map((run, index) => (
@@ -39,6 +46,22 @@ export default function Pace() {
             </Reveal>
           ))}
         </section>
+        <section className="pace-crew">
+          <h2>在隊伍的兩端</h2>
+          <div>
+            <Reveal>
+              <small>LEAD　/　領跑員</small>
+              <h3>阿岑的路線筆記</h3>
+              <p>出發前半小時，我會先沿河堤走一段，看哪個轉角在施工，哪座飲水台有開。帶第一次來的朋友跑，我最常問的是「還能跟我聊晚餐嗎？」</p>
+            </Reveal>
+            <Reveal>
+              <small>SWEEP　/　壓隊員</small>
+              <h3>小柏的最後一圈</h3>
+              <p>以前我也常在第二圈停下來。現在遇到想走一段的夥伴，我們就一起走到下一盞路燈，再看看要不要跑起來。收操前，大家都會回到集合點。</p>
+            </Reveal>
+          </div>
+        </section>
+        <aside className="pace-kit"><strong>第一次跟跑</strong><p>週二最適合熟悉隊伍。提前十分鐘到碼頭廣場找螢光黃隊旗，穿反光衣物、帶飲水。現場沒有寄物服務，河濱封閉或雷雨時休跑。</p></aside>
       </main>
     </Site>
   )

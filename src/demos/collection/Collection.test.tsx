@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { collection, type Slug } from './catalog.ts'
+import { readings } from './reading.ts'
 import { stories } from './stories.ts'
 import { makePage } from './Page.tsx'
 import { App } from '../../App.tsx'
@@ -18,7 +19,7 @@ function open(slug: Slug) {
 
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 
-test.each(collection)('$name 主圖與細節照使用本地路徑，兩段介紹和聯絡資訊可直接閱讀', ({ slug }) => {
+test.each(collection)('$name 主圖與細節照使用本地路徑，專文、指南、實用資訊與聯絡資料可直接閱讀', ({ slug, guideTitle }) => {
   vi.stubEnv('BASE_URL', '/sub/')
   open(slug)
   const story = stories[slug]
@@ -32,11 +33,32 @@ test.each(collection)('$name 主圖與細節照使用本地路徑，兩段介紹
     expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
     expect(screen.getByText(text)).toBeTruthy()
   }
+  const { essay, entries, info: [title, facts] } = readings[slug]
+  const main = screen.getByRole('main')
+  for (const text of essay) expect(main.textContent).toContain(text)
+  const guide = screen.getByRole('region', { name: guideTitle })
+  expect(guide.querySelectorAll('h3')).toHaveLength(3)
+  for (const [label, name, copy] of entries) {
+    for (const text of [label, name, copy]) expect(guide.textContent).toContain(text)
+  }
+  const info = screen.getByRole('region', { name: title })
+  expect(info.querySelectorAll('dt')).toHaveLength(3)
+  for (const text of Object.values(facts)) expect(info.textContent).toContain(text)
   const contact = screen.getByLabelText('聯絡資訊（示意）')
   expect(contact.textContent).toContain(story.address)
   expect(contact.textContent).toContain('hello@' + slug + '.example')
   expect(document.querySelector('form,select,input,textarea,[aria-pressed]')).toBeNull()
   expect(document.body.textContent).not.toMatch(/預約|預訂|報名|試算|預購|選位|重新開始|預覽|計時器/)
+})
+
+test('從展示中心以新主題搜尋，導覽可直接跳到對應段落', async () => {
+  render(<MemoryRouter initialEntries={['/?q=本月豆單']}><App /></MemoryRouter>)
+  fireEvent.click(screen.getByRole('link', { name: '體驗 溪間咖啡 Rill' }))
+  const guide = await screen.findByRole('region', { name: '本月豆單' })
+  guide.scrollIntoView = vi.fn()
+  click('本月豆單')
+  expect(guide.scrollIntoView).toHaveBeenCalledOnce()
+  expect(guide.textContent).toContain('早班配方')
 })
 
 test('搜尋與分類保留，回到剛才瀏覽的作品', async () => {
