@@ -1,4 +1,6 @@
 import { lazy, type ComponentType } from 'react'
+import { collection } from './collection/catalog.ts'
+import { collectionPreview } from './collection/Preview.tsx'
 import { identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
 
 export const categories = {
@@ -12,6 +14,9 @@ export const categories = {
   healthcare: ['醫療形象', '清新、親和、門診分區'],
   floral: ['花藝形象', '浪漫、手作、花藝畫冊'],
   automotive: ['汽車形象', '性能、工業、車款展間'],
+  culture: ['藝文形象', '展覽、演出、書店、陶藝、電影'],
+  adventure: ['旅遊形象', '登山、帆船、熱氣球、滑雪'],
+  service: ['生活服務', '寵物、婚禮、攝影、音樂、茶藝'],
   ordering: ['線上點餐', '圖片菜單、快速點餐、餐廳質感、飲料客製、外送平台'],
   booking: ['預約系統', '月曆式、步驟式、人員優先、服務優先、時段優先'],
   pos: ['POS 系統', '餐飲、零售、咖啡廳、美業、自助結帳'],
@@ -28,6 +33,7 @@ export interface Demo {
   id: string
   category: Category
   name: string
+  caption?: string
   path: string
   industry: string[]
   style: string[]
@@ -157,6 +163,14 @@ export const demos: Demo[] = [
     Preview: identityPreview('arc'),
     Page: lazy(() => import('./identity/Arc.tsx')),
   },
+  ...collection.map((brand): Demo => ({
+    ...brand,
+    caption: brand.industry[0],
+    id: brand.slug + '-01',
+    path: '/demos/brand/' + brand.slug,
+    Preview: collectionPreview(brand),
+    Page: lazy(() => import('./collection/Page.tsx').then(module => ({ default: module.makePage(brand) }))),
+  })),
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -168,7 +182,7 @@ interface WebsiteType {
 }
 
 export const websiteTypes: WebsiteType[] = [
-  { id: 'identity', label: '形象網站', categories: ['brand', 'product', 'company', 'dining', 'hotel', 'fitness', 'healthcare', 'floral', 'automotive'], flow: ['認識品牌', '探索服務或產品', '模擬諮詢或預購'] },
+  { id: 'identity', label: '形象網站', categories: ['brand', 'product', 'company', 'dining', 'hotel', 'fitness', 'healthcare', 'floral', 'automotive', 'culture', 'adventure', 'service'], flow: ['認識品牌', '探索服務或產品', '模擬諮詢或預購'] },
   { id: 'shop', label: '購物網站', categories: ['shop'], flow: ['挑選商品', '選擇規格', '加入購物車', '模擬結帳', '查看訂單'] },
   { id: 'pos', label: 'POS 系統', categories: ['pos'], flow: ['開單', '加購與折扣', '模擬收款找零', '產生收據'] },
   { id: 'ordering', label: '點餐系統', categories: ['ordering'], flow: ['瀏覽菜單', '客製餐點', '選擇取餐方式', '追蹤訂單'] },

@@ -11,9 +11,11 @@ function open(path = '/') {
   render(<MemoryRouter initialEntries={[path]}><PortalPage /></MemoryRouter>)
 }
 
-test('每個主題只屬於一個類型，九個現有作品都收錄在形象網站', () => {
+test('每個主題只屬於一個類型，39 個作品都收錄在形象網站', () => {
   expect(directory.flatMap(item => item.categories).sort()).toEqual(Object.keys(categories).sort())
-  expect(directory.find(item => item.id === 'identity')!.entries.map(entry => entry.id))
+  const entries = directory.find(item => item.id === 'identity')!.entries
+  expect(entries).toHaveLength(39)
+  expect(entries.slice(0, 9).map(entry => entry.id))
     .toEqual(['salon-01', 'product-01', 'studio-01', 'brasa-01', 'luma-01', 'pace-01', 'aoba-01', 'hanahi-01', 'arc-01'])
 })
 
@@ -43,7 +45,8 @@ test('尚未上線的類型只顯示流程、版型與規劃狀態，不提供�
 test('從產品細分類回到全部可直接開啟所有品牌，封面使用主圖和情境照', () => {
   open('/?category=product')
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('形象網站')
-  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('聆 One')
+  expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5)
+  expect(screen.getByRole('heading', { name: '聆 One' })).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: '全部' }))
   for (const card of screen.getAllByRole('article')) {
     expect(card.querySelectorAll('img')).toHaveLength(2)

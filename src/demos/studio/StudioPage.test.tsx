@@ -24,7 +24,8 @@ test('從企業形象開啟汐序，返回保留篩選', async () => {
   fireEvent.click(screen.getByRole('link', { name: '體驗 汐序建築 SEVRA' }))
   await screen.findByRole('heading', { name: 'SEVRA' })
   fireEvent.click(screen.getByRole('link', { name: '← 返回展示中心' }))
-  expect(screen.getAllByRole('article')).toHaveLength(1)
+  expect(screen.getAllByRole('article')).toHaveLength(5)
+  expect(screen.getByRole('link', { name: '體驗 汐序建築 SEVRA' })).toBeTruthy()
   expect(screen.getByRole('button', { name: '企業形象' }).getAttribute('aria-pressed')).toBe('true')
 })
 

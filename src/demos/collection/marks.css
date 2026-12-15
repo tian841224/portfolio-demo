@@ -1,0 +1,19 @@
+.portfolio-art.edition-preview::before { background: linear-gradient(150deg,#140e097d,transparent 47%); }
+.edition-mark { font: 1.55rem/1 Georgia,serif; letter-spacing: .15em; white-space: nowrap; }
+:is(.em-rill,.em-levain,.em-rouge,.em-soma,.em-scent,.em-blue,.em-folio,.em-clay,.em-sail,.em-dawn,.em-vow,.em-note) {
+  font: italic 2.05rem/1 Georgia,serif; letter-spacing: -.06em;
+}
+:is(.em-desk,.em-muse,.em-still,.em-crux,.em-velo,.em-relay,.em-ridge,.em-snow,.em-helios,.em-layer,.em-reel,.em-tide,.em-paws) {
+  font: 800 1.65rem/1 'Manrope Variable',sans-serif; letter-spacing: -.055em;
+}
+:is(.em-crux,.em-snow,.em-velo,.em-tide,.em-paws) { font-style: italic; transform: skewX(-8deg); }
+.em-tide,.em-paws { font-size: 2.1rem; }
+.em-soma,.em-rill,.em-note { font-style: normal; font-weight: 600; }
+.em-levain,.em-folio,.em-sail { text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: 1px; }
+.em-hours,.em-layer,.em-still,.em-tea { letter-spacing: .21em; font-size: 1.28rem; }
+.em-nagi { border: 1px solid; padding: .4em .5em .4em .65em; font-size: 1.1rem; }
+.em-reel { border-block: 2px solid; padding-block: .1em; }
+.em-muse { letter-spacing: -.09em; font-size: 2rem; }
+.em-dawn::before,.em-helios::before { content: ''; display: inline-block; height: .64em; width: .64em; background: currentColor; border-radius: 50%; margin-right: .26em; }
+.em-ridge::before,.em-relay::before { content: ''; display: inline-block; width: 1.1em; height: .8em; background: currentColor; clip-path: polygon(0 100%,45% 0,60% 45%,75% 25%,100% 100%); margin-right:.25em; }
+.em-relay::before { clip-path: polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,30% 50%); }

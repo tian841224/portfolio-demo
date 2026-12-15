@@ -59,7 +59,7 @@ function ComingSoon({ type }: { type: WebsiteType }) {
 
 export function PortalPage() {
   const [params, setParams] = useSearchParams()
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   const type = currentType(params)
   const category = params.get('category')
   const query = params.get('q') ?? ''
@@ -74,7 +74,15 @@ export function PortalPage() {
   const results = type.entries.filter(demo => matches(demo, params))
   const upcoming = !type.entries.length
 
-  useEffect(() => { document.documentElement.scrollTop = 0 }, [type.id])
+  useEffect(() => {
+    const entry = state?.focusDemo && document.getElementById('work-' + state.focusDemo)
+    if (entry) {
+      entry.focus({ preventScroll: true })
+      entry.scrollIntoView?.({ block: 'center' })
+    } else {
+      document.documentElement.scrollTop = 0
+    }
+  }, [type.id])
 
   function change(key: string, value: string) {
     const next = new URLSearchParams(params)
