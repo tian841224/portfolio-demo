@@ -10,7 +10,7 @@
 .em-tide,.em-paws { font-size: 2.1rem; }
 .em-soma,.em-rill,.em-note { font-style: normal; font-weight: 600; }
 .em-levain,.em-folio,.em-sail { text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: 1px; }
-.em-hours,.em-layer,.em-still,.em-tea { letter-spacing: .21em; font-size: 1.28rem; }
+.em-hours,.em-layer,.em-still { letter-spacing: .21em; font-size: 1.28rem; }
 .em-nagi { border: 1px solid; padding: .4em .5em .4em .65em; font-size: 1.1rem; }
 .em-reel { border-block: 2px solid; padding-block: .1em; }
 .em-muse { letter-spacing: -.09em; font-size: 2rem; }
@@ -34,7 +34,7 @@
 .preview-folio { --mount: #eff1e8; --letter: #1e3b2f; }
 .edition-preview:is(.preview-levain,.preview-reel,.preview-folio) .edition-mark { left: 50%; translate: -50% -50%; text-decoration: none; }
 .edition-preview.preview-reel .edition-mark { font-size: 11cqw; }
-.edition-preview:is(.preview-rouge,.preview-soma,.preview-scent,.preview-tea,.preview-paws,.preview-dawn) {
+.edition-preview:is(.preview-rouge,.preview-soma,.preview-scent,.preview-paws,.preview-dawn) {
   background: var(--mount); color: var(--letter);
   &::before { display: none; }
   & img { inset: 6% 8% auto; width: 84%; height: 72%; border-radius: 50% 50% 0 0 / 50% 50% 0 0; }
@@ -43,10 +43,9 @@
 .preview-rouge { --mount: #300e14; --letter: #f6b7a2; }
 .preview-soma { --mount: #e7e9de; --letter: #343f33; }
 .preview-scent { --mount: #f2f1eb; --letter: #35362e; }
-.preview-tea { --mount: #ececdf; --letter: #243c26; }
 .preview-paws { --mount: #fff3cf; --letter: #40241b; }
 .preview-dawn { --mount: #ffede4; --letter: #632f29; }
-.edition-preview:is(.preview-scent,.preview-tea) img { border-radius: 50%; }
+.edition-preview.preview-scent img { border-radius: 50%; }
 .edition-preview.preview-paws img { border-radius: 50% 46% 22% 38% / 53% 48% 52% 40%; }
 .edition-preview.preview-dawn img { border-radius: 50% / 12%; }
 .edition-preview:is(.preview-velo,.preview-tide,.preview-layer,.preview-still,.preview-helios,.preview-ridge)::before {

@@ -1,5 +1,6 @@
 import { lazy, type ComponentType } from 'react'
 import { shops } from './shop/catalog.tsx'
+import { TeaPreview } from './tea/Brand.tsx'
 import { collection } from './collection/catalog.ts'
 import { collectionPreview } from './collection/Preview.tsx'
 import { identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
@@ -172,6 +173,20 @@ export const demos: Demo[] = [
     Preview: collectionPreview(brand),
     Page: lazy(() => import('./collection/Page.tsx').then(module => ({ default: module.makePage(brand) }))),
   })),
+  {
+    id: 'tea-01',
+    category: 'service',
+    name: '山澗茶席 SAN',
+    caption: '茶藝',
+    path: '/demos/brand/tea',
+    industry: ['茶藝', '台灣茶', '茶葉', '烏龍茶', '阿里山'],
+    style: ['東方', '自然'],
+    color: ['茶綠', '宣紙白'],
+    layout: '直式導覽與品茶席',
+    features: ['茶園風土', '沖泡指南', '四時茶譜', '茶湯比較'],
+    Preview: TeaPreview,
+    Page: lazy(() => import('./tea/TeaPage.tsx')),
+  },
   ...shops,
 ]
 

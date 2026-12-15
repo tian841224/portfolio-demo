@@ -28,8 +28,8 @@
 #reading > .ed-facts dl div { display: block; }
 #reading > .ed-facts dt { margin-bottom: .5em; }
 .ed-spread.band { background: var(--accent); color: var(--contrast); --line: color-mix(in srgb,var(--contrast) 30%,transparent); }
-.ed-spread:is(.quiet,.soft,.technical,.route-book,.record,.ceramics,.lesson,.tea-field) { background: var(--shade); }
-#reading > .ed-spread + .ed-spread:not(.edge,.band,.quiet,.soft,.ceramics,.tea-table) { border-top: 1px solid var(--line); }
+.ed-spread:is(.quiet,.soft,.technical,.route-book,.record,.ceramics,.lesson) { background: var(--shade); }
+#reading > .ed-spread + .ed-spread:not(.edge,.band,.quiet,.soft,.ceramics) { border-top: 1px solid var(--line); }
 
 /* 餐單、時間軸、分欄和目錄 */
 .ed-guide { --guide-accent: var(--accent); }
@@ -140,9 +140,6 @@
 .ed-still .ed-entries h3 { font-weight: 400; }
 .score > .ed-prose { padding: 4vw; background: var(--shade); }
 .score .ed-entries article { border-top: 4px double var(--line); }
-.ed-tea .ed-menu .ed-entries span { writing-mode: vertical-rl; letter-spacing: .2em; }
-.tea-field .ed-sketch { width: 80%; }
-.tea-table .ed-detail img { border-radius: 46% 46% 0 0; }
 
 @media (max-width: 950px) {
   .ed-spread { gap: 4vw; }
@@ -177,7 +174,7 @@
   .coffee-notes .ed-guide,.logistics .ed-facts,.ed-snow .ed-facts,.ed-desk .ed-entries article,.score > .ed-prose,.lookbook > div { padding: 7vw; }
   .ed-levain .ed-entries span,.ed-sail .ed-entries span { font-size: 34px; }
   .counter-seat .ed-prose h2 { writing-mode: horizontal-tb; }
-  .counter-seat .ed-detail img,.ceremony .ed-detail img,.projection .ed-detail img,.tea-table .ed-detail img { aspect-ratio: 4/5; }
+  .counter-seat .ed-detail img,.ceremony .ed-detail img,.projection .ed-detail img { aspect-ratio: 4/5; }
   .folio-pages > div { padding-left: 0; border: 0; }
   .route-book .ed-entries span,.trail .ed-entries span { font-size: 18px; }
   .mechanism .ed-guide { padding-top: 36px; }

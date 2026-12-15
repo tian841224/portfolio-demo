@@ -173,10 +173,6 @@ const drawings = {
     {[1,2,4,5,6,8,9,11,12,13].map(n=><rect key={n} x={20+n*18} y="44" width="8" height="48" fill="currentColor"/>)}
     <path d="M134 164h32m-20-5h8v-8h-8z"/>
   </>,
-  tea: () => <>
-    <Hills/>
-    <path d="M30 146Q123 88 246 118M68 138Q157 108 218 118M105 24Q175 22 153 83Q120 83 105 24ZM152 83Q173 24 237 42Q219 89 152 83ZM117 34L152 83 221 49M152 83V109M180 70l12-17M194 64l21-2"/>
-  </>,
 } satisfies Record<Slug, () => ReactElement>
 
 export function Sketch({ slug }: { slug: Slug }) {

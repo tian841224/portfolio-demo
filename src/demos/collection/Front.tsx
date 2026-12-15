@@ -143,8 +143,6 @@ function Stage({ brand }: Props) {
       return <div className="ed-stage piano">
         {signature}{picture}<div>{issue}{headline}{read('找到適合的第一堂課', 'guide')}</div>
       </div>
-    case 'tea':
-      return <div className="ed-stage mountain-tea">{byline}{picture}<p>{place}　／　茶席　十時・十四時</p></div>
   }
 }
 

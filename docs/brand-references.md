@@ -18,7 +18,18 @@
 | 航海、飛行、旅宿 | [The Moorings](https://www.moorings.com/)、[Napa Valley Balloons](https://www.napavalleyballoons.com/)、[Aman](https://www.aman.com/) | 帆嶼用出港時間串起沿途地標。朝空先給日出全景，再介紹團隊。澄隅用一間主打客房和兩間次房型帶入旅宿日常。 |
 | 寵物、牙科 | [Scenthound](https://www.scenthound.com/)、[Oral Health Foundation](https://www.dentalhealth.org/) | 毛球日以毛型區分洗護內容。青禾先提供門診時間和醫師名錄，再說明第一次看診流程及常見問題。 |
 | 婚禮、花藝、攝影 | [Style Me Pretty](https://www.stylemepretty.com/)、[青山フラワーマーケット](https://www.aoyamaflowermarket.com/)、[Magnum Photos](https://www.magnumphotos.com/) | 誓日用請柬和時間軸講述儀式。枝日以錯落相簿展示季節花材。定格以底片編號索引人像。 |
-| 音樂、茶席、車款 | [Yamaha 音樂教育](https://tw.yamaha.com/zh/education/)、[一保堂茶舗](https://www.ippodo-tea.co.jp/)、[Porsche 台灣](https://www.porsche.com/taiwan/zh-tw/) | 和音依學習經驗安排課程。山澗用圓窗和直書帶入茶園，再比較茶季與焙火。弧線把車款比較接到圖文設計專欄。 |
+| 音樂、茶席、車款 | [Yamaha 音樂教育](https://tw.yamaha.com/zh/education/)、[一保堂茶舗](https://www.ippodo-tea.co.jp/)、[Porsche 台灣](https://www.porsche.com/taiwan/zh-tw/) | 和音依學習經驗安排課程。山澗從三款茶的湯色帶到沖泡方法。弧線把車款比較接到圖文設計專欄。 |
+
+## 山澗茶席的設計取捨
+
+訪客可以先看茶席的風景，也能從目錄直接找茶。第一次到訪的人能沿著採茶、品茶、沖泡到茶寮的順序往下讀。桌機使用固定直式導覽，手機將導覽收在頂端，讓三杯茶仍能在同一排比較。
+
+| 實際瀏覽的茶品牌官網 | 觀察到的做法 | 在山澗的設計 |
+| --- | --- | --- |
+| [櫻井焙茶研究所](https://sakurai-tea.jp/) | 滿版室內攝影，主選單縮在角落 | 沖茶、茶園、茶寮三幅風景由訪客自行翻閱。文章入口放在有縮圖的目錄。 |
+| [紫藤廬](https://www.wistariateahouse.com/) | 茶室照片後接直書和大片留白 | 直排題字靠著沖茶畫面的暗部，長文改為橫排，讓茶園遠景和手摘特寫交疊。 |
+| [琅茶](https://wolftea.com/) | 在同一張桌面上並列茶湯和乾茶 | 春茶、冬茶、焙茶以同一角度拍攝。茶杯本身就是選項，選取後會連動香氣和沖泡時間。 |
+| [有記名茶](https://wangtea.com.tw/) | 茶的製造、種類和門市有不同的入口 | 目錄區分茶園手記、四時茶譜、沖泡指南和上山喝茶的時間地址。 |
 
 ## 新增或調整版面
 

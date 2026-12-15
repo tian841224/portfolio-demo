@@ -46,7 +46,8 @@ npm run preview  # 預覽 build 結果
 - `src/demos/product/`：產品形象網站（虛構耳機「聆 One」）
 - `src/demos/studio/`：企業形象網站（虛構建築事務所「汐序建築 SEVRA」）
 - `src/demos/identity/` 收錄餐飲、旅宿、運動、醫療、花藝與汽車頁面，共用品牌識別和頁尾資訊。
-- `src/demos/collection/` 收錄新增的 30 款形象網站，按品牌設計首屏與閱讀順序（[同業參考與版面設計](docs/brand-references.md)），搭配品牌專文、專屬線稿、圖文介紹、主題指南和實用資訊。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
+- `src/demos/tea/` 收錄山澗茶席，使用獨立的直式導覽、滿版攝影、互動茶譜與沖泡指南。[茶品牌設計參考](docs/brand-references.md#山澗茶席的設計取捨)
+- `src/demos/collection/` 收錄新增形象網站中的 29 款，按品牌設計首屏與閱讀順序（[同業參考與版面設計](docs/brand-references.md)），搭配品牌專文、專屬線稿、圖文介紹、主題指南和實用資訊。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
 - `src/demos/shop/` 收錄五種商店首頁、商品規格、庫存、購物車、折扣、模擬付款與訂單流程。生成的圖片位於 `public/shop/`。
 - `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件。目錄封面採用各品牌的主視覺與情境照
 - `src/demos/registry.ts`：Demo 清單，首頁與 `src/App.tsx` 從這裡取得可展示的版本及延遲載入路由

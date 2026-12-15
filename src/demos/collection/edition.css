@@ -27,7 +27,7 @@
 .edition footer { padding-block: 52px; flex-wrap: wrap; border-top: 1px solid var(--line); }
 .edition footer .brand-contact { margin-right: auto; }
 .edition footer button { white-space: nowrap; }
-:is(.ed-rill,.ed-form,.ed-still,.ed-folio,.ed-levain,.ed-clay,.ed-tea) footer { padding-block: 7vw; }
+:is(.ed-rill,.ed-form,.ed-still,.ed-folio,.ed-levain,.ed-clay) footer { padding-block: 7vw; }
 :is(.ed-crux,.ed-velo,.ed-arc,.ed-relay,.ed-paws,.ed-muse,.ed-desk,.ed-levain) footer { color: var(--contrast); background: var(--accent); }
 :is(.ed-rouge,.ed-nagi,.ed-vow,.ed-hours,.ed-scent,.ed-soma) footer { justify-content: center; gap: 24px; text-align: center; }
 :is(.ed-rouge,.ed-nagi,.ed-vow,.ed-hours,.ed-scent,.ed-soma) footer :is(.edition-mark,.brand-contact) { width: 100%; text-align: center; }
@@ -62,7 +62,7 @@
 }
 :is(.ed-rouge,.ed-soma,.ed-hours,.ed-vow,.ed-scent,.ed-dawn,.ed-nagi) nav button:last-child { margin-left: auto; }
 :is(.ed-levain,.ed-reel,.ed-muse,.ed-snow,.ed-form,.ed-layer,.ed-axis) nav { border-bottom: 1px solid var(--line); }
-:is(.ed-levain,.ed-still,.ed-muse,.ed-folio,.ed-tea,.ed-layer,.ed-form) .ed-location { display: block; margin-right: auto; }
+:is(.ed-levain,.ed-still,.ed-muse,.ed-folio,.ed-layer,.ed-form) .ed-location { display: block; margin-right: auto; }
 :is(.ed-levain,.ed-still,.ed-muse,.ed-layer) nav .edition-mark { display: none; }
 :is(.ed-blue,.ed-crux,.ed-snow,.ed-reel,.ed-tide,.ed-paws,.ed-desk,.ed-relay) nav button:last-child {
   background: var(--accent); color: var(--contrast); padding-inline: 22px;

@@ -121,8 +121,6 @@ function Composition({ brand }: Props) {
       return <>{guide}<Spread treatment="edge">{image}<div>{story}{article}</div></Spread><Spread treatment="band">{facts}{drawing}</Spread></>
     case 'note':
       return <><Spread treatment="score">{guide}{article}</Spread><Spread treatment="edge"><div>{drawing}{story}</div>{image}</Spread>{facts}</>
-    case 'tea':
-      return <><Spread treatment="tea-field">{article}{drawing}</Spread><Spread treatment="tea-table">{image}{guide}</Spread><Spread>{story}{facts}</Spread></>
   }
 }
 
