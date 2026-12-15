@@ -13,6 +13,7 @@ export function useShop(shop: Shop) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('')
   const [selected, setSelected] = useState(items[0])
+  const [selectedVariant, setSelectedVariant] = useState<number>()
   const [caseColor, setCaseColor] = useState(items[0])
   const [saved, setSaved] = useState<number[]>([])
   const [lines, setLines] = useState<Line[]>([])
@@ -58,7 +59,8 @@ export function useShop(shop: Shop) {
       scrollTo('shop-list')
     })
   }
-  function view(item: Product) {
+  function view(item: Product, variant?: number) {
+    setSelectedVariant(variant)
     setSelected(item)
     setPanel('item')
   }
@@ -105,7 +107,7 @@ export function useShop(shop: Shop) {
   }
 
   return {
-    shop, items, groups, results, group, setGroup, query, setQuery, sort, setSort, browse, view, selected, caseColor, setCaseColor,
+    shop, items, groups, results, group, setGroup, query, setQuery, sort, setSort, browse, view, selected, selectedVariant, caseColor, setCaseColor,
     panel, setPanel, saved, save, lines, count, stock, available, priceRange, change, add, applied, setApplied,
     checkout, setCheckout, cost, submit, busy, declined, setDeclined, order, orders, setOrderId, cancel,
   }

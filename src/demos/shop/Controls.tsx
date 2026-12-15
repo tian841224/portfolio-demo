@@ -56,46 +56,30 @@ export function Masthead({ s }: ShopProps) {
         <span>{stores[shop].mark}</span>
         {shop === 'hiyori' && <small>HIYORI</small>}{shop === 'grid' && <small>方格 3C</small>}
       </button>
+      {shop === 'hiyori' && <p className="hy-menu-label">暮らしの道具　／　選物</p>}
       {shop === 'grid' ? <Search key={s.query} s={s} /> : (
         <nav aria-label="商品分類">
-          <button onClick={() => browse()}>全部商品</button>
-          {s.groups.map(group => <button key={group} onClick={() => browse(group)}>{group}</button>)}
+          <button aria-pressed={!s.group} onClick={() => browse()}>全部商品</button>
+          {s.groups.map(group => <button key={group} aria-pressed={group === s.group} onClick={() => browse(group)}>{group}</button>)}
         </nav>
       )}
       <div className="sh-actions">
-        {shop !== 'grid' && <button aria-label="搜尋商品" title="搜尋商品" onClick={() => setPanel('search')}><Icon name="search" /></button>}
-        <button aria-label="收藏清單" title="收藏清單" onClick={() => setPanel('saved')}><Icon name="heart" filled={!!s.saved.length} /></button>
-        <button aria-label="我的訂單" title="我的訂單" onClick={() => setPanel('orders')}><Icon name="orders" /></button>
-        <button title="購物車" aria-label={'購物車，' + s.count + ' 件'} onClick={() => setPanel('bag')}><Icon name="bag" /><span aria-live="polite">{s.count}</span></button>
+        {shop !== 'grid' && <button aria-label="搜尋商品" title="搜尋商品" onClick={() => setPanel('search')}><Icon name="search" /><span className="sh-action-name">搜尋</span></button>}
+        <button aria-label="收藏清單" title="收藏清單" onClick={() => setPanel('saved')}><Icon name="heart" filled={!!s.saved.length} /><span className="sh-action-name">收藏</span></button>
+        <button aria-label="我的訂單" title="我的訂單" onClick={() => setPanel('orders')}><Icon name="orders" /><span className="sh-action-name">訂單</span></button>
+        <button title="購物車" aria-label={'購物車，' + s.count + ' 件'} onClick={() => setPanel('bag')}><Icon name="bag" /><span className="sh-action-name">{shop === 'shift' ? 'BAG' : shop === 'eclat' ? '購物袋' : '購物車'}</span><span aria-live="polite">{s.count}</span></button>
       </div>
+      {shop === 'hiyori' && <div className="hy-offer">全館九折　<b>DEMO10</b><br />滿 NT$2,000 宅配免運</div>}
     </header>
   )
 }
 
-type ItemProps = ShopProps & { item: Product }
+export type ItemProps = ShopProps & { item: Product }
 export function Like({ s, item }: ItemProps) {
   const liked = s.saved.includes(item.id)
   return <button className="sh-like" aria-pressed={liked} aria-label={'收藏 ' + item.name} onClick={() => s.save(item.id)}>
     <Icon name="heart" filled={liked} size={20} />
   </button>
-}
-
-export function Card({ s, item }: ItemProps) {
-  const range = s.priceRange(item)
-  return (
-    <article className="sh-card">
-      <button className="sh-open" onClick={() => s.view(item)} aria-label={'查看 ' + item.name}>
-        <span className="sh-picture"><img loading="lazy" src={imagePath(s.shop, item.id)} alt={item.name} /></span>
-        <small>{item.en}</small>
-        <h3>{item.name}</h3>
-        <span className="sh-price">{range ? money(range.min) + (range.min !== range.max ? ' 起' : '') : '已售完'}</span>
-      </button>
-      <Like s={s} item={item} />
-      {s.shop === 'grid' && <button className="sh-quick" disabled={!s.available(item, 0)} onClick={() => s.add(item, 0, 1)}>
-        <Icon name="plus" size={16} /> {item.variants[0].name}・{s.available(item, 0) ? '快速加入' : s.stock(item, 0) ? '已達上限' : '已售完'}
-      </button>}
-    </article>
-  )
 }
 
 export function Quantity({ value, max, change }: { value: number; max: number; change: (qty: number) => void }) {
@@ -109,18 +93,21 @@ export function Quantity({ value, max, change }: { value: number; max: number; c
 }
 
 export function ProductDetail({ s, item, inline = false }: ItemProps & { inline?: boolean }) {
-  const [variant, setVariant] = useState(() => Math.max(0, item.variants.findIndex((_, i) => s.available(item, i) > 0)))
+  const [variant, setVariant] = useState(() => s.selectedVariant ?? Math.max(0, item.variants.findIndex((_, i) => s.available(item, i) > 0)))
   const [qty, setQty] = useState(1)
   const left = s.available(item, variant)
   const amount = Math.min(qty, left)
   const current = item.variants[variant]
+  const suitcase = s.shop === 'rove' && item.group === '行李箱'
+  const tech = s.shop === 'grid'
   return (
     <div className="sh-purchase">
-      <div className="sh-overline">{item.en}<Like s={s} item={item} /></div>
+      <div className="sh-overline">{s.shop === 'hiyori' && '器物帖　0' + item.id + '　'}{item.en}<Like s={s} item={item} /></div>
       <h2>{item.name}</h2>
       <div className="sh-price">{money(current.price)}</div>
       <p>{item.description}</p>
-      {s.shop === 'rove' && item.group === '行李箱' &&
+      {suitcase && <p className="rv-trip" aria-live="polite">{['短程 1–3 天　／　36 L','一週 4–7 天　／　72 L','長途 8 天以上　／　95 L'][variant]}</p>}
+      {suitcase &&
         <div className="sh-options" role="group" aria-label="箱體顏色">
           {s.items.filter(p => p.group === '行李箱').map(p =>
             <button aria-pressed={p === item} key={p.id} onClick={() => inline ? s.setCaseColor(p) : s.view(p)}>
@@ -131,8 +118,10 @@ export function ProductDetail({ s, item, inline = false }: ItemProps & { inline?
       <div className="sh-options" role="group" aria-label={item.spec}>
         {item.variants.map((option, index) => {
           const sold = s.stock(item, index) === 0
-          return <button key={option.name} disabled={sold} aria-pressed={index === variant} onClick={() => { setVariant(index); setQty(1) }}>
+          return <button key={option.name} disabled={sold} aria-pressed={index === variant}
+            aria-label={option.name + (sold ? ' 售完' : '')} onClick={() => { setVariant(index); setQty(1) }}>
             {option.name}{sold && ' 售完'}
+            {tech && <strong>{money(option.price)}</strong>}
           </button>
         })}
       </div>

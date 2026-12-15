@@ -4,51 +4,19 @@ import { scrollTo } from '../shared.tsx'
 import { stores, imagePath, type Shop } from './catalog.tsx'
 import { useShop, type ShopProps } from './useShop.ts'
 import { campaigns } from './Campaigns.tsx'
-import { Card, Icon, Masthead, ProductDetail, Search } from './Controls.tsx'
+import { Icon, Masthead, ProductDetail, Search } from './Controls.tsx'
 import { Bag, Checkout, Orders, Summary } from './Checkout.tsx'
+import { Catalog, Card } from './Listings.tsx'
 import './shop.css'
 import './themes.css'
+import './collections.css'
+import './grid.css'
+import './purchase.css'
 
 const headings = {
   item: '商品詳情', saved: '收藏清單', bag: '購物車', checkout: '配送與付款', review: '核對訂單',
   receipt: '訂單明細', orders: '我的訂單', cancel: '取消訂單', reset: '重新體驗', search: '搜尋商品',
 }
-const titles = {
-  hiyori: ['日常選物', 'DAILY OBJECTS'],
-  eclat: ['珠寶系列', 'THE COLLECTION'],
-  shift: ['NEW DROP', '本季新品'],
-  grid: ['精選商品', 'TOP PICKS'],
-  rove: ['旅行裝備', 'THE TRAVEL SHOP'],
-}
-
-function Catalog({ s }: ShopProps) {
-  const [title, label] = titles[s.shop]
-  return (
-    <section id="shop-list" tabIndex={-1} aria-label="商品列表" className="sh-list">
-      <div className="sh-title">
-        <div><h2>{title}</h2><small>{label}</small></div>
-        <select aria-label="商品排序" value={s.sort} onChange={e => s.setSort(e.target.value)}>
-          <option value="">推薦排序</option>
-          <option value="low">價格由低到高</option>
-          <option value="high">價格由高到低</option>
-        </select>
-      </div>
-      <div className="sh-filters" role="group" aria-label="篩選商品">
-        {['', ...s.groups].map(group =>
-          <button key={group} aria-pressed={s.group === group} onClick={() => s.setGroup(group)}>{group || '全部'}</button>)}
-        <span aria-live="polite">{s.results.length} 件商品</span>
-      </div>
-      {s.query && <div className="sh-keyword">搜尋「{s.query}」
-        <button className="sh-text" onClick={() => s.setQuery('')}>清除搜尋</button>
-      </div>}
-      {s.results.length > 0 ? <div className="sh-grid">
-        {s.results.map(item => <Card key={item.id} item={item} s={s} />)}
-      </div> : <div className="sh-empty"><h3>沒有符合的商品</h3>
-        <button className="sh-link" onClick={() => s.browse()}>顯示所有商品 <Icon name="arrow" /></button></div>}
-    </section>
-  )
-}
-
 function Panel({ s, reset }: ShopProps & { reset: () => void }) {
   const modal = useRef<HTMLDialogElement>(null)
   const { panel, setPanel } = s
@@ -68,7 +36,7 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
   if (!panel) return null
   const close = () => { if (!s.busy) setPanel(null) }
   return (
-    <dialog ref={modal} className={'sh-panel sh-' + panel} aria-labelledby="shop-title"
+    <dialog ref={modal} className={'sh-panel sh-' + panel + (['bag','checkout','review','receipt'].includes(panel) ? ' sh-order-flow' : '')} aria-labelledby="shop-title"
       onCancel={e => { e.preventDefault(); close() }}
       onClick={e => { if (e.target === e.currentTarget) close() }}>
       <div className="sh-surface">
@@ -79,7 +47,12 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
         </div>
         <div className="sh-body">
           {panel === 'item' && <>
-            <img className="sh-item-photo" src={imagePath(s.shop,s.selected.id)} alt={s.selected.name} />
+            <figure className="sh-photo">
+              <img className="sh-item-photo" src={imagePath(s.shop,s.selected.id)} alt={s.selected.name} />
+              {s.shop === 'shift' && <figcaption>SHIFT　 /　 DROP 0{s.selected.id}</figcaption>}
+              {s.shop === 'eclat' && <figcaption>ÉCLAT　·　{s.selected.en}</figcaption>}
+              {s.shop === 'grid' && <figcaption>{s.selected.group}　 /　 {s.selected.en}</figcaption>}
+            </figure>
             <ProductDetail item={s.selected} s={s} />
           </>}
           {panel === 'search' && <>
@@ -125,7 +98,7 @@ function ShopPage({ shop, reset }: { shop: Shop; reset: () => void }) {
       <Masthead s={s} />
       <main>
         <Campaign s={s} />
-        <div className="sh-announcement"><span>輸入 <b>DEMO10</b> 享全單九折</span><span>滿 NT$2,000 宅配免運</span></div>
+        {shop === 'shift' && <div className="sh-announcement"><span>全單九折　DEMO10</span><span>滿 NT$2,000 免運</span></div>}
         <Catalog s={s} />
       </main>
       <footer>

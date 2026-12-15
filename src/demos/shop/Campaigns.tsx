@@ -81,32 +81,35 @@ function Shift({ s }: ShopProps) {
 }
 
 function Grid({ s }: ShopProps) {
-  const special = s.items[3]
-  const symbols = ['all', 'keyboard', 'audio', 'power'] as const
+  const [slide, setSlide] = useState(0)
+  const features = [
+    { item: s.items[0], copy: '無刻鍵帽・三模連線・75% 配列', label: '桌面裝備', model: 'K75', photo: 'cover', alt: '藍色桌面上的無刻機械鍵盤與無線滑鼠' },
+    { item: s.items[2], copy: '旋轉耳罩・雙模聆聽・可選降噪版', label: '個人音訊', model: 'H8', photo: '3', alt: '霧黑無線耳罩耳機' },
+    { item: s.items[4], copy: 'HDMI 輸出・讀卡・USB 資料傳輸', label: '移動辦公', model: 'LINK', photo: '5', alt: '銀色 USB-C 多功能擴充座' },
+  ]
+  const { item, copy, model, photo, alt } = features[slide]
+  const range = s.priceRange(item)
   return (
-    <div className="gd-feature">
-      <aside>
-        <h2>商品分類</h2>
-        {['', ...s.groups].map((group,i) =>
-          <button key={group} onClick={() => s.browse(group)}>
-            <Icon name={symbols[i]} size={19} />{group || '全部商品'}<Icon name="next" size={14} />
-          </button>)}
-      </aside>
-      <section className="gd-banner">
-        <img alt="三模機械鍵盤和無線滑鼠" src={imagePath('grid','cover')} fetchPriority="high" />
-        <div><small>GRID　/　DESK SETUP</small>
-          <h1>K75 <span>無線機械鍵盤</span></h1>
-          <p>三模連線・75% 緊湊配列</p>
-          <button onClick={() => s.view(s.items[0])}>立即選購 <Icon name="arrow" size={19} /></button>
+    <section className="gd-feature" aria-label="本期主打">
+      <div className={'gd-banner gd-slide-' + slide}>
+        <img key={photo} alt={alt} src={imagePath('grid', photo)} fetchPriority="high" />
+        <div aria-live="polite">
+          <small>GRID　 /　 PRODUCT 0{slide + 1}</small>
+          <h1>{model}<span>{item.name.slice(model.length)}</span></h1>
+          <p>{copy}</p>
+          <button onClick={() => s.view(item)}>
+            {range ? money(range.min) + (range.min !== range.max ? ' 起' : '') : '已售完'}　查看商品 <Icon name="arrow" size={18} />
+          </button>
         </div>
-      </section>
-      <button className="gd-deal" onClick={() => s.view(special)}>
-        <b>本週嚴選</b>
-        <img src={imagePath('grid',special.id)} alt={special.name} />
-        <span>{special.name}</span>
-        <strong>{money(special.variants[0].price)} <Icon name="arrow" size={18} /></strong>
-      </button>
-    </div>
+      </div>
+      <div className="gd-switch" role="group" aria-label="切換主打商品">
+        {features.map(({ item, label, model }, i) => (
+          <button key={item.id} aria-pressed={slide === i} onClick={() => setSlide(i)}>
+            <b>0{i+1}</b>{label}<span>{model}</span>
+          </button>
+        ))}
+      </div>
+    </section>
   )
 }
 

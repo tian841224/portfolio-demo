@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { imagePath } from './catalog.tsx'
 import { coupon, delivery, freeAt, lineAmount, lineId, methods, money, recipients, type Checkout as CheckoutData, type Line, type Order } from './commerce.ts'
 import { Icon, Quantity } from './Controls.tsx'
@@ -71,22 +71,70 @@ function Voucher({ s }: ShopProps) {
   )
 }
 
+const stages = ['bag', 'checkout', 'review', 'receipt']
+const labels = ['購物車', '配送與付款', '核對訂單', '訂單明細']
+
+function OrderLayout({ s, children, actions, order }: ShopProps & { children: ReactNode; actions: ReactNode; order?: Order }) {
+  const { cost, checkout } = order ?? s
+  const stage = stages.indexOf(s.panel!)
+  const totals = <Totals cost={cost} shipping={checkout.shipping} />
+  const footer = <div className="sh-foot">{actions}</div>
+  const preview = s.panel === 'checkout' && <Lines s={s} rows={s.lines} />
+  switch (s.shop) {
+    case 'hiyori':
+      return <div className="hy-paper">
+        <div className="hy-stamp"><b>日和</b>生活選物　／　{order?.id ?? 'お買い物'}</div>
+        {children}{totals}{footer}
+      </div>
+    case 'eclat':
+      return <div className="ec-bag">
+        <p>ÉCLAT</p>
+        {children}{totals}{footer}
+      </div>
+    case 'grid':
+      return <>
+        <ol className="gd-steps">{labels.map((label, i) => (
+          <li key={label} aria-current={stage === i ? 'step' : undefined}><b>{i+1}</b>{label}</li>
+        ))}</ol>
+        <div className="gd-flow">
+          <div>{children}</div>
+          <aside><h3>訂單摘要</h3>{preview}{totals}{footer}</aside>
+        </div>
+      </>
+    case 'shift':
+      return <div className="sf-order">
+        <header><b>{['BAG','DELIVERY','REVIEW','ORDER'][stage]}</b><span>SHIFT　/　0{stage+1}</span></header>
+        {children}
+        <div className="sf-pay">{totals}{footer}</div>
+      </div>
+    case 'rove':
+      return <div className="rv-order">
+        <div>{children}</div>
+        <aside>
+          <small>ROVE　 /　 {order?.id ?? 'TRAVEL SHOP'}</small>
+          {preview || <div className="rv-luggage">{(order ?? s).lines.map(row =>
+            <img key={lineId(row)} src={imagePath('rove',row.item.id)} alt="" />
+          )}</div>}
+          {totals}{footer}
+        </aside>
+      </div>
+  }
+}
+
 export function Bag({ s }: ShopProps) {
   const left = freeAt - s.cost.subtotal
   return s.count === 0 ? (
     <div className="sh-empty"><Icon name="bag" size={42} /><h3>購物車還是空的</h3>
       <button className="sh-primary" onClick={() => s.browse()}>逛逛全部商品</button></div>
   ) : (
-    <>
+    <OrderLayout s={s} actions={<>
+      <button className="sh-primary" onClick={() => s.setPanel('checkout')}>前往結帳 <Icon name="arrow" /></button>
+      <button className="sh-text" onClick={() => s.setPanel(null)}>繼續購物</button>
+    </>}>
       <p className="sh-banner">{left > 0 ? '再選 ' + money(left) + ' 即享宅配免運' : '已達宅配免運門檻'}　·　門市取貨免運</p>
       <Lines s={s} rows={s.lines} edit />
       <Voucher s={s} />
-      <Totals cost={s.cost} shipping={s.checkout.shipping} />
-      <div className="sh-foot">
-        <button className="sh-primary" onClick={() => s.setPanel('checkout')}>前往結帳 <Icon name="arrow" /></button>
-        <button className="sh-text" onClick={() => s.setPanel(null)}>繼續購物</button>
-      </div>
-    </>
+    </OrderLayout>
   )
 }
 
@@ -94,31 +142,35 @@ export function Checkout({ s }: ShopProps) {
   const { checkout, setCheckout } = s
   const shipping = delivery[checkout.shipping]
   return (
-    <>
+    <OrderLayout s={s} actions={
+      <button className="sh-primary" onClick={() => s.setPanel('review')}>核對訂單 <Icon name="arrow" /></button>
+    }>
       <p className="sh-banner">使用下列範例資料體驗，不會出貨或扣款。</p>
       {s.declined && <p role="alert">模擬付款失敗，購物車已保留。請改用其他付款方式重試。</p>}
-      <fieldset className="sh-fields">
-        <legend>配送方式</legend>
-        {(['home', 'store'] as const).map(key => {
-          const option = delivery[key]
-          return <label key={key}>
-            <input type="radio" name="shipping" checked={key === checkout.shipping}
-              onChange={() => setCheckout({ ...checkout, shipping: key, place: 0 })} />
-            <span>{option.label}<small>{option.eta}</small></span>
-            <b>{option.fee && s.cost.subtotal < freeAt ? money(option.fee) : '免運費'}</b>
-          </label>
-        })}
-      </fieldset>
-      <label className="sh-select">示範收件人
-        <select value={checkout.recipient} onChange={e => setCheckout({ ...checkout, recipient: Number(e.target.value) })}>
-          {recipients.map((person, index) => <option key={person} value={index}>{person}</option>)}
-        </select>
-      </label>
-      <label className="sh-select">{checkout.shipping === 'home' ? '示範宅配地址' : '取貨門市'}
-        <select value={checkout.place} onChange={e => setCheckout({ ...checkout, place: Number(e.target.value) })}>
-          {shipping.places.map((place, index) => <option key={place} value={index}>{place}</option>)}
-        </select>
-      </label>
+      <div className="sh-shipping">
+        <fieldset className="sh-fields">
+          <legend>配送方式</legend>
+          {(['home', 'store'] as const).map(key => {
+            const option = delivery[key]
+            return <label key={key}>
+              <input type="radio" name="shipping" checked={key === checkout.shipping}
+                onChange={() => setCheckout({ ...checkout, shipping: key, place: 0 })} />
+              <span>{option.label}<small>{option.eta}</small></span>
+              <b>{option.fee && s.cost.subtotal < freeAt ? money(option.fee) : '免運費'}</b>
+            </label>
+          })}
+        </fieldset>
+        <label className="sh-select">示範收件人
+          <select value={checkout.recipient} onChange={e => setCheckout({ ...checkout, recipient: Number(e.target.value) })}>
+            {recipients.map((person, index) => <option key={person} value={index}>{person}</option>)}
+          </select>
+        </label>
+        <label className="sh-select">{checkout.shipping === 'home' ? '示範宅配地址' : '取貨門市'}
+          <select value={checkout.place} onChange={e => setCheckout({ ...checkout, place: Number(e.target.value) })}>
+            {shipping.places.map((place, index) => <option key={place} value={index}>{place}</option>)}
+          </select>
+        </label>
+      </div>
       <fieldset className="sh-fields">
         <legend>付款方式</legend>
         {(['card', 'cash', 'decline'] as const).map(key => (
@@ -131,9 +183,7 @@ export function Checkout({ s }: ShopProps) {
           </label>
         ))}
       </fieldset>
-      <Totals cost={s.cost} shipping={s.checkout.shipping} />
-      <div className="sh-foot"><button className="sh-primary" onClick={() => s.setPanel('review')}>核對訂單 <Icon name="arrow" /></button></div>
-    </>
+    </OrderLayout>
   )
 }
 
@@ -141,7 +191,13 @@ export function Summary({ s, order }: ShopProps & { order?: Order }) {
   const { checkout, cost, lines } = order ?? s
   const option = delivery[checkout.shipping]
   return (
-    <>
+    <OrderLayout s={s} order={order} actions={
+        order ? <>
+          <button className="sh-primary" onClick={() => s.browse()}>繼續購物</button>
+          <button className="sh-text" onClick={() => s.setPanel('orders')}>查看所有訂單</button>
+          {!order.cancelled && <button className="sh-text" onClick={() => s.setPanel('cancel')}>取消訂單</button>}
+        </> : <button className="sh-primary" disabled={s.busy} onClick={s.submit}>{s.busy ? '處理中…' : '送出模擬訂單 · ' + money(cost.total)}</button>
+    }>
       {order && <div className="sh-status" role="status">
         <Icon name={order.cancelled ? 'close' : 'check'} size={32} />
         <div><h3>{order.cancelled ? '訂單已取消' : '訂單已成立'}</h3>
@@ -155,16 +211,8 @@ export function Summary({ s, order }: ShopProps & { order?: Order }) {
         <p>{option.places[checkout.place]}</p>
         <p>付款方式　{methods[checkout.method]}</p>
       </div>
-      <Totals cost={cost} shipping={checkout.shipping} />
       <small className="sh-privacy">純前端展示，沒有實際交易。離開此店後資料會清除。</small>
-      <div className="sh-foot">
-        {order ? <>
-          <button className="sh-primary" onClick={() => s.browse()}>繼續購物</button>
-          <button className="sh-text" onClick={() => s.setPanel('orders')}>查看所有訂單</button>
-          {!order.cancelled && <button className="sh-text" onClick={() => s.setPanel('cancel')}>取消訂單</button>}
-        </> : <button className="sh-primary" disabled={s.busy} onClick={s.submit}>{s.busy ? '處理中…' : '送出模擬訂單 · ' + money(cost.total)}</button>}
-      </div>
-    </>
+    </OrderLayout>
   )
 }
 

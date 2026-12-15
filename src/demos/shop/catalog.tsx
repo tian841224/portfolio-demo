@@ -2,11 +2,11 @@ import { lazy } from 'react'
 import type { Demo } from '../registry.ts'
 
 export const stores = {
-  hiyori: { name: '日和生活選物', mark: '日和', industry: '家居', style: ['日系', '自然'], color: ['米白', '靛藍'], layout: '生活雜誌', feature: '情境選購', focus: '61%' },
-  eclat: { name: '映澤 ÉCLAT', mark: 'ÉCLAT', industry: '珠寶', style: ['極簡', '精品'], color: ['珍珠白', '暖灰'], layout: '精品雙欄', feature: '系列選購', focus: '43%' },
-  shift: { name: '換檔 SHIFT', mark: 'SHIFT', industry: '服飾', style: ['街頭', '潮流'], color: ['炭黑', '螢光黃'], layout: '不對稱畫報', feature: '穿搭選購', focus: '46%' },
-  grid: { name: '方格 3C', mark: 'GRID', industry: '3C', style: ['科技', '商城'], color: ['鈷藍', '純白'], layout: '側欄商城', feature: '快速加入', focus: '56%' },
-  rove: { name: '漫行 ROVE', mark: 'ROVE', industry: '旅行箱', style: ['戶外', '品牌直營'], color: ['松綠', '沙白'], layout: '單品長頁', feature: '行李箱配色', focus: '85%' },
+  hiyori: { name: '日和生活選物', mark: '日和', industry: '家居', style: ['日系', '自然'], color: ['米白', '朱紅'], layout: '側欄生活誌', feature: '情境選購', focus: '61%' },
+  eclat: { name: '映澤 ÉCLAT', mark: 'ÉCLAT', industry: '珠寶', style: ['極簡', '精品'], color: ['珍珠白', '暖灰'], layout: '藝廊式雙欄', feature: '系列選購', focus: '43%' },
+  shift: { name: '換檔 SHIFT', mark: 'SHIFT', industry: '服飾', style: ['街頭', '潮流'], color: ['炭黑', '螢光黃'], layout: '穿搭畫報', feature: '尺寸快選', focus: '46%' },
+  grid: { name: '方格 3C', mark: 'GRID', industry: '3C', style: ['科技', '商城'], color: ['鈷藍', '深藍'], layout: '規格清單', feature: '快速加入', focus: '56%' },
+  rove: { name: '漫行 ROVE', mark: 'ROVE', industry: '旅行箱', style: ['戶外', '品牌直營'], color: ['松綠', '沙白'], layout: '單品選配長頁', feature: '行李箱配色', focus: '85%' },
 }
 
 export type Shop = keyof typeof stores
