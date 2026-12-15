@@ -2,7 +2,9 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
-import { demos } from './demos/registry.ts'
+import { directory } from './portal/catalog.ts'
+
+const brands = directory.find(type => type.id === 'identity')!.entries
 
 afterEach(cleanup)
 
@@ -16,7 +18,7 @@ const open = (path: string) =>
 test('原形象網站選單仍可進入美業頁面', async () => {
   open('/demos/brand')
 
-  expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(demos.map(demo => demo.name))
+  expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(brands.map(demo => demo.name))
   fireEvent.click(screen.getByRole('link', { name: '體驗 霧白 ATELIER' }))
 
   expect(await screen.findByRole('heading', { level: 1, name: '留一點白，給自己。' }, { timeout: 3500 })).toBeTruthy()
@@ -279,7 +281,7 @@ test('從首頁直達美業，返回後仍套用原先的搜尋與類別', async
 test.each(['/roadmap', '/?view=saved'])('舊網址 %s 仍可瀏覽目錄與切換分類', path => {
   open(path)
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('形象網站')
-  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(screen.getAllByRole('article')).toHaveLength(brands.length)
   fireEvent.click(screen.getByRole('link', { name: '購物網站' }))
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('購物網站')
   expect(screen.queryByText(/開發藍圖|我的收藏/)).toBeNull()

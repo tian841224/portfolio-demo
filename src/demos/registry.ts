@@ -1,4 +1,5 @@
 import { lazy, type ComponentType } from 'react'
+import { shops } from './shop/catalog.tsx'
 import { collection } from './collection/catalog.ts'
 import { collectionPreview } from './collection/Preview.tsx'
 import { identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
@@ -171,6 +172,7 @@ export const demos: Demo[] = [
     Preview: collectionPreview(brand),
     Page: lazy(() => import('./collection/Page.tsx').then(module => ({ default: module.makePage(brand) }))),
   })),
+  ...shops,
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。

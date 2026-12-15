@@ -1,0 +1,213 @@
+.sh {
+  --sans: 'Manrope Variable','Noto Sans TC',sans-serif;
+  --serif: Georgia,'Noto Serif TC',serif;
+  --display: var(--sans);
+  --weight: 650;
+  --contrast: #fff;
+  --radius: 0px;
+  --line: color-mix(in srgb,var(--ink) 21%,transparent);
+  --muted: color-mix(in srgb,var(--ink) 70%,var(--paper));
+  --light: color-mix(in srgb,var(--accent) 7%,var(--paper));
+  --pad: clamp(22px,5vw,100px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  min-height: 100svh;
+}
+.sh :is(button,select,input[type=radio],summary) { cursor: pointer; }
+.sh button:disabled { cursor: not-allowed; opacity: .46; }
+.sh :is(button,input,select,a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sh svg { flex-shrink: 0; }
+.sh :is(h1,h2,h3) { text-wrap: balance; }
+.sh img { display: block; object-fit: cover; }
+.sh button { touch-action: manipulation; }
+.sh .demo-strip { padding-inline: var(--pad); }
+.sh .demo-strip button { text-decoration: underline; text-underline-offset: 3px; padding-block: 6px; }
+.sh-head, .sh-logo, .sh-actions, .sh-actions button, .sh-head nav, .sh-link, .sh-primary, .sh-title, .sh-title > div, .sh-filters,
+.sh footer, .sh-panel-head, .sh-qty, .sh-label, .sh-buy, .sh-options, .sh-options button, .sh-overline { display: flex; align-items: center; }
+.sh-list, .rv-buy { scroll-margin-top: 94px; }
+.sh-head { position: sticky; z-index: 10; top: 0; background: var(--paper); padding: 12px var(--pad); min-height: 85px; gap: 4vw; justify-content: space-between; }
+.sh-head nav { gap: clamp(18px,2.3vw,54px); font-size: 14px; }
+.sh-head nav button { padding-block: 10px; white-space: nowrap; }
+.sh-head nav button:hover, .sh footer :is(a,button):hover, .sh-text { text-decoration: underline; text-underline-offset: 5px; }
+.sh-logo { gap: 9px; font-size: 32px; line-height: 1; letter-spacing: -.05em; font-weight: 850; white-space: nowrap; }
+.sh-actions { gap: .4vw; margin-right: -7px; }
+.sh-actions button, .sh-like, .sh-panel-head button, .ec-index button { display: grid; place-items: center; height: 44px; min-width: 42px; }
+.sh-actions button:last-child { display: flex; gap: 6px; justify-content: center; padding-right: 5px; }
+.sh-actions span { font-size: 14px; font-weight: 650; }
+.sh-link { gap: 28px; border-bottom: 1px solid; padding: 9px 0; width: fit-content; font-weight: 500; letter-spacing: .08em; }
+.sh-primary { padding: 15px 24px; justify-content: center; gap: 18px; background: var(--accent); color: var(--contrast); font-size: 15px; font-weight: 650; border-radius: var(--radius); min-height: 54px; }
+.sh-text { font-size: 14px; padding-block: 10px; }
+.sh-announcement { display: flex; justify-content: center; gap: 1.8em; padding: 15px 10px; font-size: 14px; letter-spacing: .07em; background: var(--accent); color: var(--contrast); }
+.sh-announcement span + span { border-left: 1px solid; padding-left: 1.8em; }
+.sh-list { padding: clamp(50px,6vw,110px) var(--pad) 110px; outline: none; }
+.sh-title { justify-content: space-between; gap: 16px; }
+.sh-title > div { gap: 20px; align-items: baseline; }
+.sh-title h2 { font: var(--weight) clamp(31px,3vw,64px)/1.25 var(--display); }
+.sh-title small { font-size: 12px; letter-spacing: .16em; }
+.sh-title select { padding-block: 10px; font-size: 14px; background: var(--paper); color: inherit; }
+.sh-filters { margin-block: 28px; gap: clamp(18px,2vw,48px); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.sh-filters span { margin-left: auto; font-size: 13px; }
+.sh-filters button { padding: 12px 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sh-filters button[aria-pressed=true] { border-color: currentColor; color: var(--ink); font-weight: 600; }
+.sh-keyword { margin-bottom: 22px; overflow-wrap: anywhere; }
+.sh-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(32px,4vw,75px) 2vw; }
+.sh-card { position: relative; }
+.sh-picture { display: block; aspect-ratio: 1; overflow: hidden; background: var(--light); margin-bottom: 18px; }
+.sh-picture img { width: 100%; height: 100%; }
+.sh-open { text-align: left; width: 100%; }
+.sh-open small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sh-open h3 { font: var(--weight) clamp(17px,1.35vw,26px)/1.5 var(--display); margin: 6px 0; }
+.sh-price { font-size: clamp(15px,1.1vw,22px); }
+.sh-card .sh-like { position: absolute; top: 6px; right: 6px; color: var(--ink); }
+.sh-like[aria-pressed=true] { color: #ac232c; }
+.sh footer { padding: 48px var(--pad); border-top: 1px solid var(--line); gap: 24px; flex-wrap: wrap; font-size: 13px; }
+.sh footer strong { font: var(--weight) 24px var(--display); }
+.sh footer p { margin-right: auto; color: var(--muted); }
+.sh-searchbox { display: flex; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); }
+.sh-searchbox input { min-width: 0; width: 100%; padding: 12px 14px; font-size: 16px; }
+.sh-searchbox button { display: grid; place-items: center; width: 54px; flex-shrink: 0; }
+.sh-searchbox + h3 { margin: 32px 0 14px; font-size: 15px; font-weight: 600; }
+
+/* 同一店的商品、購物車、付款與訂單共用原生對話框。 */
+body:has(.sh-panel[open]) { overflow: hidden; }
+.sh-panel {
+  --inset: clamp(20px,3vw,38px);
+  position: fixed; inset: 0 0 0 auto; width: min(505px,100vw); height: 100dvh; max-width: 100vw; max-height: 100dvh;
+  margin: 0; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--paper); border: 0;
+}
+.sh-panel::backdrop { background: #0a111a66; }
+.sh-panel.sh-item { width: min(1020px,94vw); height: fit-content; max-height: 92dvh; inset: 0; margin: auto; }
+.sh-surface { min-height: 100%; }
+.sh-panel-head { position: sticky; top: 0; z-index: 5; gap: 14px; border-bottom: 1px solid var(--line); background: var(--paper); padding: 10px calc(var(--inset) - 9px) 10px var(--inset); }
+.sh-panel-head h2 { font: var(--weight) 21px/1.5 var(--display); outline: none; }
+.sh-panel-head button:last-child { margin-left: auto; }
+.sh-panel-head button:first-child { margin-left: -10px; }
+.sh-body { padding: 26px var(--inset) 42px; }
+.sh-item .sh-body { display: grid; grid-template-columns: 48% 1fr; gap: var(--inset); padding: var(--inset); align-items: center; }
+.sh-item-photo { width: 100%; aspect-ratio: 1; }
+.sh-purchase h2 { font: var(--weight) clamp(25px,2.3vw,44px)/1.4 var(--display); margin: 4px 0 12px; }
+.sh-purchase .sh-price { font-size: 21px; }
+.sh-purchase p { color: var(--muted); font-size: 15px; line-height: 1.95; margin: 18px 0 24px; }
+.sh-overline { justify-content: space-between; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; }
+.sh-label { gap: 14px; justify-content: space-between; font-size: 14px; margin: 22px 0 12px; }
+.sh-label span { color: var(--muted); font-size: 13px; }
+.sh-options { gap: 8px; flex-wrap: wrap; }
+.sh-options button { gap: 7px; padding: 9px 15px; min-height: 42px; font-size: 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.sh-options button[aria-pressed=true], .sh-options button:enabled:hover { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+.sh-options button:disabled { text-decoration: line-through; }
+.sh-qty { justify-content: space-between; border: 1px solid var(--line); border-radius: var(--radius); width: 114px; flex-shrink: 0; }
+.sh-qty button { display: grid; place-items: center; width: 38px; height: 100%; min-height: 36px; }
+.sh-buy { margin-top: 30px; gap: 12px; align-items: stretch; }
+.sh-buy .sh-primary { flex: 1; padding-inline: 10px; font-size: 14px; }
+.sh-empty { display: grid; justify-items: center; padding: 8vh 0; text-align: center; gap: 18px; }
+.sh-empty h3 { font: var(--weight) 23px/1.55 var(--display); }
+.sh-empty p { color: var(--muted); }
+.sh-empty .sh-primary { margin-top: 10px; min-width: 205px; }
+.sh-panel .sh-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 12px; }
+.sh-panel .sh-grid .sh-open h3 { font-size: 16px; }
+.sh-banner { background: var(--light); padding: 14px 15px; font-size: 14px; }
+.sh-lines li { display: grid; grid-template-columns: 22% minmax(0,1fr) auto; align-items: start; gap: 16px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.sh-lines img { width: 100%; aspect-ratio: 1; }
+.sh-lines h3, .sh-destination h3 { font-weight: 600; margin-bottom: 5px; }
+.sh-lines li > div:last-child { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 15px; }
+.sh-lines strong { font-size: 14px; font-weight: 600; }
+.sh-lines li > div:last-child button { padding: 10px 1px 10px 18px; }
+.sh-lines p, .sh-destination p { font-size: 14px; color: var(--muted); }
+.sh-lines .sh-qty { margin-top: 12px; }
+.sh-lines small { font-size: 12px; display: block; margin-top: 5px; }
+.sh-voucher, .sh-destination { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.sh-voucher :is(form,div) { display: flex; justify-content: space-between; align-items: center; }
+.sh-voucher form { border: 1px solid var(--line); border-radius: var(--radius); }
+.sh-voucher input { font-size: 16px; padding: 11px 14px; width: 100%; min-width: 0; }
+.sh-voucher form button { align-self: stretch; padding-inline: 22px; white-space: nowrap; border-left: 1px solid var(--line); }
+.sh-body [role=alert] { margin-top: 12px; color: #ac232c; font-weight: 600; }
+.sh-totals { display: grid; gap: 10px; padding: 23px 0; font-size: 14px; }
+.sh-totals > div { display: flex; justify-content: space-between; }
+.sh-totals > div:last-child { font-size: 20px; font-weight: 650; padding-top: 16px; border-top: 1px solid var(--line); }
+.sh-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 25px; margin-top: 10px; }
+.sh-foot .sh-primary { width: 100%; }
+.sh-fields { display: grid; gap: 8px; margin-top: 24px; }
+.sh-select, .sh-fields legend { font-size: 15px; font-weight: 650; padding-bottom: 10px; }
+.sh-fields label, .sh-select select { display: flex; gap: 12px; align-items: center; padding: 15px; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; font-weight: 400; }
+.sh-fields label:has(input:checked) { background: var(--light); border-color: currentColor; }
+.sh-fields input { width: 17px; height: 17px; accent-color: var(--ink); }
+.sh-fields b { margin-left: auto; font-weight: 600; font-size: 14px; }
+.sh-fields small, .sh-orders small { display: block; margin-top: 3px; color: var(--muted); }
+.sh-select { display: block; margin-top: 22px; padding: 0; }
+.sh-select select { background: var(--paper); font-size: 16px; margin-top: 10px; }
+.sh-privacy { display: block; margin-bottom: 15px; font-size: 13px; color: var(--muted); }
+.sh-status { background: var(--light); display: flex; align-items: center; padding: 18px; gap: 16px; }
+.sh-status h3 { font: var(--weight) 22px var(--display); margin-bottom: 7px; }
+.sh-status p { font-size: 13px; }
+.sh-orders > button { display: flex; align-items: center; text-align: left; gap: 16px; padding-block: 22px; width: 100%; border-bottom: 1px solid var(--line); }
+.sh-orders img { width: 74px; aspect-ratio: 1; }
+.sh-orders svg { margin-left: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sh button, .sh-link svg { transition: background .25s, color .25s, transform .25s, opacity .25s; }
+  .sh-picture img, .sf-item img { transition: transform .62s cubic-bezier(.2,.6,.2,1); }
+  .sh-panel[open] { animation: sh-open .36s cubic-bezier(.2,.8,.2,1); }
+  .sh-panel.sh-item[open], .sh-body, .ec-feature > img, .ec-letter > div:first-child, .rv-buy > img, .sf-item img { animation: sh-fade .5s ease; }
+  .sh-panel::backdrop { animation: sh-darken .2s ease; }
+  @keyframes sh-open { from { transform: translateX(100%); } }
+  @keyframes sh-darken { from { opacity: 0; } }
+  @keyframes sh-fade { from { opacity: 0; transform: translateY(8px); } }
+  @media (hover:hover) {
+    .sh-open:hover img, .sf-item:hover img { transform: scale(1.045); }
+    .sh-link:hover svg { transform: translateX(5px); }
+    .sh-like:hover, .sh-actions button:hover { transform: translateY(-3px); }
+    .sh-primary:enabled:hover { opacity: .86; }
+  }
+}
+@media (max-width: 940px) {
+  .sh-list, .rv-buy { scroll-margin-top: 76px; }
+  .sh-head { min-height: 70px; }
+  .sh-head nav { display: none; }
+  .sh-item .sh-body { grid-template-columns: 41% 1fr; }
+  .sh { --pad: 4.5vw; }
+  .sh-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 38px 20px; }
+}
+@media (max-width: 760px) {
+  .sh-head { gap: 8px; padding-block: 9px; }
+  .sh-actions button, .sh-like { min-width: 35px; }
+  .sh-actions svg { width: 20px; }
+  .sh-actions button:last-child { gap: 3px; }
+  .sh-actions { margin-right: -4px; }
+  .sh-logo { font-size: 25px; }
+  .sh .demo-strip { gap: 8px; font-size: 10px; letter-spacing: .02em; }
+  .sh-announcement { font-size: 12px; gap: .8em; letter-spacing: .02em; }
+  .sh-announcement span + span { padding-left: .8em; }
+  .sh-title h2 { font-size: 27px; }
+  .sh-title small { display: none; }
+  .sh-title select { font-size: 13px; }
+  .sh-filters { font-size: 13px; margin: 16px 0 22px; flex-wrap: wrap; gap: 0 14px; }
+  .sh-filters span { font-size: 12px; }
+  .sh-grid { gap: 31px 12px; }
+  .sh-open small { font-size: 10px; letter-spacing: .05em; }
+  .sh-open h3 { font-size: 16px; }
+  .sh-picture { margin-bottom: 12px; }
+  .sh-card .sh-like { top: 0; right: 0; background: #ffffffbd; height: 35px; }
+  .sh footer { padding-block: 35px; gap: 15px; justify-content: space-between; }
+  .sh footer strong,.sh footer p { width: 100%; }
+  .sh-panel.sh-item { width: 100vw; max-height: 100dvh; height: 100dvh; }
+  .sh-item .sh-body { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .sh-item-photo { width: min(100%,38svh); margin: 0 auto; }
+  .sh-purchase p { margin-block: 12px 17px; font-size: 14px; }
+  .sh-label { margin: 16px 0 9px; }
+  .sh-options button { font-size: 13px; padding: 9px 12px; }
+  .sh-buy { gap: 9px; margin-top: 22px; }
+  .sh-buy .sh-primary { padding-inline: 6px; font-size: 13px; white-space: nowrap; }
+  .sh-qty { width: 99px; }
+  .sh-qty button { width: 33px; min-height: 40px; }
+  .sh-lines li { gap: 12px; font-size: 14px; }
+  .sh-lines strong { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .sh .demo-strip { padding-inline: 9px; font-size: 9px; }
+  .sh-announcement { font-size: 11px; }
+  .sh-buy { flex-wrap: wrap; }
+  .sh-buy .sh-primary { min-width: 167px; }
+  .sh-grid .sh-open h3 { font-size: 14px; }
+}

@@ -4,6 +4,8 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { demos } from '../demos/registry.ts'
 import { PortalPage } from './PortalPage.tsx'
 
+const brands = demos.filter(demo => demo.category !== 'shop')
+
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
@@ -18,12 +20,12 @@ test('展示中心只列出能直接體驗的版本，每個 ID 和路徑都唯�
   expect(screen.getByRole('link', { name: '互動式網站展示中心' })).toBeTruthy()
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('形象網站')
   expect(screen.queryByText('即將推出')).toBeNull()
-  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(screen.getAllByRole('article')).toHaveLength(brands.length)
   expect(new Set(demos.map(demo => demo.id)).size).toBe(demos.length)
   expect(new Set(demos.map(demo => demo.path)).size).toBe(demos.length)
   const links = within(screen.getByRole('region', { name: '展示作品' })).getAllByRole('link')
   expect(links.map(link => [link.getAttribute('aria-label'), link.getAttribute('href')]))
-    .toEqual(demos.map(demo => ['體驗 ' + demo.name, demo.path]))
+    .toEqual(brands.map(demo => ['體驗 ' + demo.name, demo.path]))
 })
 
 test('關鍵字可跨產業、品牌、展示內容搜尋，忽略大小寫並與類型交集', () => {
@@ -35,7 +37,7 @@ test('關鍵字可跨產業、品牌、展示內容搜尋，忽略大小寫並�
   click('清除搜尋')
   expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('霧白 ATELIER')
   click('全部')
-  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(screen.getAllByRole('article')).toHaveLength(brands.length)
 })
 
 test('進階篩選可組合、收合與一次重設', () => {
@@ -51,7 +53,7 @@ test('進階篩選可組合、收合與一次重設', () => {
   expect(screen.queryByRole('combobox')).toBeNull()
   expect(screen.queryByRole('article')).toBeNull()
   click('清除所有條件')
-  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(screen.getAllByRole('article')).toHaveLength(brands.length)
 })
 
 test('頁首只留站名連結，作品只提供體驗入口', () => {
@@ -85,7 +87,7 @@ test('切換網站類型與清除條件後，站名仍可回到首頁', () => {
   fireEvent.click(screen.getByRole('link', { name: '形象網站' }))
   click('產品形象')
   click('清除所有條件')
-  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(screen.getAllByRole('article')).toHaveLength(brands.length)
   expect(screen.getByRole('link', { name: '互動式網站展示中心' }).getAttribute('href')).toBe('/')
 })
 

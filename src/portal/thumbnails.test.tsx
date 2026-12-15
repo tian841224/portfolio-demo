@@ -11,10 +11,12 @@ function open(path = '/') {
   render(<MemoryRouter initialEntries={[path]}><PortalPage /></MemoryRouter>)
 }
 
-test('每個主題只屬於一個類型，39 個作品都收錄在形象網站', () => {
+test('每個主題只屬於一個類型，形象網站收錄 39 件、購物網站 5 件', () => {
   expect(directory.flatMap(item => item.categories).sort()).toEqual(Object.keys(categories).sort())
   const entries = directory.find(item => item.id === 'identity')!.entries
   expect(entries).toHaveLength(39)
+  expect(directory.find(type => type.id === 'shop')!.entries).toHaveLength(5)
+  expect(directory.flatMap(type => type.entries)).toHaveLength(demos.length)
   expect(entries.slice(0, 9).map(entry => entry.id))
     .toEqual(['salon-01', 'product-01', 'studio-01', 'brasa-01', 'luma-01', 'pace-01', 'aoba-01', 'hanahi-01', 'arc-01'])
 })
@@ -23,7 +25,7 @@ test('目錄的六個主要入口與四個延伸類型均可瀏覽，收起時�
   open()
   const navigation = within(screen.getByRole('navigation', { name: '網站類型' }))
   const names = () => navigation.getAllByRole('link').map(link => link.textContent)
-  expect(names()).toEqual(['形象網站', '購物網站', 'POS 系統', '點餐系統', 'AI 助理', '預約系統'])
+  expect(names()).toEqual(['形象網站', '購物網站5', 'POS 系統', '點餐系統', 'AI 助理', '預約系統'])
   fireEvent.click(navigation.getByRole('button', { name: '更多類型' }))
   expect(names().slice(6)).toEqual(['後台管理', '房地產', '線上課程', '個人作品集'])
   fireEvent.click(navigation.getByRole('link', { name: '房地產' }))
@@ -33,13 +35,13 @@ test('目錄的六個主要入口與四個延伸類型均可瀏覽，收起時�
 })
 
 test('尚未上線的類型只顯示流程、版型與規劃狀態，不提供空的體驗連結', () => {
-  open('/?type=shop')
+  open('/?type=ordering')
   expect(screen.getByText('規劃中，尚未開放操作')).toBeTruthy()
-  expect(screen.getByText('加入購物車')).toBeTruthy()
-  expect(screen.getByText(/日系生活/)).toBeTruthy()
+  expect(screen.getByText('客製餐點')).toBeTruthy()
+  expect(screen.getByText(/飲料客製/)).toBeTruthy()
   expect(screen.queryByRole('article')).toBeNull()
   fireEvent.click(screen.getByRole('link', { name: '形象網站' }))
-  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
+  expect(screen.getAllByRole('article')).toHaveLength(39)
 })
 
 test('從產品細分類回到全部可直接開啟所有品牌，封面使用主圖和情境照', () => {
@@ -53,4 +55,20 @@ test('從產品細分類回到全部可直接開啟所有品牌，封面使用�
     expect(card.querySelectorAll('img')[1].getAttribute('loading')).toBe('lazy')
     expect(within(card).getByRole('link').getAttribute('href')).toMatch(/^\/demos\/brand\//)
   }
+})
+
+test('購物網站可以依產業瀏覽，展示內容僅列出該類功能', () => {
+  open('/?type=shop')
+  expect(screen.getAllByRole('article')).toHaveLength(5)
+  for (const article of screen.getAllByRole('article')) {
+    expect(within(article).getByRole('link').getAttribute('href')).toMatch(/^\/demos\/shop\//)
+    expect(article.querySelectorAll('img')).toHaveLength(2)
+    expect(article.querySelector('img')!.getAttribute('src')).toMatch(/cover-sm.webp$/)
+  }
+  fireEvent.click(screen.getByRole('button', { name: '珠寶' }))
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('映澤 ÉCLAT')
+  fireEvent.click(screen.getByRole('button', { name: '進階篩選' }))
+  const options = screen.getByRole('combobox', { name: '展示內容' }).textContent
+  expect(options).toContain('模擬結帳')
+  expect(options).not.toContain('現場手記')
 })

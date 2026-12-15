@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router'
 import { categories } from '../demos/registry.ts'
-import { currentType, directory, filterOptions, matches } from './catalog.ts'
+import { currentType, directory, filtersFor, matches } from './catalog.ts'
 import { DirectoryHeader } from './DirectoryHeader.tsx'
 import { DemoCard } from './DemoCard.tsx'
 import { Icon } from './Icon.tsx'
@@ -61,7 +61,13 @@ export function PortalPage() {
   const [params, setParams] = useSearchParams()
   const { pathname, state } = useLocation()
   const type = currentType(params)
-  const category = params.get('category')
+  const shop = type.id === 'shop'
+  const tabKey = shop ? 'industry' : 'category'
+  const category = params.get(tabKey)
+  const filterOptions = filtersFor(type.entries)
+  const tabs = shop
+    ? [...new Set(type.entries.flatMap(demo => demo.industry))].map(name => [name, name])
+    : type.available.map(key => [key, categories[key][0]])
   const query = params.get('q') ?? ''
   // 保留同步輸入值，避免路由 transition 覆蓋較新的輸入。
   const [input, setInput] = useState(query)
@@ -69,7 +75,7 @@ export function PortalPage() {
   useEffect(() => {
     if (navigation !== 'REPLACE') setInput(query)
   }, [navigation, query])
-  const count = filterOptions.filter(({ key }) => params.has(key)).length
+  const count = filterOptions.filter(({ key }) => key !== tabKey && params.has(key)).length
   const [expanded, setExpanded] = useState(count > 0)
   const results = type.entries.filter(demo => matches(demo, params))
   const upcoming = !type.entries.length
@@ -125,7 +131,7 @@ export function PortalPage() {
           {upcoming ? <ComingSoon type={type} /> : (
             <>
               <div id="filters" className="filters" hidden={!expanded}>
-                {filterOptions.map(({ key, label, values }) => (
+                {filterOptions.filter(({ key }) => key !== tabKey).map(({ key, label, values }) => (
                   <label key={key}>{label}
                     <select value={params.get(key) ?? ''} onChange={event => change(key, event.target.value)}>
                       <option value="">不限</option>
@@ -136,10 +142,10 @@ export function PortalPage() {
               </div>
               <div className="directory-tabs">
                 <div role="group" aria-label="細分類型">
-                  <button aria-pressed={!category} onClick={() => change('category', '')}>全部</button>
-                  {type.available.map(key => (
-                    <button key={key} aria-pressed={category === key} onClick={() => change('category', key)}>
-                      {categories[key][0]}
+                  <button aria-pressed={!category} onClick={() => change(tabKey, '')}>全部</button>
+                  {tabs.map(([key, label]) => (
+                    <button key={key} aria-pressed={category === key} onClick={() => change(tabKey, key)}>
+                      {label}
                     </button>
                   ))}
                 </div>

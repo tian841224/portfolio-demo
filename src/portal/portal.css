@@ -171,3 +171,9 @@
 @media (max-width: 680px) {
   .directory-tabs:has(button:nth-child(8)) { flex-wrap: wrap; gap: 6px; }
 }
+
+.portfolio-art.shop-preview::before { background: linear-gradient(145deg,#0810117a,transparent 57%); }
+.shop-preview > span { font: 32px/1 Georgia,'Noto Serif TC',serif; letter-spacing: .1em; }
+.sp-shift > span,.sp-grid > span,.sp-rove > span { font: 850 33px/1 'Manrope Variable',sans-serif; letter-spacing: -.05em; }
+.portfolio-art.sp-shift > span { top: auto; bottom: 7%; color: #dbff38; transform: skewX(-12deg); }
+.sp-rove > span { letter-spacing: .06em; font-weight: 600; }

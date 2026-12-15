@@ -1,0 +1,40 @@
+import { lazy } from 'react'
+import type { Demo } from '../registry.ts'
+
+export const stores = {
+  hiyori: { name: '日和生活選物', mark: '日和', industry: '家居', style: ['日系', '自然'], color: ['米白', '靛藍'], layout: '生活雜誌', feature: '情境選購', focus: '61%' },
+  eclat: { name: '映澤 ÉCLAT', mark: 'ÉCLAT', industry: '珠寶', style: ['極簡', '精品'], color: ['珍珠白', '暖灰'], layout: '精品雙欄', feature: '系列選購', focus: '43%' },
+  shift: { name: '換檔 SHIFT', mark: 'SHIFT', industry: '服飾', style: ['街頭', '潮流'], color: ['炭黑', '螢光黃'], layout: '不對稱畫報', feature: '穿搭選購', focus: '46%' },
+  grid: { name: '方格 3C', mark: 'GRID', industry: '3C', style: ['科技', '商城'], color: ['鈷藍', '純白'], layout: '側欄商城', feature: '快速加入', focus: '56%' },
+  rove: { name: '漫行 ROVE', mark: 'ROVE', industry: '旅行箱', style: ['戶外', '品牌直營'], color: ['松綠', '沙白'], layout: '單品長頁', feature: '行李箱配色', focus: '85%' },
+}
+
+export type Shop = keyof typeof stores
+
+export function imagePath(shop: Shop, image: string | number) {
+  return import.meta.env.BASE_URL + 'shop/' + shop + '/' + image + '.webp'
+}
+
+function storePreview(shop: Shop) {
+  const { mark, focus } = stores[shop]
+  return function Preview() {
+    return (
+      <div className={'portfolio-art shop-preview sp-' + shop} aria-hidden="true">
+        <img loading="lazy" alt="" src={imagePath(shop, 'cover-sm')} style={{ objectPosition: focus + ' center' }} />
+        <img loading="lazy" alt="" src={imagePath(shop, 'second-sm')} />
+        <span>{mark}</span>
+      </div>
+    )
+  }
+}
+
+export const shops: Demo[] = (Object.keys(stores) as Shop[]).map(shop => {
+  const { name, industry, style, color, layout, feature } = stores[shop]
+  return {
+    id: 'shop-' + shop, category: 'shop', name, path: '/demos/shop/' + shop, caption: industry,
+    style, color, layout, industry: [industry],
+    features: [feature, '商品搜尋', '規格選擇', '收藏', '購物車', '優惠券', '模擬結帳', '訂單查詢'],
+    Preview: storePreview(shop),
+    Page: lazy(() => import('./Store.tsx').then(({ Store }) => ({ default: () => <Store shop={shop} /> }))),
+  }
+})

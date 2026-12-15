@@ -15,8 +15,8 @@ export function currentType(params: URLSearchParams) {
     ?? directory.find(type => type.id === params.get('type'))
     ?? directory[0]
 }
-export const filterOptions = facets.map(([key, label]) => ({
-  key, label, values: [...new Set(demos.flatMap(demo => demo[key]))],
+export const filtersFor = (entries: Demo[]) => facets.map(([key, label]) => ({
+  key, label, values: [...new Set(entries.flatMap(demo => demo[key]))],
 }))
 
 export function matches(demo: Demo, params: URLSearchParams) {
