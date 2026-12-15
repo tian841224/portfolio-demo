@@ -1,3 +1,4 @@
+import { brands, photo, Wordmark, type Brand } from '../demos/identity/brands.tsx'
 import { Signature } from '../demos/brand/shared.tsx'
 
 export function SalonPreview() {
@@ -33,4 +34,17 @@ export function StudioPreview() {
       <span>SEVRA</span>
     </div>
   )
+}
+
+export function identityPreview(brand: Brand) {
+  const { cover, second, focus } = brands[brand]
+  return function IdentityPreview() {
+    return (
+      <div className={'portfolio-art art-' + brand} aria-hidden="true">
+        <img alt="" loading="lazy" src={photo(brand, cover + '-sm')} style={{ objectPosition: focus }} />
+        <img alt="" loading="lazy" src={photo(brand, second + '-sm')} />
+        <Wordmark brand={brand} />
+      </div>
+    )
+  }
 }

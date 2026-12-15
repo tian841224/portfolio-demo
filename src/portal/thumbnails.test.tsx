@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test } from 'vitest'
-import { categories } from '../demos/registry.ts'
+import { categories, demos } from '../demos/registry.ts'
 import { directory } from './catalog.ts'
 import { PortalPage } from './PortalPage.tsx'
 
@@ -11,10 +11,10 @@ function open(path = '/') {
   render(<MemoryRouter initialEntries={[path]}><PortalPage /></MemoryRouter>)
 }
 
-test('每個主題只屬於一個類型，三個現有作品都收錄在形象網站', () => {
+test('每個主題只屬於一個類型，九個現有作品都收錄在形象網站', () => {
   expect(directory.flatMap(item => item.categories).sort()).toEqual(Object.keys(categories).sort())
   expect(directory.find(item => item.id === 'identity')!.entries.map(entry => entry.id))
-    .toEqual(['salon-01', 'product-01', 'studio-01'])
+    .toEqual(['salon-01', 'product-01', 'studio-01', 'brasa-01', 'luma-01', 'pace-01', 'aoba-01', 'hanahi-01', 'arc-01'])
 })
 
 test('目錄的六個主要入口與四個延伸類型均可瀏覽，收起時保留目前類型', () => {
@@ -37,7 +37,7 @@ test('尚未上線的類型只顯示流程、版型與規劃狀態，不提供�
   expect(screen.getByText(/日系生活/)).toBeTruthy()
   expect(screen.queryByRole('article')).toBeNull()
   fireEvent.click(screen.getByRole('link', { name: '形象網站' }))
-  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
 })
 
 test('從產品細分類回到全部可直接開啟所有品牌，封面使用主圖和情境照', () => {

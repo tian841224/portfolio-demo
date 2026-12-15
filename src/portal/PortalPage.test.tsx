@@ -35,7 +35,7 @@ test('關鍵字可跨產業、品牌、功能搜尋，忽略大小寫並與類�
   click('清除搜尋')
   expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('霧白 ATELIER')
   click('全部')
-  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
 })
 
 test('進階篩選可組合、收合與一次重設', () => {
@@ -51,7 +51,7 @@ test('進階篩選可組合、收合與一次重設', () => {
   expect(screen.queryByRole('combobox')).toBeNull()
   expect(screen.queryByRole('article')).toBeNull()
   click('清除所有條件')
-  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
 })
 
 test('頁首只留站名連結，作品只提供體驗入口', () => {
@@ -85,6 +85,6 @@ test('切換網站類型與清除條件後，站名仍可回到首頁', () => {
   fireEvent.click(screen.getByRole('link', { name: '形象網站' }))
   click('產品形象')
   click('清除所有條件')
-  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(screen.getAllByRole('article')).toHaveLength(demos.length)
   expect(screen.getByRole('link', { name: '互動式網站展示中心' }).getAttribute('href')).toBe('/')
 })

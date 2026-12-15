@@ -4,19 +4,25 @@
 
 ## 目前進度
 
-目前提供三個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和功能。手機版點「網站類型」展開目錄。可以搜尋「法式 美容」或「耳機 預購」。從 Demo 返回時會保留原本的篩選條件。
+目前提供九個形象網站 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和功能。手機版點「網站類型」展開目錄。可以搜尋「法式 美容」或「耳機 預購」。從 Demo 返回時會保留原本的篩選條件。
 
 | 入口 | 可體驗內容 |
 | --- | --- |
-| `#/`、`#/?type=identity` | 形象網站目錄，可按美業形象、產品形象或企業形象篩選 |
+| `#/`、`#/?type=identity` | 形象網站目錄，可按美業、產品、企業、餐飲、旅宿、運動、醫療、花藝和汽車篩選 |
 | `#/?type=shop` | 購物網站的規劃流程與版面方向，尚未開放體驗 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的主視覺輪播、療程詳情、團隊、文章與模擬聯絡 |
 | `#/demos/brand/product` | 聆 One 的顏色、降噪模式、音景試聽、規格與模擬預購 |
 | `#/demos/brand/sevra` | 汐序建築 SEVRA 的作品圖集、建築案例與模擬初談清單 |
+| `#/demos/brand/brasa` | 炭室 BRASA 可切換套餐、選時段和人數，預覽訂位與總金額 |
+| `#/demos/brand/luma` | 澄隅 LUMA 依入住人數限制房型，試算入住與退房日期及房價 |
+| `#/demos/brand/pace` | 序速 PACE CLUB 可依程度挑課、查看集合點、選日期並預覽報名 |
+| `#/demos/brand/aoba` | 青禾牙醫 Aoba 可選科別、查門診時段並模擬掛號 |
+| `#/demos/brand/hanahi` | 枝日 Hanahi 可搭配花色、尺寸、卡片祝福和取花日 |
+| `#/demos/brand/arc` | 弧線 ARC / GT 可比較車款、選擇據點與租期並試算租金 |
 
 目錄使用純白背景，作品保留品牌原色。原本的 `#/demos/brand` 連結會開啟同一份形象網站目錄。尚未開放的類型標示為「規劃中」，可查看預計流程與版面方向。
 
-- [產品與開發計畫](docs/roadmap.md)列出 10 個網站類型下的 12 個主題、60 款設計與開發順序。下一步先做日系生活購物網站。
+- [產品與開發計畫](docs/roadmap.md)列出原訂 12 個主題、60 款設計與新增的六個行業。下一步先做日系生活購物網站。
 - [Demo 開發手冊](docs/demo-guide.md)說明如何加入新版本、共用功能、隔離示範資料，以及量產與驗收方式。
 
 ## 本機開發
@@ -37,6 +43,7 @@ npm run preview  # 預覽 build 結果
 - `src/demos/brand/`：美業形象網站（React Router 換頁、Motion 進場動畫）
 - `src/demos/product/`：產品形象網站（虛構耳機「聆 One」）
 - `src/demos/studio/`：企業形象網站（虛構建築事務所「汐序建築 SEVRA」）
+- `src/demos/identity/` 收錄餐飲、旅宿、運動、醫療、花藝與汽車頁面，品牌識別、日曆與選擇元件共用。
 - `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件。目錄封面採用各品牌的主視覺與情境照
 - `src/demos/registry.ts`：Demo 清單，首頁與 `src/App.tsx` 從這裡取得可展示的版本及延遲載入路由
 
@@ -56,9 +63,11 @@ push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部
 - 聆 One 的棚拍、配戴與旋鈕特寫（`public/one-*.webp`）為參考專案耳機模型生成的示意圖。「重點一次看」的五張寫實生成圖位於 `public/product/highlights/`。細節切換與預購保留原有渲染圖，三種配色共用同一個選擇狀態。
 - 「試聽音景」透過 Web Audio 在瀏覽器合成 12 秒旋律，點擊才播放，可手動停止。切換分頁或離開頁面時停止。降噪與通透按鈕呈現視覺與文字示意，無法控制實際耳機。
 - 汐序建築的三個案例與模型照片（`public/sevra/`）皆為生成的情境示意。可用縮圖、鍵盤左右鍵或觸控滑動切換封面，從案例詳情選「洽詢相似計畫」會帶入空間類型。清單僅在畫面上顯示，關閉後清除。
-- 沙龍使用 Noto Serif TC，耳機頁使用 Manrope，皆由 Fontsource 隨專案提供。三頁均支援系統減少動態效果偏好。
+- 沙龍使用 Noto Serif TC，耳機頁使用 Manrope，皆由 Fontsource 隨專案提供。各頁均支援系統減少動態效果偏好。
 
 ## 照片
+
+[六個行業的照片來源](docs/identity-photos.md)列出使用的實景照片和授權。網站內容僅供體驗，頁面上的品牌、醫師、排程與價格均為模擬資料。
 
 `public/salon/` 的照片來自 [Unsplash](https://unsplash.com/license) 與 [Pexels](https://www.pexels.com/license/)，用於示範服務情境。圖庫不保證人像授權，客戶的正式網站請換成自己的照片。
 
