@@ -2,9 +2,6 @@
   background: #4d1917;
   color: #f8e5c7;
   font-family: var(--serif);
-  & nav { margin-inline: var(--edge); padding-block: 23px; border-bottom: 1px solid #f6d8b54f; }
-  & nav button:last-child { border: 1px solid; padding: 9px 23px; border-radius: 40px; }
-  & nav button:last-child:hover { background: #f8e5c7; color: #4d1917; }
   & header small, & main small { letter-spacing: .21em; font: 12px Georgia,serif; }
   & h2 { font-size: clamp(32px,3vw,54px); margin-block: 14px 26px; }
   & section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
@@ -13,16 +10,6 @@
   & li i { display: inline-block; width: 3.2em; font: italic 15px Georgia; }
   & ol { margin-bottom: 32px; }
 }
-.brasa-hero {
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-  padding: 5vh var(--edge) 8vh; min-height: calc(100svh - 123px); text-align: center;
-  & figure { width: 94%; height: clamp(490px,72svh,940px); margin: auto; padding: 12px; border-radius: 50% 50% 0 0 / 47% 47% 0 0; border: 1px solid #f3d6ac8c; }
-  & img { border-radius: inherit; height: 100%; width: 100%; }
-  & h1 { font-size: clamp(24px,2.3vw,48px); letter-spacing: .36em; margin: 6vh 0 4vh; }
-  & em { display: block; font: italic clamp(110px,13vw,250px)/1 Georgia,serif; letter-spacing: -.09em; padding-right: .1em; }
-  & p { letter-spacing: .12em; font-size: clamp(16px,1.3vw,24px); }
-  & button { border-bottom: 1px solid; margin-top: 6vh; padding: 10px 0; }
-}
 #brasa-menu { display: grid; grid-template-columns: 1fr 1fr; padding: 6vw var(--edge); color: #4d1917; background: #f7f3eb; }
 .brasa .brasa-course { grid-template-columns: 1fr; gap: 3vw; padding-inline: 4vw; align-content: start; }
 .brasa .brasa-course > img { min-height: 0; height: 21vw; }
@@ -30,10 +17,6 @@
 .brasa-course :is(small,h2) { display: block; text-align: center; }
 .brasa-room > div { padding: var(--edge); line-height: 2; }
 @media (max-width: 900px) {
-  .brasa-hero { grid-template-columns: 1fr; padding-block: 44px; gap: 38px; }
-  .brasa-hero h1 { margin-block: 18px; }
-  .brasa-hero button { margin-top: 15px; }
-  .brasa-hero figure { width: min(100%,520px); height: clamp(340px,83vw,520px); }
   .brasa .brasa-course, .brasa .brasa-room { grid-template-columns: 1fr; gap: 24px; }
   #brasa-menu { display: block; }
   .brasa .brasa-course { padding-inline: 0; }
@@ -53,4 +36,20 @@
   .brasa .brasa-origin, .brasa .brasa-pairing { grid-template-columns: 1fr; gap: 0; }
   .brasa-course + .brasa-course { margin-top: 52px; border-left: none; }
   #brasa-menu { padding-block: 58px; }
+}
+
+.brasa header { display:grid; position:relative; isolation:isolate; align-items:center; grid-template-columns:1fr 28em; gap:5vw; min-height:96svh; padding:6vw; background:#1c0a04; }
+.brasa header img { position:absolute; inset:0; width:100%; height:100%; z-index:-1; opacity:.58; }
+.brasa h1 { font:italic 12vw/1 Georgia; letter-spacing:-.07em; margin:.12em 0; }
+.brasa-evening button { margin-top:3em; border-bottom:1px solid; padding-bottom:8px; font-size:13px; }
+.brasa-card { background:#f7efdd; color:#571c13; padding:3.2em; outline:1px solid; outline-offset:-10px; text-align:center; transform:rotate(2deg); }
+.brasa-card > div { display:flex; justify-content:space-between; gap:16px; margin-bottom:2em; }
+.brasa-card > div button { padding:.5em 0; opacity:.62; font-size:1.35em; }
+.brasa-card [aria-current=true] { opacity:1; border-bottom:1px solid; }
+.brasa-card li { text-align:left; }
+@media(max-width:920px) {
+ .brasa header { grid-template-columns:1fr; justify-items:center; text-align:center; padding:12vw 6vw; gap:46px; }
+ .brasa h1 { font-size:23vw; }
+ .brasa-card { width:min(100%,420px); padding:2.5em 1.75em; }
+ .brasa-card li { font-size:15px; }
 }

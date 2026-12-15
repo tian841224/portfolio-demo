@@ -34,9 +34,11 @@ function Cover() {
 
   return (
     <header className="atelier-hero" onKeyDown={e => { if (e.key === 'Escape') setMenu(false) }}>
+      <div className="atelier-window">
       {slides.map(({ art, alt }, i) =>
         <img key={art} src={atelier(art)} alt={alt} aria-hidden={index !== i} fetchPriority={i ? 'low' : 'high'}
           className={'atelier-backdrop ' + (index === i ? 'is-visible' : '')} />)}
+      </div>
       <div className="atelier-bar">
         <Signature />
         <nav aria-label="主選單" id="atelier-menu" className={menu ? 'is-open' : ''}>
@@ -52,6 +54,7 @@ function Cover() {
           <p className="atelier-label">{slide.label}</p>
           <h1>{slide.first}<br />{slide.second}</h1>
         </div>
+        <p className="atelier-local">台北大安　／　私人護理空間</p>
         <button className="atelier-line" onClick={() => visit(slide.target)}>{slide.action} <Arrow /></button>
       </div>
       <div className="atelier-pages">
@@ -76,8 +79,8 @@ export default function SalonPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="atelier">
-        <div className="demo-strip">
-          <Link to={home}>← 返回展示中心</Link>
+        <div className="atelier-return">
+          <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "salon-01" } : null}>← 返回展示中心</Link>
           <span>品牌與聯絡資訊皆為示意</span>
         </div>
         <Cover />
@@ -135,7 +138,7 @@ export default function SalonPage() {
             <nav aria-label="頁尾選單">
               {footerLinks.map(([id, label]) => <button key={id} onClick={() => scrollTo(id)}>{label}</button>)}
             </nav>
-            <Link to={home}>返回展示中心</Link>
+            <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "salon-01" } : null}>返回展示中心</Link>
             <small>霧白 ATELIER（示範品牌）</small>
           </footer>
         </main>

@@ -1,0 +1,82 @@
+
+.ed-paws {
+ header { background:#feebad; padding:1.2vw 6vw 6vw; border-radius:0 0 50% 50% / 0 0 8% 8%; }
+ nav strong { font-size:clamp(28px,4.4vw,90px); letter-spacing:-.08em; margin-right:auto; }
+ .wash { display:grid; grid-template-columns:46% 54%; align-items:center; gap:1vw; }
+ h1 { font-size:clamp(42px,5.5vw,100px); line-height:1.2; margin:.4em 0; letter-spacing:-.06em; }
+ .wash section > div { display:flex; gap:1.5vw; margin:2vw 0; }
+ .wash button { width:24%; border-radius:80px; background:#fff8da; padding:8px 8px 17px; font-weight:bold; }
+ .wash button img { border-radius:50%; margin-bottom:8px; height:auto; }
+ .wash [aria-current=true] { background:var(--accent); color:white; transform:rotate(-7deg); }
+ .wash figure { position:relative; }
+ .wash figure img { aspect-ratio:1; border-radius:48% 52% 41% 59% / 57% 56% 44% 43%; }
+ .wash figcaption { background:white; border:2px solid; border-radius:32px; max-width:365px; padding:1.3em 2em; position:absolute; bottom:0; right:0; box-shadow:5px 6px var(--ink); }
+ .wash b { font-size:20px; }
+}
+.ed-vow {
+ header { padding:0 7vw 5vw; }
+ nav b { font:italic 52px Georgia; }
+ nav { padding:1.6em 0; }
+ .wedding { display:grid; grid-template-columns:56% 44%; align-items:center; text-align:center; position:relative; }
+ .wedding figure img { height:71svh; border-radius:50% 50% 0 0 / 38% 38% 0 0; }
+ .wedding aside { position:absolute; bottom:-2%; left:46%; width:18%; transform:rotate(-9deg); background:white; padding:1vw 1vw 3vw; box-shadow:0 12px 32px #35281326; }
+ h1 { font-size:clamp(24px,3.2vw,76px); margin:.65em 0 1.4em; }
+ .wedding button { border-bottom:1px solid; font-size:13px; padding-bottom:8px; }
+ #album { display:flex; justify-content:center; gap:10vw; align-items:center; background:#ede7da; padding:6vw; }
+ #album > div { max-width:33em; width:100%; }
+ #album button { text-align:left; width:100%; display:block; padding:1.7em 0; border-bottom:1px solid var(--line); }
+ #album span { float:right; }
+ #album button p { margin-top:1em; }
+ #album figure { background:white; padding:1em; transform:rotate(3deg); }
+ #album figcaption { font:italic 18px Georgia; padding-top:1em; text-align:center; }
+}
+.ed-still {
+ header { display:grid; grid-template-columns:68% 32%; background:#080808; }
+ .series { height:97svh; position:relative; }
+ .series img { position:absolute; }
+ .series img + img { object-fit:contain; background:#080808; }
+ .proofs { padding:4vw 3vw; display:flex; flex-direction:column; align-items:start; justify-content:center; }
+ h1 { font:800 8vw/1 var(--sans); letter-spacing:-.08em; }
+ .proofs div { display:flex; margin:10vh 0 2em; gap:6px; }
+ .proofs div button { flex:1; min-width:0; font:11px monospace; opacity:.75; }
+ .proofs button img { height:auto; margin-bottom:10px; }
+ .proofs [aria-current=true] { color:#fc6134; opacity:1; }
+ .proofs p { color:#bbb; font-size:14px; margin-top:1em; }
+ .proofs > button { margin-top:2em; }
+}
+.ed-note {
+ header { padding:0 8vw 4vw; background:#f9f6f0; }
+ nav { padding:1em 0; }
+ nav strong { font:italic clamp(32px,3.4vw,66px) Georgia; margin-right:auto; }
+ .tutor { display:grid; grid-template-columns:40% 60%; align-items:center; }
+ .tutor > div { padding:2em 0; }
+ .tutor img { height:48svh; }
+ h1 { margin-top:.2em; }
+ .keyboard { background:#231f1c; color:white; padding:1em 2vw 2vw; border-radius:0 0 15px 15px; }
+ .keyboard .ed-row { margin-bottom:1em; }
+ .keyboard > div:last-child { display:flex; position:relative; }
+ .keyboard button { flex:1; border:1px solid #1b1916; height:clamp(125px,16vh,210px); background:#fffefa; color:#544e43; padding-top:90px; border-radius:0 0 6px 6px; box-shadow:inset 0 -5px #cec8c2; }
+ .keyboard .sharp { flex:none; z-index:1; width:7%; margin:0 -3.5%; height:85px; background:#141414; padding:0; box-shadow:inset 0 -6px #333; }
+ .keyboard button:active { background:#d7b889; }
+}
+@media(max-width:760px) {
+ .ed-paws .wash,.ed-still header,.ed-vow .wedding,.ed-note .tutor { grid-template-columns:1fr; }
+ .ed-paws nav { padding:14px 0; }
+ .ed-paws .wash { text-align:center; }
+ .ed-paws .wash section > div { justify-content:center; margin:14px 0; gap:14px; }
+ .ed-paws .wash figure { margin-bottom:70px; }
+ .ed-paws .wash figcaption { bottom:-50px; font-size:13px; }
+ .ed-vow nav small { display:none; }
+ .ed-vow .wedding figure img { height:48svh; }
+ .ed-vow .wedding aside { width:30%; left:73%; bottom:34%; }
+ .ed-vow .wedding > div { padding:12vw 0 8vw; }
+ .ed-vow #album { flex-direction:column-reverse; }
+ .ed-still .series { height:52svh; }
+ .ed-still h1 { font-size:46px; }
+ .ed-still .proofs { padding:6vw; }
+ .ed-still .proofs div { margin:24px 0 0; }
+ .ed-note header { padding:0 4vw 6vw; }
+ .ed-note .tutor img { height:31svh; }
+ .ed-note h1 { white-space:normal; font-size:8vw; }
+ .ed-note .keyboard { font-size:11px; }
+}

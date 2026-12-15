@@ -1,0 +1,82 @@
+
+.ed-soma {
+ header { display:grid; grid-template-columns:56% 44%; min-height:88svh; }
+ .studio-light { position:relative; }
+ .studio-light img { position:absolute; }
+ h1 { position:absolute; inset:auto 0 0; color:white; padding:8vw 5vw 4vw; background:linear-gradient(transparent,#302f1c88); }
+ .soma-day { padding:2vw 5vw 4em; }
+ nav b { font:italic 3.4em Georgia; margin-right:auto; }
+ h2 { font-size:clamp(25px,2.4vw,60px); margin:12vh 0 2vw; }
+ .days { display:flex; gap:15px; }
+ .days button { border:1px solid; padding:12px 20px; border-radius:100%; }
+ [aria-current=true] { background:var(--ink); color:var(--paper); }
+ .pose { display:flex; align-items:center; gap:2em; margin:2em 0; }
+ .pose img { width:34%; border-radius:50% 50% 0 0; }
+ h3 { font-size:26px; }
+ .soma-day > button { margin-top:2em; border-bottom:1px solid; }
+}
+.ed-crux {
+ header > .ed-row { padding:1vw 4vw; }
+ h1 { font:italic 950 clamp(65px,9vw,170px)/1 var(--sans); letter-spacing:-.08em; }
+ h1 span { color:var(--accent); }
+ header > .ed-row button { border:1px solid; padding:12px; }
+ .wall { display:grid; grid-template-columns:2fr 3fr 2fr; }
+ .wall > img { min-height:0; }
+ .wall > div { padding:4vw 3vw; align-self:center; }
+ .wall button { border-bottom:1px solid #666; width:100%; display:flex; align-items:center; gap:1em; font-size:clamp(16px,2vw,40px); font-weight:750; }
+ .wall button b { font-size:2em; font-style:italic; }
+ .wall span { margin-left:auto; }
+ .wall [aria-current=true] { color:var(--accent); transform:translateX(1vw); }
+ .wall figure { background:var(--accent); color:#171514; }
+ .wall figure img { height:auto; }
+ .wall figcaption { padding:2em; font-weight:650; }
+}
+.ed-velo {
+ header nav { background:white; color:#191919; padding:.75em 4vw; }
+ nav i { font:italic bold 44px/.95 Georgia; letter-spacing:-.06em; }
+ nav small { margin-right:auto; }
+ .cycling { position:relative; height:55svh; }
+ h1 { position:absolute; inset:auto 0 0; padding:6vw 5vw 2vw; background:linear-gradient(transparent,#151817); font-size:clamp(46px,6vw,130px); font-style:italic; }
+ h1 small { display:block; margin-top:14px; }
+ .profile { margin:0 5vw; display:grid; align-items:center; grid-template-columns:1fr 1.4fr 1fr; gap:5vw; padding:2em 0; border-bottom:4px solid var(--accent); }
+ .profile svg { color:var(--accent); background:repeating-linear-gradient(#ffffff26 0 1px,transparent 1px 25%); }
+ .profile button { font-style:italic; padding:10px; font-weight:800; }
+ .profile [aria-current=true] { background:var(--accent); color:black; transform:skew(-10deg); }
+ .profile p { margin-top:1em; font-size:13px; }
+}
+.ed-tide {
+ nav { padding:.8em 5vw; }
+ nav strong { font:italic bold 3em Georgia; margin-right:auto; }
+ .surf { position:relative; height:69svh; text-align:center; }
+ h1 { position:absolute; top:30%; width:100%; color:#fff; text-shadow:0 3px 18px #00385399; }
+ h1 i { display:block; font:italic bold 11vw/.96 Georgia; color:var(--accent); letter-spacing:-.06em; }
+ .surf button { position:absolute; bottom:4%; right:9vw; border-radius:50%; width:clamp(105px,11vw,190px); aspect-ratio:1; transform:rotate(10deg); background:var(--accent); z-index:1; font-weight:700; }
+ .surf svg { position:absolute; bottom:-1px; width:100%; }
+ #lesson { display:flex; align-items:center; justify-content:center; gap:8vw; padding:5vw; }
+ #lesson img { border-radius:42% 58% 45% 55%; width:min(42%,450px); }
+ #lesson section { max-width:28em; }
+ #lesson .ed-row { gap:5px; margin:1.8em 0; }
+ #lesson button { border-radius:40px; padding:.75em 5%; border:1px solid; }
+ #lesson [aria-current=true] { background:var(--ink); color:white; }
+ #lesson h3 { font-size:24px; }
+}
+@media(max-width:760px) {
+ .ed-soma header { display:flex; flex-direction:column; }
+ .ed-soma .studio-light { height:40svh; }
+ .ed-soma h2 { margin:1em 0 .6em; }
+ .ed-soma .days button { padding:8px 15px; }
+ .ed-soma .pose { margin:1em 0; }
+ .ed-crux .wall { grid-template-columns:1fr; }
+ .ed-crux .wall > img { height:27vh; }
+ .ed-crux .wall figure { display:flex; align-items:center; }
+ .ed-crux .wall figure img { width:41%; }
+ .ed-crux .wall figcaption { padding:1em; font-size:13px; }
+ .ed-crux .wall > div { padding:5vw; }
+ .ed-velo nav small { display:none; }
+ .ed-velo .cycling { height:43vh; }
+ .ed-velo .profile { grid-template-columns:1fr; gap:16px; }
+ .ed-velo .profile p { display:inline-block; margin-left:8px; }
+ .ed-tide nav strong { font-size:2em; }
+ .ed-tide #lesson { flex-direction:column; }
+ .ed-tide #lesson img { width:70%; }
+}

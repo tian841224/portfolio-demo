@@ -19,18 +19,22 @@ const addresses: Record<Brand, string> = {
 
 export function Site({ brand, children, note }: { brand: Brand; children: ReactNode; note: string }) {
   const { state } = useLocation()
-  useEffect(() => { document.documentElement.scrollTop = 0 }, [])
+  useEffect(() => {
+    document.documentElement.scrollTop = 0
+  }, [])
   return (
     <MotionConfig reducedMotion="user">
       <div className={'identity ' + brand} id="site-top">
-        <div className="demo-strip">
-          <Link to={{ pathname: '/', search: state?.portalSearch }}>← 返回展示中心</Link>
-          <span>品牌與聯絡資訊皆為示意</span>
-        </div>
         {children}
         <footer id="contact" className="id-footer">
           <Wordmark brand={brand} />
-          <Contact brand={brand} address={addresses[brand]} note={note} />
+          <Contact brand={brand} address={addresses[brand]} note={note + '　／　品牌資訊為示意'} />
+          <Link
+            to={{ pathname: '/', search: state?.portalSearch }}
+            state={state?.portalSearch !== undefined ? { focusDemo: brand + '-01' } : null}
+          >
+            ← 返回展示中心
+          </Link>
           <button onClick={() => scrollTo('site-top')}>回頁首 ↑</button>
         </footer>
       </div>

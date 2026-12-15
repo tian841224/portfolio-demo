@@ -1,21 +1,8 @@
 .hanahi {
   color: #702e44; background: #f7eadf; font-family: var(--serif);
-  & nav { padding: 22px var(--edge); border-bottom: 1px solid #712c4233; }
-  & nav button:last-child { border-bottom: 1px solid; padding: 9px 0; }
   & small { font: 12px 'Manrope Variable',sans-serif; letter-spacing: .18em; }
   & h2 { font-size: clamp(30px,3vw,56px); margin-block: 14px 36px; letter-spacing: .08em; }
   & section { padding: 7vw var(--edge); display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 10vw; }
-}
-.hanahi-cover {
-  display: grid; grid-template-columns: 30% 44% 26%; align-items: center; text-align: center;
-  padding: 7vh 4vw 10vh; min-height: calc(100svh - 120px);
-  & img:first-child { width: 94%; height: clamp(380px,62svh,800px); transform: rotate(-5deg); }
-  & img:last-child { justify-self: end; width: 89%; aspect-ratio: .75; border-radius: 50%; transform: rotate(7deg); }
-  & h1 { font: clamp(74px,10.5vw,218px)/.82 Georgia,serif; letter-spacing: -.09em; margin: 45px -20% 48px; position: relative; }
-  & i { font-weight: 400; }
-  & p { letter-spacing: .12em; font-size: 18px; }
-  & button { border: 1px solid; border-radius: 50%; padding: 22px 32px; margin-top: 38px; }
-  & button:hover { background: #702e44; color: #f7eadf; }
 }
 #hanahi-works { background: #fffbf9; display: block; }
 .hanahi-album { display: grid; grid-template-columns: 1.1fr .9fr; gap: 5vw 11vw; align-items: center; }
@@ -30,12 +17,6 @@
 #hanahi-story img { width: 100%; aspect-ratio: 1; }
 #hanahi-story p { max-width: 30em; line-height: 2.2; margin-top: 22px; }
 @media (max-width: 850px) {
-  .hanahi-cover { grid-template-columns: 1fr 1fr; padding: 36px 6vw 52px; gap: 32px; }
-  .hanahi-cover div { grid-column: 1/-1; grid-row: 1; }
-  .hanahi-cover h1 { font-size: min(20vw,110px); margin: 28px 0; }
-  .hanahi-cover p { font-size: 15px; }
-  .hanahi-cover button { margin-top: 18px; padding: 15px 22px; }
-  .hanahi-cover img:first-child { height: 56vw; width: 100%; }
   .hanahi section { grid-template-columns: minmax(0,1fr); padding-block: 64px; gap: 52px; }
   .hanahi-album { grid-template-columns: 1fr; gap: 42px; }
   .hanahi-album > div:nth-child(2) { margin: 0 0 0 12%; }
@@ -50,3 +31,25 @@
 .hanahi-care p { max-width: 34em; line-height: 2.1; }
 .hanahi-care p + p { margin-top: 1em; }
 @media (max-width:850px) { .hanahi .hanahi-care { grid-template-columns: 1fr; } }
+
+.hanahi header { background:#fcfaf5; padding:2.5vw 5vw 5vw; }
+.hanahi-florist { display:flex; align-items:center; justify-content:space-between; gap:3vw; border-bottom:1px solid #702e4444; padding-bottom:1em; }
+.hanahi-florist .id-mark { margin-right:auto; }
+.hanahi-window { display:grid; grid-template-columns:56% 44%; align-items:center; padding-top:3vw; }
+.hanahi-window figure img { height:70svh; width:100%; }
+.hanahi-window > div { padding:0 2vw 0 7vw; }
+.hanahi h1 { font:italic 8vw Georgia; margin:.05em 0 .22em; letter-spacing:-.04em; }
+.hanahi-window p { line-height:2.2; }
+.hanahi-tones { display:flex; gap:6%; margin:2em 0; }
+.hanahi-tones button { border-bottom:1px solid transparent; padding-bottom:8px; }
+.hanahi-tones [aria-current=true] { border-color:currentColor; }
+.hanahi-tones i { display:inline-block; width:1.3em; height:1.3em; border-radius:50%; background:#ddabb0; vertical-align:middle; margin-right:.5em; }
+.hanahi-tones button:nth-child(2) i { background:#ebbb79; }
+.hanahi-tones button:last-child i { background:#722244; }
+@media(max-width:760px){
+ .hanahi-florist { font-size:12px; padding-top:10px; }
+ .hanahi-window { grid-template-columns:1fr; }
+ .hanahi-window figure img { height:43svh; }
+ .hanahi-window > div { padding:6vw 0; }
+ .hanahi h1 { font-size:15vw; }
+}

@@ -64,10 +64,6 @@ export default function StudioPage() {
 
   return (
     <div className="sevra">
-      <div className="demo-strip">
-        <Link to={home}>← 返回展示中心</Link>
-        <span>品牌與聯絡資訊皆為示意</span>
-      </div>
       <header id="sv-top" className="sv-hero" onKeyDown={e => {
         if (e.key === 'ArrowLeft') cycle(-1)
         if (e.key === 'ArrowRight') cycle(1)
@@ -81,10 +77,6 @@ export default function StudioPage() {
         if (Math.abs(dx) > Math.max(55, Math.abs(point.clientY - touch.current.y))) cycle(dx < 0 ? 1 : -1)
         touch.current = null
       }}>
-        {projects.map((p, i) => (
-          <img key={p.id} src={photo(p.id)} alt={p.alt} fetchPriority={i ? 'low' : 'high'}
-            className="sv-hero-img" aria-hidden={index !== i} />
-        ))}
         <div className="sv-top">
           <div className="sv-brand"><Mark />汐序建築</div>
           <nav aria-label="事務所導覽">
@@ -93,8 +85,14 @@ export default function StudioPage() {
             <button onClick={() => scrollTo('contact')}>聯絡資訊 <Arrow angle={90} /></button>
           </nav>
         </div>
-        <h1>SEVRA</h1>
-        <p className="sv-subtitle">Architecture &amp; Spatial Design</p>
+        <div className="sv-print"><h1>SEVRA</h1>
+        <p className="sv-subtitle">Architecture &amp; Spatial Design</p></div>
+        <div className="sv-canvas">
+        {projects.map((p, i) => (
+          <img key={p.id} src={photo(p.id)} alt={p.alt} fetchPriority={i ? 'low' : 'high'}
+            className="sv-hero-img" aria-hidden={index !== i} />
+        ))}
+        </div>
         <div className="sv-bottom">
           <div aria-live="polite" key={current.id} className="sv-project">
             <p>{order(index)} / {order(projects.length - 1)}<span />{current.place}　{current.year}</p>
@@ -163,8 +161,8 @@ export default function StudioPage() {
         </section>
       </main>
       <footer id="contact">
-        <Contact brand="sevra" address="台北市大安區汐序街 32 號 3 樓" note="汐序建築 SEVRA" />
-        <Link to={home}>返回展示中心</Link>
+        <Contact brand="sevra" address="台北市大安區汐序街 32 號 3 樓" note="汐序建築 SEVRA（示範品牌）" />
+        <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "studio-01" } : null}>← 返回展示中心</Link>
         <button onClick={() => scrollTo('sv-top')}>回頂端 ↑</button>
       </footer>
       <dialog aria-labelledby="sv-dialog-title" ref={modal} onClose={() => setPanel(null)}

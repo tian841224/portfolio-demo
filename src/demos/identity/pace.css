@@ -1,19 +1,6 @@
 .pace {
   --acid: #d5ff32; background: #10110e; color: #fafaf8;
-  & nav { padding: 20px 4vw; }
-  & nav button:last-child { padding: 13px 24px; background: var(--acid); color: #10110e; font-weight: 800; }
-  & nav button:last-child:hover { background: white; }
   & h2 { font-size: clamp(38px,4vw,88px); font-weight: 850; letter-spacing: -.06em; }
-}
-.pace-poster {
-  position: relative; height: max(550px,calc(100svh - 172px)); display: flex; flex-direction: column; justify-content: end; isolation: isolate; padding: 4vw;
-  & img, &::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-  &::before { content: ''; background: linear-gradient(45deg,#090907bd,transparent 62%); z-index: -1; }
-  & h1 { font: italic 850 min(16vw,24svh)/.82 'Manrope Variable',sans-serif; letter-spacing: -.07em; word-spacing: .11em; transform: skewX(-7deg); padding-left: .025em; }
-  & span { color: var(--acid); }
-  & div { display: flex; align-items: center; justify-content: space-between; margin-top: 5vh; }
-  & p { font-weight: 700; font-size: clamp(17px,2vw,30px); }
-  & button { padding: 12px 0; border-bottom: 1px solid; }
 }
 .pace-line { background: var(--acid); display: flex; justify-content: space-between; line-height: 1.6; color: #10110e; font-size: 16px; font-weight: 850; padding: 0 4vw; }
 .pace-line button { flex: 1; padding-block: 15px; }
@@ -32,9 +19,6 @@
   & img { aspect-ratio: 1.5; width: 100%; }
 }
 @media (max-width: 750px) {
-  .pace nav button:last-child { padding: 11px 16px; }
-  .pace-poster { height: max(460px, 72svh); padding: 28px 5vw; }
-  .pace-poster h1 { font-size: 19vw; }
   .pace-line { justify-content: center; font-size: 14px; }
   .pace-line span { display: none; }
   .pace-line b { display: block; margin: 0; }
@@ -57,4 +41,22 @@
 @media (max-width:750px) {
   .pace-intro, .pace-kit, .pace-crew > div { grid-template-columns: 1fr; gap: 26px; }
   .pace-kit strong { margin: 0; }
+}
+
+.pace-stub { background:#f3f0e8; color:#13130e; display:flex; gap:3vw; padding:1.4em 4vw; align-items:center; border-bottom:2px dashed; }
+.pace-stub small { margin-right:auto; }
+.pace-track { display:grid; grid-template-columns:47% 53%; align-items:center; background:#f3f0e8; color:#141510; }
+.pace-track > div { padding:4vw; }
+.pace-track h1 { font:italic 900 10vw/1 var(--sans,sans-serif); letter-spacing:-.08em; margin-bottom:1vw; }
+.pace-track strong { display:block; font-size:clamp(24px,3vw,74px); margin:.5em 0; }
+.pace-track p { line-height:1.9; }
+.pace-track img { width:100%; height:72svh; }
+.pace-track button { padding:1em; border:1px solid; margin:2em .4em 0 0; font-weight:bold; }
+.pace-track [aria-current=true] { color:var(--acid); background:#141510; }
+@media(max-width:800px) {
+ .pace-track { grid-template-columns:1fr; }
+ .pace-track > div { padding:7vw; }
+ .pace-track h1 { font-size:18vw; }
+ .pace-track button { padding:.8em; }
+ .pace-track img { height:34svh; }
 }

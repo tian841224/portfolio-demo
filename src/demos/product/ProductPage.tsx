@@ -1,5 +1,5 @@
 import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Contact, Reveal, scrollTo } from '../shared.tsx'
 import { colors, image } from './assets.ts'
@@ -36,6 +36,7 @@ const stats = [
 ]
 
 function Hero() {
+  const [feature, setFeature] = useState(0)
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -50,6 +51,12 @@ function Hero() {
         <span className="one-kicker">Wireless headphones</span>
         <p>聆 <span>One</span></p>
         <h1>聆聽，重新打磨。</h1>
+        <div className="one-console" role="group" aria-label="耳機功能速覽">
+          {specs.slice(0, 3).map(([name], i) => (
+            <button key={name} aria-current={feature === i} onClick={() => setFeature(i)}>{name}</button>
+          ))}
+        </div>
+        <output>{specs[feature][1]}</output>
       </div>
       <div className="one-bottom">
         <button className="one-scroll" onClick={() => scrollTo('highlights')} aria-label="探索產品亮點">
@@ -104,10 +111,6 @@ export default function ProductPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="one">
-        <div className="demo-strip">
-          <Link to={home}>← 返回展示中心</Link>
-          <span>品牌與聯絡資訊皆為示意</span>
-        </div>
         <nav aria-label="產品選單">
           <strong>
             <svg width="34" height="32" aria-hidden="true" viewBox="0 0 34 32" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
@@ -152,7 +155,7 @@ export default function ProductPage() {
         </main>
         <footer id="contact">
           <Contact brand="ling" address="台北市南港區聆音路 10 號" note="聆 One 為虛構示範產品" />
-          <Link to={home}>返回展示中心 ↑</Link>
+          <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "product-01" } : null}>← 返回展示中心</Link>
         </footer>
       </div>
     </MotionConfig>

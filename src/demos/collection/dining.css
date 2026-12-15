@@ -1,0 +1,78 @@
+
+.ed-rill {
+  nav { padding:.8em 4%; background:white; }
+  nav b { font:italic bold 3.6em/1 Georgia; letter-spacing:-.075em; }
+  nav sup { font:12px Arial; vertical-align:top; top:1em; }
+  nav span { margin-right:auto; font-size:12px; }
+  .roast { position:relative; height:clamp(510px,72svh,890px); color:white; background:#29221d; }
+  .roast div { position:absolute; inset:0; padding:0 8vw; display:grid; align-content:center; justify-items:start; background:linear-gradient(90deg,#26180fd6,transparent 80%); }
+  h1 { margin:.36em 0 .65em; }
+  .roast button { background:white; color:#332b21; padding:1em 2em; }
+  #brew { background:#dce7e8; padding:2.3em 6vw; }
+  #brew button { padding:10px 18px; border-radius:3em; }
+  #brew [aria-current=true] { background:var(--ink); color:white; }
+  output { font-size:14px; font-variant-numeric:tabular-nums; }
+}
+.ed-levain {
+  --sky:#d9eaf7;
+  header { text-align:center; background:var(--sky); }
+  nav { padding:20px 6vw; background:var(--paper); border-top:24px solid transparent; border-image:repeating-linear-gradient(90deg,#992b1c 0 2vw,#fff5da 2vw 4vw) 24; }
+  nav b { font:bold clamp(40px,5.4vw,120px)/1 Georgia; letter-spacing:-.075em; }
+  .loaves { padding:3vw 5vw 5vw; }
+  h1 { margin:.25em 0 .75em; font-weight:800; font-size:clamp(28px,3.6vw,70px); }
+  .loaves div { display:grid; grid-template-columns:repeat(3,1fr); gap:4vw; }
+  .loaves span { display:block; overflow:hidden; aspect-ratio:1.25; border-radius:50% 50% 0 0/65% 65% 0 0; }
+  .loaves button { background:#fff8e9; border-radius:50% 50% 0 0/55% 55% 0 0; padding-bottom:1.35em; font-weight:bold; box-shadow:0 8px 0 #b5cedd; }
+  .loaves button:hover { transform:translateY(-8px); opacity:1; }
+  .loaves b { display:block; font:bold clamp(28px,3.4vw,76px) Georgia; margin:.3em 0 .16em; }
+  .batch { background:var(--ink); color:var(--paper); display:flex; align-items:center; gap:4vw; }
+  .batch img { width:28%; height:110px; }
+}
+.ed-nagi {
+  header { text-align:center; background:#050505; padding:3.5vw 6vw 4vw; font-family:var(--serif); }
+  nav b { font-size:2.5em; font-weight:400; }
+  nav sup { background:#aa291a; padding:4px; font-size:12px; margin-left:.65em; }
+  .omakase { display:flex; max-width:1450px; margin:auto; }
+  .omakase button { flex:1; min-width:0; opacity:.48; }
+  .omakase img { aspect-ratio:1.22; height:auto; mask-image:radial-gradient(ellipse,#000 48%,transparent 75%); }
+  .omakase span { display:inline-grid; place-items:center; width:40px; aspect-ratio:1; border:1px solid; border-radius:100%; }
+  .omakase [aria-current=true] { opacity:1; color:#ff9a71; }
+  h1 { margin:1.1em 0 .6em; font-size:clamp(24px,2vw,45px); letter-spacing:.2em; }
+  header p { margin:auto; color:#c0b7a7; min-height:4em; }
+  header > button { margin-top:2em; }
+  .fish { display:grid; grid-template-columns:5fr 4fr; align-items:center; gap:7vw; padding:5vw 7vw; }
+}
+.ed-rouge {
+  header { --veil:linear-gradient(90deg,#1b0208b8,#31030766,#1b0208b8); text-align:center; display:grid; grid-template-rows:auto 1fr auto; min-height:max(680px,96svh); padding:3em 6vw; }
+  header::before { content:''; position:absolute; inset:18px; border:4px double #ecc18f9e; pointer-events:none; z-index:2; }
+  .velvet { margin:auto; text-shadow:0 0 15px #280910; }
+  h1 { font:italic clamp(86px,14vw,300px)/1 Georgia; letter-spacing:-.07em; padding-right:.08em; }
+  .velvet p { margin:2em 0; }
+  .velvet button { padding:.85em 3em; border:1px solid; background:#3b081ab0; }
+  .cocktails::backdrop { background:#1e0209d9; }
+ .cocktails[open] { position:fixed; inset:0; margin:auto; color:var(--ink); width:min(96vw,1180px); max-height:94svh; background:#350a15; display:grid; grid-template-columns:1fr 1fr; align-items:center; text-align:left; }
+  .cocktails img { min-height:0; }
+  .cocktails > div { padding:6vw; }
+  .cocktails small { margin:6vh 0 18px; display:block; }
+  .cocktails p { margin:1.5em 0 3em; }
+}
+@media(max-width:760px) {
+  .ed-rill nav span,.ed-rouge nav small { display:none; }
+  .ed-levain nav { padding:18px 4vw; gap:4px; }
+  .ed-levain .loaves { padding:30px 6vw; }
+  .ed-levain .loaves div { grid-template-columns:1fr; gap:20px; }
+  .ed-levain .loaves button { border-radius:80px 0 0 80px; padding:0; }
+  .ed-levain .loaves span { float:left; width:43%; aspect-ratio:1; border-radius:50%; }
+  .ed-levain .loaves b { margin-top:7vw; }
+  .ed-levain .batch { font-size:12px; }
+  .ed-nagi header { padding-block:24px 50px; }
+  .ed-nagi .omakase { margin:20px auto; padding-top:62vw; position:relative; }
+  .ed-nagi .omakase img { position:absolute; inset:0 10%; width:80%; opacity:0; }
+  .ed-nagi .omakase [aria-current=true] img { opacity:1; }
+  .ed-nagi .omakase button { position:static; }
+  .ed-nagi .fish { grid-template-columns:1fr; }
+  .ed-rouge header { padding:40px 10vw; }
+  .ed-rouge .cocktails[open] { grid-template-columns:1fr; grid-template-rows:31svh auto; }
+  .ed-rouge .cocktails > div { padding:6vw 10vw; }
+  .ed-rouge .cocktails small { margin:20px 0 8px; }
+}

@@ -9,37 +9,6 @@
 }
 .sevra button { cursor: pointer; }
 .sevra :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.sevra .demo-strip { background: #101820; padding-inline: var(--edge); }
-.sv-hero {
-  position: relative;
-  isolation: isolate;
-  height: calc(100svh - 32px);
-  min-height: 590px;
-  padding: 0 var(--edge) clamp(30px,6vh,80px);
-  display: flex;
-  flex-direction: column;
-  background: #262f47;
-  color: #fffef8;
-  overflow: hidden;
-}
-.sv-hero-img, .sv-hero::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 61% 50%;
-  z-index: -2;
-  opacity: 0;
-}
-.sv-hero-img[aria-hidden=false] { opacity: 1; }
-.sv-hero::after {
-  content: '';
-  z-index: -1;
-  opacity: 1;
-  background: linear-gradient(180deg,#07112077,transparent 46%,transparent 59%,#050c17bf),
-    linear-gradient(120deg,#06182b4d,transparent 55%);
-}
 .sv-top, .sv-top nav, .sv-top button, .sv-brand, .sv-bottom, .sv-project p, .sv-project button,
 .sv-controls, .sv-heading, .sv-heading > div, .sevra footer {
   display: flex;
@@ -52,14 +21,6 @@
 .sv-top button { gap: 6px; min-height: 44px; font-size: 14px; letter-spacing: .12em; }
 .sv-top button svg { width: 17px; }
 .sv-top button:hover, .sevra footer :is(button,a):hover { text-decoration: underline; text-underline-offset: 6px; }
-.sv-hero h1 {
-  font-size: min(15vw,26vh);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.066em;
-  margin: clamp(25px,4.5vh,80px) 0 0 -.055em;
-}
-.sv-subtitle { font-size: clamp(13px,1.2vw,24px); letter-spacing: .06em; margin: 10px 0 0 .25em; }
 .sv-bottom { margin-top: auto; gap: 20px; align-items: flex-end; }
 .sv-project p { font-size: 12px; letter-spacing: .12em; gap: 16px; }
 .sv-project p span { width: 42px; height: 1px; background: #fff9; }
@@ -117,7 +78,6 @@ body:has(.sevra dialog[open]) { overflow: hidden; }
   @keyframes sv-enter { from { transform: translateX(100%); } }
 }
 @media (max-width: 850px) {
-  .sv-hero h1 { font-size: 20vw; }
   .sv-bottom { flex-direction: column; align-items: flex-start; gap: 26px; }
   .sv-controls button:first-child { margin-left: -12px; }
   #sv-about { grid-template-columns: 1fr; }
@@ -125,15 +85,12 @@ body:has(.sevra dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 650px) {
   .sevra { --edge: 5vw; }
-  .sv-hero { min-height: 540px; }
   .sv-top { height: 69px; }
   .sv-brand { font-size: 13px; gap: 6px; letter-spacing: .08em; }
   .sv-brand svg { width: 28px; }
   .sv-top nav { gap: 3.5vw; }
   .sv-top button { font-size: 12px; letter-spacing: .02em; }
   .sv-top button svg { display: none; }
-  .sv-hero h1 { font-size: 27vw; margin-top: 5.5vh; }
-  .sv-subtitle { font-size: 12px; }
   .sv-project button { gap: 12px; }
   .sv-project p { font-size: 11px; }
   .sv-controls { gap: 3px; width: 100%; justify-content: space-between; }
@@ -167,4 +124,34 @@ body:has(.sevra dialog[open]) { overflow: hidden; }
   .sv-notes, .sv-method, .sv-method dl > div { grid-template-columns: 1fr; }
   .sv-notes { gap: 36px; }
   .sv-method dl > div:last-child { padding-bottom: 0; }
+}
+
+.sv-hero { padding:0 var(--edge) 3vw; background:white; }
+.sv-top { border-color:var(--rule); }
+.sv-print { display:flex; align-items:end; gap:3vw; margin:2vw 0; }
+.sv-hero h1 { font-size:10.5vw; font-weight:650; line-height:.88; letter-spacing:-.09em; margin-left:-.05em; }
+.sv-subtitle { max-width:12em; font-size:clamp(13px,1.35vw,28px); line-height:1.28; }
+.sv-canvas { position:relative; height:51svh; overflow:hidden; }
+.sv-hero-img { position:absolute; inset:0; width:100%; height:100%; opacity:0; object-fit:cover; }
+.sv-hero-img[aria-hidden=false] { opacity:1; }
+.sv-bottom { margin-top:1.6em; }
+.sv-project p span { background:currentColor; }
+@media(min-width:1100px) {
+ .sv-hero { display:grid; grid-template-columns:35% 65%; grid-template-rows:auto auto 1fr; }
+ .sv-top { grid-column:1/-1; }
+ .sv-print { display:block; align-self:start; margin-top:4vw; }
+ .sv-hero h1 { font-size:9.4vw; }
+ .sv-subtitle { margin-top:1.4em; }
+ .sv-canvas { grid-area:2/2/4/3; margin-top:2.5vw; height:73svh; }
+ .sv-bottom { flex-direction:column; align-items:start; gap:2vw; }
+ .sv-project button { flex-wrap:wrap; font-size:2vw; }
+ .sv-controls { gap:6px; }
+ .sv-controls button[aria-pressed] { width:5vw; }
+}
+@media(max-width:700px) {
+ .sv-hero { padding-bottom:38px; }
+ .sv-print { margin:7vw 0; }
+ .sv-hero h1 { font-size:17vw; }
+ .sv-subtitle { font-size:10px; }
+ .sv-canvas { height:47svh; }
 }

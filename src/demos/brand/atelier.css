@@ -7,37 +7,6 @@
   background: var(--ivory);
 }
 .atelier button { cursor: pointer; }
-.atelier .demo-strip { background: #211b17; color: #f0e4d7; }
-.atelier-hero {
-  position: sticky;
-  top: 0;
-  isolation: isolate;
-  height: calc(100svh - 32px);
-  min-height: 590px;
-  overflow: hidden;
-  background: #392b20;
-  color: #fffaf2;
-  padding-inline: 5.4%;
-  display: flex;
-  flex-direction: column;
-}
-.atelier-backdrop, .atelier-hero::before {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: 57% center;
-  z-index: -2;
-  opacity: 0;
-}
-.atelier-backdrop.is-visible { opacity: 1; }
-.atelier-hero::before {
-  content: '';
-  z-index: -1;
-  opacity: 1;
-  background: linear-gradient(90deg,#170c0466,transparent 65%), linear-gradient(#1b100967, transparent 28%, transparent 72%, #130b0569);
-}
 .atelier-bar, .atelier .atelier-signature, .atelier nav, .atelier-visit, .atelier-pages, .atelier-scroll {
   display: flex;
   align-items: center;
@@ -64,7 +33,6 @@
 .atelier-visit svg, .atelier-circle svg { width: 22px; }
 .atelier-visit:hover, .atelier-circle:hover { background: var(--ivory); color: var(--espresso); }
 .atelier-menu-toggle { display: none; }
-.atelier-caption { margin: auto 0 auto 4.7%; padding-bottom: 2vh; }
 .atelier-label, .atelier-scroll {
   display: flex;
   align-items: center;
@@ -188,11 +156,6 @@
   .atelier-article span { width: 100%; }
 }
 @media (max-width: 680px) {
-  .atelier-hero { min-height: 600px; }
-  .atelier-backdrop { object-position: 58% center; height: 88%; mask-image: linear-gradient(black 76%, transparent); }
-  .atelier-backdrop:nth-child(3) { object-position: 78% center; }
-  .atelier-hero::before { background: linear-gradient(#140f0988, transparent 27%, #180c0522 40%, #170b0499 72%, #190f0a99); }
-  .atelier-caption { margin: auto 0 7vh 3%; }
   .atelier h1 { font-size: clamp(42px,11vw,64px); margin: 15px 0 20px; }
   .atelier-label { font-size: 10px; }
   .atelier-pages { gap: 9px; padding-bottom: 4vh; }
@@ -203,4 +166,34 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .atelier-hero { position: relative; }
+}
+
+.atelier-return { display:flex; justify-content:space-between; padding:9px 5.4%; color:#726050; font-size:12px; background:var(--ivory); }
+.atelier-hero {
+ position:relative; isolation:isolate; overflow:hidden; padding-inline:5.4%; background:var(--ivory); color:var(--espresso);
+ display:grid; grid-template-columns:39% 61%; grid-template-rows:auto 1fr auto;
+}
+.atelier-bar { grid-column:1/-1; border-color:#73533438; }
+.atelier-visit,.atelier-circle { border-color:#7353347a; }
+.atelier-visit:hover,.atelier-circle:hover { color:var(--ivory); background:var(--espresso); }
+.atelier-window { position:relative; grid-column:2; grid-row:2/4; height:76svh; min-height:510px; margin:2.4vw 0 0; overflow:hidden; border-radius:50% 50% 0 0 / 34% 34% 0 0; }
+.atelier-backdrop { position:absolute; inset:0; opacity:0; object-fit:cover; object-position:65% center; width:100%; height:100%; }
+.atelier-backdrop.is-visible { opacity:1; }
+.atelier-caption { align-self:center; margin:4em 0; }
+.atelier-caption h1 { font-size:clamp(38px,5.1vw,96px); }
+.atelier-local { font-size:14px; margin-bottom:1.6em; letter-spacing:.12em; }
+.atelier-pages { grid-column:1; padding-right:3vw; font-size:13px; gap:9px; }
+.atelier-progress { background:#73533433; width:5vw; }
+.atelier-progress i { background:currentColor; }
+@media(max-width:860px) { .atelier-bar nav.is-open { color:var(--ivory); } }
+@media(max-width:1100px){ .atelier-scroll { font-size:0; gap:0; } .atelier-circle { width:38px; height:38px; } }
+@media(max-width:860px) {
+ .atelier-hero { grid-template-columns:1fr; }
+ .atelier-window { grid-column:1; grid-row:2; height:45svh; min-height:260px; margin-top:18px; }
+ .atelier-caption { margin:2em 0 1.5em; }
+ .atelier-caption h1 { margin:.35em 0; font-size:clamp(24px,7vw,50px); }
+ .atelier-caption h1 br { display:none; }
+ .atelier-local { margin-bottom:1em; font-size:12px; }
+ .atelier-pages { padding-right:0; }
+ .atelier-return { font-size:10px; }
 }

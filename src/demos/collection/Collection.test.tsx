@@ -26,9 +26,10 @@ test.each(collection)('$name 主圖與細節照使用本地路徑，專文、指
   const images = screen.getAllByRole('img')
   for (const img of images) {
     expect(img.getAttribute('alt')).toBeTruthy()
-    expect(img.getAttribute('src')).toMatch(new RegExp('^/sub/collection/' + slug + '/(cover|detail)\\.webp$'))
+    expect(img.getAttribute('src')).toMatch(new RegExp('^/sub/collection/' + slug + '/(cover|detail|[123])\\.webp$'))
   }
-  expect(new Set(images.map(img => img.getAttribute('src'))).size).toBe(2)
+  const paths = images.map(img => img.getAttribute('src'))
+  for (const scene of ['cover', 'detail']) expect(paths).toContain('/sub/collection/' + slug + '/' + scene + '.webp')
   for (const [heading, text] of story.chapters) {
     expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
     expect(screen.getByText(text)).toBeTruthy()
@@ -100,4 +101,35 @@ test('光座戲院的兩個放映時段分別導向對應的劇情介紹', () =>
     fireEvent.click(screen.getByRole('button', { name: new RegExp(time + '.*' + title) }))
     expect(article.scrollIntoView).toHaveBeenCalledOnce()
   }
+})
+
+test.each([
+  ['rill', '3 杯', '咖啡粉 45 g'],
+  ['velo', '62 km', '+920 m'],
+  ['helios', '15 時', '65 kW'],
+  ['form', '顯示尺寸', '76 cm'],
+  ['scent', '尾調', '雪松與白麝香'],
+  ['folio', '往南的月台', '彈珠汽水'],
+  ['clay', '掌心小杯', '口徑 7 cm'],
+  ['dawn', '抬頭看球頂', '回到地面'],
+  ['still', 'Frame 18', '回到封面'],
+] as const)('%s 的主題操作會更新正在看的內容', (slug, trigger, result) => {
+  open(slug)
+  const before = document.body.textContent!
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(trigger) }))
+  expect(document.body.textContent).not.toBe(before)
+  expect(document.body.textContent).toContain(result)
+})
+
+test.each([
+  ['soma', '週六', '雙人練習'],
+  ['desk', '玻璃會議室', '玻璃會議室'],
+  ['hours', '錶冠', '錶殼與錶冠特寫'],
+  ['sail', '17:30', '往燈塔的方向'],
+] as const)('%s 切換情境後同步更新圖片與說明', (slug, trigger, label) => {
+  open(slug)
+  const banner = within(screen.getByRole('banner'))
+  expect(banner.queryByRole('img', { name: label })).toBeNull()
+  fireEvent.click(banner.getByRole('button', { name: new RegExp(trigger) }))
+  expect(banner.getByRole('img', { name: label }).getAttribute('src')).toContain('/collection/' + slug + '/')
 })
