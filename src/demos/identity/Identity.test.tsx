@@ -61,3 +61,11 @@ test('展間仍可前後翻閱車款', () => {
   click('下一款車')
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Panamera')
 })
+
+test('跑團週課表按時段跳到當天訓練內容', () => {
+  render(<Pace />, { wrapper: MemoryRouter })
+  const target = screen.getByRole('heading', { name: '長坡耐力跑' })
+  target.scrollIntoView = vi.fn()
+  click(/週日.*06:30/)
+  expect(target.scrollIntoView).toHaveBeenCalledOnce()
+})

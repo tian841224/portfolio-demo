@@ -65,16 +65,21 @@
 }
 
 .arc-lines, .arc-exhibit { padding: clamp(60px,7vw,144px) var(--edge); }
-.arc-lines { border-top: 1px solid #ffffff40; }
+.arc-lines { display: grid; grid-template-columns: 38% 1fr; gap: 5vw; align-items: start; border-top: 1px solid #ffffff40; }
+.arc-index { position: sticky; top: 10vh; }
+.arc-index h2 { margin-top: 1rem; }
 .arc-lines small { color: #ff805e; font-size: 14px; letter-spacing: .09em; }
-.arc-lines > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 4vw; }
-.arc-lines > div > div { padding-top: 24px; border-top: 2px solid var(--red); }
+.arc-lines > div > div + div { margin-top: 5vw; }
+.arc-lines img { width: 100%; aspect-ratio: 2.5; border-bottom: 3px solid var(--red); margin-bottom: 1.4em; }
 .arc-lines h3 { font-size: clamp(22px,1.75vw,35px); font-weight: 600; margin: .65em 0; }
 .arc-lines p, .arc-exhibit p { line-height: 2; font-size: clamp(16px,1.16vw,21px); max-width: 36em; }
 .arc-lines p { color: #ddd; }
 .arc-exhibit { display: grid; grid-template-columns: 4fr 5fr; gap: 5vw; background: #edeeed; color: #17181a; }
 .arc-exhibit p + p { margin-top: 1em; }
 @media (max-width: 800px) {
-  .arc-lines > div, .arc-exhibit { grid-template-columns: 1fr; gap: 32px; }
+  .arc-index { position: static; }
+  .arc-index h2 { margin-bottom: 0; }
+  .arc-lines > div > div + div { margin-top: 48px; }
+  .arc-lines, .arc-exhibit { grid-template-columns: 1fr; gap: 32px; }
   .arc-exhibit h2 { margin: 0; }
 }

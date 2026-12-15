@@ -25,14 +25,6 @@ export default function Luma() {
         </div>
       </header>
       <main>
-        <section className="luma-origin">
-          <h2>一棟朝海的老房子</h2>
-          <div>
-            <p>恆春半島的風</p>
-            <p>第一次來看這棟房子，是落山風最強的一天。推開院門，路上的風聲忽然小了，兩排屋舍之間的中庭裡，有人正安安穩穩地曬著床單。</p>
-            <p>改建時，我們保留了這座避風的院子。客房之間的走廊向它敞開，早上端著咖啡走過去，總能聞到廚房裡剛出爐的麵包。</p>
-          </div>
-        </section>
         <section id="luma-rooms">
           <p>01　/　THE ROOMS</p>
           <h2>在海邊住幾晚</h2>
@@ -44,6 +36,14 @@ export default function Luma() {
                 <p>{room.detail}</p>
               </Reveal>
             ))}
+          </div>
+        </section>
+        <section className="luma-origin">
+          <h2>一棟朝海的老房子</h2>
+          <div>
+            <p>恆春半島的風</p>
+            <p>第一次來看這棟房子，是落山風最強的一天。推開院門，路上的風聲忽然小了，兩排屋舍之間的中庭裡，有人正安安穩穩地曬著床單。</p>
+            <p>改建時，我們保留了這座避風的院子。客房之間的走廊向它敞開，早上端著咖啡走過去，總能聞到廚房裡剛出爐的麵包。</p>
           </div>
         </section>
         <Reveal>

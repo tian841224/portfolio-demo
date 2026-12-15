@@ -24,14 +24,13 @@ export default function Pace() {
         </div>
       </header>
       <main>
-        <div className="pace-line">TUE　/　THU　/　SAT　/　SUN <span>TAIPEI CITY RUNNING CLUB</span></div>
-        <section className="pace-intro">
-          <h2>第一公里，<br />一起暖身。</h2>
-          <div>
-            <p>序速從大稻埕碼頭的週二夜跑開始。最早只有四個人，跑到第一座橋就停下來等剛下班的朋友。現在多了操場課和週末山路，週二的集合點還在老地方。</p>
-            <p>每次出發都有人領跑、有人在隊尾陪跑。前段跑得快的夥伴會在折返點回頭，陪後面的隊友一起跑完最後一段。</p>
-          </div>
-        </section>
+        <div className="pace-line">
+          {sessions.map(run => (
+            <button key={run.day} onClick={() => scrollTo('run-' + run.day)}>
+              週{'日一二三四五六'[run.day]} <b>{run.time}</b> <span>{run.distance}　↘</span>
+            </button>
+          ))}
+        </div>
         <section id="pace-list">
           <h2>每週課表</h2>
           {sessions.map((run, index) => (
@@ -39,12 +38,19 @@ export default function Pace() {
               <img src={photo('pace',run.image)} alt={run.alt} loading="lazy" />
               <div>
                 <small>0{index + 1}　/　週{'日一二三四五六'[run.day]}　{run.time}　{run.location}</small>
-                <h3>{run.name}</h3>
+                <h3 id={'run-' + run.day}>{run.name}</h3>
                 <p>{run.plan}</p>
               </div>
               <strong>{run.distance}</strong>
             </Reveal>
           ))}
+        </section>
+        <section className="pace-intro">
+          <h2>第一公里，<br />一起暖身。</h2>
+          <div>
+            <p>序速從大稻埕碼頭的週二夜跑開始。最早只有四個人，跑到第一座橋就停下來等剛下班的朋友。現在多了操場課和週末山路，週二的集合點還在老地方。</p>
+            <p>每次出發都有人領跑、有人在隊尾陪跑。前段跑得快的夥伴會在折返點回頭，陪後面的隊友一起跑完最後一段。</p>
+          </div>
         </section>
         <section className="pace-crew">
           <h2>在隊伍的兩端</h2>

@@ -30,13 +30,6 @@ export default function Brasa() {
         </div>
       </header>
       <main>
-        <section className="brasa-origin">
-          <div><small>FROM THE HEARTH</small><h2>晚餐從午後三點生火</h2></div>
-          <div>
-            <p>第一批龍眼木在下午送進爐裡。明火最旺的時候，我們先把番茄和洋蔥烤出焦邊，讓它們在湯鍋裡待上兩小時。傍晚客人抵達時，爐床已經鋪滿紅炭。</p>
-            <p>炭室的兩份晚餐共用這一爐火。靠近火心的位置給海鮮和肉，外圈慢慢烘蔬菜，最後一點餘溫留給鳳梨和焦糖。</p>
-          </div>
-        </section>
         <div id="brasa-menu">
           {menus.map((menu, index) => (
             <section key={menu.art} className="brasa-course">
@@ -50,6 +43,13 @@ export default function Brasa() {
             </section>
           ))}
         </div>
+        <section className="brasa-origin">
+          <div><small>FROM THE HEARTH</small><h2>晚餐從午後三點生火</h2></div>
+          <div>
+            <p>第一批龍眼木在下午送進爐裡。明火最旺的時候，我們先把番茄和洋蔥烤出焦邊，讓它們在湯鍋裡待上兩小時。傍晚客人抵達時，爐床已經鋪滿紅炭。</p>
+            <p>炭室的兩份晚餐共用這一爐火。靠近火心的位置給海鮮和肉，外圈慢慢烘蔬菜，最後一點餘溫留給鳳梨和焦糖。</p>
+          </div>
+        </section>
         <section className="brasa-room">
           <img loading="lazy" src={photo('brasa','cellar')} alt="炭室內的木桌與長窗" />
           <Reveal>

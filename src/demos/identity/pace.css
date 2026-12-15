@@ -15,7 +15,12 @@
   & p { font-weight: 700; font-size: clamp(17px,2vw,30px); }
   & button { padding: 12px 0; border-bottom: 1px solid; }
 }
-.pace-line { background: var(--acid); display: flex; justify-content: space-between; line-height: 54px; color: #10110e; font-size: 16px; font-weight: 850; padding: 0 4vw; }
+.pace-line { background: var(--acid); display: flex; justify-content: space-between; line-height: 1.6; color: #10110e; font-size: 16px; font-weight: 850; padding: 0 4vw; }
+.pace-line button { flex: 1; padding-block: 15px; }
+.pace-line button + button { border-left: 1px solid #10110e55; }
+.pace-line button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.pace-line b { margin-inline: min(1em,1vw); }
+.pace-row h3 { scroll-margin-top: 20vh; }
 #pace-list { background: #f6f5ee; color: #161714; padding: 7vw 5vw; }
 #pace-list h2 { margin-bottom: 40px; }
 .pace-row {
@@ -32,6 +37,7 @@
   .pace-poster h1 { font-size: 19vw; }
   .pace-line { justify-content: center; font-size: 14px; }
   .pace-line span { display: none; }
+  .pace-line b { display: block; margin: 0; }
   #pace-list { padding-block: 50px; }
   .pace-row { grid-template-columns: 1fr auto; }
   .pace-row img { grid-column: span 2; aspect-ratio: 2.2; }

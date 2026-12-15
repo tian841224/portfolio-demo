@@ -65,12 +65,15 @@ export default function Arc() {
           </Reveal>
         </section>
         <section className="arc-lines">
-          <small>DESIGN STUDIES　/　01 – 03</small>
-          <h2>從側面讀一輛車</h2>
+          <div className="arc-index">
+            <small>DESIGN STUDIES　/　01 – 03</small>
+            <h2>從側面讀一輛車</h2>
+          </div>
           <div>
             {cars.map(car => (
               <Reveal key={car.file}>
-                <small>{car.name}</small>
+                <img src={photo('arc',car.file)} alt={car.alt} loading="lazy" />
+                <small>{car.make}　/　{car.name}</small>
                 <h3>{car.line}</h3>
                 <p>{car.copy}</p>
               </Reveal>

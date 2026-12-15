@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { collection, type Slug } from './catalog.ts'
@@ -78,4 +78,26 @@ test.each(['helios', 'form', 'reel'] as const)('%s 的橫幅畫廊可切換情�
   expect(art()).toBe(stories[slug].detail)
   click('切換情境照')
   expect(art()).toBe(stories[slug].cover)
+})
+
+test.each(['levain', 'relay', 'muse', 'blue', 'ridge', 'snow'] as const)('%s 首頁索引可直達三個對應項目', slug => {
+  open(slug)
+  const banner = screen.getByRole('banner')
+  for (const [, name] of readings[slug].entries) {
+    const target = screen.getByRole('heading', { name }).closest('article')!
+    target.scrollIntoView = vi.fn()
+    fireEvent.click(within(banner).getByRole('button', { name: new RegExp(name) }))
+    expect(target.scrollIntoView).toHaveBeenCalledOnce()
+  }
+})
+
+test('光座戲院的兩個放映時段分別導向對應的劇情介紹', () => {
+  open('reel')
+  for (const [index, time] of ['14:00', '19:00'].entries()) {
+    const [title] = stories.reel.chapters[index]
+    const article = screen.getByRole('heading', { name: title }).closest('article')!
+    article.scrollIntoView = vi.fn()
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(time + '.*' + title) }))
+    expect(article.scrollIntoView).toHaveBeenCalledOnce()
+  }
 })

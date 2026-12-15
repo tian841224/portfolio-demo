@@ -17,3 +17,52 @@
 .em-dawn::before,.em-helios::before { content: ''; display: inline-block; height: .64em; width: .64em; background: currentColor; border-radius: 50%; margin-right: .26em; }
 .em-ridge::before,.em-relay::before { content: ''; display: inline-block; width: 1.1em; height: .8em; background: currentColor; clip-path: polygon(0 100%,45% 0,60% 45%,75% 25%,100% 100%); margin-right:.25em; }
 .em-relay::before { clip-path: polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,30% 50%); }
+
+/* 作品縮圖保留各站的圖框、品牌位置和配色。 */
+.portfolio-art.edition-preview { container-type: inline-size; }
+.edition-preview:is(.preview-levain,.preview-muse,.preview-snow,.preview-blue,.preview-reel,.preview-folio) {
+  background: var(--mount); color: var(--letter);
+  &::before { display: none; }
+  & img { top: 24%; height: 76%; }
+  & .edition-mark { top: 12%; translate: 0 -50%; font-size: 17cqw; }
+}
+.preview-levain { --mount: #a3301b; --letter: #fff5dc; }
+.preview-muse { --mount: #f7f7f4; --letter: #142fc4; }
+.preview-snow { --mount: #e2f0fa; --letter: #142540; }
+.preview-blue { --mount: #0b1230; --letter: #ffb765; }
+.preview-reel { --mount: #241411; --letter: #fdc472; }
+.preview-folio { --mount: #eff1e8; --letter: #1e3b2f; }
+.edition-preview:is(.preview-levain,.preview-reel,.preview-folio) .edition-mark { left: 50%; translate: -50% -50%; text-decoration: none; }
+.edition-preview.preview-reel .edition-mark { font-size: 11cqw; }
+.edition-preview:is(.preview-rouge,.preview-soma,.preview-scent,.preview-tea,.preview-paws,.preview-dawn) {
+  background: var(--mount); color: var(--letter);
+  &::before { display: none; }
+  & img { inset: 6% 8% auto; width: 84%; height: 72%; border-radius: 50% 50% 0 0 / 50% 50% 0 0; }
+  & .edition-mark { left: 50%; top: 89%; translate: -50% -50%; font-size: 11cqw; }
+}
+.preview-rouge { --mount: #300e14; --letter: #f6b7a2; }
+.preview-soma { --mount: #e7e9de; --letter: #343f33; }
+.preview-scent { --mount: #f2f1eb; --letter: #35362e; }
+.preview-tea { --mount: #ececdf; --letter: #243c26; }
+.preview-paws { --mount: #fff3cf; --letter: #40241b; }
+.preview-dawn { --mount: #ffede4; --letter: #632f29; }
+.edition-preview:is(.preview-scent,.preview-tea) img { border-radius: 50%; }
+.edition-preview.preview-paws img { border-radius: 50% 46% 22% 38% / 53% 48% 52% 40%; }
+.edition-preview.preview-dawn img { border-radius: 50% / 12%; }
+.edition-preview:is(.preview-velo,.preview-tide,.preview-layer,.preview-still,.preview-helios,.preview-ridge)::before {
+  background: linear-gradient(transparent 48%,#0007);
+}
+.edition-preview:is(.preview-velo,.preview-tide,.preview-layer,.preview-still,.preview-helios,.preview-ridge) .edition-mark {
+  top: auto; bottom: 6%; font-size: 13cqw;
+}
+.edition-preview .em-velo { color: #def652; }
+.edition-preview .em-tide { color: #ffe269; }
+.edition-preview .em-helios { color: #ceef6b; }
+.edition-preview:is(.preview-crux,.preview-relay,.preview-vow) .edition-mark {
+  color: var(--letter); background: var(--mount); padding: .4em .55em; font-size: 9cqw;
+}
+.preview-vow { --mount: #fff6f1; --letter: #59373b; }
+.preview-crux { --mount: #ff703b; --letter: #191815; }
+.preview-relay { --mount: #1047c3; --letter: white; }
+.edition-preview.preview-vow .edition-mark { top: auto; bottom: 6%; }
+.edition-preview.preview-nagi .em-nagi { writing-mode: vertical-rl; letter-spacing: .3em; }

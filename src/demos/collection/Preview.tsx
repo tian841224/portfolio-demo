@@ -8,7 +8,7 @@ export function Wordmark({ brand }: { brand: Brand }) {
 export function collectionPreview(brand: Brand) {
   return function Preview() {
     return (
-      <div className="portfolio-art edition-preview" aria-hidden="true">
+      <div className={'portfolio-art edition-preview preview-' + brand.slug} aria-hidden="true">
         <img src={photo(brand.slug, 'cover', true)} alt="" loading="lazy" />
         <img src={photo(brand.slug, 'detail', true)} alt="" loading="lazy" />
         <Wordmark brand={brand} />

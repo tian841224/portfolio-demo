@@ -29,7 +29,11 @@ export default function Aoba() {
       </header>
       <main>
         <section id="aoba-visit">
-          <h2>診療項目與醫師</h2>
+          <div className="aoba-directory">
+            <h2>診療項目與醫師</h2>
+            <p>門診時間<br />週一至週六　09:00 – 18:30</p>
+            <button onClick={() => scrollTo('aoba-first')}>第一次來看診　↓</button>
+          </div>
           <div className="aoba-visit-grid">
             {services.map((item, index) => (
               <Reveal key={item.name} delay={index * .1}>
@@ -40,7 +44,7 @@ export default function Aoba() {
             ))}
           </div>
         </section>
-        <section className="aoba-first">
+        <section id="aoba-first" className="aoba-first">
           <div>
             <h2>第一次來到青禾</h2>
             <p>有人在意器械的聲音，有人擔心躺下來就說不了話。青禾的每間診室都有一張面對醫師的椅子。剛進門的幾分鐘，我們會先坐在這裡聊聊。</p>
