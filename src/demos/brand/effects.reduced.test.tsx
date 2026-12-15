@@ -20,6 +20,8 @@ test('系統減少動態時：橫幅不固定、不做捲動變形', () => {
   const { container } = render(<Showcase />)
 
   expect(container.querySelector('section')!.classList.contains('h-[180vh]')).toBe(false)
+  expect(screen.getByRole('img').getAttribute('src')).toMatch(/atelier-oil\.webp$/)
+  expect(container.querySelector('svg')).toBeNull()
   expect(screen.getByRole('heading', { name: '滋養保濕修護' }).getAttribute('style')).toBeNull()
   for (const image of container.querySelectorAll('img')) {
     expect(image.getAttribute('style')).toBeNull()

@@ -193,7 +193,9 @@ test('產品圖都帶原始尺寸，載入前不會讓版面位移', async () =>
   expect(images.length).toBeGreaterThan(6)
   for (const image of images) {
     if (image.getAttribute('src')!.endsWith('.webp')) {
-      expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(image.getAttribute('src')!.endsWith('one-macro.webp') ? ['1254', '1254'] : ['1672', '941'])
+      const src = image.getAttribute('src')!
+      const square = src.endsWith('one-macro.webp') || (src.includes('product/highlights/') && !src.endsWith('commute.webp'))
+      expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(square ? ['1254', '1254'] : ['1672', '941'])
       continue
     }
     expect(Number(image.getAttribute('width')) * 9).toBe(Number(image.getAttribute('height')) * 10)

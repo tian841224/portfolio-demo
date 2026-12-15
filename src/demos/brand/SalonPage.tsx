@@ -10,7 +10,7 @@ import './atelier.css'
 
 const categories = [
   { name: '髮型', en: 'Hair', note: '依髮流調整層次，保留自然好整理的弧度。含諮詢、洗護、剪裁與居家整理教學。', price: '90 分鐘 ｜ NT$ 1,800 起', photo: 'hair.webp', alt: '柔順的長捲髮' },
-  { name: '護膚', en: 'Skin', note: '先了解最近的膚況，再選擇溫和清潔、濕敷和保濕護理。', price: '75 分鐘 ｜ NT$ 2,600 起', photo: 'skin.webp', alt: '敷臉護理中的客人' },
+  { name: '護膚', en: 'Skin', note: '先了解最近的膚況，再選擇溫和清潔、濕敷和保濕護理。', price: '75 分鐘 ｜ NT$ 2,600 起', photo: 'cleanse.webp', alt: '美容師用化妝棉輕拭客人雙頰' },
   { name: '身體', en: 'Body', note: '從喜歡的香氣開始，選擇溫熱的植物油或熱石，依你的感受調整力道。', price: '90 分鐘 ｜ NT$ 3,200 起', photo: 'body.webp', alt: '熱石按摩' },
 ]
 
@@ -84,7 +84,7 @@ export default function SalonPage() {
         <main className="atelier-paper">
           <section id="intro" className="atelier-wrap atelier-split">
             <Reveal className="atelier-space">
-              <img src={atelier('space')} alt="霧白的拱形鏡面與沙龍座椅" loading="lazy" />
+              <img src={photo('room.webp')} alt="庭院的日光照進獨立護理室" loading="lazy" />
               <em>Taipei, Da’an</em>
             </Reveal>
             <Reveal>
@@ -101,7 +101,7 @@ export default function SalonPage() {
               {categories.map((category, index) => (
                 <Reveal key={category.name} delay={index * .1}>
                   <div className="atelier-service">
-                    <div><img src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
+                    <div><img className={category.en === 'Skin' ? 'object-[93%_center]' : undefined} src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
                     <h3>{category.name} <em>{category.en}</em></h3>
                     <p>{category.price}</p>
                     <button aria-label={category.name + '護理詳情'} onClick={event => openDialog(event, category.note + '　' + category.price + '（示範價格）', category.name + '護理')}>

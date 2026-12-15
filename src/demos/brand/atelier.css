@@ -100,7 +100,7 @@
 .atelier-split, .atelier-values { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10%; align-items: center; }
 .atelier-title .atelier-label { color: var(--bronze); font-size: 10px; }
 .atelier-title h2 { margin: 13px 0 48px; font-size: clamp(34px,3.3vw,56px); letter-spacing: .13em; }
-.atelier-space img { width: 100%; aspect-ratio: .92; object-fit: cover; object-position: 68% center; }
+.atelier-space img { width: 100%; aspect-ratio: .92; object-fit: cover; object-position: 58% center; }
 .atelier-space em { display: block; margin-top: 12px; text-align: right; }
 .atelier em { font: italic 20px/1.6 Georgia, serif; color: var(--bronze); }
 .atelier-quote { font-size: clamp(21px,1.7vw,30px); }
@@ -122,6 +122,23 @@
 .atelier-service button { position: absolute; inset: 0; width: 100%; height: 100%; }
 .atelier-article button::after { content: ""; position: absolute; inset: 0; }
 .atelier-service button svg { position: absolute; bottom: 40px; right: 0; }
+
+/* 照片和油滴共用一個畫框，以滴管與瓶口的中線為縮放中心。 */
+.atelier-stage { container-type: size; }
+.atelier-serum {
+  position: absolute;
+  width: max(100cqw, 100cqh * 1672 / 941);
+  aspect-ratio: 1672 / 941;
+  top: 50%;
+  left: 76%;
+  translate: -76% -50%;
+  transform-origin: 76% center;
+  opacity: .78;
+}
+.atelier-serum img { width: 100%; height: 100%; }
+@media (max-aspect-ratio: 1/1) {
+  .atelier-serum-title { translate: -21vw -12svh; }
+}
 .atelier-tint { background: #ede7dc; }
 .atelier-columns figure { border-top: 1px solid #b7a695; padding-top: 24px; }
 .atelier blockquote { line-height: 2; font-size: 19px; min-height: 5em; }

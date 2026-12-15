@@ -1,13 +1,12 @@
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { image } from './assets.ts'
 
 const cards = [
-  { title: '主動降噪，依環境自動調整。', art: 'front', alt: '聆 One 正面' },
-  { title: '低頻扎實，人聲清楚。', art: 'cushion', alt: '耳墊內側' },
-  { title: '一顆旋鈕，音量與播放都在指尖。', art: 'crown', alt: '耳罩上的控制旋鈕' },
+  { title: '主動降噪，依環境自動調整。', art: 'commute', alt: '通勤者在月台戴著聆 One' },
+  { title: '低頻扎實，人聲清楚。', art: 'cushion', alt: '月光銀耳墊的織物與內側網布' },
+  { title: '一顆旋鈕，音量與播放都在指尖。', art: 'crown', alt: '手指輕按耳罩上方的控制旋鈕' },
   { title: '編織網頭帶，把重量分散開。', art: 'canopy', alt: '頭帶的編織網' },
-  { title: '三種顏色，挑你順眼的。', art: 'hero-sand', alt: '暖沙色的聆 One' },
+  { title: '三種顏色，挑你順眼的。', art: 'sand', alt: '暖沙色的聆 One' },
 ]
 
 export function Highlights() {
@@ -44,7 +43,13 @@ export function Highlights() {
         {cards.map((card, position) => (
           <li key={card.art} aria-current={position === index}>
             <div><span>0{position + 1} / 05</span><p>{card.title}</p></div>
-            <img {...image(card.art)} alt={card.alt} loading="lazy" />
+            <img
+              src={`${import.meta.env.BASE_URL}product/highlights/${card.art}.webp`}
+              width={card.art === 'commute' ? 1672 : 1254}
+              height={card.art === 'commute' ? 941 : 1254}
+              alt={card.alt}
+              loading="lazy"
+            />
           </li>
         ))}
       </ul>

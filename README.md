@@ -52,20 +52,21 @@ push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部
 
 ## 展示素材與互動
 
-- 霧白的形象照、空間與精華油照片（`public/atelier-*.webp`）為 AI 生成的情境示意。手動切換主視覺，點擊護理卡片可查看示範時長與價格。位置地圖只在點擊時才載入 Google Maps。
-- 聆 One 的棚拍、配戴與旋鈕特寫（`public/one-*.webp`）為參考專案耳機模型生成的示意圖。細節切換與預購保留原有渲染圖，三種配色共用同一個選擇狀態。
+- 霧白的形象照、空間與精華油照片（`public/atelier-*.webp`）為 AI 生成的情境示意。「滋養保濕修護」的精華油滴隨捲動落入瓶口，啟用減少動態效果時改用靜態畫面。手動切換主視覺，點擊護理卡片可查看示範時長與價格。位置地圖只在點擊時才載入 Google Maps。
+- 聆 One 的棚拍、配戴與旋鈕特寫（`public/one-*.webp`）為參考專案耳機模型生成的示意圖。「重點一次看」的五張寫實生成圖位於 `public/product/highlights/`。細節切換與預購保留原有渲染圖，三種配色共用同一個選擇狀態。
 - 「試聽音景」透過 Web Audio 在瀏覽器合成 12 秒旋律，點擊才播放，可手動停止。切換分頁或離開頁面時停止。降噪與通透按鈕呈現視覺與文字示意，無法控制實際耳機。
 - 汐序建築的三個案例與模型照片（`public/sevra/`）皆為生成的情境示意。可用縮圖、鍵盤左右鍵或觸控滑動切換封面，從案例詳情選「洽詢相似計畫」會帶入空間類型。清單僅在畫面上顯示，關閉後清除。
 - 沙龍使用 Noto Serif TC，耳機頁使用 Manrope，皆由 Fontsource 隨專案提供。三頁均支援系統減少動態效果偏好。
 
 ## 照片
 
-`public/salon/` 的照片來自 [Unsplash](https://unsplash.com/license)（可免費商用）。圖庫不保證人像授權，客戶的正式網站請換成自己的照片。
+`public/salon/` 的照片來自 [Unsplash](https://unsplash.com/license) 與 [Pexels](https://www.pexels.com/license/)，用於示範服務情境。圖庫不保證人像授權，客戶的正式網站請換成自己的照片。
 
 - [hero](https://unsplash.com/photos/woman-with-blonde-hair-in-sunlight-XgyuNgZEjQ4)
 - [intro](https://unsplash.com/photos/a-woman-cutting-another-womans-hair-with-scissors-V2HDOQTJh3o)
 - [hair](https://unsplash.com/photos/person-wearing-black-top-W6cwaL7PMSw)
 - [skin](https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU)
+- [護膚清潔](https://www.pexels.com/photo/3985329/) 與 [美容師操作](https://www.pexels.com/photo/3985326/)
 - [body](https://unsplash.com/photos/person-with-hot-stones-at-spa-ZbzYDboN7fg)
 - [band](https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f)
 - [room](https://images.unsplash.com/photo-1797119993453-26e226f67a91)

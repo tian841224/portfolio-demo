@@ -48,7 +48,7 @@ test('團隊照片跟著跨過畫面中線的段落切換', () => {
   crossMiddle('美容師')
 
   expect(visible()).toEqual([false, true, false])
-  expect(screen.getAllByRole('img').map((image) => image.getAttribute('alt'))).toEqual(['美容師為客人敷面膜'])
+  expect(screen.getAllByRole('img').map((image) => image.getAttribute('alt'))).toEqual(['美容師為客人清潔下顎與頸部'])
 
   // 往回捲要換回第一張
   crossMiddle('美容師', false)
