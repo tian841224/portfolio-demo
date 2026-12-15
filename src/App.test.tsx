@@ -16,7 +16,7 @@ const open = (path: string) =>
 test('原形象網站選單仍可進入美業頁面', async () => {
   open('/demos/brand')
 
-  expect(screen.getAllByRole('article').map((card) => within(card).getByRole('heading').textContent)).toEqual(demos.map(demo => demo.name))
+  expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(demos.map(demo => demo.name))
   fireEvent.click(screen.getByRole('link', { name: '體驗 霧白 ATELIER' }))
 
   expect(await screen.findByRole('heading', { level: 1, name: '留一點白，給自己。' }, { timeout: 3500 })).toBeTruthy()
@@ -64,20 +64,12 @@ test('按「閱讀」顯示該篇文章的標題與摘要', async () => {
   expect(screen.getByRole('dialog').textContent).toContain('換季時，肌膚需要的三件事')
 })
 
-test.each([
-  ['手機 0900-000-000', '展示版本，不會撥打電話。'],
-  ['LINE 諮詢', '展示版本，不會開啟 LINE。'],
-])('按聯絡按鈕「%s」只顯示展示版說明，可以關閉', async (button, message) => {
+test('聯絡區直接列出示範資訊，沒有模擬聯絡按鈕', async () => {
   open('/demos/brand/salon')
-
-  const trigger = await screen.findByRole('button', { name: button })
-  fireEvent.click(trigger)
-  expect(screen.getByRole('dialog').textContent).toContain(message)
-  expect(screen.getByRole('dialog').classList.contains('text-[#423529]')).toBe(true)
-
-  fireEvent.click(screen.getByRole('button', { name: '知道了' }))
-  expect(screen.queryByRole('dialog')).toBeNull()
-  expect(document.activeElement).toBe(trigger)
+  const contact = await screen.findByLabelText('聯絡資訊（示意）')
+  expect(contact.textContent).toContain('台北市大安區示範路')
+  expect(contact.textContent).toContain('hello@atelier.example')
+  expect(screen.queryByRole('button', { name: /LINE|預約|手機/ })).toBeNull()
 })
 
 test('美業頁面可以返回展示中心', async () => {
@@ -127,9 +119,9 @@ test.each([
   expect(scrolled).toEqual([target])
 })
 
-test('聯絡彈窗可用 Esc 關閉，焦點回到原按鈕', async () => {
+test('護理詳情可用 Esc 關閉，焦點回到原按鈕', async () => {
   open('/demos/brand/salon')
-  const trigger = await screen.findByRole('button', { name: 'LINE 諮詢' })
+  const trigger = await screen.findByRole('button', { name: '護膚護理詳情' })
 
   fireEvent.click(trigger)
   fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
@@ -148,7 +140,7 @@ test('原形象網站連結與首頁使用相同的美業封面與路由', () =>
 
 test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗', async () => {
   open('/demos/brand/salon')
-  fireEvent.click(await screen.findByRole('button', { name: 'LINE 諮詢' }))
+  fireEvent.click(await screen.findByRole('button', { name: '護膚護理詳情' }))
   ;(document.activeElement as HTMLElement).blur()
 
   expect(fireEvent.keyDown(document.body, { key: 'Tab' })).toBe(false)
@@ -250,7 +242,7 @@ test('捲到頁尾也能返回展示中心', async () => {
   expect(screen.getByRole('region', { name: '展示作品' })).toBeTruthy()
 })
 
-test('顧客回饋卡不放照片，聯絡區帶預約標語', async () => {
+test('顧客回饋卡不放照片，保留聯絡區的品牌文案', async () => {
   open('/demos/brand/salon')
   await screen.findByRole('heading', { level: 1 })
 

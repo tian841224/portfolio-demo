@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import { scrollTo } from '../shared.tsx'
+import { Contact, scrollTo } from '../shared.tsx'
 import { photo, projects, type Project } from './projects.ts'
 import './studio.css'
 
@@ -9,8 +9,8 @@ const order = (i: number) => String(i + 1).padStart(2, '0')
 function Arrow({ angle = -45 }: { angle?: number }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-      strokeWidth="1.35" style={{ transform: 'rotate(' + angle + 'deg)' }}>
-      <path d="M2 12H21M12 3l9 9-9 9" />
+      strokeWidth="1.35">
+      <path transform={'rotate(' + angle + ' 12 12)'} d="M2 12H21M12 3l9 9-9 9" />
     </svg>
   )
 }
@@ -23,36 +23,7 @@ function Mark() {
   )
 }
 
-function Enquiry({ initial }: { initial: Project }) {
-  const [choice, setChoice] = useState(initial)
-  const [ready, setReady] = useState(false)
-  return (
-    <div className="sv-enquiry">
-      <p className="sv-kicker">Project enquiry</p>
-      <h2 id="sv-dialog-title">{ready ? choice.kind + '・初談準備' : '你想討論哪種空間？'}</h2>
-      {ready ? (
-        <div role="status">
-          <p>{choice.brief}</p>
-          <p>參考案例　{choice.name}<br />預計初談時間　45 分鐘</p>
-        </div>
-      ) : (
-        <div className="sv-choices">
-          {projects.map(p => (
-            <button key={p.id} aria-pressed={p === choice} onClick={() => setChoice(p)}>
-              {p.kind} <span>{p.name}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      <button className="sv-action" onClick={() => setReady(!ready)}>
-        {ready ? '重新選擇' : '預覽初談清單'} <Arrow angle={ready ? 180 : 0} />
-      </button>
-      <small>展示版僅供體驗，不會送出資料或安排預約。</small>
-    </div>
-  )
-}
-
-function ProjectInfo({ project, enquire }: { project: Project; enquire: () => void }) {
+function ProjectInfo({ project }: { project: Project }) {
   return (
     <>
       <img className="sv-detail-photo" src={photo(project.id)} alt={project.alt} />
@@ -66,26 +37,21 @@ function ProjectInfo({ project, enquire }: { project: Project; enquire: () => vo
           <div><dt>面積</dt><dd>{project.area} m²</dd></div>
           <div><dt>主要材料</dt><dd>{project.material}</dd></div>
         </dl>
-        <button className="sv-action" onClick={enquire}>洽詢相似計畫 <Arrow /></button>
       </div>
     </>
   )
 }
-
-type Panel = { project: Project; mode: 'detail' | 'enquire' }
 
 export default function StudioPage() {
   const { state } = useLocation()
   const home = { pathname: '/', search: state?.portalSearch }
   const [index, setIndex] = useState(0)
   const [list, setList] = useState(false)
-  const [panel, setPanel] = useState<Panel | null>(null)
+  const [panel, setPanel] = useState<Project | null>(null)
   const modal = useRef<HTMLDialogElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const current = projects[index]
   const cycle = (step: number) => setIndex(i => (i + step + projects.length) % projects.length)
-  const show = (project: Project) => setPanel({ project, mode: 'detail' })
-  const enquire = (project: Project) => setPanel({ project, mode: 'enquire' })
 
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
   useEffect(() => {
@@ -100,7 +66,7 @@ export default function StudioPage() {
     <div className="sevra">
       <div className="demo-strip">
         <Link to={home}>← 返回展示中心</Link>
-        <span>展示版，資料不會儲存</span>
+        <span>品牌與聯絡資訊皆為示意</span>
       </div>
       <header id="sv-top" className="sv-hero" onKeyDown={e => {
         if (e.key === 'ArrowLeft') cycle(-1)
@@ -124,7 +90,7 @@ export default function StudioPage() {
           <nav aria-label="事務所導覽">
             <button onClick={() => scrollTo('sv-works')}>作品索引</button>
             <button onClick={() => scrollTo('sv-about')}>事務所</button>
-            <button onClick={() => enquire(current)}>合作洽詢 <Arrow /></button>
+            <button onClick={() => scrollTo('contact')}>聯絡資訊 <Arrow angle={90} /></button>
           </nav>
         </div>
         <h1>SEVRA</h1>
@@ -132,7 +98,7 @@ export default function StudioPage() {
         <div className="sv-bottom">
           <div aria-live="polite" key={current.id} className="sv-project">
             <p>{order(index)} / {order(projects.length - 1)}<span />{current.place}　{current.year}</p>
-            <button onClick={() => show(current)} aria-label={'查看' + current.name}>
+            <button onClick={() => setPanel(current)} aria-label={'查看' + current.name}>
               {current.name} <em lang="en">{current.en}</em> <Arrow />
             </button>
           </div>
@@ -158,7 +124,7 @@ export default function StudioPage() {
           </div>
           <div className={list ? 'sv-list' : 'sv-gallery'}>
             {projects.map(p => (
-              <button key={p.id} onClick={() => show(p)} aria-label={'開啟' + p.name + '詳情'}>
+              <button key={p.id} onClick={() => setPanel(p)} aria-label={'開啟' + p.name + '詳情'}>
                 <span className="sv-image"><img alt={p.alt} src={photo(p.id)} /></span>
                 <strong>{p.name}</strong>
                 <span>{p.kind}　/　{p.year}</span>
@@ -173,12 +139,11 @@ export default function StudioPage() {
             <p className="sv-kicker">汐序建築　 /　 Studio</p>
             <h2>把一年的風向，<br />畫進第一張平面圖。</h2>
             <p>汐序是位於臺北的建築與空間設計團隊。我們從踏查開始，記錄基地的風、日照和人們走過的路，再用一座座手工模型推敲開窗與屋簷的位置。</p>
-            <button className="sv-action" onClick={() => enquire(current)}>討論你的計畫 <Arrow /></button>
           </div>
         </section>
       </main>
-      <footer>
-        <span>© SEVRA　虛構示範品牌</span>
+      <footer id="contact">
+        <Contact brand="sevra" address="台北市大安區汐序街 32 號 3 樓" note="汐序建築 SEVRA" />
         <Link to={home}>返回展示中心</Link>
         <button onClick={() => scrollTo('sv-top')}>回頂端 ↑</button>
       </footer>
@@ -186,8 +151,7 @@ export default function StudioPage() {
         onClick={e => { if (e.target === e.currentTarget) modal.current?.close() }}>
         <div>
           <button className="sv-close" aria-label="關閉" onClick={() => modal.current?.close()}>×</button>
-          {panel?.mode === 'detail' && <ProjectInfo project={panel.project} enquire={() => enquire(panel.project)} />}
-          {panel?.mode === 'enquire' && <Enquiry initial={panel.project} />}
+          {panel && <ProjectInfo project={panel} />}
         </div>
       </dialog>
     </div>

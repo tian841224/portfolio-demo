@@ -27,3 +27,13 @@ body {
   .demo-modal { animation: demo-in .32s ease-out; }
   @keyframes demo-in { from { transform: translateY(10px); opacity: 0; } }
 }
+
+.brand-contact {
+  display: grid;
+  gap: 4px;
+  font: 400 14px/1.65 'Manrope Variable','Noto Sans TC',sans-serif;
+  letter-spacing: .035em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.brand-contact span:last-child { letter-spacing: .06em; }

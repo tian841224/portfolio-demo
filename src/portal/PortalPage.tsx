@@ -113,7 +113,7 @@ export function PortalPage() {
                 }}>
                   <Icon name="search" size={19} />
                   <input type="search" value={input} onChange={event => search(event.target.value)}
-                    aria-label="搜尋網站" placeholder="搜尋作品、風格或功能" />
+                    aria-label="搜尋網站" placeholder="搜尋品牌、產業或風格" />
                   {input && <button type="button" aria-label="清除搜尋" onClick={() => search('')}><Icon name="clear" size={16} /></button>}
                 </form>
                 <button className="filter-toggle" aria-expanded={expanded} aria-controls="filters" onClick={() => setExpanded(!expanded)}>

@@ -1,11 +1,9 @@
 .pace {
   --acid: #d5ff32; background: #10110e; color: #fafaf8;
   & nav { padding: 20px 4vw; }
-  & nav button:last-child, & .pace-join { padding: 13px 24px; background: var(--acid); color: #10110e; font-weight: 800; }
-  & nav button:last-child:hover, & .pace-join:hover { background: white; }
+  & nav button:last-child { padding: 13px 24px; background: var(--acid); color: #10110e; font-weight: 800; }
+  & nav button:last-child:hover { background: white; }
   & h2 { font-size: clamp(38px,4vw,88px); font-weight: 850; letter-spacing: -.06em; }
-  & .id-choices button { border: 1px solid; border-radius: 30px; font-weight: 550; }
-  & .id-choices button[aria-pressed=true] { color: var(--ink); border-color: var(--bg); background-color: var(--bg); }
 }
 .pace-poster {
   position: relative; height: max(550px,calc(100svh - 172px)); display: flex; flex-direction: column; justify-content: end; isolation: isolate; padding: 4vw;
@@ -18,21 +16,15 @@
   & button { padding: 12px 0; border-bottom: 1px solid; }
 }
 .pace-line { background: var(--acid); display: flex; justify-content: space-between; line-height: 54px; color: #10110e; font-size: 16px; font-weight: 850; padding: 0 4vw; }
-#pace-list { --bg: #161714; --ink: #fff; background: #f6f5ee; color: #161714; padding: 7vw 5vw; }
-.pace-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 40px; }
+#pace-list { background: #f6f5ee; color: #161714; padding: 7vw 5vw; }
+#pace-list h2 { margin-bottom: 40px; }
 .pace-row {
-  width: 100%; text-align: left; padding: 24px 1vw; display: grid; grid-template-columns: 22% 40% 13% 20% 5%; align-items: center; border-top: 1px solid #242423;
-  &:hover, &[aria-pressed=true] { background: var(--acid); }
-  & b, & strong, & span:last-child { font-size: clamp(20px,2.3vw,44px); letter-spacing: -.04em; }
-  & span:last-child { text-align: right; }
-}
-#pace-detail {
-  --bg: #fff; --ink: #111; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-  & img { height: 100%; width: 100%; min-height: 460px; }
-  & > div { padding: 7vw 5vw; }
-  & small { color: var(--acid); font-weight: 800; letter-spacing: .15em; }
-  & p { margin: 16px 0; }
-  & .id-choices { margin-block: 30px; }
+  display: grid; grid-template-columns: 21% 1fr auto; gap: 4vw; align-items: center;
+  border-top: 1px solid; padding-block: 28px;
+  & small { font-weight: 600; letter-spacing: .05em; }
+  & h3 { font-size: clamp(22px,2vw,40px); margin-block: 8px; font-weight: 750; }
+  & strong { font: italic 800 clamp(24px,3.6vw,68px) 'Manrope Variable',sans-serif; letter-spacing: -.05em; }
+  & img { aspect-ratio: 1.5; width: 100%; }
 }
 @media (max-width: 750px) {
   .pace nav button:last-child { padding: 11px 16px; }
@@ -41,11 +33,7 @@
   .pace-line { justify-content: center; font-size: 14px; }
   .pace-line span { display: none; }
   #pace-list { padding-block: 50px; }
-  .pace-row { grid-template-columns: 45% 32% 23%; gap: 8px 0; padding: 18px 10px; }
-  .pace-row b { grid-column: 1; grid-row: 2; }
-  .pace-row span:last-child { grid-area: 1/3/3/4; }
-  #pace-detail { grid-template-columns: 1fr; }
-  #pace-detail img { min-height: 0; height: 65vw; }
-  #pace-detail > div { padding-block: 52px; }
-  .pace .id-choices button { padding: 7px 13px; }
+  .pace-row { grid-template-columns: 1fr auto; }
+  .pace-row img { grid-column: span 2; aspect-ratio: 2.2; }
+  .pace-row strong { align-self: start; }
 }

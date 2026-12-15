@@ -38,7 +38,7 @@
   opacity: 1;
   background: linear-gradient(90deg,#170c0466,transparent 65%), linear-gradient(#1b100967, transparent 28%, transparent 72%, #130b0569);
 }
-.atelier-bar, .atelier .atelier-signature, .atelier nav, .atelier-appointment, .atelier-pages, .atelier-scroll, .atelier-contact {
+.atelier-bar, .atelier .atelier-signature, .atelier nav, .atelier-visit, .atelier-pages, .atelier-scroll {
   display: flex;
   align-items: center;
 }
@@ -54,15 +54,15 @@
 .atelier nav { gap: clamp(24px,3.4vw,68px); font-size: 14px; letter-spacing: .12em; }
 .atelier nav button { padding: 12px 0; }
 .atelier nav button:hover { text-decoration: underline; text-underline-offset: 8px; }
-.atelier-appointment {
+.atelier-visit {
   gap: 14px;
   padding: 13px 20px;
   border: 1px solid #fff9;
   letter-spacing: .15em;
   font-size: 14px;
 }
-.atelier-appointment svg, .atelier-circle svg { width: 22px; }
-.atelier-appointment:hover, .atelier-circle:hover { background: var(--ivory); color: var(--espresso); }
+.atelier-visit svg, .atelier-circle svg { width: 22px; }
+.atelier-visit:hover, .atelier-circle:hover { background: var(--ivory); color: var(--espresso); }
 .atelier-menu-toggle { display: none; }
 .atelier-caption { margin: auto 0 auto 4.7%; padding-bottom: 2vh; }
 .atelier-label, .atelier-scroll {
@@ -152,9 +152,7 @@
 .atelier-article span { color: #dfc5aa; font-size: 13px; width: 22%; }
 .atelier-article h3 { flex: 1; font-size: clamp(18px,2vw,28px); }
 .atelier-article:hover h3 { color: #e1bd93; }
-.atelier-contact { gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-.atelier-contact button { font-size: 14px; padding: 15px 18px; border: 1px solid var(--espresso); }
-.atelier-contact button:first-child { color: white; background: var(--espresso); }
+.atelier .brand-contact { margin-bottom: 24px; font-size: 16px; }
 .atelier #contact :is(iframe,img) { height: 420px; width: 100%; object-fit: cover; object-position: 70%; }
 .atelier footer { display: grid; justify-items: center; gap: 35px; padding: 64px 5%; font-size: 13px; }
 .atelier footer nav { flex-wrap: wrap; justify-content: center; gap: 14px 32px; }
@@ -177,7 +175,7 @@
   .atelier-bar nav { display: none; }
   .atelier-bar nav.is-open { display: grid; gap: 4px; position: absolute; top: 78px; inset-inline: 5.4%; background: #30261ff7; padding: 21px; }
   .atelier-menu-toggle { display: grid; place-items: center; min-height: 44px; margin-left: 18px; }
-  .atelier-appointment { margin-left: auto; font-size: 13px; padding: 9px 13px; gap: 5px; }
+  .atelier-visit { margin-left: auto; font-size: 13px; padding: 9px 13px; gap: 5px; }
   .atelier .atelier-signature strong { font-size: 19px; }
   .atelier .atelier-signature svg { width: 32px; }
   .atelier-split, .atelier-values { grid-template-columns: 1fr; gap: 36px; }

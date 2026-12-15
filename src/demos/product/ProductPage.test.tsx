@@ -36,7 +36,6 @@ test('產品頁照版型依序呈現各段落', async () => {
     'H2 讓噪音退場。',
     'H2 毫不費力。',
     'H2 規格',
-    'H2 聆 One',
   ])
   expect(screen.getByRole('contentinfo').textContent).toContain('虛構示範產品')
 })
@@ -115,41 +114,29 @@ test.each([
   expect(closer().textContent).toContain(note)
 })
 
-test('仔細看看的顏色：三色色票換產品圖', async () => {
-  vi.stubEnv('BASE_URL', '/sub/')
+test('三種配色並列展示，不需要選色或購買', async () => {
   open()
-  await screen.findByRole('heading', { level: 1 })
-  const stage = () => within(document.getElementById('closer')!).getByRole('img')
-
-  for (const [name, file] of [
-    ['深海藍', 'night'],
-    ['暖沙', 'sand'],
-    ['月光銀', 'silver'],
-  ]) {
-    fireEvent.click(screen.getByRole('button', { name }))
-    expect(stage().getAttribute('src')).toBe(`/sub/product/hero-${file}.png`)
-    expect(stage().getAttribute('alt')).toBe(`聆 One ${name}`)
-    expect(screen.getByRole('button', { name }).getAttribute('aria-pressed')).toBe('true')
-  }
+  const gallery = within(await screen.findByRole('region', { name: '產品配色' }))
+  expect(gallery.getAllByRole('img').map(img => img.getAttribute('alt'))).toEqual(
+    ['聆 One 月光銀', '聆 One 深海藍', '聆 One 暖沙'])
+  expect(gallery.queryByRole('button')).toBeNull()
+  expect(screen.queryByRole('button', { name: /購買|選購|預購/ })).toBeNull()
 })
 
-test('降噪與通透模式可以切換', async () => {
+test('降噪與通透模式皆有文字介紹', async () => {
   open()
   await screen.findByRole('heading', { level: 1 })
-  const section = () => document.getElementById('noise')!.textContent
-
-  expect(section()).toContain('把捷運與冷氣的聲音壓到最低')
-  fireEvent.click(screen.getByRole('button', { name: '通透模式' }))
-
-  expect(section()).toContain('讓周遭的聲音自然傳進來')
-  expect(screen.getByRole('button', { name: '通透模式' }).getAttribute('aria-pressed')).toBe('true')
+  const section = document.getElementById('noise')!
+  expect(section.textContent).toContain('把捷運與冷氣的聲音壓到最低')
+  expect(section.textContent).toContain('讓周遭的聲音自然傳進來')
+  expect(within(section).queryByRole('button')).toBeNull()
 })
 
 test.each([
   ['總覽', 'highlights'],
   ['外觀', 'closer'],
   ['規格', 'spec'],
-  ['購買', 'buy'],
+  ['聯絡', 'contact'],
 ])('產品選單按「%s」捲到對應段落', async (button, target) => {
   const scrolled: string[] = []
   Element.prototype.scrollIntoView = function () {
@@ -161,20 +148,6 @@ test.each([
   fireEvent.click(within(nav).getByRole('button', { name: button }))
 
   expect(scrolled).toEqual([target])
-})
-
-test('按立即預購只顯示展示版說明，Esc 關閉後焦點回到按鈕', async () => {
-  open()
-  await screen.findByRole('heading', { level: 1 })
-  const trigger = within(document.getElementById('buy')!).getByRole('button', { name: '立即預購' })
-
-  fireEvent.click(trigger)
-  expect(screen.getByRole('dialog').textContent).toContain('展示版本，不會建立訂單或收款。')
-  expect(screen.getByRole('dialog').classList.contains('text-[#1D1D1F]')).toBe(true)
-  fireEvent.keyDown(document.body, { key: 'Escape' })
-
-  expect(screen.queryByRole('dialog')).toBeNull()
-  expect(document.activeElement).toBe(trigger)
 })
 
 test('可以從產品頁返回展示中心', async () => {
@@ -213,25 +186,9 @@ test('選單的產品封面與配戴情境使用部署子路徑', () => {
   ])
 })
 
-test('主視覺有價格，按「立即選購」捲到購買段落', async () => {
-  const scrolled: string[] = []
-  Element.prototype.scrollIntoView = function () {
-    scrolled.push(this.id)
-  }
+test('產品頁可閱讀規格及示意聯絡資訊，沒有價格或購物表單', async () => {
   open()
-
-  const hero = (await screen.findByRole('heading', { level: 1 })).closest('header')!
-  expect(hero.textContent).toContain('NT$ 6,990')
-  fireEvent.click(within(hero).getByRole('button', { name: '立即選購' }))
-
-  expect(scrolled).toEqual(['buy'])
-})
-
-test('外觀配色延續到預購示意圖與確認視窗', async () => {
-  open()
-  fireEvent.click(await screen.findByRole('button', { name: '暖沙' }))
-  const buy = within(document.getElementById('buy')!)
-  expect(buy.getByRole('img').getAttribute('src')).toContain('hero-sand.png')
-  fireEvent.click(buy.getByRole('button', { name: '立即預購' }))
-  expect(screen.getByRole('dialog').textContent).toContain('聆 One · 暖沙')
+  expect((await screen.findByLabelText('聯絡資訊（示意）')).textContent).toContain('hello@ling.example')
+  expect(screen.queryByText(/NT\$/)).toBeNull()
+  expect(document.querySelector('input,select,form')).toBeNull()
 })

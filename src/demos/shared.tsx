@@ -7,6 +7,17 @@ export const scrollTo = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
 }
 
+// 示範品牌僅列出地址與保留網域信箱，不導向實際商家。
+export function Contact({ brand, address, note }: { brand: string; address: string; note?: string }) {
+  return (
+    <address className="brand-contact" aria-label="聯絡資訊（示意）">
+      <span>{address}</span>
+      {note && <span>{note}</span>}
+      <span>hello@{brand}.example</span>
+    </address>
+  )
+}
+
 export const pill =
   'inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-9 text-lg font-medium motion-safe:transition motion-safe:hover:scale-105'
 

@@ -1,7 +1,7 @@
 import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
-import { Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
+import { Contact, Reveal, scrollTo } from '../shared.tsx'
 import { colors, image } from './assets.ts'
 import { CloserLook } from './CloserLook.tsx'
 import { Highlights } from './Highlights.tsx'
@@ -50,10 +50,6 @@ function Hero() {
         <span className="one-kicker">Wireless headphones</span>
         <p>聆 <span>One</span></p>
         <h1>聆聽，重新打磨。</h1>
-        <div className="one-order">
-          <button className="one-button" onClick={() => scrollTo('buy')}>立即選購 <span aria-hidden="true">↗</span></button>
-          NT$ 6,990
-        </div>
       </div>
       <div className="one-bottom">
         <button className="one-scroll" onClick={() => scrollTo('highlights')} aria-label="探索產品亮點">
@@ -88,19 +84,13 @@ function Sound() {
 }
 
 function Noise() {
-  const [mode, setMode] = useState(modes[0])
   return (
-    <section id="noise" data-mode={mode.id}>
+    <section id="noise">
       <img width="1672" height="941" src={import.meta.env.BASE_URL + 'one-listener.webp'} alt="戴上聆 One，閉眼聆聽" loading="lazy" />
       <Reveal>
         <span className="one-kicker">Listening modes</span>
         <h2>讓噪音退場。</h2>
-        <div className="one-modes">
-          {modes.map(option => (
-            <button key={option.id} aria-pressed={option.id === mode.id} onClick={() => setMode(option)}>{option.name}</button>
-          ))}
-        </div>
-        <p key={mode.id} aria-live="polite">{mode.note}</p>
+        {modes.map(mode => <p key={mode.id}><b>{mode.name}。</b>{mode.note}</p>)}
       </Reveal>
     </section>
   )
@@ -109,9 +99,6 @@ function Noise() {
 export default function ProductPage() {
   const { state } = useLocation()
   const home = { pathname: '/', search: state?.portalSearch }
-  const { openDialog, dialogElement } = useDemoDialog('bg-black text-white', 'text-[#1D1D1F]')
-  const [color, setColor] = useState(colors[0])
-  const [part, setPart] = useState('color')
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
 
   return (
@@ -119,7 +106,7 @@ export default function ProductPage() {
       <div className="one">
         <div className="demo-strip">
           <Link to={home}>← 返回展示中心</Link>
-          <span>展示版，資料不會儲存</span>
+          <span>品牌與聯絡資訊皆為示意</span>
         </div>
         <nav aria-label="產品選單">
           <strong>
@@ -128,13 +115,13 @@ export default function ProductPage() {
             </svg>
             LING
           </strong>
-          {[['highlights', '總覽'], ['closer', '外觀'], ['spec', '規格'], ['buy', '購買']].map(([id, label]) =>
+          {[['highlights', '總覽'], ['closer', '外觀'], ['spec', '規格'], ['contact', '聯絡']].map(([id, label]) =>
             <button key={id} onClick={() => scrollTo(id)}>{label}</button>)}
         </nav>
         <main>
           <Hero />
           <Highlights />
-          <CloserLook color={color} setColor={setColor} open={part} setOpen={setPart} />
+          <CloserLook />
           <Sound />
           <Noise />
           <section className="one-wrap one-stats">
@@ -154,19 +141,19 @@ export default function ProductPage() {
               {specs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
             </dl>
           </section>
-          <section id="buy">
-            <img {...image('hero-' + color.id)} alt={color.name + '耳機預購示意'} loading="lazy" />
-            <div>
-              <span className="one-kicker">Your selection</span>
-              <h2>聆 One</h2>
-              <p>{color.name}　 /　 NT$ 6,990</p>
-              <button className="one-button" onClick={e => openDialog(e, '聆 One · ' + color.name + ' ／ NT$ 6,990。這是展示版本，不會建立訂單或收款。', '預購確認')}>立即預購</button>
-              <button className="one-edit" onClick={() => { setPart('color'); scrollTo('closer') }}>變更外觀</button>
-            </div>
+          <section className="one-finishes" aria-label="產品配色">
+            {colors.map(color => (
+              <figure key={color.id}>
+                <img {...image('hero-' + color.id)} alt={'聆 One ' + color.name} loading="lazy" />
+                <figcaption>{color.name}</figcaption>
+              </figure>
+            ))}
           </section>
         </main>
-        <footer>聆 One 為虛構示範產品，規格與價格皆為示範內容。<Link to={home}>返回展示中心 ↑</Link></footer>
-        {dialogElement}
+        <footer id="contact">
+          <Contact brand="ling" address="台北市南港區聆音路 10 號" note="聆 One 為虛構示範產品" />
+          <Link to={home}>返回展示中心 ↑</Link>
+        </footer>
       </div>
     </MotionConfig>
   )

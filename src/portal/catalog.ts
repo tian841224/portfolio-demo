@@ -1,7 +1,7 @@
 import { categories, demos, websiteTypes, type Demo } from '../demos/registry.ts'
 
 export const facets = [
-  ['industry', '產業'], ['style', '風格'], ['color', '配色'], ['layout', '版面'], ['features', '功能'],
+  ['industry', '產業'], ['style', '風格'], ['color', '配色'], ['layout', '版面'], ['features', '展示內容'],
 ] as const
 
 export const directory = websiteTypes.map(type => ({

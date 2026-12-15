@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Showcase, Team } from './effects.tsx'
 import { Journal, Reviews, Values } from './sections.tsx'
-import { Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
+import { Contact, Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
 import { Arrow, atelier, photo, SectionTitle, Signature } from './shared.tsx'
 import '@fontsource/noto-serif-tc/400.css'
 import './atelier.css'
@@ -17,7 +17,7 @@ const categories = [
 const slides = [
   { art: 'muse', alt: '夕光下閉目、長髮微揚的女性', label: 'Hair  ·  Skin  ·  Body', first: '留一點白，', second: '給自己。', target: 'care', action: '探索護理項目' },
   { art: 'space', alt: '午後日光照進霧白沙龍', label: 'Our private salon', first: '光影之間，', second: '自在停留。', target: 'intro', action: '走進霧白' },
-  { art: 'oil', alt: '玻璃滴管上的琥珀色精華油', label: 'The ritual', first: '從一滴油，', second: '慢慢放鬆。', target: 'contact', action: '預約專屬時光' },
+  { art: 'oil', alt: '玻璃滴管上的琥珀色精華油', label: 'The ritual', first: '從一滴油，', second: '慢慢放鬆。', target: 'contact', action: '探訪霧白' },
 ]
 
 const links = [['intro', '關於霧白'], ['care', '護理項目'], ['team', '專業團隊'], ['journal', '美學專欄']]
@@ -42,7 +42,7 @@ function Cover() {
         <nav aria-label="主選單" id="atelier-menu" className={menu ? 'is-open' : ''}>
           {links.map(([id, text]) => <button key={id} onClick={() => visit(id)}>{text}</button>)}
         </nav>
-        <button className="atelier-appointment" onClick={() => visit('contact')}>預約諮詢 <Arrow angle={-40} /></button>
+        <button className="atelier-visit" onClick={() => visit('contact')}>聯絡我們 <Arrow angle={-40} /></button>
         <button className="atelier-menu-toggle" aria-controls="atelier-menu" aria-expanded={menu} aria-label="切換選單" onClick={() => setMenu(!menu)}>
           <svg width="24" height="24" aria-hidden="true" stroke="currentColor"><path d={menu ? 'M4 4L20 20M4 20L20 4' : 'M0 8H24M0 16H24'} /></svg>
         </button>
@@ -78,7 +78,7 @@ export default function SalonPage() {
       <div className="atelier">
         <div className="demo-strip">
           <Link to={home}>← 返回展示中心</Link>
-          <span>展示版，資料不會儲存</span>
+          <span>品牌與聯絡資訊皆為示意</span>
         </div>
         <Cover />
         <main className="atelier-paper">
@@ -120,13 +120,9 @@ export default function SalonPage() {
 
           <section id="contact" className="atelier-wrap atelier-split">
             <Reveal>
-              <SectionTitle en="Reservations">聯絡我們</SectionTitle>
+              <SectionTitle en="Visit us">聯絡我們</SectionTitle>
               <p className="atelier-quote">留一段時間給自己。</p>
-              <p className="atelier-text">台北市大安區示範路 18 號<br />週二至週日 11:00–20:00　採預約制</p>
-              <div className="atelier-contact">
-                <button onClick={e => openDialog(e, '這是展示版本，不會撥打電話。')}>手機 0900-000-000</button>
-                <button onClick={e => openDialog(e, '這是展示版本，不會開啟 LINE。')}>LINE 諮詢</button>
-              </div>
+              <Contact brand="atelier" address="台北市大安區示範路 18 號" note="週二至週日 11:00–20:00" />
               <button className="atelier-line" aria-expanded={map} onClick={() => setMap(!map)}>{map ? '收起地圖' : '查看區域地圖'} <Arrow /></button>
             </Reveal>
             {map ? (

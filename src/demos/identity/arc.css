@@ -18,9 +18,8 @@
 .arc-arrows button { height: 58px; width: 58px; border: 1px solid #fffb; border-radius: 50%; font-size: 24px; }
 .arc-arrows button:hover { background: white; color: #111; }
 .arc-bar { display: flex; align-items: center; gap: 4vw; padding: 0 0 0 5vw; }
-.arc-bar strong { margin-left: auto; font-size: 19px; }
-.arc-bar button,.arc-confirm { background: var(--red); color: #100f11; padding: 28px 5vw; font-weight: 700; }
-.arc-bar button:hover, .arc-confirm:hover { background: #ff876c; }
+.arc-bar button { margin-left: auto; background: var(--red); color: #100f11; padding: 28px 5vw; font-weight: 700; }
+.arc-bar button:hover { background: #ff876c; }
 #arc-compare {
   background: #edeeed; color: #17181a; padding: 7vw var(--edge);
   & button { display: grid; grid-template-columns: 18% 26% 22% 19% 3%; gap: 3%; width: 100%; text-align: left; align-items: center; border-top: 1px solid #bbb; padding: 18px 0; }
@@ -29,17 +28,12 @@
   & img { width: 100%; aspect-ratio: 2; }
   & b, & span:last-child { font-size: clamp(21px,2.7vw,52px); letter-spacing: -.05em; }
 }
-#arc-rental {
+#arc-design {
   display: grid; grid-template-columns: 42% 58%; align-items: center;
   & img { width: 100%; height: 100%; }
   & > div { padding: 6vw; }
-  & .id-choices button { border: 1px solid #fff6; }
-  & .id-choices button[aria-pressed=true] { background: #eee; color: #161616; }
-  & p { color: #bbb; font-size: 14px; }
-  & strong { display: block; font-size: clamp(32px,4vw,68px); margin: 20px 0; }
+  & p { color: #d5d5d5; font-size: 17px; line-height: 2; max-width: 28em; }
 }
-.arc-fields { display: grid; grid-template-columns: 1fr 1.1fr .7fr; gap: 16px; margin: 36px 0 16px; }
-.arc-confirm { padding: 18px 26px; }
 .arc-street { width: 100%; max-height: 38vw; }
 @media (prefers-reduced-motion: no-preference) {
   .arc-scene img { animation: arc-enter .9s ease-out; }
@@ -54,18 +48,15 @@
   .arc-arrows button { width: 42px; height: 42px; font-size: 20px; }
   .arc-bar { padding: 22px 5vw; flex-wrap: wrap; }
   .arc-bar span:nth-child(2) { display: none; }
-  .arc-bar strong { font-size: 15px; }
   .arc-bar button { width: 100%; padding: 16px; }
   #arc-compare { padding-block: 54px; }
   #arc-compare button { grid-template-columns: 34% 54% 6%; gap: 2px 3%; }
   #arc-compare img { grid-row: 1/4; aspect-ratio: 1.2; }
   #arc-compare span { grid-column: 2; }
   #arc-compare span:last-child { grid-area: 1/3/4/4; }
-  #arc-rental { grid-template-columns: minmax(0,1fr); }
-  #arc-rental img { height: 52vw; }
-  #arc-rental > div { padding-block: 54px; }
-  .arc-fields { gap: 9px; }
-  #arc-rental .id-choices button { padding-inline: 12px; }
+  #arc-design { grid-template-columns: minmax(0,1fr); }
+  #arc-design img { height: 52vw; }
+  #arc-design > div { padding-block: 54px; }
 }
 @media (max-width: 580px) {
   .arc-scene { height: calc(72vw + 110px); min-height: 0; }

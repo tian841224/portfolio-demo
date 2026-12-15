@@ -21,14 +21,14 @@ test('展示中心只列出能直接體驗的版本，每個 ID 和路徑都唯�
   expect(screen.getAllByRole('article')).toHaveLength(demos.length)
   expect(new Set(demos.map(demo => demo.id)).size).toBe(demos.length)
   expect(new Set(demos.map(demo => demo.path)).size).toBe(demos.length)
-  for (const demo of demos) {
-    expect(screen.getByRole('link', { name: '體驗 ' + demo.name }).getAttribute('href')).toBe(demo.path)
-  }
+  const links = within(screen.getByRole('region', { name: '展示作品' })).getAllByRole('link')
+  expect(links.map(link => [link.getAttribute('aria-label'), link.getAttribute('href')]))
+    .toEqual(demos.map(demo => ['體驗 ' + demo.name, demo.path]))
 })
 
-test('關鍵字可跨產業、品牌、功能搜尋，忽略大小寫並與類型交集', () => {
+test('關鍵字可跨產業、品牌、展示內容搜尋，忽略大小寫並與類型交集', () => {
   open()
-  search('  耳機  ONE 預購 ')
+  search('  耳機  ONE 規格 ')
   expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('聆 One')
   click('美業形象')
   expect(screen.getByText('沒有符合條件的網站')).toBeTruthy()
@@ -46,7 +46,7 @@ test('進階篩選可組合、收合與一次重設', () => {
   expect(selects).toHaveLength(values.length)
   selects.forEach((select, i) => fireEvent.change(select, { target: { value: values[i] } }))
   expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('霧白 ATELIER')
-  fireEvent.change(selects[4], { target: { value: '模擬預購' } })
+  fireEvent.change(selects[4], { target: { value: '產品規格' } })
   fireEvent.click(screen.getByRole('button', { name: /進階篩選/ }))
   expect(screen.queryByRole('combobox')).toBeNull()
   expect(screen.queryByRole('article')).toBeNull()
@@ -87,4 +87,14 @@ test('切換網站類型與清除條件後，站名仍可回到首頁', () => {
   click('清除所有條件')
   expect(screen.getAllByRole('article')).toHaveLength(demos.length)
   expect(screen.getByRole('link', { name: '互動式網站展示中心' }).getAttribute('href')).toBe('/')
+})
+
+test('形象網站篩選只列出仍在展示的內容', () => {
+  open()
+  click('進階篩選')
+  const options = screen.getByRole('combobox', { name: '展示內容' }).textContent
+  expect(options).toContain('展覽')
+  expect(options).not.toMatch(/預約|預購|訂房|訂位|選位|掛號|報名|試算|預覽|推薦|計時/)
+  search('咖啡 烘豆日記')
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('溪間咖啡 Rill')
 })

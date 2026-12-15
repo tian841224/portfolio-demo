@@ -17,26 +17,12 @@
   & button { border: 1px solid; border-radius: 50%; padding: 22px 32px; margin-top: 38px; }
   & button:hover { background: #702e44; color: #f7eadf; }
 }
-#hanahi-card {
-  background: #fffbf6;
-  & h3, & label { margin: 26px 0 12px; font-weight: 500; font-size: 16px; }
-  & select { font-size: 15px; border-color: #702e4450; }
-  & .id-choices button { border: 1px solid #702e4450; flex: 1; }
-  & .id-choices button[aria-pressed=true] { background: #f2d7d4; border-color: #702e44; }
-}
-.hanahi-preview {
-  min-width: 0;
-  & img { width: 100%; aspect-ratio: .86; max-height: 680px; }
-  & div { position: relative; width: fit-content; max-width: 99%; background: #fff7e9; margin: -14% -4% 0 auto; padding: 18px clamp(18px,2vw,48px); transform: rotate(4deg); box-shadow: 0 10px 26px #67352a25; }
-  & p { margin: 13px 0; }
-  & i { display: block; font: italic 20px Georgia; }
-  & i:last-child { text-align: right; }
-}
-.hanahi-hues { display: flex; gap: 21px; padding: 6px 6px 16px; }
-.hanahi-hues button { width: 35px; height: 35px; border-radius: 50%; }
-.hanahi-hues button[aria-pressed=true] { outline: 1px solid; outline-offset: 4px; }
-.hanahi-order { padding: 16px; margin-top: 22px; width: 100%; background: #702e44; color: white; }
-.hanahi-order:hover { background: #944c60; }
+#hanahi-works { background: #fffbf9; display: block; }
+.hanahi-album { display: grid; grid-template-columns: repeat(3,1fr); gap: 4vw; }
+.hanahi-album img { width: 100%; aspect-ratio: .86; }
+.hanahi-album > div:nth-child(2) { margin-top: 5vw; }
+.hanahi-album h3 { font-size: 23px; margin: 24px 0 12px; }
+.hanahi-album p { line-height: 2; }
 #hanahi-story img { width: 100%; aspect-ratio: 1; }
 #hanahi-story p { max-width: 30em; line-height: 2.2; margin-top: 22px; }
 @media (max-width: 850px) {
@@ -47,6 +33,7 @@
   .hanahi-cover button { margin-top: 18px; padding: 15px 22px; }
   .hanahi-cover img:first-child { height: 56vw; width: 100%; }
   .hanahi section { grid-template-columns: minmax(0,1fr); padding-block: 64px; gap: 52px; }
-  .hanahi-preview { width: min(100%,460px); margin: auto; }
+  .hanahi-album { grid-template-columns: 1fr; gap: 42px; }
+  .hanahi-album > div:nth-child(2) { margin-top: 0; }
   #hanahi-story img { aspect-ratio: 1.4; }
 }

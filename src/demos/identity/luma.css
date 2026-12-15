@@ -17,27 +17,13 @@
 }
 .luma-title { position: absolute; left: var(--edge); bottom: 19%; }
 .luma-title button { letter-spacing: .18em; padding: 9px 0; border-bottom: 1px solid #fffc; }
-#luma-search {
-  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; background: white; position: relative; margin: -62px var(--edge) 0;
-  padding: 30px; gap: 3vw; box-shadow: 0 16px 40px #12393709; scroll-margin: 10vh;
-  & select { border-color: #21494750; }
-}
-.luma-book { padding: 18px 26px; color: white; background: #214947; letter-spacing: .12em; }
-.luma-book:hover { background: #376b65; }
-#luma-rooms {
-  padding-block: 8vw;
-  & [aria-pressed] { width: 100%; display: flex; align-items: center; gap: 8px; justify-content: space-between; text-align: left; border-bottom: 1px solid #21494750; padding: 22px 0; font-size: clamp(15px,1.3vw,22px); }
-  & [aria-pressed=true] { border-color: currentColor; font-weight: 650; }
-  & button:disabled { opacity: .45; }
-  & small { font-size: 13px; }
-  & .luma-note { margin: 30px 0 12px; }
-  & button:last-child:not(.luma-book) { text-decoration: underline; text-underline-offset: 5px; }
-  & .luma-book { margin-top: 24px; }
-}
+#luma-rooms { display: block; padding-block: 8vw; }
+#luma-rooms > p { font-size: 12px; letter-spacing: .21em; }
+.luma-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.4vw; }
+.luma-gallery small { font: 14px 'Manrope Variable',sans-serif; }
+.luma-gallery img { aspect-ratio: 1.15; }
 #luma-day { grid-template-columns: 3fr 2fr; border-top: 1px solid #21494750; padding-block: 7vw; }
 @media (max-width: 950px) {
-  #luma-search { grid-template-columns: 1fr 1fr; gap: 18px; padding: 22px; }
-  #luma-search .luma-book { padding-inline: 6px; }
   .luma section { gap: 5vw; grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
@@ -46,5 +32,5 @@
   .luma nav button:last-child { padding: 10px 14px; }
   .luma section, #luma-day { grid-template-columns: 1fr; }
   #luma-rooms, #luma-day { padding-block: 58px; gap: 35px; }
-  .luma-title { bottom: 24%; }
+  .luma-gallery { grid-template-columns: 1fr; gap: 36px; }
 }

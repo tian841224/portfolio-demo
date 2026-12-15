@@ -41,11 +41,11 @@
     linear-gradient(120deg,#06182b4d,transparent 55%);
 }
 .sv-top, .sv-top nav, .sv-top button, .sv-brand, .sv-bottom, .sv-project p, .sv-project button,
-.sv-controls, .sv-heading, .sv-heading > div, .sv-action, .sevra footer, .sv-choices button {
+.sv-controls, .sv-heading, .sv-heading > div, .sevra footer {
   display: flex;
   align-items: center;
 }
-.sv-top, .sv-bottom, .sv-heading, .sv-choices button { justify-content: space-between; }
+.sv-top, .sv-bottom, .sv-heading { justify-content: space-between; }
 .sv-top { height: clamp(78px,10vh,110px); border-bottom: 1px solid #fff6; }
 .sv-brand { gap: 12px; font-weight: 500; letter-spacing: .19em; }
 .sv-top nav { gap: clamp(20px,3.3vw,68px); }
@@ -65,7 +65,7 @@
 .sv-project p span { width: 42px; height: 1px; background: #fff9; }
 .sv-project button { gap: 20px; font-size: clamp(24px,2.45vw,50px); letter-spacing: .07em; margin: 10px 0 -5px; }
 .sv-project button em { font: italic .76em Georgia,serif; letter-spacing: 0; }
-.sv-project button:hover, .sv-action:hover { gap: 26px; }
+.sv-project button:hover { gap: 26px; }
 .sv-controls { gap: 10px; }
 .sv-controls button { width: 46px; height: 52px; display: grid; place-items: center; }
 .sv-controls button[aria-pressed] { width: clamp(66px,6.2vw,126px); height: auto; aspect-ratio: 1.45; padding: 3px; border: 1px solid transparent; opacity: .75; }
@@ -94,28 +94,21 @@
 #sv-about { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 7vw; border-top: 1px solid var(--rule); }
 #sv-about img { aspect-ratio: 1.15; object-fit: cover; width: 100%; }
 .sv-kicker { text-transform: uppercase; letter-spacing: .17em; font-size: 12px; margin-bottom: 24px; }
-#sv-about p:last-of-type, .sv-detail-text > p:last-of-type, .sv-enquiry [role=status] p { line-height: 2; max-width: 33em; margin: 22px 0; color: #4c504f; }
-.sv-action { gap: 18px; border-bottom: 1px solid; padding: 12px 0; letter-spacing: .07em; font-size: 15px; }
+#sv-about p:last-of-type, .sv-detail-text > p:last-of-type { line-height: 2; max-width: 33em; margin: 22px 0; color: #4c504f; }
 .sevra footer { padding: 40px var(--edge); background: #182330; color: #fff; font-size: 13px; gap: 3vw; }
-.sevra footer span { margin-right: auto; }
+.sevra footer .brand-contact { margin-right: auto; }
 body:has(.sevra dialog[open]) { overflow: hidden; }
 .sevra dialog { position: fixed; inset: 0 0 0 auto; width: min(610px,100vw); height: 100dvh; max-width: 100vw; max-height: 100dvh; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
 .sevra dialog::backdrop { background: #06131c99; }
 .sv-detail-photo { width: 100%; height: min(35vh,380px); object-fit: cover; }
-.sv-detail-text, .sv-enquiry { padding: clamp(26px,4vw,54px); }
-.sv-enquiry { padding-top: max(100px,16vh); }
+.sv-detail-text { padding: clamp(26px,4vw,54px); }
 .sv-close { position: absolute; right: 20px; top: 20px; border-radius: 50%; width: 44px; height: 44px; background: #fff; color: var(--ink); font-size: 26px; }
 .sv-detail-text dl { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); gap: 20px; padding-block: 24px; }
 .sv-detail-text dt { font-size: 12px; color: #616462; margin-bottom: 4px; }
-.sv-enquiry small { display: block; margin-top: 28px; color: #616462; }
-.sv-choices { margin-block: 30px; }
-.sv-choices button { padding: 21px 16px; width: 100%; border-top: 1px solid var(--rule); }
-.sv-choices button[aria-pressed=true] { background: var(--ink); color: #fff; }
-.sv-choices button span { font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) {
   .sv-hero-img { transition: opacity .8s ease, transform 1.6s ease; transform: scale(1.05); }
   .sv-hero-img[aria-hidden=false] { transform: scale(1); }
-  .sv-image img, .sv-controls button, .sv-project button, .sv-action { transition: .55s cubic-bezier(.2,.6,.25,1); }
+  .sv-image img, .sv-controls button, .sv-project button { transition: .55s cubic-bezier(.2,.6,.25,1); }
   .sevra button:hover .sv-image img { transform: scale(1.04); }
   .sv-project, .sv-hero h1, .sv-subtitle { animation: sv-reveal .78s both; }
   .sv-subtitle { animation-delay: .08s; }
@@ -156,5 +149,5 @@ body:has(.sevra dialog[open]) { overflow: hidden; }
   .sv-heading > div { gap: 16px; }
   .sv-detail-text dl { font-size: 14px; }
   .sevra footer { flex-wrap: wrap; gap: 18px; }
-  .sevra footer span { width: 100%; }
+  .sevra footer .brand-contact { width: 100%; }
 }
