@@ -31,71 +31,16 @@
  .needle:disabled span { animation:ed-vinyl 2.8s linear;  }
 }
 @keyframes ed-vinyl { to { rotate:360deg; } }
-.ed-folio {
- header { padding:0 5vw 4vw; }
- nav { border-bottom:4px double; padding:1.2em 0; margin-bottom:1.4em; }
- nav b { font:italic bold clamp(40px,5vw,100px)/1 Georgia; }
- .bookroom { position:relative; height:32svh; }
- h1 { position:absolute; inset:0; display:grid; place-items:center; background:#14271466; color:white; font-size:clamp(20px,2.6vw,60px); letter-spacing:.15em; }
- .shelf { display:grid; grid-template-columns:56% 44%; gap:2vw; align-items:center; margin-top:4vw; }
- .shelf > div { display:flex; gap:2vw; justify-content:center; }
- .shelf div button { display:grid; justify-items:center; align-content:space-between; background:#b64b30; color:#fff3c4; aspect-ratio:.7; width:26%; box-shadow:inset 6px 0 #0002,2px 4px 0 #bdb7a0,4px 10px 16px #31271025; padding:1.2em 0; font:clamp(14px,1.45vw,34px) var(--serif); }
- .shelf div button:nth-child(2) { background:repeating-linear-gradient(45deg,#1b5263 0 12px,#23475b 12px 22px); }
- .shelf div button:last-child { background:#efce94; color:var(--ink); }
- .shelf div button[aria-current=true] { transform:translateY(-16px) rotate(-4deg); }
- .shelf b { writing-mode:vertical-rl; letter-spacing:.16em; }
- blockquote { padding-right:5vw; }
- blockquote p { font:clamp(18px,1.6vw,32px)/1.86 var(--serif); margin:1em 0; }
-}
-.ed-clay {
- header { padding:2vw 4vw; }
- .pottery { display:grid; grid-template-columns:1fr 2fr 1fr; align-items:center; margin-bottom:3vw; }
- .pottery > div:last-of-type { height:21vh; }
- h1 { font-size:clamp(20px,3vw,64px); }
- .stoneware { display:flex; gap:2vw; }
- .stoneware button { flex:1; min-width:0; }
- .stoneware img { height:auto; border-radius:1px; }
- .stoneware span { display:block; padding:1.3em 0; border-bottom:1px solid transparent; }
- .stoneware [aria-current=true] span { border-color:currentColor; }
- .weight { display:flex; gap:4vw; align-items:center; justify-content:center; padding:2em 0; }
-}
-.ed-reel {
- header { background:#f4eccf; color:#841c13; padding:0 4vw 4vw; }
- .theatre { display:flex; gap:3vw; align-items:center; border-bottom:6px double; }
- .theatre b { margin-right:auto; }
- h1 { font:900 clamp(52px,8vw,160px)/1.2 Georgia; letter-spacing:-.08em; }
- .marquee { display:grid; grid-template-columns:58% 42%; padding-top:2vw; }
- .marquee > div { position:relative; }
- .marquee > div img { position:absolute; }
- .marquee > div button { position:absolute; bottom:0; right:0; padding:1em 2em; background:var(--ink); color:#501203; }
- .marquee section { text-align:center; padding:3vw; background:#801a12; color:#f4eccf; border-block:10px dotted; }
- .marquee section button { display:flex; text-align:left; width:100%; align-items:center; gap:2vw; padding:2em 0; }
- .marquee section button + button { border-top:1px solid; }
- .marquee section img { width:42%; aspect-ratio:1.25; }
- .marquee b { font:clamp(24px,3.4vw,74px) Georgia; }
-}
 @media(max-width:760px) {
  .ed-muse nav { padding:18px; }
  .ed-muse nav span { display:none; }
- .ed-muse .exhibit,.ed-blue header,.ed-folio .shelf,.ed-reel .marquee { grid-template-columns:1fr; }
+ .ed-muse .exhibit,.ed-blue header { grid-template-columns:1fr; }
  .ed-muse .exhibit > div { padding:6vw; }
  .ed-muse h1,.ed-muse .exhibit strong { font-size:11vw; }
  .ed-muse .floors button { display:block; padding-bottom:14px; font-size:13px; text-align:center; }
  .ed-muse .floors img { width:100%; }
  .ed-blue .poster { min-height:45svh; }
  .ed-blue .sets { padding:8vw; }
- .ed-folio .shelf { margin-top:40px; gap:30px; }
- .ed-folio .shelf > div { justify-content:space-around; }
- .ed-folio .shelf div button { padding:8px; width:29%; }
- .ed-clay .pottery { grid-template-columns:1fr auto; margin:18px 0; }
- .ed-clay .pottery > div + div { grid-area:2/1/3/3; margin:12px 0; }
- .ed-clay .weight { display:block; padding-top:1em; }
- .ed-clay .stoneware { gap:6px; }
- .ed-clay .stoneware button { font-size:13px; }
- .ed-clay .stoneware img { aspect-ratio:.67; }
- .ed-reel .marquee > div { height:33svh; }
- .ed-reel .theatre b { font-size:11px; }
- .ed-reel .marquee section button { padding:1.2em 0; }
 }
 
 @media(prefers-reduced-motion:reduce){ .ed-blue .needle:disabled span { animation:none; }}
@@ -124,48 +69,13 @@
  .vinyl img{border-radius:50%;aspect-ratio:1;mask-image:radial-gradient(circle,transparent 9%,black 9.2%)}
  .vinyl .ed-prose{padding-bottom:3em;color:var(--accent)}
 }
-.ed-folio{
- .shortlist{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6vw;padding:var(--space) 6vw}
- .shortlist .ed-detail img{aspect-ratio:.76}
- .shortlist .ed-entries article{position:relative;margin:0;padding:18px 0 24px 75px;border-top:1px solid var(--line)}
- .book-spine{position:absolute;left:0;top:19px;font:italic 26px Georgia;background:#a03b2e;color:white;width:50px;text-align:center;padding:12px 0 40px;box-shadow:inset 5px 0 #0002}
- .ed-entries article:nth-child(2) .book-spine{background:#174858}
- .ed-entries article:nth-child(3) .book-spine{background:#fbcc78;color:#412819}
- .colophon{background:#fffbec;padding:var(--space) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:4vw;border-block:4px double}
- .colophon .ed-prose{font-family:var(--serif);font-size:17px}
-}
-.ed-clay{
- .vessels{display:grid;grid-template-columns:32% 1fr;gap:7vw;align-items:center;padding:var(--space) var(--paper-edge);background:#faf8f5}
- .ed-guide{display:grid;grid-template-columns:28% 1fr;gap:9vw}
- .ed-entries{margin:0}
- .ed-entries article{display:grid;grid-template-columns:1fr 30%;gap:0 4vw;margin:0;padding-block:22px;border-top:1px solid var(--line)}
- .ed-entries img{grid-column:2;grid-row:1/4;aspect-ratio:1}
- .ed-entries span{font:500 1em var(--serif);color:var(--accent)}
- .glaze{padding:var(--space) 8vw;display:grid;grid-template-columns:1fr;gap:10vw;background:var(--ink);color:var(--paper);--line:#fff5}
-}
-.ed-reel{
- .playbill{display:grid;grid-template-columns:1.75fr 1fr;gap:6vw;padding:var(--space) 5vw}
- .playbill h2{margin-block:.5em}
- .playbill time{display:block;margin-top:22px;color:var(--accent);font:800 4vw/1 var(--sans);letter-spacing:-.055em}
- .playbill img{aspect-ratio:2}
- .playbill aside{background:var(--ink);color:var(--paper);--line:#2414114f;padding:3vw}
- .playbill aside span{float:right}
- .projectionist{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding-right:6vw;background:#721c12}
- .projectionist .ed-prose{padding-block:4vw}
-}
 @media(max-width:760px){
- .ed-muse .guide-title,.ed-muse .ed-entries,.ed-muse .exhibition,.ed-blue .gig,.ed-folio .shortlist,.ed-folio .colophon,.ed-clay .vessels,.ed-clay .ed-guide,.ed-clay .glaze,.ed-reel .playbill,.ed-reel .projectionist{grid-template-columns:1fr;gap:26px}
+ .ed-muse .guide-title,.ed-muse .ed-entries,.ed-muse .exhibition,.ed-blue .gig{grid-template-columns:1fr;gap:26px}
  .ed-muse .guide-title .ed-kicker{grid-column:auto}
  .ed-muse .ed-entries article:first-child img{aspect-ratio:1.4}
  .ed-blue .gig .ed-entries span{font-size:6vw}
  .ed-blue .vinyl{display:block}
  .ed-blue .vinyl .ed-detail{position:static;width:82%;margin:auto auto 40px}
- .ed-folio .shortlist .ed-detail img{aspect-ratio:1.5}
- .ed-clay .ed-entries p{grid-column:span 2}
- .ed-clay .ed-entries img{grid-row:1/3}
- .ed-reel .playbill time{font-size:36px}
- .ed-reel .playbill aside,.ed-reel .projectionist .ed-prose{padding:26px}
- .ed-reel .projectionist{padding:0;gap:0}
 }
 
 .ed-blue {
@@ -180,15 +90,6 @@
  .sets .ed-row{grid-row:3}
  .needle{grid-area:1/3/3/4;margin:0;justify-self:end;gap:12px}
  .needle span{width:86px;height:86px;padding:16px}
-}
-.ed-reel {
- .marquee{display:block}
- .marquee>div{height:51svh;overflow:hidden}
- .marquee section{display:flex;align-items:center;padding:12px 3vw;gap:3vw;text-align:left}
- .marquee section small{writing-mode:vertical-rl;letter-spacing:.3em}
- .marquee section button{padding:0;flex:1}
- .marquee section img{width:36%;height:clamp(100px,10vw,175px)}
- .marquee section button+button{border:0;border-left:2px dashed;padding-left:3vw}
 }
 .ed-muse {
  .exhibit{display:block;position:relative;isolation:isolate;overflow:hidden}
@@ -208,12 +109,6 @@
   .exhibit strong{font-size:10vw}
   .exhibit p{align-self:end;margin:-1em 0 0}
   .floors button img{height:24vw}
- }
- .ed-reel {
-  .marquee>div{height:37svh}
-  .marquee section{display:grid;gap:12px}
-  .marquee section small{writing-mode:initial}
-  .marquee section button+button{border-left:0;padding:0}
  }
  .ed-blue {
   .poster{min-height:45svh}

@@ -1,28 +1,3 @@
-.spread.wide-soma{
- display:flex;flex-direction:column;padding:0 5vw 3vh;text-align:center;justify-content:space-between;
- header{display:flex;align-items:center;gap:2.5vw;padding:1.3vh 0;border-bottom:1px solid var(--line)}
- header small{margin-right:auto}
- h1{font:italic 4vw Georgia;letter-spacing:-.06em}
- .practice{margin:2vh 0}
- h2{font:400 2.6vw/1.6 var(--serif);letter-spacing:.13em}
- .petals{display:flex;justify-content:center;align-items:start;gap:4vw;min-height:clamp(365px,55vh,920px)}
- .petals button{flex:1;display:flex;align-items:center;flex-direction:column;gap:10px}
- .petals span{width:min(16vw,24vh);aspect-ratio:1;overflow:hidden;border-radius:50%;transition:width .55s,border-radius .55s}
- .petals img{height:100%}
- .petals [aria-current=true] span{width:min(25vw,32vh);border-radius:48% 48% 5px 5px}
- .petals h3{font:1.5em var(--serif)}
- .petals b{letter-spacing:.2em;font-size:13px}
- .petals p{max-width:23em}
- .breathe-in{align-self:center;margin:18px auto 0;padding:12px 24px;border-radius:50%;border:1px solid var(--line)}
-}
-.wide .continuation{
- .inhale{position:relative;color:white;text-align:center;display:grid;place-items:center}
- .inhale img{height:72vh;filter:brightness(.6)}
- .inhale p,.inhale:after{position:absolute}
- .inhale p{font:1.35em/2 var(--serif)}
- .inhale:after{content:'';width:40vh;aspect-ratio:1;border-radius:50%;border:1px solid;box-shadow:0 0 0 15px #fff2,0 0 0 36px #fff1;animation:inhale 8s ease-in-out infinite}
-}
-@keyframes inhale{0%,100%{scale:.76}50%{scale:1.35}}
 .spread.wide-crux{
  padding:2vh 4vw;min-height:max(706px,var(--screen));
  .backdrop img{mask-image:linear-gradient(113deg,#000b,#000 41%,transparent 80%)}

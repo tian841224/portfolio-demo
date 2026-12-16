@@ -4,58 +4,6 @@ import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
 import './sport.css'
 
-export function Soma() {
-  const { cover, shot, title, entries, article, story, image, guide } = parts('soma')
-  const [practice, setPractice] = useState(0)
-  return (
-    <>
-      <header>
-        <nav className="ed-row">
-          <b>soma</b>
-          <button onClick={() => go('story')}>緩身瑜珈</button>
-          <button onClick={() => go('info')}>課前須知</button>
-        </nav>
-        <div className="studio-light">
-          {cover}
-          <div className="breath" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <h1>{title}</h1>
-        </div>
-        <div className="soma-day">
-          <h2>這週，練習什麼？</h2>
-          <div className="days">
-            {entries.map(([day], i) => (
-              <button key={day} aria-current={i === practice} onClick={() => setPractice(i)}>
-                {day.slice(0, 2)}
-              </button>
-            ))}
-          </div>
-          <div className="pose">
-            {shot(practice)}
-            <div>
-              <small>{entries[practice][0]}</small>
-              <h3>{entries[practice][1]}</h3>
-            </div>
-          </div>
-          <p aria-live="polite">{entries[practice][2]}</p>
-          <button onClick={() => go('guide')}>看完整的一週　↓</button>
-        </div>
-      </header>
-      <main id="reading">
-        {guide}
-        <div className="mat">
-          {article}
-          {image}
-        </div>
-        {story}
-      </main>
-    </>
-  )
-}
-
 export function Crux() {
   const { cover, shot, subject, entries, article, story, image, guide } = parts('crux')
   const [wall, setWall] = useState(2)

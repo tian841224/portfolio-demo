@@ -3,49 +3,6 @@ import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
 import './dining.css'
 
-export function Levain() {
-  const { cover, shot, title, entries, article, story, image, guide } = parts('levain')
-
-  return (
-    <>
-      <header>
-        <nav className="ed-row">
-          <button onClick={() => go('story')}>麵包房的故事</button>
-          <b>Levain</b>
-          <button onClick={() => go('info')}>營業日・保存</button>
-        </nav>
-        <div className="loaves">
-          <small>日 麥　✳　TAIPEI BAKERY</small>
-          <h1>{title}</h1>
-          <div>
-            {entries.map(([time, name], i) => (
-              <button key={time} onClick={() => go('entry-' + i)}>
-                <span>{shot(i)}</span>
-                <b>{time}</b> {name}　↘
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-      <main id="reading">
-        <div className="batch">
-          {cover}
-          <p>民生社區的天然酵母麵包房　 · 　週三至週日</p>
-        </div>
-
-        <div className="bakery">
-          {guide}
-        </div>
-        <div className="starter">
-          {article}
-          {image}
-          {story}
-        </div>
-      </main>
-    </>
-  )
-}
-
 export function Nagi() {
   const { cover, shot, entries, article, story, image, guide } = parts('nagi')
   const [piece, setPiece] = useState(1)

@@ -2,27 +2,6 @@ import type { Parts } from './Visit.tsx'
 import './arts.css'
 
 export const arts = {
-  folio({ title, contact, top, fact, pic }: Parts) {
-    return (
-      <>
-        <div className="window">{pic('cover')}</div>
-        <div className="library-slip">
-          <div className="imprint">
-            <span>頁間書店</span>
-            <i>Folio</i>
-            {top}
-          </div>
-          {title}
-          <dl>{fact(0)}</dl>
-          {contact}
-        </div>
-        <dl className="marginalia">
-          {fact(1)}
-          {fact(2)}
-        </dl>
-      </>
-    )
-  },
   muse({ title, contact, top, fact, mark }: Parts) {
     return (
       <>
@@ -56,50 +35,6 @@ export const arts = {
             {fact(1)}
             {fact(2)}
           </dl>
-          {top}
-        </div>
-      </>
-    )
-  },
-  clay({ title, contact, top, fact, mark, pic }: Parts) {
-    return (
-      <>
-        <div className="row">
-          <i>{mark}</i>
-          {title}
-          {top}
-        </div>
-        <div className="kiln">
-          {pic('cover')}
-          <dl>
-            {fact(0)}
-            {fact(1)}
-            {fact(2)}
-          </dl>
-        </div>
-        {contact}
-      </>
-    )
-  },
-  reel({ title, contact, top, fact }: Parts) {
-    return (
-      <>
-        <div className="cinema-ticket">
-          <div className="admission">
-            <span>光 座 戲 院</span>
-            {title}
-            <dl>{fact(2)}</dl>
-          </div>
-          <dl>
-            {fact(0)}
-            {fact(1)}
-          </dl>
-          <div className="stub">
-            <i>REEL</i>
-          </div>
-        </div>
-        <div className="row">
-          {contact}
           {top}
         </div>
       </>

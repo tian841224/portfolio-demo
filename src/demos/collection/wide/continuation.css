@@ -63,7 +63,6 @@
  .page-essay{grid-template-columns:1fr 1fr;align-items:start}
  .page-essay figure{grid-area:1/1/2/-1;height:52vh}
 }
-.flow-clay .page-plates img{object-fit:contain;background:color-mix(in srgb,var(--paper) 78%,var(--ink));max-height:69vh}
 .format-poster{
  .page-guide{padding:4vw}
  .page-caption{display:flex;gap:4vw;align-items:center}
@@ -94,10 +93,6 @@
 .flow-vow .page-plates article:nth-child(2) img{rotate:3deg}
 .flow-paws .page-plates img{border-radius:50%;height:auto;aspect-ratio:1}
 .flow-nagi .page-plates img{object-fit:contain;background:black}
-.flow-scent .page-plates img{border-radius:50%}
-.flow-reel .page-plates{border-block:6px dotted;padding:2em 0}
-.flow-reel .page-plates article{border-top:none}
-.flow-snow .page-plates small{font-size:2.6vw;font-weight:900}
 .flow-still{
  .print-run figure{display:flex;align-items:center;min-height:calc(100svh - var(--demo-bar,0px));gap:5vw;padding:5vh 6vw;border-bottom:1px solid var(--line)}
  .print-run figure:nth-child(even){flex-direction:row-reverse}

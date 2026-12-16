@@ -2,35 +2,6 @@ import { useState } from 'react'
 import { num, type Props } from './model.tsx'
 import './dining.css'
 
-export function Levain({ b }: Props) {
-  const [loaf, choose] = useState(0)
-  return (
-    <>
-      <nav>
-        {b.journal('天然酵母的兩天')}
-        <h1>Levain</h1>
-        {b.visit('店休與保存方式')}
-      </nav>
-      <header>
-        <small>日麥麵包　/　{b.place}</small>
-        <h2>今天，幾點出爐？</h2>
-      </header>
-      <div className="bread-shelf">
-        {b.entries.map(([time, name], i) => (
-          <button aria-current={loaf === i} key={name} onClick={() => choose(i)}>
-            {b.img(i)}
-            <time>{time}</time>
-            <b>{name}</b>
-          </button>
-        ))}
-      </div>
-      <div className="bag" key={loaf} aria-live="polite">
-        <span>第{['一', '二', '三'][loaf]}爐</span>
-        <p>{b.entries[loaf][2]}</p>
-      </div>
-    </>
-  )
-}
 export function Nagi({ b }: Props) {
   const [course, serve] = useState(1)
   return (

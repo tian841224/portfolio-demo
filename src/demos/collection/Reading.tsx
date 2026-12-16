@@ -8,13 +8,9 @@ type Props = { brand: Brand }
 
 // 照片順序與各站的品項、樓層或時段相同。沒有對應照片的項目保留文字編排。
 const illustrated = new Set<Brand['slug']>([
-  'soma',
   'crux',
   'desk',
-  'scent',
-  'layer',
   'muse',
-  'clay',
   'ridge',
   'sail',
   'still',
@@ -46,11 +42,6 @@ function Guide({ brand }: Props) {
                 loading="lazy"
               />
             )}
-            {brand.slug === 'folio' && (
-              <i className="book-spine" aria-hidden="true">
-                0{i + 1}
-              </i>
-            )}
             {brand.slug === 'relay' && <small>KHH　⟶</small>}
             <span>{label}</span>
             <h3>{name}</h3>
@@ -67,16 +58,6 @@ function Story({ brand }: Props) {
     <section id="story" className="ed-chapters" aria-label="品牌介紹">
       {stories[brand.slug].chapters.map(([name, text], i) => (
         <article key={name} id={'chapter-' + i}>
-          {brand.slug === 'reel' && (
-            <>
-              <img
-                src={import.meta.env.BASE_URL + 'collection/reel/' + (i + 1) + '.webp'}
-                alt={name + ' 劇照'}
-                loading="lazy"
-              />
-              <time>{i ? '19:00' : '14:00'}</time>
-            </>
-          )}
           <h2>{name}</h2>
           <p>{text}</p>
         </article>

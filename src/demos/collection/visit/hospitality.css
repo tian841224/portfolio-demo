@@ -1,15 +1,3 @@
-.visit-levain{
- display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#ffefd9;
- .bread-sign{align-self:stretch;position:relative;isolation:isolate;color:white;text-align:center;display:grid;place-items:center;padding:5vw}
- .bread-sign img{position:absolute;inset:0;height:100%;z-index:-1;filter:brightness(.53)}
- .visit-name{font:italic 7vw/1.3 Georgia}
- h2{font-size:1.2em;letter-spacing:.4em}
- .paper{padding:6vw;text-align:center}
- strong{display:block;font:600 clamp(20px,2.1vw,48px)/1.9 var(--serif)}
- #contact{padding-top:2em;margin-top:2em;border-top:2px dotted}
- .slices{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8vw;padding:3em var(--edge);background:#fdf8ef;border-top:10px solid;border-image:repeating-linear-gradient(90deg,#9c3325 0 11px,#fdf8ef 11px 22px) 12}
- .visit-top{grid-column:1/-1;width:100%;background:#722616;color:#ffefd9}
-}
 .visit-nagi{
  background:#100f0e;color:#fcf2df;text-align:center;padding:var(--edge) var(--edge) 1.5em;
  .counter-times{position:relative;display:grid;place-items:center}
@@ -33,15 +21,6 @@
  dt,strong{font-weight:500;color:#ffb7a0}
  strong{display:block;font-size:1.2em}
  .row{flex-wrap:wrap}
-}
-.visit-soma{
- padding:var(--edge) 10vw 2em;text-align:center;background:#323f32;color:#f3efe1;
- svg{width:clamp(125px,16vw,360px);color:#d4cfaa}
- h2{margin-top:.8em}
- dl{width:min(100%,38em);margin:3em auto 4em}
- .visit-point+.visit-point{margin-top:2em}
- dt{font-family:var(--serif);letter-spacing:.3em;color:#d4cfaa}
- #contact{border-top:var(--fine);padding:2em 0 .6em}
 }
 .visit-paws{
  padding:var(--edge) var(--edge) 2em;background:#f9bd63;
@@ -69,15 +48,11 @@
  .visit-name{font:italic 3em Georgia}
 }
 @media(max-width:740px){
- .visit-levain{grid-template-columns:1fr;
-  .bread-sign,.paper{padding:3.4em 7vw}.visit-name{font-size:16vw}.slices{grid-template-columns:1fr}
- }
  .visit-nagi{padding-top:4em;strong{font-size:10vw}}
  .visit-rouge{padding:10em 5vw 6vw;
   .late-show{padding:2em 8vw;width:100%}.visit-name{font-size:2em;float:none}h2{margin-top:.5em}
   .visit-point{display:block}dd{margin-top:.5em}
  }
- .visit-soma{padding-top:3.5em;dl{margin:2em 0}}
  .visit-paws{padding-top:3em;
   .greeting{flex-wrap:wrap}.greeting>div{width:30vw}.visit-name{display:none}h2{font-size:7vw}
   dl{display:grid;gap:1.2em;margin:2em 0 3em}.visit-point{width:92%;padding:1.5em}

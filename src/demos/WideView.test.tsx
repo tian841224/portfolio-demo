@@ -102,11 +102,8 @@ test('攝影集在頁內用方向鍵換片，也能切換到窄螢幕', () => {
 })
 
 test.each([
-  ['folio', '週三到週日', '13:00 至 20:00'],
   ['nagi', '每日兩輪晚席', '17:30 與 20:00'],
   ['blue', '演出日', '19:15'],
-  ['reel', '晚場入場時間', '18:40'],
-  ['snow', '首班', '08:30'],
 ] as const)('%s 的到訪時間在桌機和手機都可直接看到', (slug, context, time) => {
   const Page = makePage(collection.find((item) => item.slug === slug)!)
   render(<Page />, { wrapper: MemoryRouter })

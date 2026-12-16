@@ -2,37 +2,6 @@ import { useState } from 'react'
 import { profiles } from '../profiles.ts'
 import { num, type Props } from './model.tsx'
 import './sport.css'
-export function Soma({ b }: Props) {
-  const [day, set] = useState(0)
-  return (
-    <>
-      <header>
-        <h1>soma</h1>
-        <small>{b.subject}</small>
-        {b.journal('教室裡的日常')}
-        {b.visit('課前須知與地址')}
-      </header>
-      <div className="practice">
-        <small>{b.guide[0]}</small>
-        <h2>這週，練習什麼？</h2>
-        <p>{b.guide[1]}</p>
-      </div>
-      <div className="petals">
-        {b.entries.map(([time, name, copy], i) => (
-          <button aria-current={i === day} key={time} onClick={() => set(i)}>
-            <span>{b.img(i)}</span>
-            <b>{time}</b>
-            <h3>{name}</h3>
-            {day === i && <p className="change">{copy}</p>}
-          </button>
-        ))}
-      </div>
-      <button className="breathe-in" onClick={() => b.jump('breathing')}>
-        ◯　跟著圓圈呼吸　↓
-      </button>
-    </>
-  )
-}
 export function Crux({ b }: Props) {
   const [wall, set] = useState(2)
   return (

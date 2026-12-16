@@ -97,6 +97,6 @@ test('形象網站篩選只列出仍在展示的內容', () => {
   const options = screen.getByRole('combobox', { name: '展示內容' }).textContent
   expect(options).toContain('展覽')
   expect(options).not.toMatch(/預約|預購|訂房|訂位|選位|掛號|報名|試算|預覽|推薦|計時/)
-  search('麵包 烘焙日記')
-  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('日麥 Levain')
+  search('調酒 吧台故事')
+  expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('紅幕酒吧 Rouge')
 })

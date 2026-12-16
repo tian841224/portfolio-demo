@@ -5,29 +5,17 @@ import './continuation.css'
 
 // 依品牌決定閱讀順序。主視覺能直接操作，後面則可以一直往下讀。
 const formats = {
-  levain: 'letter',
   nagi: 'cinema',
   rouge: 'menu',
-  soma: 'garden',
   crux: 'poster',
   tide: 'cinema',
-  axis: 'press',
-  helios: 'report',
   relay: 'timeline',
   desk: 'archive',
   hours: 'cinema',
-  form: 'report',
-  scent: 'garden',
-  layer: 'runway',
   muse: 'poster',
   blue: 'menu',
-  folio: 'letter',
-  clay: 'archive',
-  reel: 'cinema',
   ridge: 'timeline',
   sail: 'notebook',
-  dawn: 'letter',
-  snow: 'report',
   paws: 'poster',
   vow: 'garden',
   still: 'prints',
@@ -39,15 +27,10 @@ const plates = new Set<Slug>([
   'rouge',
   'crux',
   'desk',
-  'layer',
-  'clay',
   'muse',
   'ridge',
   'vow',
-  'scent',
-  'soma',
   'paws',
-  'levain',
   'sail',
   'tide',
 ])
@@ -109,7 +92,7 @@ export function Continuation({ b }: Props) {
         <p>{essay[1]}</p>
         <p>{essay[2]}</p>
       </div>
-      {slug !== 'axis' && slug !== 'still' && (
+      {slug !== 'still' && (
         <div className="margins">
           {chapters.map(([title, text]) => (
             <div key={title}>
@@ -146,16 +129,6 @@ export function Continuation({ b }: Props) {
   const first = ['menu', 'poster', 'timeline', 'archive', 'runway', 'report'].includes(format)
   return (
     <div className={'continuation format-' + format + ' flow-' + slug}>
-      {slug === 'soma' && (
-        <div className="inhale" id="breathing" tabIndex={-1}>
-          {b.img('cover')}
-          <p>
-            慢慢吸氣，再吐氣。
-            <br />
-            讓肩膀跟著圓圈放鬆。
-          </p>
-        </div>
-      )}
       {slug === 'still' ? <Prints b={b} /> : first && list}
       {article}
       {!first && slug !== 'still' && list}

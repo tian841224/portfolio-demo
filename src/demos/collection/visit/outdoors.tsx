@@ -81,42 +81,4 @@ export const outdoors = {
       </>
     )
   },
-  dawn({ title, top, contact, fact, pic }: Parts) {
-    return (
-      <>
-        <div className="sunrise">{pic('cover')}</div>
-        <div className="pasture">
-          {title}
-          <dl>
-            {fact(0)}
-            {fact(1)}
-            {fact(2)}
-          </dl>
-          <div className="row">
-            {contact}
-            {top}
-          </div>
-        </div>
-      </>
-    )
-  },
-  snow({ title, top, contact, fact, sketch }: Parts) {
-    return (
-      <>
-        <div className="station">
-          {title}
-          {sketch}
-          <dl>{fact(0)}</dl>
-        </div>
-        <div className="lodge">
-          <dl>
-            {fact(1)}
-            {fact(2)}
-          </dl>
-          {contact}
-          {top}
-        </div>
-      </>
-    )
-  },
 }

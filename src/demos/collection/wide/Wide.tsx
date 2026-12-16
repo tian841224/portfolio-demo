@@ -4,38 +4,26 @@ import { Continuation } from './Continuation.tsx'
 import type { Brand, Slug } from '../catalog.ts'
 import { makeBook, type Props } from './model.tsx'
 import './base.css'
-import { Levain, Nagi, Rouge } from './dining.tsx'
-import { Soma, Crux, Tide } from './sport.tsx'
-import { Axis, Helios, Relay, Desk } from './company.tsx'
-import { Hours, Form, Scent, Layer } from './objects.tsx'
-import { Muse, Blue, Folio, Clay, Reel } from './culture.tsx'
-import { Ridge, Sail, Dawn, Snow } from './travel.tsx'
+import { Nagi, Rouge } from './dining.tsx'
+import { Crux, Tide } from './sport.tsx'
+import { Relay, Desk } from './company.tsx'
+import { Hours } from './objects.tsx'
+import { Muse, Blue } from './culture.tsx'
+import { Ridge, Sail } from './travel.tsx'
 import { Paws, Vow, Still, Note } from './life.tsx'
 
 const layouts: Record<Slug, ComponentType<Props>> = {
-  levain: Levain,
   nagi: Nagi,
   rouge: Rouge,
-  soma: Soma,
   crux: Crux,
   tide: Tide,
-  axis: Axis,
-  helios: Helios,
   relay: Relay,
   desk: Desk,
   hours: Hours,
-  form: Form,
-  scent: Scent,
-  layer: Layer,
   muse: Muse,
   blue: Blue,
-  folio: Folio,
-  clay: Clay,
-  reel: Reel,
   ridge: Ridge,
   sail: Sail,
-  dawn: Dawn,
-  snow: Snow,
   paws: Paws,
   vow: Vow,
   still: Still,
