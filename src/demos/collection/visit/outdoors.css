@@ -1,0 +1,109 @@
+.visit-crux{
+ background:#ff703b;color:#171715;padding:3em var(--edge) var(--edge);
+ h2{font:900 var(--type) var(--sans)}
+ .gym{padding-block:2.4em}
+ dt{font-weight:900;font-size:1.1em}
+ .gym dt{float:left;border:2px solid;padding:0 .7em;margin-right:1em;font-size:1em}
+ .gym dd{max-width:none;line-height:2}
+ strong{display:block;font:900 11vw/1.2 var(--sans);letter-spacing:-.065em}
+ .rules{border-top:13px solid;border-image:repeating-linear-gradient(-55deg,currentColor 0 10px,transparent 10px 20px) 15;padding-top:2em;display:flex;gap:5vw;align-items:center}
+ .rules dl{display:flex;gap:4vw}
+ .rules #contact{flex:none}
+}
+.visit-velo{
+ display:grid;grid-template-columns:1.1fr 1fr;background:#151817;
+ .start{position:relative;isolation:isolate;padding:4vw var(--edge);color:#def652}
+ img{position:absolute;inset:0;height:100%;z-index:-1;filter:brightness(.32) grayscale(1)}
+ h2{font:italic 900 2.5vw var(--sans);margin-bottom:3em}
+ dt{font-weight:800}
+ .start dt{display:inline;margin-right:1em}
+ .start dd{display:inline}
+ strong{display:block;font:italic 900 11vw/1.1 var(--sans);letter-spacing:-.08em;margin:.05em 0 .15em}
+ .kit{padding:5vw;background:#def652;color:#151817;align-content:center}
+ .kit dt{font-size:1.45em}
+ .kit dt:before{content:'↗';padding-right:1em}
+ .kit .visit-point{border-top:2px solid;padding:1.3em 0}
+ .row{margin-top:1.5em;flex-wrap:wrap}
+}
+.visit-tide{
+ padding-top:var(--edge);background:#d5e9df;
+ .row,.pair{margin-inline:10vw}
+ .visit-name{font:italic 900 4em var(--sans);letter-spacing:-.08em}
+ h2{font:800 var(--type) var(--sans)}
+ .pair{margin-block:3vw 5vw;--gap:9vw;align-items:start}
+ dt{font-weight:800;font-size:1.28em}
+ svg{display:block;width:100%;margin-bottom:-1px}
+ .shore{padding:2em 10vw 4em;background:#07454c;color:#f2f6ee;display:flex;align-items:center;gap:4vw;justify-content:space-between}
+ .shore dl{width:42%}.shore dt{color:#ffe269}
+}
+.visit-ridge{
+ background:#223d30;padding:2vw 9vw 3vw;color:#fff7e7;
+ .trail-logo{text-align:center;color:#ffd277}
+ svg{width:clamp(165px,18vw,375px);margin-bottom:-1vw}
+ h2{font-family:var(--sans);font-weight:800}
+ dl{position:relative;display:flex;gap:6vw;margin:4em auto}
+ dl:before{content:'';position:absolute;top:8px;width:100%;border-top:1px dashed #ffd277}
+ .visit-point{position:relative;flex:1}
+ dt:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:#ffd277;border:3px solid #223d30;outline:1px solid #ffd277;margin-bottom:1.2em}
+ dt{font-size:1.2em}
+ .row{padding-top:1.8em;border-top:var(--fine)}
+}
+.visit-sail{
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw;background:#faf8ee;padding:6vw 9vw;border-top:1em solid #134977;
+ .island{text-align:center}
+ img{aspect-ratio:1.38;clip-path:ellipse(49% 49%);border-radius:50%;object-fit:cover}
+ i{display:block;position:relative;font:italic 7vw Georgia;margin:-.5em auto .3em;color:#123957;text-shadow:0 1px 2px white}
+ h2{letter-spacing:.18em;border-bottom:3px double;padding-bottom:.55em}
+ .visit-point{padding-top:1.5em}
+ dt{display:flex;align-items:center;gap:.7em;color:#134977;font:600 1.2em var(--serif)}
+ dt:before{content:'';width:18px;height:18px;background:linear-gradient(135deg,transparent 50%,#134977 51%)}
+ .visit-top{margin-top:1.6em}
+}
+.visit-dawn{
+ background:#ffede4;
+ .sunrise{height:clamp(190px,35vw,700px);clip-path:ellipse(70% 100% at 50% 0)}
+ img{height:100%;object-position:50% 36%}
+ .pasture{margin:-6vw 9vw 0;padding:4vw 6vw;position:relative;background:#fff5ef;border-radius:50% 50% 0 0/7vw 7vw 0 0}
+ h2{text-align:center;letter-spacing:.22em}
+ dl{display:grid;grid-template-columns:1fr 1fr;gap:2.2em 6vw;margin:2em 0}
+ .visit-point:first-child{grid-column:1/-1;justify-self:center;text-align:center}
+ .visit-point:first-child dt{color:#a84729;font-size:.94em}
+ .visit-point:first-child dd{font:500 1.18em/1.9 var(--serif)}
+ .row{border-top:var(--fine);padding-top:2em}
+}
+.visit-snow{
+ display:grid;grid-template-columns:3fr 2fr;align-items:stretch;
+ .station{padding:4vw var(--edge);background:#142540;color:#e2f0fa}
+ h2{font:800 var(--type) var(--sans)}
+ svg{width:35%;margin:-1em 0 0 auto;color:#ffe44c}
+ strong{display:block;color:#ffe44c;font:900 12vw/1 var(--sans);letter-spacing:-.055em;margin-bottom:.16em}
+ .station dt{float:left;margin-right:1.5em}
+ .lodge{display:grid;align-content:center;background:#e2f0fa;padding:4vw}
+ .lodge .visit-point{margin-bottom:2em}
+ .lodge dt{background:#142540;color:#fff;display:inline-block;padding:.2em .9em}
+ #contact{border-top:2px solid;padding-top:1.6em}
+ .visit-top{justify-self:start;margin-top:.6em}
+}
+@media(max-width:740px){
+ .visit-crux{
+  .gym{padding-block:1em 2em}strong{font-size:12vw;margin:.4em 0}
+  .rules,.rules dl{display:grid;gap:2em}
+ }
+ .visit-velo{grid-template-columns:1fr;
+  .start,.kit{padding:3em 8vw}h2{font-size:1.6em}strong{font-size:23vw}
+ }
+ .visit-tide{
+  .visit-name{font-size:2.4em}.row{margin:1em 8vw 2em}
+  .pair{margin-bottom:2em}.shore{display:block;padding-block:2em}.shore dl{width:auto}#contact{margin:2em 0 1em}
+ }
+ .visit-ridge{padding-block:1em 2em;
+  dl{display:grid;margin:3em auto;gap:2em;padding-left:2em}
+  dl:before{top:0;bottom:0;width:auto;left:7px;border-left:1px dashed #ffd277}
+  dt:before{position:absolute;top:.45em;left:-2em;font-size:15px}
+ }
+ .visit-sail{grid-template-columns:1fr;padding-block:3em;
+  i{font-size:16vw}.island img{max-width:360px;margin:auto}
+ }
+ .visit-dawn{.pasture{margin:-8vw 4vw 0;padding:2.8em 6vw}dl{grid-template-columns:1fr;text-align:center}}
+ .visit-snow{grid-template-columns:1fr;.station,.lodge{padding:2.5em 8vw}strong{font-size:24vw}}
+}

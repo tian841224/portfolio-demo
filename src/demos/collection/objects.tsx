@@ -4,7 +4,7 @@ import { parts } from './Reading.tsx'
 import './objects.css'
 
 export function Hours() {
-  const { cover, closeup, shot, entries, article, story, facts, image, guide, drawing } = parts('hours')
+  const { cover, closeup, shot, entries, article, story, image, guide } = parts('hours')
   const [view, setView] = useState(0)
   return (
     <>
@@ -56,8 +56,6 @@ export function Hours() {
         </div>
         <div className="calibre">
           {article}
-          {drawing}
-          {facts}
         </div>
         {story}
       </main>
@@ -66,7 +64,7 @@ export function Hours() {
 }
 
 export function Form() {
-  const { cover, closeup, shot, title, article, story, facts, image, guide, drawing } = parts('form')
+  const { cover, closeup, shot, title, article, story, image, guide } = parts('form')
   const [workshop, setWorkshop] = useState(false)
   const [measure, setMeasure] = useState(false)
   return (
@@ -122,10 +120,6 @@ export function Form() {
           {guide}
           {article}
         </div>
-        <div className="blueprint">
-          {drawing}
-          {facts}
-        </div>
         <div className="joinery">
           {story}
           {image}
@@ -136,7 +130,7 @@ export function Form() {
 }
 
 export function Scent() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('scent')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('scent')
   const [note, setNote] = useState(0)
   return (
     <>
@@ -178,7 +172,6 @@ export function Scent() {
         <div className="apothecary">
           {image}
           {story}
-          {facts}
         </div>
       </main>
     </>
@@ -186,7 +179,7 @@ export function Scent() {
 }
 
 export function Layer() {
-  const { cover, shot, subject, entries, article, story, facts, image, guide } = parts('layer')
+  const { cover, shot, subject, entries, article, story, image, guide } = parts('layer')
   const [look, setLook] = useState(0)
   return (
     <>
@@ -227,7 +220,6 @@ export function Layer() {
             {cover}
             {story}
           </div>
-          {facts}
         </div>
       </main>
     </>

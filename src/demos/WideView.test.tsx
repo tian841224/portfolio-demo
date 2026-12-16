@@ -41,7 +41,17 @@ test.each(collection)('$name 專文、指南與聯絡資料都能直接閱讀，
   expect(screen.getByLabelText('聯絡資訊（示意）').textContent).toContain(stories[brand.slug].address)
   expect(follow('.open-journal')?.id).toBe('story')
   if (document.querySelector('.open-index')) expect(follow('.open-index')?.id).toBe('guide')
-  expect(follow('.open-visit')?.id).toBe('info')
+  const [name, details] = readings[brand.slug].info
+  const visit = screen.getByRole('region', { name })
+  expect(follow('.open-visit')).toBe(visit)
+  for (const [label, text] of Object.entries(details)) {
+    expect(visit.textContent).toContain(label)
+    expect(visit.textContent).toContain(typeof text === 'string' ? text : text.join(' ').trim())
+  }
+  expect(visit.querySelectorAll('dt')).toHaveLength(3)
+  expect(visit.querySelector('#contact')?.textContent).toContain(stories[brand.slug].address)
+  press(/回頁首/)
+  expect(document.activeElement?.id).toBe('edition')
   expect(screen.queryByRole('dialog')).toBeNull()
 })
 
@@ -93,4 +103,24 @@ test('攝影集在頁內用方向鍵換片，也能切換到窄螢幕', () => {
   act(() => resize(390))
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(document.querySelector('.ed-still')).toBeTruthy()
+})
+
+test.each([
+  ['folio', '週三到週日', '13:00 至 20:00'],
+  ['nagi', '每日兩輪晚席', '17:30 與 20:00'],
+  ['blue', '演出日', '19:15'],
+  ['reel', '晚場入場時間', '18:40'],
+  ['snow', '首班', '08:30'],
+] as const)('%s 的到訪時間在桌機和手機都可直接看到', (slug, context, time) => {
+  const Page = makePage(collection.find((item) => item.slug === slug)!)
+  render(<Page />, { wrapper: MemoryRouter })
+  for (const width of [1440, 390, 1440]) {
+    act(() => resize(width))
+    const visit = screen.getByRole('region', { name: readings[slug].info[0] })
+    const emphasis = visit.querySelector('strong')
+    expect(emphasis?.textContent).toBe(time)
+    expect(emphasis?.closest('dd')?.textContent).toContain(context)
+    expect(visit.querySelectorAll('address')).toHaveLength(1)
+    expect(visit.querySelector('dialog, details')).toBeNull()
+  }
 })

@@ -64,23 +64,6 @@ function Guide({ brand }: Props) {
   )
 }
 
-function Facts({ brand }: Props) {
-  const [heading, details] = readings[brand.slug].info
-  return (
-    <section id="info" className="ed-facts" aria-labelledby="info-title">
-      <h2 id="info-title">{heading}</h2>
-      <dl>
-        {Object.entries(details).map(([name, copy]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{copy}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  )
-}
-
 function Story({ brand }: Props) {
   return (
     <section id="story" className="ed-chapters" aria-label="品牌介紹">
@@ -122,7 +105,6 @@ export function parts(slug: Brand['slug']) {
     cover: <img key="cover" src={photo(slug, 'cover')} alt={story.cover} />,
     closeup: <img key="detail" src={photo(slug, 'detail')} alt={story.detail} />,
     guide: <Guide brand={brand} />,
-    facts: <Facts brand={brand} />,
     story: <Story brand={brand} />,
     article: <Article brand={brand} />,
     image: (

@@ -82,8 +82,7 @@
  .ed-detail {grid-column:span 2;height:38vw}
 }
 .ed-levain {
- .bakery{padding:var(--space) var(--paper-edge);display:grid;grid-template-columns:2fr 1fr;gap:6vw}
- .bakery aside{background:white;align-self:start;border:2px dashed;padding:2.5vw;margin-top:2em}
+ .bakery{padding:var(--space) var(--paper-edge);display:grid;grid-template-columns:1fr;gap:6vw}
  .ed-entries article{display:grid;grid-template-columns:32% 1fr;border-top:2px dotted;padding:2em 0;margin:0}
  .ed-entries span{font:bold clamp(30px,4vw,80px)/1 Georgia;grid-row:span 2}
  .starter{background:var(--sky);display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:4vw;padding:var(--space) var(--pad);align-items:center}
@@ -100,7 +99,6 @@
  .ed-entries article{border-top:1px solid var(--line);padding-top:1.5em}
  .ed-entries span{float:left;border:1px solid #a83327;padding:.2em .6em;margin-right:1em}
  .seating>*{flex:1}
- .seating .ed-facts{border:1px solid var(--line);padding:3em}
 }
 .ed-rouge {
  .bar-menu{padding:var(--space) 12vw;background:#f4e7d7;color:#451817;text-align:center}
@@ -108,7 +106,6 @@
  .ed-entries article{flex:1;margin:0}
  .ed-entries img{aspect-ratio:.82;border-radius:50% 50% 0 0;margin-bottom:28px}
  .ed-entries article:nth-child(2){margin-top:6vw}
- .bar-menu .ed-facts{margin-top:4em;padding-top:2em;border-top:3px double}
  .bar-menu dl{display:flex;gap:4vw;font-size:14px}
  .bar-menu dl>div{flex:1;border:0}
  .afterhours{display:grid;grid-template-columns:49% 1fr;gap:6vw;align-items:center;padding:var(--space) 7vw}
@@ -119,7 +116,7 @@
 @media(max-width:760px){
  .ed-rill .beans,.ed-levain .bakery,.ed-levain .starter,.ed-rouge .afterhours{grid-template-columns:1fr;gap:32px}
  .ed-rill .roastery,.ed-nagi .counter,.ed-nagi .seating,.ed-rouge .ed-entries,.ed-rouge .bar-menu dl{display:flex;flex-direction:column;gap:32px}
- .ed-rill .beans aside,.ed-levain .bakery aside,.ed-nagi .seating .ed-facts{padding:25px;margin:0;transform:none}
+ .ed-rill .beans aside{padding:25px;margin:0;transform:none}
  .ed-levain .starter img{aspect-ratio:1.3}
  .ed-levain .ed-entries article{grid-template-columns:1fr}
  .ed-rouge .afterhours .ed-detail{position:static}

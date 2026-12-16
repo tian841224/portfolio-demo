@@ -43,8 +43,7 @@ export default function Arc() {
   const vehicle = cars[index]
   const changeCar = (step: number) => setIndex((i) => (i + step + cars.length) % cars.length)
 
-  const hours = '弧線跑車展間　週二至週日 10:00 – 19:00'
-  const { wide, page, link, contact } = useShowroom('arc', hours)
+  const { wide, page, link, contact } = useShowroom('arc')
   const lights = (
     <>
       <img alt="暮色下的跑車尾燈" loading="lazy" src={photo('arc', 'lights')} />
@@ -138,7 +137,7 @@ export default function Arc() {
       </section>,
     )
   return (
-    <Site brand="arc" note={hours}>
+    <Site brand="arc">
       <header id="arc-showroom">
         <nav>
           <Wordmark brand="arc" />

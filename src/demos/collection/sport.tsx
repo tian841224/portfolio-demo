@@ -5,7 +5,7 @@ import { parts } from './Reading.tsx'
 import './sport.css'
 
 export function Soma() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('soma')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('soma')
   const [practice, setPractice] = useState(0)
   return (
     <>
@@ -49,7 +49,6 @@ export function Soma() {
         <div className="mat">
           {article}
           {image}
-          {facts}
         </div>
         {story}
       </main>
@@ -58,7 +57,7 @@ export function Soma() {
 }
 
 export function Crux() {
-  const { cover, shot, subject, entries, article, story, facts, image, guide } = parts('crux')
+  const { cover, shot, subject, entries, article, story, image, guide } = parts('crux')
   const [wall, setWall] = useState(2)
   return (
     <>
@@ -90,7 +89,6 @@ export function Crux() {
       <main id="reading">
         <div className="boulder">
           {guide}
-          {facts}
         </div>
         <div className="chalk">
           {image}
@@ -103,7 +101,7 @@ export function Crux() {
 }
 
 export function Velo() {
-  const { cover, title, entries, article, story, facts, image, guide } = parts('velo')
+  const { cover, title, entries, article, story, image, guide } = parts('velo')
   const [ride, setRide] = useState(1)
   return (
     <>
@@ -150,7 +148,6 @@ export function Velo() {
         {guide}
         <div className="peloton">
           {image}
-          <aside>{facts}</aside>
         </div>
         <div className="club">
           {article}
@@ -162,7 +159,7 @@ export function Velo() {
 }
 
 export function Tide() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('tide')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('tide')
   const [step, setStep] = useState(0)
   return (
     <>
@@ -209,7 +206,6 @@ export function Tide() {
 
         <div className="breaks">
           {guide}
-          {facts}
         </div>
         <div className="beach">
           {image}

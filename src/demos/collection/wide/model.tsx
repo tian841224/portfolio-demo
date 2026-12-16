@@ -1,4 +1,3 @@
-import { Contact } from '../../shared.tsx'
 import { jump } from '../../WideView.tsx'
 import type { Brand } from '../catalog.ts'
 import { stories } from '../stories.ts'
@@ -9,7 +8,7 @@ export const num = (n: number) => String(n + 1).padStart(2, '0')
 export function makeBook(brand: Brand) {
   const { slug, mark, guideTitle } = brand
   const story = stories[slug]
-  const { guide, entries, info, essay } = readings[slug]
+  const { guide, entries, essay } = readings[slug]
   const img = (frame: 'cover' | 'detail' | number, alt?: string) => (
     <img
       key={frame}
@@ -23,17 +22,6 @@ export function makeBook(brand: Brand) {
       }
       alt={alt ?? (typeof frame === 'number' ? entries[frame][1] : story[frame])}
     />
-  )
-  const address = <Contact brand={slug} note="品牌與聯絡資訊皆為示意" address={story.address} />
-  const facts = (
-    <dl className="reading-facts">
-      {Object.entries(info[1]).map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
   )
   const journal = (name: string) => (
     <button className="open-journal" onClick={() => jump('story')}>
@@ -56,10 +44,7 @@ export function makeBook(brand: Brand) {
     guide,
     guideTitle,
     entries,
-    info,
     essay,
-    facts,
-    address,
     slug,
     jump,
     img,

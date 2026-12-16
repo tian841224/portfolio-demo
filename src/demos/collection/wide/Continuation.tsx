@@ -161,23 +161,6 @@ export function Continuation({ b }: Props) {
       {slug === 'still' ? <Prints b={b} /> : first && list}
       {article}
       {!first && slug !== 'still' && list}
-      <footer id="info" tabIndex={-1}>
-        <div className="page-facts">
-          <div>
-            <small>
-              {b.mark}　 /　{b.place}
-            </small>
-            <h2>{b.info[0]}</h2>
-            {b.sketch}
-          </div>
-          {b.facts}
-        </div>
-        <div className="end-line">
-          <strong>{b.mark}</strong>
-          {b.address}
-          <button onClick={() => b.jump('edition')}>回頁首　↑</button>
-        </div>
-      </footer>
     </div>
   )
 }

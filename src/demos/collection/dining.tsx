@@ -4,7 +4,7 @@ import { parts } from './Reading.tsx'
 import './dining.css'
 
 export function Rill() {
-  const { cover, title, article, story, facts, image, guide, drawing } = parts('rill')
+  const { cover, title, article, story, image, guide, drawing } = parts('rill')
   const [cups, setCups] = useState(1)
   return (
     <>
@@ -45,7 +45,6 @@ export function Rill() {
           {guide}
           <aside>
             {drawing}
-            {facts}
           </aside>
         </div>
         <div className="roastery">
@@ -59,7 +58,7 @@ export function Rill() {
 }
 
 export function Levain() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('levain')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('levain')
 
   return (
     <>
@@ -90,7 +89,6 @@ export function Levain() {
 
         <div className="bakery">
           {guide}
-          <aside>{facts}</aside>
         </div>
         <div className="starter">
           {article}
@@ -103,7 +101,7 @@ export function Levain() {
 }
 
 export function Nagi() {
-  const { cover, shot, entries, article, story, facts, image, guide } = parts('nagi')
+  const { cover, shot, entries, article, story, image, guide } = parts('nagi')
   const [piece, setPiece] = useState(1)
   return (
     <>
@@ -138,7 +136,6 @@ export function Nagi() {
         </div>
         <div className="seating">
           {story}
-          {facts}
         </div>
       </main>
     </>
@@ -146,7 +143,7 @@ export function Nagi() {
 }
 
 export function Rouge() {
-  const {cover, article, story, facts, image, guide} = parts('rouge')
+  const {cover, article, story, image, guide} = parts('rouge')
   return (
     <>
       <header>
@@ -167,7 +164,6 @@ export function Rouge() {
       <main id="reading">
         <div className="bar-menu">
           {guide}
-          {facts}
         </div>
         <div className="afterhours">
           {image}

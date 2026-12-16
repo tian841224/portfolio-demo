@@ -84,8 +84,7 @@
  .movement .guide-title,.movement article{background:#041712ef;border:1px solid #ac9a6a78;width:min(100%,560px);padding:clamp(26px,4vw,66px);margin:auto}
  .movement article{margin-top:24vh}
  .movement span{font:italic 2em Georgia;color:var(--accent)}
- .calibre{padding:var(--space) var(--pad);background:#eee7d8;color:var(--paper);--line:#b5ae99;display:grid;grid-template-columns:1fr .75fr 1fr;align-items:center;gap:4vw}
- .calibre .ed-sketch{border:1px solid;border-radius:50%;aspect-ratio:1/1;padding:6%}
+ .calibre{padding:var(--space) var(--pad);background:#eee7d8;color:var(--paper);--line:#b5ae99;display:grid;grid-template-columns:1fr;align-items:center;gap:4vw}
  .ed-chapters{text-align:center}
 }
 .ed-form{
@@ -93,8 +92,6 @@
  .oak .ed-entries article{border-top:1px solid;padding:24px 0;margin:0 0 0 58px;position:relative}
  .oak .ed-entries span{position:absolute;font:500 30px var(--sans);left:-58px}
  .oak .ed-prose{border:1px solid var(--line);padding:3vw}
- .blueprint{display:grid;grid-template-columns:38% 1fr;gap:8vw;align-items:center;padding:var(--space) 7vw;background-color:white;background-image:linear-gradient(#7d7b6512 1px,transparent 1px),linear-gradient(90deg,#7d7b6512 1px,transparent 1px);background-size:25px 25px}
- .blueprint dl>div{display:grid;grid-template-columns:6em 1fr}
  .joinery{display:grid;grid-template-columns:45% 1fr;align-items:center}
  .joinery .ed-chapters{padding:6vw}
 }
@@ -106,7 +103,7 @@
  .pyramid img{aspect-ratio:1;border-radius:50%;grid-row:span 3}
  .pyramid span{font:400 18px var(--serif);letter-spacing:.38em;color:var(--accent)}
  .apothecary{display:grid;grid-template-columns:1fr 1fr;gap:3vw 7vw;padding:var(--space) 8vw}
- .apothecary .ed-detail{grid-row:span 2}
+ .apothecary .ed-detail{align-self:center}
  .apothecary img{position:sticky;top:12vh;height:73vh;border-radius:45% 45% 0 0 / 20% 20% 0 0}
 }
 .ed-layer{
@@ -121,13 +118,12 @@
  .selvedge{position:relative;background:#1b1b1a}
  .selvedge .ed-detail img{height:42vw;opacity:.62}
  .selvedge .ed-prose{position:absolute;bottom:5vw;left:6vw;color:white}
- .seams{display:grid;grid-template-columns:1fr 1fr;gap:9vw;padding:var(--space) var(--pad)}
+ .seams{display:grid;grid-template-columns:1fr;gap:9vw;padding:var(--space) var(--pad)}
 }
 @media(max-width:760px){
- .ed-hours .calibre,.ed-form .oak,.ed-form .blueprint,.ed-form .joinery,.ed-scent .apothecary,.ed-layer .seams{grid-template-columns:1fr}
+ .ed-hours .calibre,.ed-form .oak,.ed-form .joinery,.ed-scent .apothecary,.ed-layer .seams{grid-template-columns:1fr}
  .ed-scent .apothecary img{position:static}
  .ed-hours .movement article{margin-top:16svh}
- .ed-hours .calibre .ed-sketch{width:52%}
  .ed-scent .pyramid{padding:48px 6vw}
  .ed-scent .pyramid .ed-entries article{padding:22px 0}
  .ed-scent .pyramid .ed-entries p{grid-column:1/-1}

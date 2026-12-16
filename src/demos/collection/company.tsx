@@ -4,7 +4,7 @@ import { parts } from './Reading.tsx'
 import './company.css'
 
 export function Axis() {
-  const { cover, subject, title, entries, article, story, facts, image, guide } = parts('axis')
+  const { cover, subject, title, entries, article, story, image, guide } = parts('axis')
   const issues = ['驗收標準應該怎麼寫？', '插畫可以給海外門市使用嗎？', '誰來整理每月收到的合約？']
   return (
     <>
@@ -47,7 +47,6 @@ export function Axis() {
 
         <div className="brief">
           {guide}
-          {facts}
         </div>
         <div className="byline">
           {image}
@@ -62,7 +61,7 @@ export function Axis() {
 }
 
 export function Helios() {
-  const { cover, closeup, subject, title, article, story, facts, image, guide } = parts('helios')
+  const { cover, closeup, subject, title, article, story, image, guide } = parts('helios')
   const [detail, setDetail] = useState(false)
   const [hour, setHour] = useState(2)
   const watts = [8, 53, 88, 65, 17]
@@ -109,7 +108,6 @@ export function Helios() {
         <div className="panel-array">
           {guide}
           {image}
-          {facts}
         </div>
         <div className="generation">
           {article}
@@ -121,7 +119,7 @@ export function Helios() {
 }
 
 export function Relay() {
-  const { cover, entries, article, story, facts, image, guide, drawing } = parts('relay')
+  const { cover, entries, article, story, image, guide, drawing } = parts('relay')
   const [port, setPort] = useState(0)
   const routes = ['M180 98 Q126 54 84 100', 'M180 98 Q215 13 309 34', 'M180 98 Q176 209 49 219']
   return (
@@ -187,7 +185,6 @@ export function Relay() {
           {guide}
           <aside>
             {drawing}
-            {facts}
           </aside>
         </div>
         <div className="terminal">
@@ -201,7 +198,7 @@ export function Relay() {
 }
 
 export function Desk() {
-  const { cover, shot, subject, title, entries, article, story, facts, image, guide } = parts('desk')
+  const { cover, shot, subject, title, entries, article, story, image, guide } = parts('desk')
   const [room, setRoom] = useState(-1)
   return (
     <>
@@ -232,7 +229,6 @@ export function Desk() {
       </header>
       <main id="reading">
         <div className="spaces">
-          {facts}
           {guide}
         </div>
         <div className="resident">

@@ -88,12 +88,12 @@
  .ed-entries img{height:100%;max-height:420px;grid-row:span 3;aspect-ratio:1.4}
  .ed-entries span{align-self:end;font:italic 4vw/1 Georgia}
  .ed-entries article:nth-child(even) img{grid-area:1/2/4/3}
- .porthole{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:4vw;padding:var(--space) var(--pad);--line:#ffffff55}
+ .porthole{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:var(--space) var(--pad);--line:#ffffff55}
  .porthole .ed-detail{align-self:center}
  .porthole .ed-detail img{border-radius:50%;aspect-ratio:1;outline:1px solid;outline-offset:10px}
 }
 .ed-dawn {
- .balloon{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4vw;padding:var(--space) var(--paper-edge);align-items:center}
+ .balloon{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:var(--space) var(--paper-edge);align-items:center}
  .balloon img{border-radius:50% / 35%;aspect-ratio:.74}
  .flight{background:#fffbf4;padding:var(--space) 8vw}
  .flight .guide-title{margin:auto;text-align:center;max-width:40em}
@@ -103,8 +103,7 @@
  .flight .ed-chapters{border-top:1px solid var(--line);margin-top:5vw;padding-top:4vw}
 }
 .ed-snow {
- .ski-lifts{display:grid;grid-template-columns:1.7fr 1fr;align-items:start;gap:4vw;padding:var(--space) 4vw;background:#fff}
- .ski-lifts .ed-facts{padding:3vw;background:var(--paper)}
+ .ski-lifts{display:grid;grid-template-columns:1fr;align-items:start;gap:4vw;padding:var(--space) 4vw;background:#fff}
  .ski-lifts .ed-entries article{padding:20px 0;margin:0;border-top:1px solid var(--line);display:grid;grid-template-columns:24% 1fr}
  .ski-lifts .ed-entries span{grid-row:span 2;font:italic 800 3vw var(--sans)}
  .ski-lifts .ed-entries span:before{content:'●';color:#007657;margin-right:8px;font-size:.6em}
@@ -115,7 +114,7 @@
 }
 @media(max-width:760px){
  .ed-ridge .trailhead,.ed-ridge .field,.ed-sail .porthole,.ed-dawn .balloon,.ed-snow .ski-lifts,.ed-snow .ski-lodge{grid-template-columns:1fr;gap:26px}
- .ed-ridge .trailhead aside,.ed-snow .ski-lifts .ed-facts,.ed-snow .ski-lodge .ed-prose{padding:26px;position:static}
+ .ed-ridge .trailhead aside,.ed-snow .ski-lodge .ed-prose{padding:26px;position:static}
  .ed-ridge .field .ed-prose h2{font-size:26px}
  .ed-ridge .ed-entries article{padding-left:25px}
  .ed-ridge .ed-entries img{aspect-ratio:1.6}

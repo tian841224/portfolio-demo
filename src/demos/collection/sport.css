@@ -88,16 +88,15 @@
  .ed-entries{margin:0}
  .ed-entries article{display:grid;grid-template-columns:30% 1fr;column-gap:6%;align-items:center;padding-block:24px;border-block-start:1px solid var(--line);margin:0}
  .ed-entries img{grid-row:span 3;aspect-ratio:1;border-radius:100%}
- .mat{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:4vw;padding:var(--space) var(--pad)}
+ .mat{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:var(--space) var(--pad)}
  .mat img{border-radius:20vw 20vw 0 0;aspect-ratio:.7}
  #reading>.ed-chapters{background:var(--ink);color:var(--paper);text-align:center}
 }
 .ed-crux {
- .boulder{display:grid;grid-template-columns:2fr 1fr;gap:7vw;padding:var(--space) var(--pad);align-items:start}
+ .boulder{display:grid;grid-template-columns:1fr;gap:7vw;padding:var(--space) var(--pad);align-items:start}
  .ed-entries article{margin:0;padding:1.2em 0;display:grid;grid-template-columns:10% 1fr 30%;column-gap:3%;border-top:1px solid var(--line)}
  .ed-entries span{grid-area:1/1/3/2;font:italic 900 5vw/1 var(--sans);color:var(--accent)}
  .ed-entries img{grid-area:1/3/3/4}
- .ed-facts{border:2px solid var(--accent);padding:2vw;position:sticky;top:90px}
  .chalk{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding-right:6vw;background:var(--accent);color:var(--contrast)}
  .chalk .ed-prose{padding-block:3vw}
 }
@@ -106,25 +105,22 @@
  .ed-entries span{font:italic 800 4vw/1 var(--sans);letter-spacing:-.06em;margin:0}
  #reading .ed-entries p{margin:0;font-size:14px}
  .ascent-gain{grid-column:4;grid-row:1;color:var(--accent);text-align:right}
- .peloton{display:grid;grid-template-columns:2fr 1fr;background:var(--accent);color:var(--contrast)}
- .peloton aside{padding:4vw}
+ .peloton{display:grid;grid-template-columns:1fr;background:var(--accent);color:var(--contrast)}
  .club{display:grid;grid-template-columns:1fr 1fr;gap:10vw;padding:var(--space) 10vw}
  .club .ed-prose h2{font-size:4vw;letter-spacing:-.05em;font-style:italic}
 }
 .ed-tide {
  .breaks{padding:var(--space) 7vw;background:var(--ink);color:var(--paper)}
- .ed-entries,.ed-facts dl{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}
+ .ed-entries{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}
  .ed-entries article{margin:0;border-top:1px solid;padding:24px 0}
  .ed-entries span{font:italic bold clamp(36px,4vw,70px)/1 Georgia;color:var(--accent)}
- .ed-facts{border-top:1px solid;padding-top:2em;margin-top:1em}
- .ed-facts dt{color:var(--accent)}
  .beach{padding:5vw;display:flex;align-items:center}
  .beach .ed-detail{width:65%}
  .beach .ed-prose{width:42%;position:relative;margin-left:-7%;padding:4vw;background:var(--accent)}
 }
 @media(max-width:760px){
- .ed-soma .ed-guide,.ed-soma .mat,.ed-crux .boulder,.ed-crux .chalk,.ed-velo .peloton,.ed-velo .club,.ed-tide .ed-entries,.ed-tide .ed-facts dl{grid-template-columns:1fr}
- .ed-soma .guide-title,.ed-crux .ed-facts{position:static}
+ .ed-soma .ed-guide,.ed-soma .mat,.ed-crux .boulder,.ed-crux .chalk,.ed-velo .peloton,.ed-velo .club,.ed-tide .ed-entries{grid-template-columns:1fr}
+ .ed-soma .guide-title{position:static}
  .ed-soma .ed-entries article{grid-template-columns:23% 1fr}
  .ed-soma .mat .ed-detail img{aspect-ratio:1.25}
  .ed-crux .ed-entries article{grid-template-columns:16% 1fr 25%}
@@ -132,7 +128,7 @@
  .ed-crux .ed-entries img{aspect-ratio:1;grid-row:1}
  .ed-crux .ed-entries span{font-size:40px}
  .ed-crux .chalk{padding:0}
- .ed-crux .chalk .ed-prose,.ed-crux .ed-facts,.ed-velo .peloton aside{padding:28px}
+ .ed-crux .chalk .ed-prose{padding:28px}
  .ed-velo .ed-entries article{display:block}
  .ed-velo .ed-entries span,.ed-velo .club .ed-prose h2{font-size:32px;margin-bottom:10px}
  .ed-velo .ascent-gain{float:right}

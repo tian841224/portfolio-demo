@@ -1,0 +1,96 @@
+.id-visit{
+ position:relative;isolation:isolate;overflow:clip;
+ padding:clamp(42px,6vw,125px);
+ font:400 clamp(15px,1.15vw,22px)/1.7 'Manrope Variable','Noto Sans TC',sans-serif;
+ .location-links{display:flex;align-items:center;gap:2em;font:500 14px/1.6 'Manrope Variable','Noto Sans TC',sans-serif}
+ :is(a,button){padding-block:12px}
+ :is(a,button):hover{text-decoration:underline;text-underline-offset:.42em}
+ .brand-contact{font-size:max(.88em,14px);text-align:inherit}
+}
+.id-visit.location-brasa{
+ text-align:center;font-family:var(--serif);background:#240e08;color:#f7e7cb;
+ .id-mark{font:italic clamp(44px,6.5vw,144px)/1 Georgia;letter-spacing:-.04em;color:#eeb17e;text-transform:lowercase}
+ .id-mark:before{content:'';display:block;width:8vw;border-top:1px solid #eeb17ea6}
+ .id-mark:after{content:'';display:block;width:8vw;border-top:1px solid #eeb17ea6}
+ h2{letter-spacing:.25em;font-size:1.35em;margin:.6em auto 2em}
+ .dinner-hours{font:400 clamp(32px,4vw,80px)/1.6 Georgia;margin-bottom:.6em}
+ i{font-style:normal;color:#ca8854}
+ .location-links{margin-top:2em;justify-content:center}
+}
+.id-visit.location-luma{
+ padding:5vw 9vw;background:#124a51;color:#234e52;
+ img{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+ .check-in{width:fit-content;padding:3.4vw 4vw;background:#f9f6ebfa}
+ h2{font:500 1.1em var(--serif);letter-spacing:.2em;margin:.85em 0 0}
+ dl{display:flex;margin:2.4em 0;padding:1.65em 0;border-block:1px solid #255a544f}
+ dl div{flex:1}
+ dl div+div{border-left:1px solid #255a544f;padding-left:3vw}
+ dd{font:400 4vw Georgia}
+ .location-links{margin-top:1.6em}
+}
+.id-visit.location-aoba{
+ background:#e1f1ec;color:#154741;display:grid;grid-template-columns:2fr 3fr;gap:5vw;align-items:center;
+ h2{font:700 clamp(32px,3.45vw,76px)/1.6 var(--sans,sans-serif);margin-block:.8em}
+ .clinic-days{background:white;padding:3vw;border-radius:2em}
+ ol{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3em}
+ li{width:11%;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;color:#fff;background:#217367}
+ li:last-child{background:#f6e3db;color:#813418}
+ .clinic-days>div{display:flex;align-items:center;justify-content:space-between;gap:1em}
+ strong{display:block;font-size:clamp(22px,2.5vw,48px);letter-spacing:-.045em}
+ .location-links{border-top:1px solid #21736742;margin-top:1.2em;padding-top:.6em}
+}
+.id-visit.location-hanahi{
+ display:grid;grid-template-columns:1fr 1.3fr 1fr;text-align:center;align-items:center;gap:4vw;padding-inline:8vw;color:#582732;background:#f7ede7;
+ img{width:100%;aspect-ratio:.86}
+ >div:first-child img{rotate:-7deg;border:white solid .8vw;box-shadow:2px 10px 26px #4c2a2217}
+ >div:last-child img{rotate:6deg;border-radius:50% 50% 0 0}
+ .id-mark{font:italic 5vw Georgia}
+ h2{font:500 1.3em var(--serif);letter-spacing:.28em;margin:.7em 0 1.8em}
+ p{margin-bottom:1em}
+ .location-links{margin-top:1.5em;justify-content:center}
+}
+.id-visit.location-pace{
+ background:#dcff35;color:#141913;display:grid;gap:2.8em;
+ >div{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+ h2{font-size:1.22em;font-weight:750}
+ p{font:900 italic 8vw/1.2 'Manrope Variable',sans-serif;letter-spacing:-.07em;border-block:4px solid;padding:.24em 0}
+ p:after{content:'';display:inline-block;width:35%;height:.9em;background:repeating-linear-gradient(115deg,currentColor 0 1vw,transparent 1vw 1.6vw);margin-left:5vw;vertical-align:middle}
+}
+.id-visit.location-arc{
+ background:#111;color:white;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:2em 4vw;
+ h2{font-size:1.8em;letter-spacing:.04em;margin-bottom:2em;font-weight:700}
+ strong{display:block;font:700 3.8vw/1.38 'Manrope Variable',sans-serif;letter-spacing:-.06em;margin-bottom:.75em}
+ .headlights{position:relative}
+ .headlights img{height:26vw;width:100%;filter:brightness(.66)}
+ .id-mark{position:absolute;bottom:2vw;right:2vw;font-size:2vw}
+ .location-links{border-top:2px solid #ed4834;grid-column:1/-1;justify-content:space-between;padding-top:1em}
+}
+@media(max-width:760px){
+ .id-visit.location-luma{
+  padding:48vw 6vw 6vw;
+  .check-in{width:100%;padding:2em 7vw}
+  dd{font-size:8vw}
+  dl div+div{padding-left:6vw}
+  dl{margin:1.7em 0}
+ }
+ .id-visit.location-aoba{
+  grid-template-columns:1fr;padding-inline:6vw;gap:2em;
+  h2{margin:.4em 0}
+  .clinic-days{padding:1.5em 5vw}
+ }
+ .id-visit.location-hanahi{
+  grid-template-columns:1fr 1fr;gap:2em 6vw;padding-inline:9vw;
+  .bouquet{grid-column:1/-1;grid-row:2}
+  .id-mark{font-size:13vw}
+ }
+ .id-visit.location-pace{padding-inline:7vw;gap:2em;p{font-size:12vw}p:after{width:30%}}
+ .id-visit.location-arc{
+  grid-template-columns:1fr;padding:0;
+  .headlights{grid-row:1}.headlights img{height:57vw}
+  .id-mark{font-size:5vw;right:6vw;bottom:6vw}
+  h2{margin-bottom:.8em}
+  strong{font-size:9vw}
+  >div:first-child,.location-links{margin-inline:7vw}
+  .location-links{padding-bottom:1.5em}
+ }
+}

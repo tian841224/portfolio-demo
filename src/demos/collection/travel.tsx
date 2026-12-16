@@ -4,7 +4,7 @@ import { parts } from './Reading.tsx'
 import './travel.css'
 
 export function Ridge() {
-  const { cover, shot, subject, title, entries, article, story, facts, image, guide, drawing } = parts('ridge')
+  const { cover, shot, subject, title, entries, article, story, image, guide, drawing } = parts('ridge')
 
   return (
     <>
@@ -46,7 +46,6 @@ export function Ridge() {
           {guide}
           <aside>
             {drawing}
-            {facts}
           </aside>
         </div>
         <div className="field">
@@ -60,7 +59,7 @@ export function Ridge() {
 }
 
 export function Sail() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('sail')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('sail')
   const [leg, setLeg] = useState(1)
   return (
     <>
@@ -98,7 +97,6 @@ export function Sail() {
         <div className="porthole">
           {article}
           {image}
-          {facts}
         </div>
         {story}
       </main>
@@ -107,7 +105,7 @@ export function Sail() {
 }
 
 export function Dawn() {
-  const { cover, closeup, subject, title, article, story, facts, image, guide } = parts('dawn')
+  const { cover, closeup, subject, title, article, story, image, guide } = parts('dawn')
   const [rise, setRise] = useState(false)
   return (
     <>
@@ -132,7 +130,6 @@ export function Dawn() {
       </header>
       <main id="reading">
         <div className="balloon">
-          {facts}
           {image}
           {article}
         </div>
@@ -146,7 +143,7 @@ export function Dawn() {
 }
 
 export function Snow() {
-  const { cover, title, entries, article, story, facts, image, guide } = parts('snow')
+  const { cover, title, entries, article, story, image, guide } = parts('snow')
   const [level, setLevel] = useState(0)
   return (
     <>
@@ -203,7 +200,6 @@ export function Snow() {
       <main id="reading">
         <div className="ski-lifts">
           {guide}
-          {facts}
         </div>
         <div className="ski-lodge">
           {article}

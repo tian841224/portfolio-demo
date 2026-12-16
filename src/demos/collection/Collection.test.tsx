@@ -47,7 +47,9 @@ test.each(collection)('$name 主圖與細節照使用本地路徑，專文、指
   }
   const info = screen.getByRole('region', { name: title })
   expect(info.querySelectorAll('dt')).toHaveLength(3)
-  for (const text of Object.values(facts)) expect(info.textContent).toContain(text)
+  for (const text of Object.values(facts)) {
+    expect(info.textContent).toContain(typeof text === 'string' ? text : text.join(' ').trim())
+  }
   const contact = screen.getByLabelText('聯絡資訊（示意）')
   expect(contact.textContent).toContain(story.address)
   expect(contact.textContent).toContain('hello@' + slug + '.example')

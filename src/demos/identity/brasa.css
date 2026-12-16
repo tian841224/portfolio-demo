@@ -100,7 +100,6 @@
   .brasa-tea{position:relative;isolation:isolate;overflow:hidden;padding:7vw;background:#451b12;color:#f9ebd3;display:grid;grid-template-columns:55% 45%}
   .brasa-tea>div{grid-column:1;padding-right:5vw}
   .brasa-tea img{height:100%;position:absolute;inset:0 0 0 auto;width:42%;z-index:-1}
-  .show-address{background:#240e08;color:#f8e5c7}
 }
 @media(prefers-reduced-motion:no-preference){
  .show-brasa #brasa-contents:not([hidden]){animation:unfold-index .34s ease-out}

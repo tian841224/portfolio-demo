@@ -5,7 +5,7 @@ import './life.css'
 import { useInstrument } from './useInstrument.ts'
 
 export function Paws() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('paws')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('paws')
   const [coat, setCoat] = useState(2)
   return (
     <>
@@ -40,7 +40,6 @@ export function Paws() {
       <main id="reading">
         {guide}
         <div className="fur">
-          {facts}
           {image}
           {article}
         </div>
@@ -51,7 +50,7 @@ export function Paws() {
 }
 
 export function Vow() {
-  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('vow')
+  const { cover, shot, title, entries, article, story, image, guide } = parts('vow')
   const [scene, setScene] = useState(0)
   return (
     <>
@@ -96,7 +95,6 @@ export function Vow() {
         </div>
         <div className="reception">
           {guide}
-          {facts}
         </div>
       </main>
     </>
@@ -104,7 +102,7 @@ export function Vow() {
 }
 
 export function Still() {
-  const { cover, shot, subject, entries, article, story, facts, image, guide } = parts('still')
+  const { cover, shot, subject, entries, article, story, image, guide } = parts('still')
   const [frame, setFrame] = useState(-1)
   return (
     <>
@@ -136,7 +134,6 @@ export function Still() {
           {story}
           {image}
           {article}
-          {facts}
         </div>
       </main>
     </>
@@ -144,7 +141,7 @@ export function Still() {
 }
 
 export function Note() {
-  const { cover, subject, title, article, story, facts, image, guide } = parts('note')
+  const { cover, subject, title, article, story, image, guide } = parts('note')
   const { play, failure } = useInstrument()
   const [last, setLast] = useState('')
   const keys = ['Do', 'Do ♯', 'Re', 'Re ♯', 'Mi', 'Fa', 'Fa ♯', 'Sol', 'Sol ♯', 'La', 'La ♯', 'Si', '高音 Do']
@@ -188,7 +185,6 @@ export function Note() {
       <main id="reading">
         <div className="scale">
           {guide}
-          {facts}
         </div>
         <div className="metronome">
           {article}

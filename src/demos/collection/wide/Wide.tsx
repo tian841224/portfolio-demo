@@ -1,3 +1,4 @@
+import { Visit } from '../visit/Visit.tsx'
 import type { CSSProperties, ComponentType } from 'react'
 import { Continuation } from './Continuation.tsx'
 import type { Brand, Slug } from '../catalog.ts'
@@ -53,6 +54,7 @@ export function Wide({ brand, style }: { brand: Brand; style: CSSProperties }) {
           <View b={b} />
         </div>
         <Continuation b={b} />
+        <Visit brand={brand} />
       </main>
     </div>
   )

@@ -18,16 +18,8 @@
 .edition h1 { white-space: pre-line; font-size: clamp(36px,4.6vw,105px); line-height: 1.32; }
 .edition h2 { font-size: clamp(28px,3vw,66px); line-height: 1.48; letter-spacing: .035em; }
 :is(.ed-crux,.ed-velo,.ed-snow,.ed-muse,.ed-helios,.ed-relay,.ed-desk,.ed-layer,.ed-paws,.ed-blue) { --display: var(--sans); --weight: 750; }
-.edition footer { display: flex; align-items: center; padding-inline: var(--pad); gap: 3vw; font-size: 14px; }
-.edition :is(nav button,footer button,footer a):hover { text-decoration: underline; text-underline-offset: 6px; }
+.edition nav button:hover { text-decoration: underline; text-underline-offset: 6px; }
 .ed-location { display: none; font-size: 12px; letter-spacing: .1em; }
-.edition footer { padding-block: 52px; flex-wrap: wrap; border-top: 1px solid var(--line); }
-.edition footer .brand-contact { margin-right: auto; }
-.edition footer button { white-space: nowrap; }
-:is(.ed-rill,.ed-form,.ed-still,.ed-folio,.ed-levain,.ed-clay) footer { padding-block: 7vw; }
-:is(.ed-crux,.ed-velo,.ed-arc,.ed-relay,.ed-paws,.ed-muse,.ed-desk,.ed-levain) footer { color: var(--contrast); background: var(--accent); }
-:is(.ed-rouge,.ed-nagi,.ed-vow,.ed-hours,.ed-scent,.ed-soma) footer { justify-content: center; gap: 24px; text-align: center; }
-:is(.ed-rouge,.ed-nagi,.ed-vow,.ed-hours,.ed-scent,.ed-soma) footer :is(.edition-mark,.brand-contact) { width: 100%; text-align: center; }
 
 .ed-kicker,.edition header small { font: 650 clamp(11px,.88vw,16px)/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
 .edition header { position: relative; isolation: isolate; }
@@ -50,8 +42,6 @@
   @keyframes ed-switch { from { opacity:0; } }
 }
 @media(max-width:760px) {
-  .edition footer { display:grid; grid-template-columns:1fr auto; gap:20px; }
-  .edition footer :is(.edition-mark,.brand-contact) { grid-column:1/-1; }
   .edition header nav { font-size:13px; }
   .edition header .ed-wide { display:none; }
 }

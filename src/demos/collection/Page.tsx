@@ -1,15 +1,14 @@
 import { useWide } from '../WideView.tsx'
-import { Wide } from './wide/Wide.tsx'
 import { useEffect, type CSSProperties } from 'react'
 import { MotionConfig } from 'motion/react'
-import { Contact, scrollTo } from '../shared.tsx'
-import { Wordmark } from './Preview.tsx'
 import { type Brand } from './catalog.ts'
 import { stories } from './stories.ts'
 import './edition.css'
 import './reading.css'
 import { sites } from './Front.tsx'
 import './motion.css'
+import { Visit } from './visit/Visit.tsx'
+import { Wide } from './wide/Wide.tsx'
 
 export function makePage(brand: Brand) {
   const { slug } = brand
@@ -24,13 +23,9 @@ export function makePage(brand: Brand) {
     if (wide) return <Wide brand={brand} style={variables} />
     return (
       <MotionConfig reducedMotion="user">
-        <div style={variables} id="edition" className={'edition ed-' + slug}>
+        <div style={variables} id="edition" tabIndex={-1} className={'edition ed-' + slug}>
           <Site />
-          <footer id="contact">
-            <Wordmark brand={brand} />
-            <Contact note="品牌與聯絡資訊皆為示意" brand={slug} address={stories[slug].address} />
-            <button onClick={() => scrollTo('edition')}>回頁首 ↑</button>
-          </footer>
+          <Visit brand={brand} />
         </div>
       </MotionConfig>
     )

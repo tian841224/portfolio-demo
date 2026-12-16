@@ -1,0 +1,115 @@
+.visit-axis{
+ background:#0d1c2c;padding:var(--edge) 10vw;display:grid;grid-template-columns:3fr 1fr;gap:7vw;align-items:end;
+ .dossier{background:#f7f4ec;color:#162337;border-left:6px solid #ceb886;padding:4vw}
+ h2{font-weight:600}
+ dl{counter-reset:clause}
+ .visit-point{margin-top:2em;padding-left:3.4em;position:relative}
+ dt:before{position:absolute;left:0;counter-increment:clause;content:'§ ' counter(clause);color:#745220;font:italic 1.3em Georgia}
+ .signature{border-top:1px solid #ceb886;padding-top:1.5em}
+ .visit-name{display:block;font:4vw Georgia;letter-spacing:.12em;margin-bottom:1em;color:#ddbc8b}
+ .visit-top{margin-top:1em}
+}
+.visit-helios{
+ padding:var(--edge);background:#103f2e;color:#f0f5e9;
+ h2{font:800 var(--type) var(--sans)}
+ .readout{display:grid;grid-template-columns:48% 1fr;background:#eff5e9;margin:3vw 0;color:#124431;align-items:center}
+ dl:first-child{grid-row:span 2}
+ .visit-point{padding:2.8vw 3vw}
+ .visit-point+.visit-point{border-top:1px solid #1244314f}
+ svg{width:75%;max-height:15vw}
+ .readout dl:last-child{background:#ceef6b;align-self:end}
+ dt{font-size:1.32em}
+ .brand-contact{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
+}
+.visit-relay{
+ padding:var(--edge) var(--edge) 0;background:#fff;
+ .manifest-head{display:flex;gap:2vw;align-items:center;color:#1047c3}
+ .manifest-head span{font:900 6vw var(--sans);letter-spacing:-.04em}
+ i{flex:1;height:1em;background:repeating-linear-gradient(115deg,#1047c3 0 3px,transparent 3px 9px)}
+ h2{font:750 var(--type) var(--sans)}
+ dl{margin:2em 0 var(--edge);border-block:2px solid;counter-reset:doc}
+ .visit-point{display:grid;grid-template-columns:8% 23% 1fr;align-items:stretch}
+ .visit-point+.visit-point{border-top:var(--fine)}
+ .visit-point:before{content:counter(doc,decimal-leading-zero);counter-increment:doc;align-self:center;font:600 1.3em monospace;color:#1047c3}
+ dt,dd{margin:0;border-left:var(--fine);padding:1.8em 2vw}
+ dd{max-width:none}
+ .row{background:#1047c3;color:#fff;padding:2.8em var(--edge);margin:0 calc(-1 * var(--edge))}
+ .visit-name{font:900 2.4em var(--sans);letter-spacing:-.07em}
+}
+.visit-desk{
+ padding-bottom:1.5em;text-align:center;
+ .arrival{display:flex;align-items:center;text-align:left;background:#eae8e2}
+ .arrival img{width:57%;height:28vw}
+ .arrival>div{padding:4vw}
+ h2{font:800 var(--type) var(--sans);margin-bottom:1em}
+ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6vw;padding:4vw var(--edge) 2em;text-align:left}
+ dt{font-size:1.22em;color:#b13320;display:flex;align-items:center;justify-content:space-between}
+ dt:after{content:'⟶';font-size:1.5em;font-weight:400}
+ .visit-point:last-child dt:after{content:'↗'}
+}
+.visit-hours{
+ text-align:center;padding:var(--edge) var(--edge) 3vw;background:radial-gradient(ellipse at 52% 37%,#254339,#051611 72%);color:#f9f3df;
+ h2{font-size:1.42em;letter-spacing:.4em}
+ .case{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:4vw;margin:4vw 0}
+ dl{display:contents}
+ .visit-point{align-self:start}
+ .visit-point:nth-child(2){grid-column:3;grid-row:1}
+ dt{color:#dbc291;letter-spacing:.22em}
+ strong{display:block;font:400 clamp(40px,4vw,80px)/1.5 Georgia,var(--serif);color:#dbc291}
+ svg{width:95%;margin:auto;grid-column:2;grid-row:1;color:#dbc291}
+ dl:last-child .visit-point{grid-column:2}
+ .row{border-top:1px solid #dbc29155;padding-top:2.3em;text-align:left}
+ .visit-name{font:500 1.9em Georgia;letter-spacing:.15em}
+}
+.visit-form{
+ background:#efe8dc;
+ .drawing{display:grid;grid-template-columns:55% 1fr;align-items:center;background-color:#fbfaf6;background-image:linear-gradient(#7d7b6517 1px,transparent 1px),linear-gradient(90deg,#7d7b6517 1px,transparent 1px);background-size:24px 24px;border-block:var(--fine)}
+ .drawing>div{padding:4vw var(--edge)}
+ .drawing>div+div{border-left:var(--fine)}
+ svg{width:100%;max-width:560px}
+ h2{margin-bottom:.52em}
+ .workshop{padding:4vw var(--edge) 3em}
+ .pair{--gap:9vw;align-items:start}
+ .row{margin-top:3em;padding-top:2em;border-top:var(--fine)}
+}
+.visit-scent{
+ padding:var(--edge);display:grid;justify-items:center;
+ .backdrop-image img{filter:brightness(.74)}
+ .parfum{width:min(100%,38em);background:#fbf9f1f5;padding:3em 4em 1.6em;outline:1px solid #9583457d;outline-offset:-12px;text-align:center}
+ .visit-name{font:italic 3.6em Georgia}
+ h2{font-size:1.06em;letter-spacing:.3em;margin-bottom:2em}
+ .visit-point{margin-top:1.5em}
+ dt{font:600 1.1em var(--serif);color:#85401a}
+ #contact{border-top:var(--fine);margin-top:2.25em;padding:1.75em 0 .6em}
+}
+.visit-layer{
+ display:grid;grid-template-columns:1fr 1fr;background:#f3f2ed;
+ .size-guide{padding:var(--edge)}
+ h2{font:750 var(--type) var(--sans);margin-bottom:.8em}
+ .visit-point{padding:1.5em 0;border-top:1px dashed #888}
+ dt{font-weight:500}
+ figure{position:relative}
+ img{position:absolute;inset:0;height:100%;filter:grayscale(1)}
+ .row{grid-column:1/-1;padding:3vw var(--edge);color:#f3f2ed;background:#141414}
+ .visit-name{font:850 10vw/.94 var(--sans);letter-spacing:-.085em}
+}
+@media(max-width:740px){
+ .visit-axis{grid-template-columns:1fr;padding:3em 6vw;gap:3em;.dossier{padding:2em 7vw}.visit-name{font-size:2.2em;margin-bottom:.5em}}
+ .visit-helios{padding-block:3em;
+  .readout{grid-template-columns:1fr;margin:2em auto}svg{max-height:32vw}
+  .visit-point{padding:1.6em}.brand-contact{gap:.35em}
+ }
+ .visit-relay{padding-top:3em;
+  .visit-point{grid-template-columns:20% 1fr}dt{padding:1.2em 4vw .4em}dd{padding:0 4vw 1.2em;grid-column:2}
+  .row{padding-block:2em}#contact{width:100%;order:1}
+ }
+ .visit-desk{.arrival{display:block}.arrival img{width:100%;height:50vw}.arrival>div{padding:2em 8vw}dl{grid-template-columns:1fr;gap:1em;padding:2em 8vw}dt:after{content:'↓'}}
+ .visit-hours{
+  padding:3em 9vw; .case{display:flex;flex-direction:column;gap:2em;margin:2em auto}
+  svg{order:-1;width:62%}.visit-point{width:100%}
+  #contact{order:1;width:100%}
+ }
+ .visit-form{.drawing{grid-template-columns:1fr;padding:2em 3vw}.drawing>div+div{border:0}.workshop{padding:2.4em 9vw}}
+ .visit-scent{padding:4em 6vw;.parfum{padding:2em 8vw 1em}.visit-name{font-size:2.7em}}
+ .visit-layer{grid-template-columns:1fr;figure{height:64vw}.size-guide{padding:3em 8vw 1em}.row{padding-block:2.2em}.visit-name{font-size:18vw}#contact{order:1;width:100%}}
+}

@@ -29,8 +29,7 @@ const services = [
 export default function Aoba() {
   const [department, setDepartment] = useState(-1)
   const current = services[department]
-  const hours = '青禾牙醫診所　週一至週六 09:00 – 18:30'
-  const { wide, page, link, contact } = useShowroom('aoba', hours)
+  const { wide, page, link, contact } = useShowroom('aoba')
   const first = (
     <>
       <div>
@@ -113,7 +112,7 @@ export default function Aoba() {
       </section>,
     )
   return (
-    <Site brand="aoba" note={hours}>
+    <Site brand="aoba">
       <header>
         <nav aria-label="青禾導覽">
           <Wordmark brand="aoba" />

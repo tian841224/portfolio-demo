@@ -71,8 +71,7 @@ function Contents() {
 
 export default function Brasa() {
   const [course, setCourse] = useState(0)
-  const hours = '炭室台北店　週二至週日 17:30 – 22:30'
-  const { wide, page } = useShowroom('brasa', hours)
+  const { wide, page } = useShowroom('brasa')
   const origin = (
     <>
       <div>
@@ -165,7 +164,7 @@ export default function Brasa() {
       <Contents />,
     )
   return (
-    <Site brand="brasa" note={hours}>
+    <Site brand="brasa">
       <header>
         <img src={photo('brasa', 'cellar')} alt="炭室內的長窗與餐桌" fetchPriority="high" />
         <div className="brasa-evening">

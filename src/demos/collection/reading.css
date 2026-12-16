@@ -4,23 +4,20 @@
  --gutter:clamp(24px,5vw,90px);
  --paper-edge:max(var(--pad),(100vw - 1520px)/2);
 }
-#reading :where(.ed-detail,.ed-guide,.ed-facts,.ed-prose,.ed-chapters,.ed-entries,article,aside) { min-width:0 }
-#reading :where(.ed-guide,.ed-facts,.ed-chapters,.ed-entries article,.ed-chapters article) { scroll-margin-top:24px }
+#reading :where(.ed-detail,.ed-guide,.ed-prose,.ed-chapters,.ed-entries,article,aside) { min-width:0 }
+#reading :where(.ed-guide,.ed-chapters,.ed-entries article,.ed-chapters article) { scroll-margin-top:24px }
 #reading :where(.ed-detail img,.ed-entries img,.ed-chapters img) { width:100%; aspect-ratio:3/2 }
 #reading :where(.ed-detail) { align-self:stretch }
 .ed-detail img:only-child {height:100%; max-height:84svh}
 .ed-sketch {width:min(100%,350px);margin:auto}
-#reading :where(.ed-prose,.ed-facts,.ed-chapters,.ed-guide) :where(p,dd) { line-height:1.98; text-wrap:pretty; max-width:41em }
+#reading :where(.ed-prose,.ed-chapters,.ed-guide) p { line-height:1.98; text-wrap:pretty; max-width:41em }
 #reading :where(.ed-prose,.ed-chapters,.ed-guide) p { margin-top:1em }
-#reading :where(.ed-prose,.ed-facts,.ed-chapters) h2 {font-size:clamp(23px,2.2vw,52px)}
+#reading :where(.ed-prose,.ed-chapters) h2 {font-size:clamp(23px,2.2vw,52px)}
 #reading :where(.ed-guide h3) {font-size:clamp(20px,1.65vw,34px);line-height:1.5}
 .ed-kicker {margin:0 0 10px;opacity:.76}
 .ed-entries {margin-top:2.5em}
 .ed-entries span {display:block;font-weight:650;margin-bottom:.45em}
 .ed-entries :where(article+article),.ed-chapters :where(article+article){margin-top:2.3em}
-.ed-facts dl {margin-top:1.5em}
-.ed-facts dl>div {padding-block:.9em;border-top:1px solid var(--line)}
-.ed-facts dt {font-weight:700;margin-bottom:.25em}
 #reading>:where(.ed-guide,.ed-chapters){padding:var(--space) var(--paper-edge)}
 #reading>.ed-chapters{display:flex;gap:8vw;justify-content:center}
 #reading>.ed-chapters article{flex:1;margin:0}

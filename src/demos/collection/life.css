@@ -91,7 +91,6 @@
  .fur{display:grid;grid-template-columns:1fr 1fr;gap:4vw 7vw;align-items:center;padding:var(--space) var(--pad)}
  .fur .ed-detail{grid-area:1/2/3/3}
  .fur img{border-radius:40% 40% 5vw 5vw}
- .fur .ed-facts dt{font-size:18px}
  #reading>.ed-chapters{background:var(--accent);color:var(--contrast)}
 }
 .ed-vow{
@@ -100,8 +99,7 @@
  .letters .ed-detail img{aspect-ratio:2}
  .letters .ed-chapters{display:flex;gap:7vw;padding-top:4vw}
  .letters .ed-chapters article{margin:0;flex:1}
- .reception{display:grid;align-items:start;grid-template-columns:1.5fr 1fr;gap:7vw;padding:var(--space) 9vw}
- .reception .ed-facts{padding:4vw 3vw;border:1px solid;outline:1px solid var(--line);outline-offset:8px;text-align:center}
+ .reception{display:grid;align-items:start;grid-template-columns:1fr;gap:7vw;padding:var(--space) 9vw}
  .reception .ed-entries article{display:grid;grid-template-columns:30% 1fr}
  .reception span{font:italic 3vw/1 Georgia;grid-row:span 2}
 }
@@ -117,11 +115,10 @@
  #reading>.ed-guide{padding-bottom:0}
  .monograph{display:grid;grid-template-columns:1fr 1fr;gap:4vw 8vw;align-items:center;background:#efeee8;color:#141414;--line:#0004;padding:var(--space) var(--pad)}
  .monograph .ed-detail img{aspect-ratio:1}
- .monograph .ed-prose{align-self:start}
+ .monograph .ed-prose{grid-column:1/-1}
 }
 .ed-note{
- .scale{padding:var(--space) 8vw;display:grid;grid-template-columns:1.5fr 1fr;gap:8vw}
- .scale .ed-facts{padding:3vw;background:white;align-self:start;box-shadow:7px 7px #35231e12}
+ .scale{padding:var(--space) 8vw;display:grid;grid-template-columns:1fr;gap:8vw}
  .scale .ed-entries article{margin:0 0 0 95px;padding-block:22px;border-top:1px solid var(--line);position:relative}
  .scale .ed-entries span{position:absolute;left:-90px;top:1em;width:65px;height:65px;line-height:65px;text-align:center;border-radius:50%;color:white;background:var(--ink)}
  .metronome{background:#392522;color:#fffaf0;display:grid;grid-template-columns:1fr 1fr;gap:5vw 8vw;align-items:start;padding:var(--space) var(--pad)}
@@ -135,7 +132,6 @@
  .ed-paws .ed-entries img{width:55%}
  .ed-paws .fur .ed-detail,.ed-note .metronome .ed-detail{grid-area:auto}
  .ed-vow .reception span{font-size:6vw}
- .ed-vow .reception .ed-facts,.ed-note .scale .ed-facts{padding:28px}
  .ed-vow .letters .ed-chapters article,.ed-still .ed-entries span{margin-top:22px}
  .ed-still .ed-entries article{margin-block:38px;display:flex;min-height:65svh}
  .ed-still .ed-entries h3,.ed-note .metronome .ed-prose h2{font-size:24px}

@@ -17,8 +17,7 @@ export default function Luma() {
   const [slide, setSlide] = useState(0)
   const scenes = [{ art: 'terrace', name: '醒來，海就在這裡。', detail: '恆春半島　／　澄隅海岸旅宿' }, ...rooms]
   const room = scenes[slide]
-  const hours = '澄隅海岸旅宿　入住 15:00　退房 11:00'
-  const { wide, page, link, contact } = useShowroom('luma', hours)
+  const { wide, page, link, contact } = useShowroom('luma')
   const origin = (
     <>
       <h2>一棟朝海的老房子</h2>
@@ -122,7 +121,7 @@ export default function Luma() {
       </>,
     )
   return (
-    <Site brand="luma" note={hours}>
+    <Site brand="luma">
       <header>
         <nav>
           <button onClick={() => scrollTo('luma-day')}>島上日常</button>

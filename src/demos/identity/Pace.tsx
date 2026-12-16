@@ -48,8 +48,7 @@ const sessions = [
 export default function Pace() {
   const [day, setDay] = useState(0)
   const session = sessions[day]
-  const hours = '序速跑團　台北城市跑步社群'
-  const { wide, page, link, contact } = useShowroom('pace', hours)
+  const { wide, page, link, contact } = useShowroom('pace')
   const intro = (
     <>
       <h2>
@@ -139,7 +138,7 @@ export default function Pace() {
       </>,
     )
   return (
-    <Site brand="pace" note={hours}>
+    <Site brand="pace">
       <header>
         <div className="pace-stub">
           <Wordmark brand="pace" />

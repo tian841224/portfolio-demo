@@ -72,3 +72,19 @@ test('跑團週課表按時段跳到當天訓練內容', () => {
   click(/週日.*06:30/)
   expect(target.scrollIntoView).toHaveBeenCalledOnce()
 })
+
+test.each([
+  [Brasa, ['週二至週日', '17:30', '22:30']],
+  [Luma, ['入住', '15:00', '退房', '11:00']],
+  [Aoba, ['週一至週六', '09:00', '18:30', '週日休診']],
+  [Hanahi, ['枝日花室', '週二休息']],
+  [Pace, ['序速跑團', '台北城市跑步社群']],
+  [Arc, ['週二至週日', '10:00', '19:00']],
+] as const)('%s 在頁內列出品牌聯絡方式和到訪資訊', (Page, facts) => {
+  render(<Page />, { wrapper: MemoryRouter })
+  const contact = document.getElementById('contact')!
+  for (const text of facts) expect(contact.textContent).toContain(text)
+  expect(contact.querySelectorAll('address')).toHaveLength(1)
+  fireEvent.click(within(contact).getByRole('button', { name: /回頁首/ }))
+  expect(document.activeElement?.id).toBe('site-top')
+})

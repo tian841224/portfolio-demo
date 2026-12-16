@@ -6,7 +6,7 @@ import './culture.css'
 import { useInstrument } from './useInstrument.ts'
 
 export function Muse() {
-  const { cover, shot, entries, article, story, facts, image, guide } = parts('muse')
+  const { cover, shot, entries, article, story, image, guide } = parts('muse')
 
   return (
     <>
@@ -48,7 +48,6 @@ export function Muse() {
         <div className="exhibition">
           {article}
           {image}
-          {facts}
         </div>
         {story}
       </main>
@@ -57,7 +56,7 @@ export function Muse() {
 }
 
 export function Blue() {
-  const { cover, shot, entries, article, story, facts, image, guide } = parts('blue')
+  const { cover, shot, entries, article, story, image, guide } = parts('blue')
   const [playing, setPlaying] = useState(false)
   useEffect(() => {
     if (!playing) return
@@ -104,7 +103,6 @@ export function Blue() {
       </header>
       <main id="reading">
         <div className="gig">
-          {facts}
           {guide}
         </div>
         <div className="vinyl">
@@ -120,7 +118,7 @@ export function Blue() {
 }
 
 export function Folio() {
-  const { cover, subject, entries, article, story, facts, image, guide } = parts('folio')
+  const { cover, subject, entries, article, story, image, guide } = parts('folio')
   const [book, setBook] = useState(0)
   return (
     <>
@@ -158,7 +156,6 @@ export function Folio() {
         <div className="colophon">
           {article}
           {story}
-          {facts}
         </div>
       </main>
     </>
@@ -166,7 +163,7 @@ export function Folio() {
 }
 
 export function Clay() {
-  const { cover, shot, entries, article, story, facts, image, guide } = parts('clay')
+  const { cover, shot, entries, article, story, image, guide } = parts('clay')
   const [item, setItem] = useState(1)
   return (
     <>
@@ -201,7 +198,6 @@ export function Clay() {
         </div>
         {guide}
         <div className="glaze">
-          {facts}
           {story}
         </div>
       </main>
@@ -210,7 +206,7 @@ export function Clay() {
 }
 
 export function Reel() {
-  const { cover, closeup, shot, chapters, article, story, facts, image, guide } = parts('reel')
+  const { cover, closeup, shot, chapters, article, story, image, guide } = parts('reel')
   const [projector, setProjector] = useState(false)
   return (
     <>
@@ -247,7 +243,6 @@ export function Reel() {
           {story}
           <aside>
             {guide}
-            {facts}
           </aside>
         </div>
         <div className="projectionist">

@@ -27,8 +27,7 @@ const collection = [
 export default function Hanahi() {
   const [bloom, setBloom] = useState(0)
   const bouquet = collection[bloom]
-  const hours = '枝日花室　台南中西區　週二休息'
-  const { wide, page, link, contact } = useShowroom('hanahi', hours)
+  const { wide, page, link, contact } = useShowroom('hanahi')
   const story = (
     <>
       <div>
@@ -96,7 +95,7 @@ export default function Hanahi() {
       </>,
     )
   return (
-    <Site brand="hanahi" note={hours}>
+    <Site brand="hanahi">
       <header data-bloom={bouquet.art}>
         <div className="hanahi-florist">
           <Wordmark brand="hanahi" />
