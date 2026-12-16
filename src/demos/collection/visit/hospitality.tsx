@@ -2,49 +2,6 @@ import type { Parts } from './Visit.tsx'
 import './hospitality.css'
 
 export const hospitality = {
-  rill({ title, top, sketch, contact, fact }: Parts) {
-    return (
-      <>
-        <div className="roast-label">
-          {sketch}
-          {title}
-          <dl>{fact(0)}</dl>
-        </div>
-        <div className="method">
-          <dl>
-            {fact(1)}
-            {fact(2)}
-          </dl>
-          <div className="row">
-            {contact}
-            {top}
-          </div>
-        </div>
-      </>
-    )
-  },
-  levain({ title, mark, top, contact, fact, pic }: Parts) {
-    return (
-      <>
-        <div className="bread-sign">
-          {pic('cover')}
-          <div>
-            {mark}
-            {title}
-          </div>
-        </div>
-        <div className="paper">
-          <dl>{fact(0)}</dl>
-          {contact}
-        </div>
-        <dl className="slices">
-          {fact(1)}
-          {fact(2)}
-        </dl>
-        {top}
-      </>
-    )
-  },
   nagi({ title, top, contact, fact }: Parts) {
     return (
       <>
@@ -78,23 +35,6 @@ export const hospitality = {
             {contact}
             {top}
           </div>
-        </div>
-      </>
-    )
-  },
-  soma({ title, top, contact, fact, sketch }: Parts) {
-    return (
-      <>
-        {sketch}
-        {title}
-        <dl>
-          {fact(0)}
-          {fact(1)}
-          {fact(2)}
-        </dl>
-        <div>
-          {contact}
-          {top}
         </div>
       </>
     )

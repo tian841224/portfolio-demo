@@ -78,7 +78,7 @@ export function Team() {
   return (
     <section id="team" className="atelier-wrap">
       <div className="mx-auto grid max-w-[1080px] gap-x-16 md:grid-cols-2">
-        <div className="sticky top-0 z-10 h-[38vh] self-start overflow-hidden md:top-24 md:h-[560px] md:max-h-[min(calc(50svh+11rem),calc(100svh-6rem))]">
+        <div className="sticky top-0 z-10 h-[38vh] self-start overflow-hidden md:top-24 md:h-[560px] md:max-h-[min(calc(50svh+11rem),calc(100svh-6rem))] atelier-arch">
           {roles.map((role, index) => (
             <img
               key={role.image}
@@ -91,18 +91,18 @@ export function Team() {
             />
           ))}
         </div>
-        <div className="pt-12 text-center">
+        <div className="pt-12 atelier-roles">
           <SectionTitle en="Our people">團隊介紹</SectionTitle>
           {/* 換圖以畫面中線判定，往回捲時圖片才會對到正在讀的段落 */}
           {roles.map((role, index) => (
             <motion.div key={role.name} viewport={{ margin: '-50% 0px -50% 0px' }} onViewportEnter={() => setActive(index)}>
               <motion.div
-                className="mx-auto flex min-h-[45vh] max-w-xs flex-col items-center justify-center gap-4 md:min-h-[360px]"
+                className="flex min-h-[38vh] flex-col justify-center gap-4 md:min-h-[300px]"
                 initial={{ opacity: 0.55 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ amount: 0.6 }}
               >
-                <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full border border-[#a18868] text-[#937049]">
+                <span aria-hidden="true" className="atelier-role-no">
                   0{index + 1}
                 </span>
                 <h3 className="text-2xl font-light tracking-[3px] text-[#453222]">{role.name}</h3>

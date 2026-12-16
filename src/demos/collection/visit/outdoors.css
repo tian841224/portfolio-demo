@@ -10,21 +10,6 @@
  .rules dl{display:flex;gap:4vw}
  .rules #contact{flex:none}
 }
-.visit-velo{
- display:grid;grid-template-columns:1.1fr 1fr;background:#151817;
- .start{position:relative;isolation:isolate;padding:4vw var(--edge);color:#def652}
- img{position:absolute;inset:0;height:100%;z-index:-1;filter:brightness(.32) grayscale(1)}
- h2{font:italic 900 2.5vw var(--sans);margin-bottom:3em}
- dt{font-weight:800}
- .start dt{display:inline;margin-right:1em}
- .start dd{display:inline}
- strong{display:block;font:italic 900 11vw/1.1 var(--sans);letter-spacing:-.08em;margin:.05em 0 .15em}
- .kit{padding:5vw;background:#def652;color:#151817;align-content:center}
- .kit dt{font-size:1.45em}
- .kit dt:before{content:'↗';padding-right:1em}
- .kit .visit-point{border-top:2px solid;padding:1.3em 0}
- .row{margin-top:1.5em;flex-wrap:wrap}
-}
 .visit-tide{
  padding-top:var(--edge);background:#d5e9df;
  .row,.pair{margin-inline:10vw}
@@ -59,38 +44,10 @@
  dt:before{content:'';width:18px;height:18px;background:linear-gradient(135deg,transparent 50%,#134977 51%)}
  .visit-top{margin-top:1.6em}
 }
-.visit-dawn{
- background:#ffede4;
- .sunrise{height:clamp(190px,35vw,700px);clip-path:ellipse(70% 100% at 50% 0)}
- img{height:100%;object-position:50% 36%}
- .pasture{margin:-6vw 9vw 0;padding:4vw 6vw;position:relative;background:#fff5ef;border-radius:50% 50% 0 0/7vw 7vw 0 0}
- h2{text-align:center;letter-spacing:.22em}
- dl{display:grid;grid-template-columns:1fr 1fr;gap:2.2em 6vw;margin:2em 0}
- .visit-point:first-child{grid-column:1/-1;justify-self:center;text-align:center}
- .visit-point:first-child dt{color:#a84729;font-size:.94em}
- .visit-point:first-child dd{font:500 1.18em/1.9 var(--serif)}
- .row{border-top:var(--fine);padding-top:2em}
-}
-.visit-snow{
- display:grid;grid-template-columns:3fr 2fr;align-items:stretch;
- .station{padding:4vw var(--edge);background:#142540;color:#e2f0fa}
- h2{font:800 var(--type) var(--sans)}
- svg{width:35%;margin:-1em 0 0 auto;color:#ffe44c}
- strong{display:block;color:#ffe44c;font:900 12vw/1 var(--sans);letter-spacing:-.055em;margin-bottom:.16em}
- .station dt{float:left;margin-right:1.5em}
- .lodge{display:grid;align-content:center;background:#e2f0fa;padding:4vw}
- .lodge .visit-point{margin-bottom:2em}
- .lodge dt{background:#142540;color:#fff;display:inline-block;padding:.2em .9em}
- #contact{border-top:2px solid;padding-top:1.6em}
- .visit-top{justify-self:start;margin-top:.6em}
-}
 @media(max-width:740px){
  .visit-crux{
   .gym{padding-block:1em 2em}strong{font-size:12vw;margin:.4em 0}
   .rules,.rules dl{display:grid;gap:2em}
- }
- .visit-velo{grid-template-columns:1fr;
-  .start,.kit{padding:3em 8vw}h2{font-size:1.6em}strong{font-size:23vw}
  }
  .visit-tide{
   .visit-name{font-size:2.4em}.row{margin:1em 8vw 2em}
@@ -104,6 +61,4 @@
  .visit-sail{grid-template-columns:1fr;padding-block:3em;
   i{font-size:16vw}.island img{max-width:360px;margin:auto}
  }
- .visit-dawn{.pasture{margin:-8vw 4vw 0;padding:2.8em 6vw}dl{grid-template-columns:1fr;text-align:center}}
- .visit-snow{grid-template-columns:1fr;.station,.lodge{padding:2.5em 8vw}strong{font-size:24vw}}
 }

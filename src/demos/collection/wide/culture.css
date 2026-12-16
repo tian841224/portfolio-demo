@@ -38,54 +38,5 @@
  nav{position:absolute;bottom:2vh;right:5vw}
 }
 @keyframes spin-record{to{rotate:360deg}}
-.spread.wide-folio{
- display:grid;grid-template-rows:auto 1fr;padding:0 6vw 3vh;background:#e5e8dc;
- nav{justify-content:space-between;border-bottom:5px double;padding:2vh 0}
- h1{font:bold italic 4vw Georgia}
- .library{display:flex;align-self:center;align-items:center;gap:4vw;margin:4vh 0}
- .spines{display:flex;align-items:end}
- .spines button{writing-mode:vertical-rl;padding:20px 1vw;background:#b64b30;color:#fff2cf;box-shadow:inset 3px 0 #0003,4px 8px 10px #10181128;display:flex;height:48vh;min-height:310px;justify-content:space-between;align-items:center;gap:14px;font:1.32vw var(--serif);letter-spacing:.24em;transition:translate .4s}
- .spines button+button{background:#1b5263;height:53vh}
- .spines button:last-child{background:#efce94;color:var(--ink);height:44vh}
- .spines [aria-current=true]{translate:0 -4vh}
- .book{display:grid;grid-template-columns:1fr 1fr;flex:1;box-shadow:2px 6px #c0b79c,3px 12px #254438,10px 24px 30px #19221629;outline:5px solid #254438}
- .book section{min-height:56vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2vh;padding:3vw 3.5vw;background:linear-gradient(90deg,#fffaf0 90%,#ddd3c0)}
- .book .leaf{background:linear-gradient(90deg,#e4dac8,#fffaf0 10%);transform-origin:left;animation:folio-leaf .55s ease}
- .leaf img{height:18vh}
- h2{font:500 2.4vw var(--serif)}
- blockquote{font:1.42vw/2.25 var(--serif)}
-}
 @keyframes folio-leaf{from{transform:perspective(1400px) rotateY(-60deg);opacity:.3}}
-.spread.wide-clay{
- display:grid;grid-template-columns:65% 1fr;grid-template-rows:auto 1fr;column-gap:5vw;padding:4vh 5vw 6vh;align-items:center;
- h1{font:2.6vw var(--serif);letter-spacing:.12em}
- nav{grid-area:1/2;justify-content:end}
- .pots{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:1vw;align-items:end}
- .pots button:nth-child(2){margin-bottom:10vh}
- .pots button:last-child{margin-bottom:-5vh}
- .pots img{height:42vh;filter:saturate(.3);transition:filter .5s}
- .pots [aria-current=true] img{filter:none;outline:1px solid;outline-offset:7px}
- .pots span{display:block;margin-top:2em}
- section{border-top:1px solid;padding-top:2em}
- section b,section button{display:block;margin-top:3vh}
- section button{border-bottom:1px solid}
- h2{font:3vw var(--serif);margin:.6em 0}
-}
-.spread.wide-reel{
- display:grid;grid-template-rows:auto 1fr auto;gap:2vh;padding:0 4vw 4vh;background:#f6eecf;color:#881e12;
- header{display:flex;align-items:center;gap:3vw;border-bottom:6px double}
- h1{font:900 6vw/1.2 Georgia;letter-spacing:-.09em}
- header b{margin-right:auto}
- .theatre-stage{position:relative;isolation:isolate;display:flex;align-items:end;justify-content:center;color:var(--ink);background:#090605}
- .theatre-stage img{position:absolute;inset:0;height:100%;z-index:-1;animation:film-run .75s ease}
- .theatre-stage>h2{position:absolute;top:42%;left:48%;translate:-50% -50%;font:600 2vw var(--serif);color:#521712}
- .theatre-stage>div{padding:10vh 4vw 3vh;background:linear-gradient(transparent,#0a0202ed);width:100%;color:white}
- .theatre-stage>div button{position:absolute;top:20px;right:20px;background:#190d0cdb;padding:10px 18px}
- .theatre-stage>div h2{font:2.2vw var(--serif);margin-bottom:1vh}
- .tickets{display:flex;gap:2vw}
- .tickets button{flex:1;padding:1vh 2vw;border-block:7px dotted;display:flex;align-items:center;gap:2vw;background:#841704;color:#fff1cc}
- .tickets button[aria-current=true]{background:#2d130d}
- time{font:3.6vw Georgia}
- .tickets i{font:12px Georgia;writing-mode:vertical-rl;border-left:1px dashed;padding-left:1em;margin-left:auto}
-}
 @keyframes film-run{from{clip-path:inset(0 49%)}to{clip-path:inset(0)}}

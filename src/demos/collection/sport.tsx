@@ -4,58 +4,6 @@ import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
 import './sport.css'
 
-export function Soma() {
-  const { cover, shot, title, entries, article, story, image, guide } = parts('soma')
-  const [practice, setPractice] = useState(0)
-  return (
-    <>
-      <header>
-        <nav className="ed-row">
-          <b>soma</b>
-          <button onClick={() => go('story')}>緩身瑜珈</button>
-          <button onClick={() => go('info')}>課前須知</button>
-        </nav>
-        <div className="studio-light">
-          {cover}
-          <div className="breath" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <h1>{title}</h1>
-        </div>
-        <div className="soma-day">
-          <h2>這週，練習什麼？</h2>
-          <div className="days">
-            {entries.map(([day], i) => (
-              <button key={day} aria-current={i === practice} onClick={() => setPractice(i)}>
-                {day.slice(0, 2)}
-              </button>
-            ))}
-          </div>
-          <div className="pose">
-            {shot(practice)}
-            <div>
-              <small>{entries[practice][0]}</small>
-              <h3>{entries[practice][1]}</h3>
-            </div>
-          </div>
-          <p aria-live="polite">{entries[practice][2]}</p>
-          <button onClick={() => go('guide')}>看完整的一週　↓</button>
-        </div>
-      </header>
-      <main id="reading">
-        {guide}
-        <div className="mat">
-          {article}
-          {image}
-        </div>
-        {story}
-      </main>
-    </>
-  )
-}
-
 export function Crux() {
   const { cover, shot, subject, entries, article, story, image, guide } = parts('crux')
   const [wall, setWall] = useState(2)
@@ -95,64 +43,6 @@ export function Crux() {
           {article}
         </div>
         {story}
-      </main>
-    </>
-  )
-}
-
-export function Velo() {
-  const { cover, title, entries, article, story, image, guide } = parts('velo')
-  const [ride, setRide] = useState(1)
-  return (
-    <>
-      <header>
-        <nav className="ed-row">
-          <i>vélo</i>
-          <small>輪界　/　新店公路車隊</small>
-          <button onClick={() => go('story')}>關於車隊</button>
-          <button onClick={() => go('guide')}>騎乘路線</button>
-        </nav>
-        <div className="cycling">
-          {cover}
-          <h1>
-            {title}
-            <small>THE SUNDAY RIDE　/　06:00</small>
-          </h1>
-        </div>
-        <div className="profile">
-          <div>
-            <small>週末團騎・路線海拔示意</small>
-            <h2>{entries[ride][1]}</h2>
-          </div>
-          <svg viewBox="0 0 300 95" aria-hidden="true">
-            <polyline
-              key={ride}
-              pathLength="1"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              points={profiles[ride]}
-            />
-          </svg>
-          <div>
-            {entries.map(([km], i) => (
-              <button key={km} aria-current={ride === i} onClick={() => setRide(i)}>
-                {km}
-              </button>
-            ))}
-            <p>累積爬升　+{[48, 485, 920][ride]} m</p>
-          </div>
-        </div>
-      </header>
-      <main id="reading">
-        {guide}
-        <div className="peloton">
-          {image}
-        </div>
-        <div className="club">
-          {article}
-          {story}
-        </div>
       </main>
     </>
   )

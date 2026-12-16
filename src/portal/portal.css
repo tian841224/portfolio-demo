@@ -157,14 +157,11 @@
 .id-mark { display: inline-flex; align-items: center; gap: .36em; line-height: 1; white-space: nowrap; }
 .mark-brasa { font: 1.55rem/1 Georgia,serif; letter-spacing: .12em; }
 .mark-luma { font: 1.42rem/1 Georgia,serif; letter-spacing: .16em; }
-.mark-pace { font: 850 italic 1.45rem/1 'Manrope Variable',sans-serif; letter-spacing: -.07em; }
 .mark-aoba { font-size: 1.22rem; letter-spacing: .08em; font-weight: 600; }
 .mark-hanahi { font: italic 2rem/1 Georgia,serif; letter-spacing: -.065em; }
-.mark-arc { font: 800 1.4rem/1 'Space Grotesk',sans-serif; letter-spacing: -.06em; }
-.portfolio-art .mark-pace { color: #e0ff47; }
 .art-aoba .mark-aoba { color: #125654; }
 .art-aoba::before { background: linear-gradient(#ffffffe0,transparent 40%); }
-.art-arc::before, .art-hanahi::before, .art-luma::before { background: linear-gradient(155deg,#16100ea8,transparent 52%); }
+.art-hanahi::before, .art-luma::before { background: linear-gradient(155deg,#16100ea8,transparent 52%); }
 .directory-tabs:has(button:nth-child(8)) { gap: 12px; align-items: baseline; }
 .directory-tabs > div:has(button:nth-child(8)) { column-gap: clamp(14px,1.45vw,30px); }
 @media (max-width: 680px) {

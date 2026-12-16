@@ -2,37 +2,6 @@ import { useState } from 'react'
 import { profiles } from '../profiles.ts'
 import { num, type Props } from './model.tsx'
 import './sport.css'
-export function Soma({ b }: Props) {
-  const [day, set] = useState(0)
-  return (
-    <>
-      <header>
-        <h1>soma</h1>
-        <small>{b.subject}</small>
-        {b.journal('教室裡的日常')}
-        {b.visit('課前須知與地址')}
-      </header>
-      <div className="practice">
-        <small>{b.guide[0]}</small>
-        <h2>這週，練習什麼？</h2>
-        <p>{b.guide[1]}</p>
-      </div>
-      <div className="petals">
-        {b.entries.map(([time, name, copy], i) => (
-          <button aria-current={i === day} key={time} onClick={() => set(i)}>
-            <span>{b.img(i)}</span>
-            <b>{time}</b>
-            <h3>{name}</h3>
-            {day === i && <p className="change">{copy}</p>}
-          </button>
-        ))}
-      </div>
-      <button className="breathe-in" onClick={() => b.jump('breathing')}>
-        ◯　跟著圓圈呼吸　↓
-      </button>
-    </>
-  )
-}
 export function Crux({ b }: Props) {
   const [wall, set] = useState(2)
   return (
@@ -62,47 +31,6 @@ export function Crux({ b }: Props) {
         </div>
       </aside>
       <h2>{b.title}</h2>
-    </>
-  )
-}
-export function Velo({ b }: Props) {
-  const [ride, set] = useState(1)
-  return (
-    <>
-      <div className="backdrop">{b.img('cover')}</div>
-      <nav>
-        <h1>vélo</h1>
-        <small className="stamp">輪界 / 新店公路車隊</small>
-        {b.visit('集合前一晚')}
-        {b.journal('車隊故事')}
-      </nav>
-      <div className="km">
-        {b.entries.map(([km], i) => (
-          <button key={km} aria-current={i === ride} onClick={() => set(i)}>
-            {km}
-          </button>
-        ))}
-      </div>
-      <section key={ride} className="change">
-        <small>THE SUNDAY RIDE　/　06:00</small>
-        <h2>{b.entries[ride][1]}</h2>
-        <p>{b.entries[ride][2]}</p>
-      </section>
-      <figure>
-        <svg viewBox="0 0 300 95" aria-label="路線海拔示意" role="img" preserveAspectRatio="none">
-          <polygon points={'0,95 ' + profiles[ride] + ' 300,95'} fill="currentColor" opacity=".1" />
-          <polyline
-            className="trace"
-            key={ride}
-            pathLength="1"
-            points={profiles[ride]}
-            stroke="currentColor"
-            strokeWidth="1.25"
-            fill="none"
-          />
-        </svg>
-        <figcaption>爬升 +{[48, 485, 920][ride]} m　/　路線海拔示意</figcaption>
-      </figure>
     </>
   )
 }

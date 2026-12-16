@@ -60,7 +60,6 @@
   .keyboard button:nth-child(4n){animation-delay:.45s}
  }
  .ed-rouge .panorama{animation:open-drape 1.2s ease-out}
- .ed-axis details[open] p{animation:lift .42s ease-out}
  .ed-blue .needle:disabled span{animation:ed-vinyl 2.8s linear}
  @supports (animation-timeline:view()){
   @keyframes drift {to{translate:0 18%;scale:1.12}}
@@ -74,7 +73,7 @@
   :is(.ed-ridge .panorama,.voyage,.cycling,.surf,.perfume,.roast)>img{
     animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%
   }
-  :is(.ed-reel .marquee>div,.ed-form .chair figure,.ed-desk .workspace figure,.ed-muse .exhibit,.ed-helios .plant){
+  :is(.ed-desk .workspace figure,.ed-muse .exhibit){
     animation:close-frame linear both;animation-timeline:view();animation-range:exit 12% exit 85%
   }
   .edition {
@@ -82,12 +81,12 @@
     animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view();animation-range:entry 0% cover 34%
    }
   }
-  :is(.ed-soma,.ed-vow,.ed-paws,.ed-sail,.ed-dawn,.ed-scent,.ed-clay) :is(.ed-entries img,.ed-detail img){animation-name:bloom}
-  :is(.ed-velo,.ed-snow,.ed-relay,.ed-helios,.ed-layer,.ed-crux,.ed-desk) .ed-entries article{animation-name:approach}
-  :is(.ed-tide,.ed-levain,.ed-dawn,.ed-rill,.ed-ridge) .ed-detail img{animation-name:crest}
-  :is(.ed-muse,.ed-note,.ed-form,.ed-reel,.ed-hours,.ed-nagi,.ed-rouge) :is(.ed-detail img,.ed-chapters img,.grain img){animation-name:unroll}
-  :is(.ed-still,.ed-blue,.ed-reel,.ed-ridge,.ed-desk) :is(.ed-entries img,.ed-detail img){animation-name:proof}
-  :is(.ed-axis,.ed-folio,.ed-vow,.ed-nagi,.ed-clay,.ed-scent) :is(.ed-chapters article,.ed-prose h2){animation-name:lift}
+  :is(.ed-vow,.ed-paws,.ed-sail) :is(.ed-entries img,.ed-detail img){animation-name:bloom}
+  :is(.ed-relay,.ed-crux,.ed-desk) .ed-entries article{animation-name:approach}
+  :is(.ed-tide,.ed-ridge) .ed-detail img{animation-name:crest}
+  :is(.ed-muse,.ed-note,.ed-hours,.ed-nagi,.ed-rouge) :is(.ed-detail img,.ed-chapters img,.grain img){animation-name:unroll}
+  :is(.ed-still,.ed-blue,.ed-ridge,.ed-desk) :is(.ed-entries img,.ed-detail img){animation-name:proof}
+  :is(.ed-vow,.ed-nagi) :is(.ed-chapters article,.ed-prose h2){animation-name:lift}
   .ed-hours .ed-sketch{animation-name:dial-tick}
   .ed-hours .movement{view-timeline:--mechanism}
   .ed-hours .movement .ed-detail img{

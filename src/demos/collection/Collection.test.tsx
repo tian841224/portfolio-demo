@@ -58,13 +58,13 @@ test.each(collection)('$name 主圖與細節照使用本地路徑，專文、指
 })
 
 test('從展示中心以新主題搜尋，導覽可直接跳到對應段落', async () => {
-  render(<MemoryRouter initialEntries={['/?q=本月豆單']}><App /></MemoryRouter>)
-  fireEvent.click(screen.getByRole('link', { name: '體驗 溪間咖啡 Rill' }))
-  const guide = await screen.findByRole('region', { name: '本月豆單' })
+  render(<MemoryRouter initialEntries={['/?q=今夜酒單']}><App /></MemoryRouter>)
+  fireEvent.click(screen.getByRole('link', { name: '體驗 紅幕酒吧 Rouge' }))
+  const guide = await screen.findByRole('region', { name: '今夜酒單' })
   guide.scrollIntoView = vi.fn()
-  click('本月豆單')
+  click('翻開酒單 ↓')
   expect(guide.scrollIntoView).toHaveBeenCalledOnce()
-  expect(guide.textContent).toContain('早班配方')
+  expect(guide.textContent).toContain('洛神花')
 })
 
 test('搜尋與分類保留，回到剛才瀏覽的作品', async () => {
@@ -76,17 +76,7 @@ test('搜尋與分類保留，回到剛才瀏覽的作品', async () => {
   expect(document.activeElement).toBe(screen.getByRole('link', { name: '體驗 藍調現場 Blue Hour' }))
 })
 
-test.each(['helios', 'form', 'reel'] as const)('%s 的橫幅畫廊可切換情境照', slug => {
-  open(slug)
-  const art = () => screen.getByRole('banner').querySelector('img')!.alt
-  expect(art()).toBe(stories[slug].cover)
-  click('切換情境照')
-  expect(art()).toBe(stories[slug].detail)
-  click('切換情境照')
-  expect(art()).toBe(stories[slug].cover)
-})
-
-test.each(['levain', 'relay', 'muse', 'blue', 'ridge', 'snow'] as const)('%s 首頁索引可直達三個對應項目', slug => {
+test.each(['relay', 'muse', 'blue', 'ridge'] as const)('%s 首頁索引可直達三個對應項目', slug => {
   open(slug)
   const banner = screen.getByRole('banner')
   for (const [, name] of readings[slug].entries) {
@@ -97,26 +87,7 @@ test.each(['levain', 'relay', 'muse', 'blue', 'ridge', 'snow'] as const)('%s 首
   }
 })
 
-test('光座戲院的兩個放映時段分別導向對應的劇情介紹', () => {
-  open('reel')
-  for (const [index, time] of ['14:00', '19:00'].entries()) {
-    const [title] = stories.reel.chapters[index]
-    const article = screen.getByRole('heading', { name: title }).closest('article')!
-    article.scrollIntoView = vi.fn()
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(time + '.*' + title) }))
-    expect(article.scrollIntoView).toHaveBeenCalledOnce()
-  }
-})
-
 test.each([
-  ['rill', '3 杯', '咖啡粉 45 g'],
-  ['velo', '62 km', '+920 m'],
-  ['helios', '15 時', '65 kW'],
-  ['form', '顯示尺寸', '76 cm'],
-  ['scent', '尾調', '雪松與白麝香'],
-  ['folio', '往南的月台', '彈珠汽水'],
-  ['clay', '掌心小杯', '口徑 7 cm'],
-  ['dawn', '抬頭看球頂', '回到地面'],
   ['still', 'Frame 18', '回到封面'],
 ] as const)('%s 的主題操作會更新正在看的內容', (slug, trigger, result) => {
   open(slug)
@@ -127,7 +98,6 @@ test.each([
 })
 
 test.each([
-  ['soma', '週六', '雙人練習'],
   ['desk', '玻璃會議室', '玻璃會議室'],
   ['hours', '錶冠', '錶殼與錶冠特寫'],
   ['sail', '17:30', '往燈塔的方向'],

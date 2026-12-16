@@ -7,10 +7,8 @@ import './location.css'
 const addresses: Record<Brand, string> = {
   brasa: '台北市大安區炭木巷 15 號',
   luma: '屏東縣恆春鎮澄海路 9 號',
-  pace: '台北市大同區河堤巷 17 號',
   aoba: '台中市西區青禾路 16 號',
   hanahi: '台南市中西區枝日巷 6 號',
-  arc: '台北市內湖區弧線路 11 號',
 }
 
 export function Location({ brand, showReturn = false }: { brand: Brand; showReturn?: boolean }) {
@@ -92,20 +90,6 @@ export function Location({ brand, showReturn = false }: { brand: Brand; showRetu
             </div>
           </>
         )
-      case 'pace':
-        return (
-          <>
-            <div>
-              {mark}
-              <h2>台北城市跑步社群</h2>
-            </div>
-            <p>序速跑團</p>
-            <div>
-              {address}
-              {links}
-            </div>
-          </>
-        )
       case 'hanahi':
         return (
           <>
@@ -118,22 +102,6 @@ export function Location({ brand, showReturn = false }: { brand: Brand; showRetu
               {links}
             </div>
             <div>{picture('petals', '花瓣與枝葉的細節')}</div>
-          </>
-        )
-      case 'arc':
-        return (
-          <>
-            <div>
-              <h2>弧線跑車展間</h2>
-              <p>週二至週日</p>
-              <strong>10:00 – 19:00</strong>
-              {address}
-            </div>
-            <div className="headlights">
-              {picture('lights', '車燈與車身線條')}
-              {mark}
-            </div>
-            {links}
           </>
         )
     }

@@ -35,41 +35,5 @@
  .sextant img{width:42%;aspect-ratio:1;margin:0 auto 14px;border-radius:50%}
  .sextant h2{font:400 2vw var(--serif);margin:.4em 0}
 }
-.spread.wide-dawn{
- display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding:2vh 5vw 3vh;
- .sky{position:absolute;inset:0;z-index:-1;animation:takeoff .98s cubic-bezier(.12,.7,.2,1)}
- .sky img{height:100%;mask-image:linear-gradient(transparent,#0003 19%,#000 47%)}
-
- nav{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1em}
- h1{font:italic 4.6vw Georgia;letter-spacing:-.05em}
- header{margin-top:4vh}
- h2{font:400 3vw var(--serif);letter-spacing:.14em;margin:10px 0;text-shadow:0 1px 10px #fffffc}
- .ascend{position:absolute;top:48%;right:10vw;border-radius:50%;aspect-ratio:1;width:clamp(132px,10vw,180px);background:#fff1cb;rotate:10deg;box-shadow:0 8px 40px #9c541d38}
- aside{padding:12px 26px;background:#fff6e8;justify-self:center;width:min(65vw,850px);box-shadow:0 2vh 50px #5d2d1238}
- aside div{display:flex;align-items:center;justify-content:space-around}
- aside button{padding:9px 20px;border-radius:40px}
- aside [aria-expanded=true]{background:var(--accent);color:white}
- aside p{padding:15px 0}
-}
-.spread.wide-snow{
- display:grid;grid-template-columns:64fr 36fr;grid-template-rows:auto 1fr;
- header{grid-column:1/-1;display:flex;gap:2vw;align-items:center;background:var(--ink);color:white;padding:1vh 4vw}
- h1{font:italic 950 3.5vw var(--sans)}
- header small{margin-right:auto}
- .piste{position:relative}
- .piste svg{position:absolute;width:100%;height:100%}
- .piste button{background:var(--ink);color:white;position:absolute;padding:.8em 1em;font-weight:700;left:6%;top:74%}
- .piste button+button{left:23%;top:43%}
- .piste button:last-of-type{left:56%;top:4%}
- .piste [aria-current=true]{background:var(--accent);color:var(--ink);rotate:-5deg}
- .piste small{position:absolute;bottom:4%;left:5%}
- article{display:flex;flex-direction:column;justify-content:space-between;background:white;padding-bottom:4vh}
- article>div:first-child{position:relative}
- img{height:39vh}
- article h2{position:absolute;bottom:6%;left:8%;color:white;text-shadow:0 3px 15px #1237;font:italic 900 3.7vw var(--sans)}
- article section{padding:2vw 3vw}
- h3{font-size:2.2vw;font-weight:800;margin:.4em 0}
- .wide-steps{margin-left:3vw}
-}
 
 @keyframes takeoff{from{clip-path:ellipse(40% 0% at 50% 100%)}to{clip-path:ellipse(110% 110% at 50% 100%)}}

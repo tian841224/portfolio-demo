@@ -1,38 +1,4 @@
 
-.ed-axis {
- header { background:#faf9f5; color:#10213a; }
- nav { padding:1.3em 6vw; border-bottom:1px solid #b8b7ac; }
- nav b { font:42px Georgia; letter-spacing:-.05em; border-right:1px solid; padding-right:18px; }
- nav span,.ed-row small { margin-right:auto; }
- .opinion { display:grid; grid-template-columns:43% 57%; align-items:center; }
- .opinion > div { padding:7vw 0 7vw 6vw; }
- .opinion img { max-height:75svh; clip-path:polygon(18% 0,100% 0,100% 100%,0 100%); }
- h1 { margin:.6em 0; }
- .opinion button { margin-top:2.5em; color:#8b3b29; border-bottom:2px solid; padding-bottom:8px; }
- .cases { display:grid; grid-template-columns:40% 60%; padding:5vw 8vw; }
- .cases h2 { grid-row:span 3; }
- details { border-top:1px solid var(--line); padding:1.5em 0; }
- summary { cursor:pointer; font-size:1.18em; }
- details p { margin:1em 0; }
- details button { color:var(--accent); }
-}
-.ed-helios {
- header { padding:0 5vw; }
- .solar { display:flex; align-items:center; justify-content:space-between; }
- .solar b { font-size:clamp(24px,3.3vw,62px); letter-spacing:-.06em; }
- .solar button { margin-left:2em; }
- .plant { position:relative; height:51svh; overflow:hidden; border-radius:0 7vw; }
- .plant h1 { position:absolute; bottom:0; width:100%; padding:6vw 4vw 3vw; color:white; background:linear-gradient(transparent,#012b2399); }
- .plant button { background:var(--accent); border-radius:28px; position:absolute; right:3vw; bottom:3vw; padding:1em 1.6em; }
- .power { display:grid; grid-template-columns:1fr 2fr; gap:4vw; align-items:center; margin:3vw 0 5vw; }
- .power h2 { display:inline; margin-right:1em; font-variant-numeric:tabular-nums; }
- .power section > small { display:block; }
- output { font-size:2em; font-weight:bold; }
- .power div { display:flex; height:150px; gap:2%; }
- .power div button { width:20%; display:flex; flex-direction:column; justify-content:end; }
- .power span { width:100%; background:#b3d6aa; border-radius:.7em .7em 0 0; }
- .power [aria-current=true] span { background:var(--ink); }
-}
 .ed-relay {
  nav { background:#fff; padding:.8em 5vw; }
  nav b { font:italic 850 32px var(--sans); color:var(--accent); }
@@ -67,15 +33,8 @@
  figcaption { background:white; padding:1em 1.6em; position:absolute; inset:auto 3% 3%; border-radius:12px; }
 }
 @media(max-width:760px) {
- .ed-axis nav span,.ed-relay nav small,.ed-desk nav span { display:none; }
- .ed-axis .opinion,.ed-axis .cases,.ed-helios .power,.ed-relay .ports,.ed-desk .workspace { grid-template-columns:1fr; }
- .ed-axis .opinion img { height:35vh; clip-path:polygon(0 15%,100% 0,100% 100%,0 100%); }
- .ed-axis .opinion > div { padding:10vw 6vw 3vw; }
- .ed-axis .cases h2 { margin:1em 0; }
- .ed-helios .solar { padding:16px 0; }
- .ed-helios .solar button { margin-left:12px; }
- .ed-helios .plant h1 { padding-bottom:88px; }
- .ed-helios .power { padding:15px 0; }
+ .ed-relay nav small,.ed-desk nav span { display:none; }
+ .ed-relay .ports,.ed-desk .workspace { grid-template-columns:1fr; }
  .ed-relay .ports > div:first-child { padding:6vw; }
  .ed-relay .ports div + div button { font-size:12px; }
  .ed-relay nav b,.ed-desk nav strong { font-size:21px; }
@@ -87,24 +46,6 @@
  .ed-desk figure { height:51vh; }
 }
 
-.ed-axis {
- .brief{display:grid;grid-template-columns:1fr;gap:8vw;padding:var(--space) 8vw;background:#f9f8f5;color:#12243c;--line:#adb3b9}
- .brief .ed-entries article{border-top:2px solid;padding-top:20px}
- .brief .ed-entries span{float:right;color:#853f2c;font:26px Georgia}
- .byline{display:grid;grid-template-columns:35% 1fr;gap:7vw;padding:var(--space) 10vw}
- .byline .ed-detail{position:sticky;top:12vh;align-self:start}
- .byline img{aspect-ratio:.8}
- .byline .ed-prose{border-bottom:1px solid;padding-bottom:40px;margin-bottom:40px}
-}
-.ed-helios {
- .panel-array .ed-detail{grid-column:1/-1}
- .ed-guide{grid-column:span 2;padding:var(--space) var(--paper-edge)}
- .ed-entries{display:flex;gap:3vw}
- .ed-entries article{flex:1;margin:0;padding:2vw;border-top:5px solid;background:var(--shade)}
- .ed-entries span{font:700 3vw var(--sans);letter-spacing:-.05em}
- .generation{display:grid;grid-template-columns:1fr 1fr;gap:10vw;padding:var(--space) var(--paper-edge)}
- .generation .ed-prose h2{font-size:3vw}
-}
 .ed-relay{
  .manifest{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:6vw;padding:var(--space) var(--paper-edge)}
  .manifest aside{background:#ecf3fb;padding:2vw}
@@ -129,28 +70,16 @@
  .resident .ed-prose{position:relative;padding:3vw;background:white;width:47%;margin:-15vw 5vw 0 auto}
 }
 @media(max-width:760px){
- .ed-axis .brief,.ed-axis .byline,.ed-helios .panel-array,.ed-helios .generation,.ed-relay .manifest,.ed-relay .terminal,.ed-desk .spaces{grid-template-columns:1fr}
- .ed-axis .byline .ed-detail{position:static}
- .ed-axis .byline img{aspect-ratio:1.6}
+ .ed-relay .manifest,.ed-relay .terminal,.ed-desk .spaces{grid-template-columns:1fr}
  .ed-relay .manifest aside{padding:24px}
- .ed-helios .ed-guide{grid-column:1}
- .ed-helios .ed-entries,.ed-relay .terminal .ed-chapters{flex-direction:column}
- .ed-helios .ed-entries article{padding:22px}
- .ed-helios .ed-entries span,.ed-helios .generation .ed-prose h2,.ed-relay .ed-entries span{font-size:25px}
+ .ed-relay .terminal .ed-chapters{flex-direction:column}
+ .ed-relay .ed-entries span{font-size:25px}
  .ed-relay .ed-entries small{font-size:11px}
  .ed-desk .ed-entries article{display:block;padding:0 16px}
  .ed-desk .resident img{width:100%;height:55vw}
  .ed-desk .resident .ed-prose{margin:-6vw auto 0;width:89%;padding:24px}
 }
 
-.ed-axis {
- .opinion{display:flex;flex-direction:column;align-items:center;text-align:center}
- .opinion>div{padding:4.5vw 6vw 3vw}
- .opinion h1{white-space:normal;margin:.25em 0}
- .opinion p{margin:auto}
- .opinion button{margin-top:1.5em}
- .opinion img{height:36svh;clip-path:none;object-position:center 58%}
-}
 .ed-desk {
  .workspace{display:flex;flex-direction:column}
  .workspace section{display:grid;grid-template-columns:repeat(4,1fr);width:100%;padding:0;align-items:center}
@@ -161,8 +90,6 @@
  .workspace figcaption{background:#fffffff5;width:fit-content;border-radius:0}
 }
 @media(max-width:760px){
- .ed-axis .opinion>div{padding:36px 7vw}
- .ed-axis .opinion h1{white-space:pre-line;font-size:30px}
  .ed-desk {
   .workspace section{grid-template-columns:1fr 1fr}
   .workspace small{display:none}

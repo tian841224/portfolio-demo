@@ -12,68 +12,11 @@
  .watch button { padding:1em 1.5em; border-bottom:1px solid #ffffff30; }
  .watch [aria-current=true] { border-color:var(--accent); color:var(--accent); }
 }
-.ed-form {
- header { padding:0 4vw 4vw; background:white; }
- header > .ed-row { padding:16px 0; }
- header b { font-size:clamp(26px,4vw,90px); line-height:1; letter-spacing:-.08em; }
- header span { margin-right:auto; }
- .chair { display:grid; grid-template-columns:70% 30%; background:var(--paper); }
- .chair figure { height:72svh; position:relative; }
- .chair figure div { position:absolute; inset:8%; border:1px dashed white; display:grid; align-items:center; }
- .chair figure span { background:white; padding:5px 10px; position:absolute; }
- .chair figure span:first-child { bottom:0; left:50%; transform:translate(-50%,50%); }
- .chair figure span + span { left:0; transform:translateX(-30%); }
- .chair section { align-self:center; padding:3vw; }
- .chair h1 { font-size:clamp(30px,3vw,80px); margin:.5em 0; }
- .chair p { margin-bottom:4vw; }
- .chair button { display:block; text-align:left; padding:16px 0; border-top:1px solid var(--line); width:100%; }
- .grain { display:flex; }
- .grain img { width:50%; height:27vw; }
-}
-.ed-scent {
- .perfume { position:relative; height:48svh; }
- nav { position:absolute; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:15px 6vw 7vw; background:linear-gradient(#f6f3ebed,transparent); }
- nav b { font:clamp(32px,4.6vw,78px) Georgia; letter-spacing:-.06em; }
- .herb { display:grid; grid-template-columns:1fr .8fr 1fr; gap:5vw; align-items:center; padding:0 7vw 3vw; text-align:center; }
- .herb figure { isolation:isolate; margin-top:-7vw; background:#faf9f1; border:4px double #75674e; border-radius:50%; padding:13% 12%; }
- .herb img { aspect-ratio:1; border-radius:50%; }
- .herb figcaption { font:1em var(--serif); margin:.7em 0; }
- .herb h1 { font-size:clamp(26px,3vw,70px); margin-top:18px; }
- .herb button { border-bottom:1px solid transparent; padding:12px 5%; }
- .herb [aria-current=true] { border-color:currentColor; color:var(--accent); }
- .herb p { text-align:left; margin-top:1.4em; }
-}
-.ed-layer {
- header { background:white; padding:1vw 2vw; }
- h1 { font:850 clamp(66px,10vw,220px)/1.08 var(--sans); letter-spacing:-.09em; margin-right:auto; }
- header .ed-row div { margin-right:5vw; }
- .runway { display:flex; height:58svh; gap:6px; margin:1vw 0; }
- .runway button { position:relative; flex:1; min-width:0; overflow:hidden; transition:flex .55s; }
- .runway [aria-current=true] { flex:1.6; }
- .runway span { position:absolute; inset:auto auto 12px 12px; background:#fff; padding:9px; font-size:12px; }
- .runway [aria-current=true] span { background:black; color:white; }
- .caption { padding:1.5em 0; }
- .caption strong { font-size:28px; }
-}
 @media(max-width:760px) {
- .ed-hours .watch,.ed-form .chair,.ed-scent .herb { grid-template-columns:1fr; }
+ .ed-hours .watch { grid-template-columns:1fr; }
  .ed-hours .watch > div { position:relative; inset:auto; height:42svh; mask-image:linear-gradient(black 75%,transparent); }
  .ed-hours .watch section { grid-column:1; padding:5vw 7vw 10vw; }
  .ed-hours .watch button { padding:12px 1em; }
- .ed-form header > div > span,.ed-layer header > .ed-row div { display:none; }
- .ed-form .chair figure { height:46svh; }
- .ed-form .chair section { padding:6vw; }
- .ed-scent .herb { grid-template-columns:1fr 1fr; padding:5vw; }
- .ed-scent .herb h1 { font-size:20px; }
- .ed-scent .herb figure { font-size:12px; padding:12%; }
- .ed-scent .herb div:last-child { grid-column:1/-1; }
- .ed-scent .perfume { height:40svh; }
- .ed-layer header { padding:15px; }
- .ed-layer h1 { font-size:17vw; }
- .ed-layer .runway { height:52svh; }
- .ed-layer .runway [aria-current=true] { flex:4; }
- .ed-layer .runway span { writing-mode:vertical-rl; left:4px; padding:4px; }
- .ed-layer .runway [aria-current=true] span { writing-mode:horizontal-tb; }
 }
 
 .ed-hours{
@@ -87,62 +30,13 @@
  .calibre{padding:var(--space) var(--pad);background:#eee7d8;color:var(--paper);--line:#b5ae99;display:grid;grid-template-columns:1fr;align-items:center;gap:4vw}
  .ed-chapters{text-align:center}
 }
-.ed-form{
- .oak{display:grid;grid-template-columns:60% 1fr;gap:6vw;padding:var(--space) var(--paper-edge);align-items:end}
- .oak .ed-entries article{border-top:1px solid;padding:24px 0;margin:0 0 0 58px;position:relative}
- .oak .ed-entries span{position:absolute;font:500 30px var(--sans);left:-58px}
- .oak .ed-prose{border:1px solid var(--line);padding:3vw}
- .joinery{display:grid;grid-template-columns:45% 1fr;align-items:center}
- .joinery .ed-chapters{padding:6vw}
-}
-.ed-scent{
- .pyramid{padding:var(--space) 12vw;background:#faf9f6}
- .pyramid .ed-prose,.pyramid .guide-title{margin:auto;text-align:center;max-width:37em}
- .pyramid .ed-entries{margin:4vw auto 8vw;max-width:850px}
- .pyramid .ed-entries article{display:grid;grid-template-columns:24% 1fr;gap:0 7%;align-items:center;border-bottom:1px solid var(--line);padding:2vw 0;margin:0}
- .pyramid img{aspect-ratio:1;border-radius:50%;grid-row:span 3}
- .pyramid span{font:400 18px var(--serif);letter-spacing:.38em;color:var(--accent)}
- .apothecary{display:grid;grid-template-columns:1fr 1fr;gap:3vw 7vw;padding:var(--space) 8vw}
- .apothecary .ed-detail{align-self:center}
- .apothecary img{position:sticky;top:12vh;height:73vh;border-radius:45% 45% 0 0 / 20% 20% 0 0}
-}
-.ed-layer{
- .ed-guide{background:#fff}
- .guide-title{display:flex;align-items:end;gap:5vw}
- .guide-title h2{margin-right:auto}
- .ed-entries{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw}
- .ed-entries article{margin:0;position:relative}
- .ed-entries img{aspect-ratio:.77;object-position:50% 27%}
- .ed-entries span{display:block;margin:20px 0;font:750 clamp(32px,4vw,82px)/.95 var(--sans);letter-spacing:-.06em}
- .ed-entries #entry-1{padding-top:7vw}
- .selvedge{position:relative;background:#1b1b1a}
- .selvedge .ed-detail img{height:42vw;opacity:.62}
- .selvedge .ed-prose{position:absolute;bottom:5vw;left:6vw;color:white}
- .seams{display:grid;grid-template-columns:1fr;gap:9vw;padding:var(--space) var(--pad)}
-}
 @media(max-width:760px){
- .ed-hours .calibre,.ed-form .oak,.ed-form .joinery,.ed-scent .apothecary,.ed-layer .seams{grid-template-columns:1fr}
- .ed-scent .apothecary img{position:static}
+ .ed-hours .calibre{grid-template-columns:1fr}
  .ed-hours .movement article{margin-top:16svh}
- .ed-scent .pyramid{padding:48px 6vw}
- .ed-scent .pyramid .ed-entries article{padding:22px 0}
- .ed-scent .pyramid .ed-entries p{grid-column:1/-1}
- .ed-scent .apothecary{gap:28px}
- .ed-layer .ed-entries,.ed-layer .guide-title{display:block}
- .ed-layer .ed-entries article+article{margin-top:30px}
- .ed-layer .ed-entries span{font-size:42px;margin:25px 0 14px}
- .ed-layer .selvedge .ed-prose{position:static;padding:7vw}
 }
 
-.ed-layer .seams img{width:100%;aspect-ratio:1.8;margin-bottom:32px}
 
 @media(min-width:1040px){
- .ed-layer header{display:grid;grid-template-columns:11vw 1fr;gap:0 1vw}
- .ed-layer header>.ed-row:first-child{grid-row:span 2;flex-direction:column;align-items:start;padding-top:1vw}
- .ed-layer h1{writing-mode:vertical-rl;font-size:min(9vw,15vh);line-height:1.38;transform:rotate(180deg)}
- .ed-layer header .ed-row div{margin-right:0;font-size:12px}
- .ed-layer .runway{height:72svh}
- .ed-layer .caption p{max-width:55%}
 }
 
 .ed-hours {
@@ -155,21 +49,5 @@
  .watch h1{font-size:clamp(48px,6vw,124px);line-height:.9}
  .watch button{padding-block:.7em}
 }
-.ed-form {
- .chair{display:block;background:white}
- .chair figure{height:62svh;width:min(100%,120svh);margin:auto;overflow:hidden}
- .chair figure img{object-fit:cover}
- .chair section{display:flex;gap:2vw;padding:1em 0;align-items:center;border-bottom:1px solid;flex-wrap:wrap}
- .chair h1{margin:0}
- .chair p{margin:0 auto 0 0;font-size:14px}
- .chair button{border:none;border-bottom:1px solid;padding:6px 0;width:auto}
- .chair figure span{color:var(--ink)}
- .chair figure span+span{left:1em;transform:none}
-}
 @media(max-width:760px){
- .ed-form {
-  .chair figure{height:47svh}
-  .chair section{gap:12px;justify-content:space-between;font-size:13px}
-  .chair p{width:100%}
- }
 }
