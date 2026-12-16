@@ -4,6 +4,7 @@ import { barcode, line, money, ticket, type Product } from '../../../features/po
 import { Basket } from '../Basket.tsx'
 import { Clock, DemoBar, NoResults, Photo, SearchField } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
+import { BackOffice } from '../admin/BackOffice.tsx'
 import { useRegister } from '../useRegister.ts'
 import './retail.css'
 
@@ -28,6 +29,7 @@ const groups = ['全部', '外套', '上衣', '褲款', '配件', '鞋款']
 
 function Retail({ reset }: { reset: () => void }) {
   const r = useRegister({ kind: 'retail', brand: 'OUTLINE', start: 'S108', orders: initial, sequence: 109 })
+  const [admin, setAdmin] = useState(false)
   const [query, setQuery] = useState('')
   const [group, filter] = useState('全部')
   const [grid, display] = useState(false)
@@ -44,7 +46,8 @@ function Retail({ reset }: { reset: () => void }) {
     search('')
   }
   return <div className="pos pos-retail">
-    <DemoBar register={r} />
+    <DemoBar register={r} admin={admin} toggleAdmin={() => setAdmin(!admin)} />
+    {admin ? <BackOffice kind="retail" receipts={r.history} /> : <>
     <div className="out-shell">
       <nav aria-label="門市功能" className="out-rail">
         <svg viewBox="0 0 48 42" fill="none" aria-hidden="true">
@@ -101,6 +104,7 @@ function Retail({ reset }: { reset: () => void }) {
         </section>
       </main>
     </div>
+    </>}
     <Dialogs r={r} reset={reset} />
   </div>
 }
