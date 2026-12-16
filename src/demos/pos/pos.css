@@ -45,6 +45,15 @@
   letter-spacing: .05em;
 }
 .pos-demo a { justify-self: start; }
+.pos-demo-mid { display: inline-flex; align-items: center; gap: 18px; height: 100%; }
+.pos-demo .pos-demo-admin { gap: 6px; padding: 0 12px; border-radius: 4px; background: #ffffff1c; }
+.pos-demo .pos-demo-admin[aria-pressed=true] { background: #fff; color: #191a1d; }
+.pos-demo .pos-demo-admin svg { margin-right: 0; }
+.pos-demo a { white-space: nowrap; }
+@media (max-width: 520px) {
+  .pos-demo { grid-template-columns: 1fr auto auto; gap: 10px; }
+  .pos-demo-mid > :not(button) { display: none; }
+}
 .pos-demo button { justify-self: end; gap: 0; }
 .pos-demo button svg { margin-right: 6px; }
 .pos-demo :is(button,a) { height: 100%; }

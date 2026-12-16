@@ -4,6 +4,7 @@ import { line, money, ticket, totals, type Option, type Product } from '../../..
 import { Basket } from '../Basket.tsx'
 import { Clock, DemoBar, NoResults, Photo, SearchField } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
+import { BackOffice } from '../admin/BackOffice.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
 import './restaurant.css'
 
@@ -110,6 +111,7 @@ function Menu({ r, back }: { r: Register, back: () => void }) {
 
 function Restaurant({ reset }: { reset: () => void }) {
   const r = useRegister({ kind: 'restaurant', brand: '澄川 SUMI', start: 'A03', orders: initial, sequence: 47 })
+  const [admin, setAdmin] = useState(false)
   const [menu, setMenu] = useState(false)
   const ordering = menu && !!r.order
   useEffect(() => { if (!r.order) setMenu(false) }, [r.order])
@@ -119,11 +121,12 @@ function Restaurant({ reset }: { reset: () => void }) {
   }
 
   return <div className="pos pos-restaurant">
-    <DemoBar register={r}>
+    <DemoBar register={r} admin={admin} toggleAdmin={() => setAdmin(!admin)}>
       <a href={import.meta.env.BASE_URL + 'POS-Layouts.html'} target="_blank" rel="noopener noreferrer">
         比較三種版面 <BookOpen size={13} />
       </a>
     </DemoBar>
+    {admin ? <BackOffice kind="restaurant" receipts={r.history} /> : <>
     <header className="sumi-head">
       <div><Waves />澄川<small>SUMI</small></div>
       <nav aria-label="餐廳功能">
@@ -139,6 +142,7 @@ function Restaurant({ reset }: { reset: () => void }) {
       </section>
       <Basket r={r} menu={orderFood} capacity={seats(r.active)} />
     </main>
+    </>}
     <Dialogs r={r} reset={reset} menu={orderFood} capacity={seats(r.active)} />
   </div>
 }

@@ -1,16 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
-import { ArrowLeft, Clock3, Minus, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react'
+import { ArrowLeft, Clock3, Settings2, Minus, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react'
 import type { Product } from '../../features/pos.ts'
 import type { Register } from './useRegister.ts'
 import './pos.css'
 
-export function DemoBar({ register: r, children }: { register: Register; children?: ReactNode }) {
-  const { state } = useLocation()
+export function DemoBar({ register: r, children, admin, toggleAdmin }: {
+  register: Register; children?: ReactNode; admin?: boolean; toggleAdmin?: () => void
+}) {
+  const { state, pathname } = useLocation()
+  // 咖啡廳與自助點餐機歸在點餐系統，其餘為收銀 POS
+  const ordering = /\/demos\/pos\/(cafe|kiosk)$/.test(pathname)
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
   return <div className="pos-demo">
-    <Link to={'/' + (state?.portalSearch || '?type=pos')}><ArrowLeft size={14} />返回展示中心</Link>
-    {children ?? <span>POS 系統展示版</span>}
+    <Link to={'/' + (state?.portalSearch || '?type=' + (ordering ? 'ordering' : 'pos'))}><ArrowLeft size={14} />返回展示中心</Link>
+    <span className="pos-demo-mid">
+      {children ?? <span>{ordering ? '點餐系統展示版' : 'POS 系統展示版'}</span>}
+      {toggleAdmin && <button className="pos-demo-admin" aria-pressed={!!admin} onClick={toggleAdmin}><Settings2 size={13} />{admin ? '返回收銀' : '後台管理'}</button>}
+    </span>
     <button onClick={() => r.show({ name: 'reset' })}><RotateCcw size={13} />重設<span>展示</span></button>
   </div>
 }

@@ -34,13 +34,13 @@ export function App() {
               </>
             }
           />
-          {demos.map(({ id, path, category, Page }) => (
+          {demos.map(({ id, path, Page }) => (
             <Route
               key={id}
               path={path}
               element={
                 <>
-                  {category !== 'pos' && <DemoReturn id={id} />}
+                  {!path.startsWith('/demos/pos/') && <DemoReturn id={id} />}
                   <Page />
                 </>
               }
