@@ -6,11 +6,13 @@ import type { Register } from './useRegister.ts'
 import './pos.css'
 
 export function DemoBar({ register: r, children }: { register: Register; children?: ReactNode }) {
-  const { state } = useLocation()
+  const { state, pathname } = useLocation()
+  // 咖啡廳與自助點餐機歸在點餐系統，其餘為收銀 POS
+  const ordering = /\/demos\/pos\/(cafe|kiosk)$/.test(pathname)
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
   return <div className="pos-demo">
-    <Link to={'/' + (state?.portalSearch || '?type=pos')}><ArrowLeft size={14} />返回展示中心</Link>
-    {children ?? <span>POS 系統展示版</span>}
+    <Link to={'/' + (state?.portalSearch || '?type=' + (ordering ? 'ordering' : 'pos'))}><ArrowLeft size={14} />返回展示中心</Link>
+    {children ?? <span>{ordering ? '點餐系統展示版' : 'POS 系統展示版'}</span>}
     <button onClick={() => r.show({ name: 'reset' })}><RotateCcw size={13} />重設<span>展示</span></button>
   </div>
 }

@@ -61,11 +61,13 @@ export function PortalPage() {
   const [params, setParams] = useSearchParams()
   const { state } = useLocation()
   const type = currentType(params)
-  const tabKey = type.id === 'shop' || type.id === 'pos' ? 'industry' : 'category'
+  const tabKey = type.id === 'shop' || type.id === 'pos' || type.id === 'ordering' ? 'industry' : 'category'
   const category = params.get(tabKey)
   const filterOptions = filtersFor(type.entries)
   const industries = type.id === 'pos'
-    ? ['咖啡廳', '餐飲', '零售', '美業', '自助結帳']
+    ? ['餐飲', '零售', '美業']
+    : type.id === 'ordering'
+    ? ['咖啡廳', '自助結帳']
     : [...new Set(type.entries.flatMap(demo => demo.industry))]
   const tabs = tabKey === 'industry'
     ? industries.map(name => [name, name])

@@ -164,7 +164,7 @@ export const demos: Demo[] = [
   ...shops,
   {
     id: 'pos-cafe',
-    category: 'pos',
+    category: 'ordering',
     name: '日隅咖啡 hibi',
     path: '/demos/pos/cafe',
     industry: ['咖啡廳', '烘焙', '輕食'],
@@ -216,7 +216,7 @@ export const demos: Demo[] = [
   },
   {
     id: 'pos-kiosk',
-    category: 'pos',
+    category: 'ordering',
     name: '日日堡 BUN DAY',
     path: '/demos/pos/kiosk',
     industry: ['自助結帳', '餐飲', '速食'],
