@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, His
 import { cost, line, money, ticket, totals, type Product } from '../../../features/pos.ts'
 import { Clock, DemoBar, Modal } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
-import { BackOffice } from '../admin/BackOffice.tsx'
+import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
 import './salon.css'
 
@@ -109,7 +109,7 @@ function Service({ r, booking, add, create }: { r: Register, booking?: Booking, 
 
 function Salon({ reset }: { reset: () => void }) {
   const r = useRegister({ kind: 'salon', start: 'L023', sequence: 35, brand: 'LUNE 髮藝', orders })
-  const [admin, setAdmin] = useState(false)
+  const [admin, setAdmin] = useOffice()
   const [bookings, setBookings] = useState(sample)
   const [list, setList] = useState(false)
   const [panel, setPanel] = useState<'create' | 'add' | null>(null)
@@ -124,8 +124,9 @@ function Salon({ reset }: { reset: () => void }) {
   const create = () => setPanel('create')
   const service = <Service r={r} booking={active} add={() => setPanel('add')} create={create} />
   return <div className="pos pos-salon">
-    <DemoBar register={r} admin={admin} toggleAdmin={() => setAdmin(!admin)} />
-    {admin ? <BackOffice kind="salon" receipts={r.history} /> : <>
+    <DemoBar register={r} admin={!!admin} toggleAdmin={() => setAdmin(!admin)} />
+    {admin !== null && <BackOffice kind="salon" receipts={r.history} visible={admin} />}
+    {!admin && <>
     <header className="lune-head">
       <div><Mark /><strong>LUNE</strong><span>髮藝</span></div>
       <span><Store size={16} />敦南店</span>

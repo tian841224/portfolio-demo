@@ -46,14 +46,27 @@
 
 ### POS 後台
 
-澄川、OUTLINE、LUNE 三套 POS 的頂列有「後台管理」，進去是各店共用的後台，沿用該店的配色：
+在收銀畫面頂列選「後台管理」，也可從以下路徑直接進入營運總覽。三套後台沿用各店的配色，並依業態顯示不同指標。
 
-- **營運總覽**：今日營業額、結帳筆數、平均客單價、人力成本占比，每小時營業額、熱銷品項、付款方式與低庫存提醒。在收銀畫面完成的結帳會即時計入。
+| 門市 | 營運指標 | 直接進入後台 |
+| --- | --- | --- |
+| 澄川 SUMI | 來客數、熱銷餐點 | `#/demos/pos/restaurant?view=admin` |
+| OUTLINE 選物 | 售出件數、熱銷商品 | `#/demos/pos/retail?view=admin` |
+| LUNE 髮藝 | 服務人次、熱門服務 | `#/demos/pos/salon?view=admin` |
+
+- **營運總覽** 顯示今日營業額、結帳筆數、平均客單價與人力成本占比。營業額走勢可切換「今日」與「近 7 日」，分別對照昨日與前 7 日。付款方式顯示金額與占比，排行榜可依銷量或銷售額排序。在收銀畫面完成的結帳會即時計入。
 - **報表與匯出**：銷售彙總（今日依時段、近 7 日）、結帳明細、品項銷售、庫存現況、進出貨紀錄，可預覽後下載 CSV（含 BOM，Excel 開啟不亂碼）。
 - **進出貨**：庫存清單與安全量，登錄進貨、出貨、報廢，檢查數量不得超過現有庫存，低庫存可一鍵帶入建議補貨量。
 - **店務設定**：稅別、服務費、收款方式、營業時間與人員角色權限。
 
-後台資料為虛構的示範數字，只在目前頁面有效。功能參考 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 提到的即時與日結報表、菜單報表、銷售對人力分析、庫存追蹤與自動售完、員工排班；匯出與進出貨登錄為本專案自行設計。
+後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作，重新整理後還原。
+
+#### 後台設計參考
+
+- [Collect UI 的管理介面](https://collectui.com/designs/admin-panel-ui-design-inspiration) 提供側欄、摘要卡片和圖表的版面參考。桌機版並排顯示營業額走勢與付款占比，手機版則將選單移到頂部。
+- [iCHEF 營運分析](https://www.ichefpos.com/analytics-management) 和 [TouchBistro 報表](https://www.touchbistro.com/features/reporting-analytics/) 用於比較營收趨勢、各時段表現與品項排行的呈現方式。
+- [Toast 營運報表](https://pos.toasttab.com/products/reporting) 與 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 提供人力成本和銷售分析的參考。
+- [iCHEF 成本與庫存管理](https://www.ichefpos.com/zh-tw/accounting-inventory-management) 和 [Lightspeed 零售分析](https://www.lightspeedhq.com/pos/retail/analytics/) 用於比較食材和商品的庫存資訊。示範版可從低庫存提醒直接帶入補貨品項與建議數量。
 
 [配色參考及試用方式](docs/pos-colors.md)列出各套設計的參考畫面、實際配色與操作狀態。結帳時可試 95 折、9 折、8 折，折後應收金額四捨五入至新台幣整元。現金不足會顯示差額，可改金額再送出。信用卡按鈕只模擬收款。完成後可從「交易紀錄」重看收據，不連接金流、發票或庫存服務。
 

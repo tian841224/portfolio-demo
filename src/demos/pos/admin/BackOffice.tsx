@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
-import { ArrowDownToLine, ArrowUpFromLine, Check, ChartColumn, Download, LayoutDashboard, Package, Settings, ShieldCheck, Trash2, TriangleAlert } from 'lucide-react'
+import { useEffect, useState, useRef } from 'react'
+import { useLocation } from 'react-router'
+import { Overview } from './Overview.tsx'
+import { ArrowDownToLine, ArrowUpFromLine, Check, ChartColumn, Download, LayoutDashboard, Package, Settings, ShieldCheck, Trash2, Store, ReceiptText, ChevronRight, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { cost, money, totals, type Receipt } from '../../../features/pos.ts'
 import { download, toCsv } from './csv.ts'
 import { firstHour, permissions, seeds, type Kind, type Role, type Seed, type StockItem } from './data.ts'
@@ -9,9 +11,12 @@ type Tab = 'overview' | 'reports' | 'stock' | 'settings'
 type Move = '進貨' | '出貨' | '報廢'
 interface Movement { time: string, item: StockItem, kind: Move, qty: number, note: string }
 
-const tabs: [Tab, string, typeof Settings][] = [
-  ['overview', '營運總覽', LayoutDashboard], ['reports', '報表與匯出', ChartColumn],
-  ['stock', '進出貨', Package], ['settings', '店務設定', Settings],
+const tabs: [Tab | 'detail', string, string, typeof Settings][] = [
+  ['overview', '營運總覽', '總覽', LayoutDashboard],
+  ['reports', '報表與匯出', '報表', ChartColumn],
+  ['detail', '結帳明細', '明細', ReceiptText],
+  ['stock', '進出貨', '進出貨', Package],
+  ['settings', '店務設定', '設定', Settings],
 ]
 const pad = (n: number) => String(n).padStart(2, '0')
 const stamp = () => new Date().toLocaleString('zh-TW', { hour12: false })
@@ -36,10 +41,12 @@ function liveSales(receipts: Receipt[]) {
   return { hours, items, total, cash, guests }
 }
 
-interface Ctx {
+type ReportType = 'summary' | 'detail' | 'items' | 'stock' | 'moves'
+export interface Ctx {
+  kind: Kind, report: (type: ReportType) => void, restock: (item: StockItem) => void
   seed: Seed, hours: number[], revenue: number, orders: number, guests: number, average: number, change: number
-  cashShare: number, ranked: [string, [number, number]][], low: StockItem[], dayAverage: number
-  slot: (i: number) => string, days: (readonly [string, number])[], today: string, receipts: Receipt[]
+  cashShare: number, ranked: [string, [number, number]][], low: StockItem[]
+  slot: (i: number) => string, days: (readonly [string, number, number])[], today: string, receipts: Receipt[]
   moves: Movement[], stockOf: (item: StockItem) => number
   setTab: (tab: Tab) => void, setMoves: (moves: Movement[]) => void, setMessage: (message: string) => void
 }
@@ -48,7 +55,26 @@ function status(item: StockItem, stock: number) {
   return stock <= 0 ? '缺貨' : stock <= item.safety ? '偏低' : '充足'
 }
 
-export function BackOffice({ kind, receipts }: { kind: Kind, receipts: Receipt[] }) {
+export function useOffice() {
+  const { search } = useLocation()
+  return useState<boolean | null>(() => new URLSearchParams(search).get('view') === 'admin' ? true : null)
+}
+
+export function BackOffice({ kind, receipts, visible = true }: { kind: Kind, receipts: Receipt[], visible?: boolean }) {
+  const main = useRef<HTMLElement>(null)
+  const [compact, setCompact] = useState(false)
+  const [reportType, setReportType] = useState<ReportType>('summary')
+  const [selection, select] = useState<StockItem>()
+  const [settings, save] = useState(() => defaults(seeds[kind]))
+  function report(type: ReportType) {
+    setReportType(type)
+    setTab('reports')
+    if (main.current) main.current.scrollTop = 0
+  }
+  function restock(item: StockItem) {
+    select(item)
+    setTab('stock')
+  }
   const seed = seeds[kind]
   const live = liveSales(receipts)
   const [tab, setTab] = useState<Tab>('overview')
@@ -67,7 +93,8 @@ export function BackOffice({ kind, receipts }: { kind: Kind, receipts: Receipt[]
   const orders = seed.orders + receipts.length
   const guests = seed.guests + (kind === 'salon' ? receipts.length : live.guests)
   const average = Math.round(revenue / orders)
-  const change = (revenue - seed.yesterday) / seed.yesterday
+  const yesterday = seed.prior.hours.reduce((a, b) => a + b, 0)
+  const change = (revenue - yesterday) / yesterday
   const cashShare = (seed.cash * (revenue - live.total) + live.cash) / revenue
   const items = new Map<string, [number, number]>(seed.top.map(([name, qty, amount]) => [name, [qty, amount]]))
   live.items.forEach(([qty, amount], name) => {
@@ -76,86 +103,71 @@ export function BackOffice({ kind, receipts }: { kind: Kind, receipts: Receipt[]
   })
   const ranked = [...items].sort((a, b) => b[1][1] - a[1][1])
   const low = seed.stock.filter(item => status(item, stockOf(item)) !== '充足')
-  const dayAverage = revenue / orders
+  const store = seed.store.split(' ').at(-1)
+  const manager = seed.staff[0][0]
 
   const slot = (i: number) => pad(firstHour + i) + ':00–' + pad(firstHour + i + 1) + ':00'
-  const days = seed.week.map((value, i) => {
-    const date = new Date(Date.now() - (7 - i) * 864e5)
-    return [date.getFullYear() + '/' + pad(date.getMonth() + 1) + '/' + pad(date.getDate()), value] as const
+  const history: [number, number][] = [...seed.history, [yesterday, seed.prior.orders], [revenue, orders]]
+  const days = history.map(([value, count], i) => {
+    const date = new Date()
+    date.setDate(date.getDate() + i + 1 - history.length)
+    const label = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('/')
+    return [label, value, count] as const
   })
-  const today = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' })
+  const today = days.at(-1)![0]
+  useEffect(() => {
+    if (main.current) main.current.scrollTop = 0
+  }, [tab])
 
-  const ctx: Ctx = { seed, hours, revenue, orders, guests, average, change, cashShare, ranked, low, dayAverage, slot, days, today, receipts, moves, stockOf, setTab, setMoves, setMessage }
-  return <div className="adm">
+  const ctx: Ctx = { kind, report, restock, seed, hours, revenue, orders, guests, average, change, cashShare, ranked, low, slot, days, today, receipts, moves, stockOf, setTab, setMoves, setMessage }
+  const active = tab === 'reports' && reportType === 'detail' ? 'detail' : tab
+  return <div className={'adm' + (compact ? ' is-compact' : '')} hidden={!visible}>
     <nav className="adm-nav" aria-label="後台功能">
-      <strong>{seed.store}<small>後台管理</small></strong>
-      {tabs.map(([id, label, Icon]) => <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
-        <Icon size={18} />{label}{id === 'stock' && !!low.length && <b aria-label={low.length + ' 項需補貨'}>{low.length}</b>}
-      </button>)}
+      <div className="adm-logo">
+        <div className="adm-mark">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            {kind === 'restaurant' ? [0,6,12].map(y => <path key={y} transform={'translate(0 ' + y + ')'} d="M7 19Q13 11 22 17T37 15" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />)
+              : kind === 'retail' ? <path d="M18 10H37L26 34H7Z M28 10L17 34" stroke="currentColor" strokeWidth="3" />
+              : <path d="M22 6A16 16 0 1 0 38 25 14 14 0 0 1 22 6Z M30 5Q30 14 39 15 30 16 30 25 29 16 20 15 29 14 30 5Z" fill="currentColor" />}
+          </svg>
+        </div>
+        <strong>{seed.store.split(' ')[0]} <small>{seed.store.split(' ')[1]}</small></strong>
+      </div>
+      <div className="adm-location"><Store size={16} /> <span>{store}</span><i title="營業中" /></div>
+      <div className="adm-links">
+        {tabs.map(([id, label, short, Icon]) => <div key={id}>
+          {id === 'overview' && <p>營運分析</p>}
+          {id === 'stock' && <p>門市管理</p>}
+          <button title={label} aria-label={label} aria-current={active === id ? 'page' : undefined}
+            onClick={() => {
+              if (id === 'reports' || id === 'detail') return report(id === 'detail' ? 'detail' : 'summary')
+              select(undefined)
+              setTab(id)
+            }}>
+            <Icon size={18} /><span>{label}</span><small>{short}</small>{id === 'stock' && !!low.length && <b aria-label={low.length + ' 項需補貨'}>{low.length}</b>}
+          </button>
+        </div>)}
+      </div>
+      <button className="adm-collapse" onClick={() => setCompact(!compact)} aria-label={compact ? '展開選單' : '收合選單'}>
+        {compact ? <PanelLeftOpen size={17}/> : <PanelLeftClose size={17}/>}<span>收合選單</span>
+      </button>
+      <button className="adm-account" aria-label="管理人員權限" onClick={() => setTab('settings')}>
+        <b>{manager.slice(0,1)}</b><span>{manager}<small>{settings.roles[manager]}</small></span><ChevronRight size={16}/>
+      </button>
     </nav>
-    <main className="adm-main">
-      {tab === 'overview' && <Overview c={ctx} kind={kind} />}
-      {tab === 'reports' && <Reports c={ctx} />}
-      {tab === 'stock' && <Stock c={ctx} />}
-      {tab === 'settings' && <Preferences c={ctx} />}
+    <main className="adm-main" ref={main}>
+      <div className="bo-phone-store"><Store size={14}/>{seed.store}</div>
+      {tab === 'overview' && <Overview c={ctx} />}
+      {tab === 'reports' && <Reports c={ctx} type={reportType} setType={setReportType} />}
+      {tab === 'stock' && <Stock c={ctx} initial={selection} />}
+      {tab === 'settings' && <Preferences c={ctx} settings={settings} save={save} />}
     </main>
     {message && <p role="status" className="pos-toast"><Check size={16} />{message}</p>}
   </div>
 }
 
-function Overview({ c, kind }: { c: Ctx, kind: Kind }) {
-  const { seed, hours, revenue, orders, guests, average, change, cashShare, ranked, low, today, slot, receipts, stockOf, setTab } = c
-  const peak = Math.max(...hours, 1)
-  const best = hours.indexOf(Math.max(...hours))
-  return <>
-    <header className="adm-head"><h1>營運總覽</h1><p>{today}　營業中 · 每次結帳會即時計入</p></header>
-    <section className="adm-kpis" aria-label="今日指標">
-      <div><span>今日營業額</span><strong>{money(revenue)}</strong>
-        <small className={change < 0 ? 'down' : 'up'}>{change < 0 ? '▼' : '▲'} {pct(Math.abs(change))} 較昨日同時段</small></div>
-      <div><span>結帳筆數</span><strong>{orders}</strong><small>{receipts.length ? '含本次試用 ' + receipts.length + ' 筆' : '示範資料'}</small></div>
-      <div><span>平均客單價</span><strong>{money(average)}</strong><small>{seed.guestLabel} {guests}</small></div>
-      <div><span>人力成本占比</span><strong>{pct(seed.labor.cost / revenue)}</strong><small>工時 {seed.labor.hours} 小時 · {money(seed.labor.cost)}</small></div>
-    </section>
-    <section className="adm-card" aria-labelledby="hourly">
-      <h2 id="hourly">每小時營業額</h2>
-      <p className="adm-note">尖峰在 {slot(best)}，營業額 {money(hours[best])}。</p>
-      <div className="adm-bars" role="img" aria-label={'每小時營業額，尖峰 ' + slot(best)}>
-        {hours.map((value, i) => <span key={i} className={i === best ? 'peak' : ''}>
-          <i style={{ height: Math.max(2, value / peak * 100) + '%' }} /><small>{pad(firstHour + i)}</small>
-        </span>)}
-      </div>
-    </section>
-    <div className="adm-grid">
-      <section className="adm-card" aria-labelledby="top">
-        <h2 id="top">熱銷品項</h2>
-        <ol className="adm-rank">
-          {ranked.slice(0, 5).map(([name, [qty, amount]], i) => <li key={name}>
-            <b>{i + 1}</b><span>{name}<small>{qty} {kind === 'salon' ? '次' : kind === 'retail' ? '件' : '份'}</small></span><em>{money(amount)}</em>
-            <i style={{ width: amount / ranked[0][1][1] * 100 + '%' }} />
-          </li>)}
-        </ol>
-      </section>
-      <section className="adm-card" aria-labelledby="mix">
-        <h2 id="mix">付款方式</h2>
-        <div className="adm-split" role="img" aria-label={'現金 ' + pct(cashShare) + '，信用卡 ' + pct(1 - cashShare)}>
-          <i style={{ width: cashShare * 100 + '%' }} />
-        </div>
-        <dl className="adm-legend"><div><dt><s className="a" />現金</dt><dd>{pct(cashShare)}</dd></div>
-          <div><dt><s />信用卡</dt><dd>{pct(1 - cashShare)}</dd></div></dl>
-        <h2 id="alert">庫存提醒</h2>
-        {low.length ? <ul className="adm-alerts" aria-labelledby="alert">
-          {low.slice(0, 4).map(item => <li key={item.id}><TriangleAlert size={15} />{item.name} {item.spec}
-            <em>{status(item, stockOf(item))} · 剩 {stockOf(item)}{item.unit}</em></li>)}
-        </ul> : <p className="adm-note">目前沒有需要補貨的品項。</p>}
-        <button className="adm-link" onClick={() => setTab('stock')}>前往進出貨</button>
-      </section>
-    </div>
-  </>
-}
-
-function Reports({ c }: { c: Ctx }) {
-  const { seed, hours, revenue, orders, average, ranked, days, today, dayAverage, slot, receipts, moves, stockOf, setMessage } = c
-  const [type, setType] = useState('summary')
+function Reports({ c, type, setType }: { c: Ctx, type: ReportType, setType: (type: ReportType) => void }) {
+  const { seed, hours, revenue, ranked, days, slot, receipts, moves, stockOf, setMessage } = c
   const [range, setRange] = useState('today')
   const types: Record<string, { label: string, file: string, rows: (string | number)[][], empty?: string }> = {
     summary: {
@@ -163,8 +175,7 @@ function Reports({ c }: { c: Ctx }) {
       rows: range === 'today'
         ? [['時段', '營業額', '占比'], ...hours.map((v, i) => [slot(i), v, pct(v / revenue)]), ['合計', revenue, '100.0%']]
         : [['日期', '營業額', '筆數', '客單價'],
-          ...days.map(([date, v]) => [date, v, Math.round(v / dayAverage), Math.round(dayAverage)]),
-          [today + '（今日）', revenue, orders, average]],
+          ...days.slice(-7).map(([date, v, count], i) => [date + (i === 6 ? '（今日）' : ''), v, count, Math.round(v / count)])],
     },
     detail: {
       label: '結帳明細', file: '結帳明細-本次試用.csv',
@@ -191,10 +202,11 @@ function Reports({ c }: { c: Ctx }) {
   const current = types[type]
   const body = current.rows.slice(1)
   return <>
-    <header className="adm-head"><h1>報表與匯出</h1><p>選擇報表內容，預覽後下載 CSV，可直接用 Excel 開啟。</p></header>
+    <header className="adm-head"><h1>{type === 'detail' ? '結帳明細' : '報表與匯出'}</h1>
+      <p>{type === 'detail' ? '僅列出本次試用在收銀畫面完成的交易。' : '選擇報表內容，預覽後下載 CSV，可直接用 Excel 開啟。'}</p></header>
     <section className="adm-card adm-export" aria-label="匯出設定">
       <label>報表內容
-        <select value={type} onChange={e => setType(e.target.value)}>
+        <select value={type} onChange={e => setType(e.target.value as ReportType)}>
           {Object.entries(types).map(([id, { label }]) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>
@@ -221,16 +233,24 @@ function Reports({ c }: { c: Ctx }) {
   </>
 }
 
-function Stock({ c }: { c: Ctx }) {
+function Stock({ c, initial }: { c: Ctx, initial?: StockItem }) {
   const { seed, low, moves, stockOf, setMoves, setMessage } = c
-  const [id, setId] = useState(seed.stock[0].id)
+  const [id, setId] = useState(initial?.id ?? seed.stock[0].id)
   const [move, setMove] = useState<Move>('進貨')
-  const [qty, setQty] = useState('')
+  const [qty, setQty] = useState(initial ? String(initial.safety * 2 - stockOf(initial)) : '')
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const item = seed.stock.find(entry => entry.id === id)!
   const have = stockOf(item)
-  const pick = (next: StockItem, type: Move, amount = '') => { setId(next.id); setMove(type); setQty(amount); setError('') }
+  const form = useRef<HTMLFormElement>(null)
+  function pick(next: StockItem, type: Move, amount = '') {
+    setId(next.id)
+    setMove(type)
+    setQty(amount)
+    setError('')
+    setNote('')
+    form.current?.scrollIntoView?.({ block: 'nearest' })
+  }
   function submit(event: React.FormEvent) {
     event.preventDefault()
     const amount = Number(qty)
@@ -245,7 +265,7 @@ function Stock({ c }: { c: Ctx }) {
     <div className="adm-stock">
       <section className="adm-card" aria-label="庫存清單">
         <div className="adm-table"><table>
-          <thead><tr><th>品名</th><th>現貨</th><th>安全量</th><th>狀態</th><th><span className="sr-only">操作</span></th></tr></thead>
+          <thead><tr><th>品名</th><th>現貨</th><th>安全量</th><th>狀態</th><th>操作</th></tr></thead>
           <tbody>{seed.stock.map(entry => {
             const left = stockOf(entry), state = status(entry, left)
             return <tr key={entry.id} aria-selected={entry.id === id}>
@@ -253,13 +273,13 @@ function Stock({ c }: { c: Ctx }) {
               <td><b>{left}</b> {entry.unit}</td><td>{entry.safety}</td>
               <td><span className={'adm-chip ' + (state === '充足' ? 'ok' : state === '偏低' ? 'warn' : 'bad')}>{state}</span></td>
               <td>{state !== '充足'
-                ? <button className="adm-link" onClick={() => pick(entry, '進貨', String(entry.safety * 2 - left))}>補貨 {entry.name}</button>
-                : <button className="adm-link" onClick={() => pick(entry, '出貨')}>登錄 {entry.name}</button>}</td>
+                ? <button className="adm-link" aria-label={'補貨 ' + entry.name} onClick={() => pick(entry, '進貨', String(entry.safety * 2 - left))}>補貨</button>
+                : <button className="adm-link" aria-label={'登錄 ' + entry.name} onClick={() => pick(entry, '出貨')}>登錄</button>}</td>
             </tr>
           })}</tbody>
         </table></div>
       </section>
-      <form className="adm-card adm-form" onSubmit={submit} aria-label="登錄進出貨">
+      <form className="adm-card adm-form" ref={form} onSubmit={submit} aria-label="登錄進出貨">
         <h2>登錄異動</h2>
         <label>品項<select value={id} onChange={e => pick(seed.stock.find(s => s.id === e.target.value)!, move)}>
           {seed.stock.map(s => <option key={s.id} value={s.id}>{s.name} {s.spec}</option>)}</select></label>
@@ -285,17 +305,25 @@ function Stock({ c }: { c: Ctx }) {
   </>
 }
 
-function Preferences({ c }: { c: Ctx }) {
+function defaults(seed: Seed) {
+  return {
+    tax: 'inclusive', service: seed.serviceCharge, pay: { 現金: true, 信用卡: true, 行動支付: false },
+    roles: Object.fromEntries(seed.staff) as Record<string, Role>, open: '10:30', close: '22:00',
+  }
+}
+type PreferencesData = ReturnType<typeof defaults>
+
+function Preferences({ c, settings, save }: { c: Ctx, settings: PreferencesData, save: (settings: PreferencesData) => void }) {
   const { seed, setMessage } = c
-  const [tax, setTax] = useState('inclusive')
-  const [service, setService] = useState(seed.serviceCharge)
-  const [pay, setPay] = useState({ 現金: true, 信用卡: true, 行動支付: false })
-  const [roles, setRoles] = useState<Record<string, Role>>(Object.fromEntries(seed.staff))
-  const [open, setOpen] = useState('10:30')
-  const [close, setClose] = useState('22:00')
+  const [tax, setTax] = useState(settings.tax)
+  const [service, setService] = useState(settings.service)
+  const [pay, setPay] = useState(settings.pay)
+  const [roles, setRoles] = useState(settings.roles)
+  const [open, setOpen] = useState(settings.open)
+  const [close, setClose] = useState(settings.close)
   return <>
     <header className="adm-head"><h1>店務設定</h1><p>展示版：設定只在目前頁面有效，不會寫入任何系統。</p></header>
-    <form className="adm-prefs" onSubmit={e => { e.preventDefault(); setMessage('設定已儲存（展示版）') }}>
+    <form className="adm-prefs" onSubmit={e => { e.preventDefault(); save({ tax, service, pay, roles, open, close }); setMessage('設定已儲存（展示版）') }}>
       <section className="adm-card"><h2>稅別與費用</h2>
         <label>營業稅<select value={tax} onChange={e => setTax(e.target.value)}>
           <option value="inclusive">內含 5%</option><option value="exclusive">外加 5%</option><option value="free">免稅</option></select></label>
