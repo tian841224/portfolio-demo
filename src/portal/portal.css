@@ -60,6 +60,7 @@
 .filter-toggle:is(:hover,[aria-expanded=true]) { text-decoration: underline; text-underline-offset: 6px; }
 .filters:not([hidden]) { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); }
 .filters { margin: 32px 0 16px; padding: 22px 0; border-block: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.filters .tab-filter { display: none; }
 .filters select { width: 100%; display: block; padding: 9px 4px; margin-top: 6px; color: var(--ink); border-bottom: 1px solid var(--line); }
 .directory-tabs { margin: 23px 0 27px; justify-content: space-between; font-size: 15px; }
 .directory-tabs > div { flex-wrap: wrap; gap: 0 clamp(20px,2.4vw,42px); }
@@ -120,11 +121,18 @@
 @media (max-width: 850px) {
   .directory-main { grid-template-columns: 1fr; gap: 18px; padding-top: 25px; }
   .type-index { padding: 0; }
-  .type-index .type-trigger { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -6px; color: var(--ink); }
-  .type-index > p, .type-index nav:not(.type-open) { display: none; }
-  .type-index nav { padding-bottom: 20px; }
-  .type-index nav a, .type-index nav a:first-child { height: 48px; font-size: 15px; }
-  .type-index nav p { margin-top: 20px; }
+  /* 手機優先顯示網站類型：橫向可捲動的選項列，不再收進下拉按鈕 */
+  .type-index > p, .type-index .type-trigger, .type-index nav p, .type-index .more-types { display: none; }
+  .type-index nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .type-index nav::-webkit-scrollbar { display: none; }
+  .type-index nav a, .type-index nav a:first-child {
+    flex: none; height: 40px; padding: 0 16px; gap: 8px; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
+  }
+  .type-index nav a:hover { padding-left: 16px; }
+  .type-index nav a[aria-current] { color: #fff; background: var(--ink); border-color: var(--ink); }
+  .type-index nav a svg { display: none; }
+  .filters .tab-filter { display: block; }
+  .directory-tabs > div { display: none; }
 }
 @media (max-width: 680px) {
   .directory { --gutter: 5.5vw; padding-bottom: 56px; }

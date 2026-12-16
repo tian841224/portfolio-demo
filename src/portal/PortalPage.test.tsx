@@ -44,7 +44,8 @@ test('進階篩選可組合、收合與一次重設', () => {
   open()
   click('進階篩選')
   const values = ['美容', '法式', '象牙白', '沉浸長頁', '文章閱讀']
-  const selects = screen.getAllByRole('combobox')
+  // 「細分類型」下拉只在手機顯示（桌機用分頁），這裡只驗證進階篩選本身
+  const selects = screen.getAllByRole('combobox').filter(select => !select.closest('.tab-filter'))
   expect(selects).toHaveLength(values.length)
   selects.forEach((select, i) => fireEvent.change(select, { target: { value: values[i] } }))
   expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('霧白 ATELIER')
