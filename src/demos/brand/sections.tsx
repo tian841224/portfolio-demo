@@ -18,6 +18,7 @@ export function Reviews() {
           {reviews.map((review, index) => (
             <Reveal key={review.name} delay={index * .1}>
               <figure>
+                <span className="atelier-mark" aria-hidden="true">“</span>
                 <blockquote>「{review.text}」</blockquote>
                 <figcaption>{review.name}　<span>示範評價</span></figcaption>
               </figure>

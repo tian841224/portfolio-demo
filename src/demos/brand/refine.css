@@ -1,0 +1,111 @@
+/* 霧白重新設計：統一照片色調、拱形畫框、重整中段版型 */
+.atelier {
+  --sand: #efe6d8;
+  --bronze-deep: #6f5334;
+  --line: #d8c9b6;
+}
+/* 所有內容照片共用同一組暖色調，避免橘黃、灰藍、純白混在一起 */
+.atelier-paper img:not(.object-none) {
+  filter: sepia(.2) saturate(.82) contrast(1.03) brightness(.99);
+}
+.atelier-paper .atelier-service img,
+.atelier-paper .atelier-space img { filter: sepia(.22) saturate(.78) contrast(1.04); }
+
+.atelier-title { margin-bottom: clamp(34px,4vw,60px); }
+.atelier-title h2 { margin: 14px 0 0; font-weight: 400; }
+.atelier-label { color: var(--bronze); }
+
+/* 介紹：拱形主圖疊一張小卡 */
+.atelier-space { position: relative; }
+.atelier-space img { border-radius: 999px 999px 0 0; aspect-ratio: .82; }
+.atelier-space em {
+  position: absolute; right: -6%; bottom: 8%; margin: 0;
+  background: var(--ivory); padding: 16px 24px; border: 1px solid var(--line);
+  font-size: 17px; letter-spacing: .06em; box-shadow: 0 18px 40px -22px #3a2a1c66;
+}
+.atelier-quote { font-size: clamp(26px,2.5vw,42px); line-height: 1.55; letter-spacing: .1em; margin: 0 0 8px; }
+
+/* 護理項目：三座拱門，編號與價格並排 */
+.atelier #care { border-top: 0; }
+.atelier-services { gap: clamp(24px,3.4vw,56px); align-items: start; }
+.atelier-services > div:nth-child(2) { margin-top: clamp(40px,6vw,96px); }
+.atelier-service { padding-top: 0; }
+.atelier-index {
+  position: absolute; z-index: 1; top: 18px; left: 50%; translate: -50% 0;
+  font: 12px/1 Georgia, serif; letter-spacing: .32em; color: #fffaf0;
+  text-shadow: 0 1px 8px #2a1c1180;
+}
+.atelier-service div { border-radius: 999px 999px 0 0; }
+.atelier-service img { aspect-ratio: .72; }
+.atelier-service h3 {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 24px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  font-size: 28px; font-weight: 400; letter-spacing: .12em;
+}
+.atelier-service h3 em { font-size: 17px; margin: 0; }
+.atelier-service > p:not(.atelier-note) {
+  margin: 14px 0 0; color: var(--bronze-deep); font-size: 13px; letter-spacing: .14em;
+}
+.atelier-service .atelier-note { margin-top: 10px; font-size: 15px; line-height: 2; }
+
+/* 團隊：照片拱形，文字靠左、細線分段 */
+.atelier-arch { border-radius: 999px 999px 0 0; }
+.atelier-roles { text-align: left; padding-left: clamp(0px,2vw,36px); }
+.atelier-roles > div > div { border-top: 1px solid var(--line); align-items: flex-start; }
+.atelier-roles > div:last-child > div { border-bottom: 1px solid var(--line); }
+.atelier-role-no { font: italic 15px/1 Georgia, serif; letter-spacing: .2em; color: var(--bronze); }
+.atelier-roles h3 { font-size: clamp(24px,2.2vw,34px) !important; letter-spacing: .14em !important; }
+.atelier-roles p { max-width: 24em; }
+.atelier-roles .atelier-title { margin-bottom: 8px; }
+
+/* 顧客回饋：大引號，三張卡片 */
+.atelier-tint { background: var(--sand); }
+.atelier-columns figure {
+  position: relative; border: 1px solid var(--line); border-top: 3px solid var(--bronze);
+  background: #f7f1e6; padding: 56px 32px 32px; height: 100%;
+}
+.atelier-mark {
+  position: absolute; top: 6px; left: 26px; font: 84px/1 Georgia, serif; color: #cdb596;
+}
+.atelier-columns blockquote { font-size: 18px; min-height: 6em; margin: 0; }
+.atelier-columns figcaption { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.atelier-columns figcaption span { margin-left: 8px; padding: 2px 8px; border: 1px solid var(--line); font-size: 11px; letter-spacing: .1em; color: var(--bronze); }
+
+/* 理念：大型編號、方格分隔 */
+.atelier-values { grid-template-columns: 1fr 2fr; align-items: start; }
+.atelier-values .atelier-title { position: sticky; top: 110px; }
+.atelier-values .grid { gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.atelier-values .grid > div { padding: 34px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.atelier-values h3 { font-size: 22px; font-weight: 400; letter-spacing: .1em; }
+.atelier-values h3 em { display: block; margin-bottom: 14px; font-size: 38px; line-height: 1; color: #c5ad8e; }
+.atelier-values p { margin: 12px 0 0; }
+
+/* 專欄 */
+.atelier-article { transition: padding .4s ease; }
+.atelier-article h3 { font-weight: 400; letter-spacing: .08em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .atelier-service div { transition: transform .8s cubic-bezier(.17,.7,.15,1); }
+  .atelier-service:hover div { transform: translateY(-8px); }
+  .atelier-columns figure { transition: transform .5s ease, box-shadow .5s; }
+  .atelier-columns figure:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -28px #3a2a1c80; }
+  .atelier-article:hover { padding-left: 16px; }
+}
+@media (max-width: 860px) {
+  .atelier-space em { right: 0; bottom: -18px; }
+  .atelier-services > div:nth-child(2) { margin-top: 0; }
+  .atelier-service img { aspect-ratio: .9; }
+  .atelier-roles { padding-left: 0; }
+  .atelier-values { grid-template-columns: 1fr; }
+  .atelier-values .atelier-title { position: static; }
+  .atelier-values .grid > div { padding: 26px 20px; }
+}
+
+/* 編號改成象牙色圓章，任何照片上都看得見；白底照片疊暖色，與整頁色調一致 */
+.atelier-index {
+  top: 22px; width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--ivory); color: var(--bronze-deep);
+  text-shadow: none; letter-spacing: .08em; font-size: 12px; box-shadow: 0 6px 18px -8px #3a2a1c80;
+}
+.atelier-service div { background: #dcc7a8; }
+.atelier-service img { mix-blend-mode: multiply; }

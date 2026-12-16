@@ -7,6 +7,7 @@ import { Contact, Reveal, scrollTo } from '../shared.tsx'
 import { Arrow, atelier, photo, SectionTitle, Signature } from './shared.tsx'
 import '@fontsource/noto-serif-tc/400.css'
 import './atelier.css'
+import './refine.css'
 
 const categories = [
   { name: '髮型', en: 'Hair', note: '依髮流調整層次，保留自然好整理的弧度。含諮詢、洗護、剪裁與居家整理教學。', price: '90 分鐘 ｜ NT$ 1,800 起', photo: 'hair.webp', alt: '柔順的長捲髮' },
@@ -99,6 +100,7 @@ export default function SalonPage() {
               {categories.map((category, index) => (
                 <Reveal key={category.name} delay={index * .1}>
                   <div className="atelier-service">
+                    <span className="atelier-index" aria-hidden="true">0{index + 1}</span>
                     <div><img className={category.en === 'Skin' ? 'object-[93%_center]' : undefined} src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
                     <h3>{category.name} <em>{category.en}</em></h3>
                     <p>{category.price}</p>
