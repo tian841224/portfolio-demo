@@ -1,3 +1,4 @@
+import { testViewport } from '../testViewport.ts'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -6,6 +7,8 @@ import { readings } from './reading.ts'
 import { stories } from './stories.ts'
 import { makePage } from './Page.tsx'
 import { App } from '../../App.tsx'
+
+testViewport(390)
 
 afterEach(() => {
   cleanup()

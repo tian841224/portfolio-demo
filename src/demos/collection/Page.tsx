@@ -1,3 +1,5 @@
+import { useWide } from '../WideView.tsx'
+import { Wide } from './wide/Wide.tsx'
 import { useEffect, type CSSProperties } from 'react'
 import { MotionConfig } from 'motion/react'
 import { Contact, scrollTo } from '../shared.tsx'
@@ -15,9 +17,11 @@ export function makePage(brand: Brand) {
   const [paper, ink, accent, contrast] = stories[slug].palette
   const variables = { '--paper': paper, '--ink': ink, '--accent': accent, '--contrast': contrast } as CSSProperties
   return function Edition() {
+    const wide = useWide()
     useEffect(() => {
       document.documentElement.scrollTop = 0
-    }, [])
+    }, [wide])
+    if (wide) return <Wide brand={brand} style={variables} />
     return (
       <MotionConfig reducedMotion="user">
         <div style={variables} id="edition" className={'edition ed-' + slug}>

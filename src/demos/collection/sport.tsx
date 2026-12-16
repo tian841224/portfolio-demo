@@ -1,3 +1,4 @@
+import { profiles } from './profiles.ts'
 import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
@@ -104,11 +105,6 @@ export function Crux() {
 export function Velo() {
   const { cover, title, entries, article, story, facts, image, guide } = parts('velo')
   const [ride, setRide] = useState(1)
-  const profiles = [
-    '0,81 36,80 46,83 59,80 90,82 120,79 140,83 180,81 220,83 233,77 260,82 300,81',
-    '0,84 24,79 50,75 66,60 82,61 106,53 134,22 146,27 159,16 175,34 186,32 212,59 242,65 273,81 300,84',
-    '0,85 35,68 44,72 80,25 93,40 124,33 139,15 155,28 167,20 178,42 193,37 219,53 246,41 270,71 300,85',
-  ]
   return (
     <>
       <header>

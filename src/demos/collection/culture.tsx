@@ -1,3 +1,4 @@
+import { excerpts } from './excerpts.ts'
 import { useEffect, useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
@@ -121,11 +122,6 @@ export function Blue() {
 export function Folio() {
   const { cover, subject, entries, article, story, facts, image, guide } = parts('folio')
   const [book, setBook] = useState(0)
-  const excerpts = [
-    '我沒有帶郵袋。走到巷子另一頭，才發現這條路原來這麼短。',
-    '往右摺一格，戲院就開門了。銀幕上的雲，飄到賣冰阿伯的玻璃櫃裡。',
-    '他看了看時刻表，又看看我。兩個人都沒說話，先去買了兩瓶彈珠汽水。',
-  ]
   return (
     <>
       <header>

@@ -99,16 +99,6 @@
   @media(min-height:650px){
    .ed-still .ed-entries article{position:sticky;top:10svh}
   }
-  @media(min-width:1000px) and (min-height:660px){
-   @keyframes rails{from{translate:0}to{translate:-77vw}}
-   .ed-layer #reading>.ed-guide{view-timeline:--looks;min-height:201svh;padding:4vw 0 0}
-   .ed-layer .guide-title{padding-inline:5vw}
-   .ed-layer .ed-entries{display:flex;gap:6vw;position:sticky;top:14svh;width:100%;padding-inline:5vw;animation:rails linear both;animation-timeline:--looks;animation-range:contain 5% contain 95%}
-   .ed-layer .ed-entries article{display:grid;flex:0 0 51.5vw;grid-template-columns:1fr .8fr;gap:0 2vw;align-content:center;animation-name:none}
-   .ed-layer .ed-entries #entry-1{padding:0}
-   .ed-layer .ed-entries img{grid-row:span 3;height:67svh;object-position:50% 30%}
-   .ed-layer .ed-entries span{align-self:end}
-  }
  }
 }
 @media(prefers-reduced-motion:reduce){

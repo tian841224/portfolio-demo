@@ -1,0 +1,66 @@
+.spread.wide-paws{
+ padding:2vh 6vw 5vh;display:grid;align-items:center;grid-template-rows:auto 1fr;background:radial-gradient(#bf71352b 1px,transparent 1.4px) 0/18px 18px;
+ h1{font:1000 italic 4.6vw/1 'Manrope Variable',sans-serif;letter-spacing:-.08em;transform:rotate(-6deg)}
+ .open-visit{background:var(--ink);color:var(--paper);padding:.8em 2em;border-radius:99px}
+ .dog-bath{display:grid;grid-template-columns:48% 43%;gap:8%;align-items:center}
+ .dog-bath>div{transform:rotate(-5deg);position:relative}
+ .dog-bath>div img{height:clamp(470px,68vh,55vw);border-radius:49% 49% 18% 18%;border:12px solid white;box-shadow:0 2px 8px #40241b17}
+ .dog-bath span{position:absolute;bottom:0;right:-6%;padding:1em;background:#ffd339;transform:rotate(13deg);border:3px solid;border-radius:50%;font:900 2.7vw/.95 var(--sans);text-align:center}
+ h2{font-size:clamp(44px,min(5vw,8vh),96px);font-weight:900;letter-spacing:-.05em}
+ .coat-picks{display:flex;gap:1vw;margin:3vh 0}
+ .coat-picks button{display:grid;place-items:center;gap:8px;width:30%;border:2px solid;padding:1em;border-radius:44% 44% 20px 20px;font-weight:700;background:#fff}
+ .coat-picks img{width:min(8vw,12vh);aspect-ratio:1;border-radius:50%}
+ .coat-picks button[aria-pressed=true]{background:#ffd339;box-shadow:4px 4px var(--ink);rotate:3deg}
+ section{max-width:28em;min-height:8.5em}
+ h3{font-size:1.5em;font-weight:800;margin-bottom:.35em}
+}
+.spread.wide-vow{
+ display:grid;align-content:space-evenly;justify-items:center;gap:3vh;padding-block:2vh;font-family:var(--serif);background:linear-gradient(135deg,#f7e4de,transparent,#e4e6d9);
+ nav,footer{display:flex;width:83vw;justify-content:space-between;align-items:center}
+ nav h1{font:italic 4vw/1 Georgia}
+ .wedding-book{display:grid;grid-template-columns:1fr 1fr;width:min(82vw,134vh);box-shadow:1px 5px #d5c7b5,2px 7px #fff,0 25px 38px #5d47342b}
+ article{padding:3.3vh 3vw;display:grid;gap:2vh;align-items:center;justify-items:center;background:linear-gradient(90deg,#fffdf7 92%,#e8ded3)}
+ article:first-child img{height:clamp(240px,39vh,32vw);width:78%;border-radius:50% 50% 0 0}
+ article+article{background:linear-gradient(90deg,#dacec4,#fffdf7 9%);transform-origin:left center}
+ article+article img{height:max(200px,34vh)}
+ h2{font-size:1.65vw;letter-spacing:.24em}
+ h3{font-size:1.35em;margin-bottom:.5em}
+ footer>button{padding:.75em .3em;border-bottom:1px solid transparent}
+ footer>button[aria-pressed=true]{border-color:currentColor}
+ @media(prefers-reduced-motion:no-preference){.turn-page{animation:wedding-turn .75s ease-out}}
+}
+.spread.wide-still{
+ display:grid;grid-template-columns:21fr 32fr 22fr 25fr;grid-template-rows:23% 33% 27% 17%;height:var(--screen);padding:4vh 3vw;
+ h1{font-size:6.7vw;line-height:1;font-weight:800;letter-spacing:-.09em;align-self:center}
+ h1 small{display:block;margin-top:1em}
+ nav{grid-area:4/4;justify-content:end}
+ .negative{margin:.7vw;position:relative;overflow:hidden;background:black;min-height:0}
+ .negative img{height:100%;transition:transform .6s}
+ .negative:hover img{transform:scale(1.05)}
+ .negative span{position:absolute;bottom:0;left:0;padding:.4em .8em;background:#131313;font:13px monospace}
+ .negative:nth-of-type(1){grid-area:1/2/5/3}
+ .negative:nth-of-type(2){grid-area:2/1/5/2}
+ .negative:nth-of-type(3){grid-area:1/3/3/4}
+ .negative:nth-of-type(4){grid-area:3/3/5/4}
+ .negative:nth-of-type(5){grid-area:1/4/4/5}
+}
+.wide .wide-reader{
+ .silver-print{display:flex;align-items:center;padding:3vh 4vw;gap:3vw}
+ .silver-print img{height:80vh;width:64vw;object-fit:contain}
+ .wide-steps{margin-top:5vh}
+}
+.spread.wide-note{
+ display:grid;grid-template-rows:auto 1fr auto;padding:1.5vh 5vw 4vh;gap:2vh;justify-items:center;
+ .recital{position:relative;width:100%;min-height:320px;background:#201510;display:grid;place-items:center}
+ .recital img{height:100%;position:absolute;opacity:.65}
+ h1{position:relative;font:italic 11vw/.9 var(--serif);color:#fff;text-align:center}
+ h1 small{display:block;margin-top:2em;letter-spacing:.3em}
+ article{width:min(56vw,820px);text-align:center}
+ article>div:first-child{padding:.6em;margin-block:.3em 1em;background:repeating-linear-gradient(transparent 0 6px,#39282120 6px 7px) center /100% 35px no-repeat}
+ .ivories{display:flex;box-shadow:0 5px 12px #372c251a;border-top:5px solid var(--ink)}
+ .ivories button{flex:1;display:flex;align-items:end;justify-content:center;padding-bottom:.7em;height:clamp(116px,18vh,240px);border:1px solid #bbb;background:white;border-radius:0 0 6px 6px}
+ .ivories .sharp{flex:0 0 8%;margin:0 -4%;height:clamp(68px,11vh,145px);background:#292622;z-index:1;border:none}
+ .ivories button:is(:hover,[aria-pressed=true]){background:#bf875d;color:white}
+}
+
+@keyframes wedding-turn{from{transform:perspective(1600px) rotateY(-89deg)}}

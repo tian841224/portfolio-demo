@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Reveal, Site, Wordmark, photo, scrollTo } from './shared.tsx'
+import { Reveal, useShowroom, Site, Wordmark, photo, scrollTo } from './shared.tsx'
 import './hanahi.css'
 
 const collection = [
@@ -27,8 +27,68 @@ const collection = [
 export default function Hanahi() {
   const [bloom, setBloom] = useState(0)
   const bouquet = collection[bloom]
+  const hours = '枝日花室　台南中西區　週二休息'
+  const { wide, page, link, contact } = useShowroom('hanahi', hours)
+  const story = (
+    <>
+      <div>
+        <small>THE FLOWER ROOM</small>
+        <h2>在巷裡，等花醒來。</h2>
+        <p>早上六點去花市，回來剪枝、換水，等每一枝花舒展。看過當天的花色，再決定這一束該從哪一枝開始。</p>
+        <p>
+          工作桌上有一本剪貼簿，貼的是前幾季留下來的包裝紙和壓花。遇見以前用過的花材，我們就翻回那一頁，看看今年的顏色深了多少。
+        </p>
+        <p>花室開放時間　12:00 – 18:00</p>
+      </div>
+      <img loading="lazy" src={photo('hanahi', 'florist')} alt="花藝師在窗邊整理花材" />
+    </>
+  )
+  const care = (
+    <>
+      <div>
+        <small>AFTER THE RIBBON</small>
+        <h2>緞帶拆開以後</h2>
+      </div>
+      <div>
+        <p>
+          花束帶回家的那天，先把花瓶洗乾淨。選一只瓶口能輕輕托住花枝的容器，拆掉包裝紙，留著綁束的棉線，就能保留花藝師安排的方向。
+        </p>
+        <p>剪去會泡到水裡的葉子，花腳斜剪一小段，放進乾淨的水中。每天換水，避開午後的直射陽光和冷氣出風口。</p>
+        <p>過幾天，先謝的花可以單獨抽走。把還精神的枝葉分裝進小玻璃瓶，一瓶留在早餐桌，一瓶放在床邊。</p>
+      </div>
+    </>
+  )
+
+  if (wide)
+    return page(
+      <>
+        <nav>
+          <Wordmark brand="hanahi" />
+          {link('枝日花室', story)}
+          {link('花束照顧', care, 'slip')}
+          {contact('台南・中西區')}
+        </nav>
+        <section data-flower={bouquet.art}>
+          <h1>季 節 花 束　／　Seasonal Flowers</h1>
+          <div>
+            {collection.map((c, i) => (
+              <button key={c.en} aria-pressed={i === bloom} onClick={() => setBloom(i)}>
+                <img src={photo('hanahi', c.art)} alt={c.title + '花束'} />
+                <span>
+                  {c.title}　<i>{c.en}</i>
+                </span>
+              </button>
+            ))}
+          </div>
+          <article key={bloom}>
+            <h2>{bouquet.en}</h2>
+            <p>{bouquet.detail}</p>
+          </article>
+        </section>
+      </>,
+    )
   return (
-    <Site brand="hanahi" note="枝日花室　台南中西區　週二休息">
+    <Site brand="hanahi" note={hours}>
       <header data-bloom={bouquet.art}>
         <div className="hanahi-florist">
           <Wordmark brand="hanahi" />
@@ -74,32 +134,9 @@ export default function Hanahi() {
           </div>
         </section>
         <Reveal>
-          <section id="hanahi-story">
-            <div>
-              <small>THE FLOWER ROOM</small>
-              <h2>在巷裡，等花醒來。</h2>
-              <p>早上六點去花市，回來剪枝、換水，等每一枝花舒展。看過當天的花色，再決定這一束該從哪一枝開始。</p>
-              <p>
-                工作桌上有一本剪貼簿，貼的是前幾季留下來的包裝紙和壓花。遇見以前用過的花材，我們就翻回那一頁，看看今年的顏色深了多少。
-              </p>
-              <p>花室開放時間　12:00 – 18:00</p>
-            </div>
-            <img loading="lazy" src={photo('hanahi', 'florist')} alt="花藝師在窗邊整理花材" />
-          </section>
+          <section id="hanahi-story">{story}</section>
         </Reveal>
-        <section className="hanahi-care">
-          <div>
-            <small>AFTER THE RIBBON</small>
-            <h2>緞帶拆開以後</h2>
-          </div>
-          <div>
-            <p>
-              花束帶回家的那天，先把花瓶洗乾淨。選一只瓶口能輕輕托住花枝的容器，拆掉包裝紙，留著綁束的棉線，就能保留花藝師安排的方向。
-            </p>
-            <p>剪去會泡到水裡的葉子，花腳斜剪一小段，放進乾淨的水中。每天換水，避開午後的直射陽光和冷氣出風口。</p>
-            <p>過幾天，先謝的花可以單獨抽走。把還精神的枝葉分裝進小玻璃瓶，一瓶留在早餐桌，一瓶放在床邊。</p>
-          </div>
-        </section>
+        <section className="hanahi-care">{care}</section>
       </main>
     </Site>
   )

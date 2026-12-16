@@ -1,0 +1,18 @@
+body:has(.wide-reader[open]) {overflow:hidden}
+.wide-reader{position:fixed;inset:0;margin:auto;color:var(--ink,#1b2427);background:var(--paper,#fff);max-height:94dvh;max-width:95vw;width:min(1120px,88vw);border:0;overscroll-behavior:contain}
+.wide-reader::backdrop{background:#0d1116a3}
+.reader-side{inset:0 0 0 auto;margin:0;width:min(590px,54vw);height:100dvh;max-height:100dvh}
+.reader-slip{width:clamp(480px,44vw,660px)}
+.reader-gallery{width:100vw;max-width:none;height:100dvh;max-height:none}
+.reader-controls{display:flex;position:sticky;top:0;align-items:center;justify-content:space-between;gap:12px;background:inherit;padding:0 28px;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent);font:13px/1.5 'Noto Sans TC',sans-serif;z-index:4}
+.wide-reader>div{background:inherit;min-height:100%}
+.reader-controls :is(button,a){cursor:pointer;padding-block:19px;white-space:nowrap}
+.reader-controls :is(button,a):hover{text-decoration:underline}
+.reader-body{font-size:16px;line-height:2.05}
+.reader-body img{display:block;object-fit:cover;width:100%}
+@media(prefers-reduced-motion:no-preference){
+ .wide-reader[open]{animation:paperIn .42s cubic-bezier(.15,.73,.24,1)}
+ .reader-side[open]{animation-name:marginIn}
+ @keyframes paperIn{from{opacity:.25;translate:0 26px}}
+ @keyframes marginIn{from{translate:100%}}
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Reveal, Site, photo, scrollTo } from './shared.tsx'
+import { Reveal, useShowroom, Site, photo, scrollTo } from './shared.tsx'
 import './brasa.css'
 
 const menus = [
@@ -21,8 +21,94 @@ const menus = [
 
 export default function Brasa() {
   const [course, setCourse] = useState(0)
+  const hours = '炭室台北店　週二至週日 17:30 – 22:30'
+  const { wide, page, link, contact } = useShowroom('brasa', hours)
+  const origin = (
+    <>
+      <div>
+        <small>FROM THE HEARTH</small>
+        <h2>晚餐從午後三點生火</h2>
+      </div>
+      <div>
+        <p>
+          第一批龍眼木在下午送進爐裡。明火最旺的時候，我們先把番茄和洋蔥烤出焦邊，讓它們在湯鍋裡待上兩小時。傍晚客人抵達時，爐床已經鋪滿紅炭。
+        </p>
+        <p>炭室的兩份晚餐共用這一爐火。靠近火心的位置給海鮮和肉，外圈慢慢烘蔬菜，最後一點餘溫留給鳳梨和焦糖。</p>
+      </div>
+    </>
+  )
+  const room = (
+    <>
+      <img loading="lazy" src={photo('brasa', 'cellar')} alt="炭室內的木桌與長窗" />
+      <Reveal>
+        <small>THE DINING ROOM</small>
+        <h2>長窗邊的晚餐</h2>
+        <p>廚房與餐桌只隔著一道矮牆。從窗邊望進去，能看見主廚把龍眼木撥開，將火候最柔和的位置留給最後一道甜點。</p>
+      </Reveal>
+    </>
+  )
+  const tea = (
+    <>
+      <div>
+        <small>AT THE TABLE</small>
+        <h2>餐桌上的兩壺茶</h2>
+      </div>
+      <div>
+        <p>
+          開席先倒一杯冰鎮金萱，搭配番茄的酸和青豆的清甜。主菜上桌時換成溫熱的炭焙烏龍，焙火的香氣與爐邊的木頭味正好接得上。
+        </p>
+        <p>完整用餐約兩小時。菜色會依當日漁獲與農園採收更換。兩份菜單共用爐台，料理可能含有海鮮、乳製品與堅果。</p>
+      </div>
+    </>
+  )
+
+  const menu = menus[course]
+  if (wide)
+    return page(
+      <>
+        <aside>
+          <small>TAIPEI　/　炭室</small>
+          {link(
+            '從午後生火',
+            <>
+              <img src={photo('brasa', 'fire')} alt="爐間的炭火" />
+              {origin}
+              {room}
+            </>,
+          )}
+          {link('配茶與食材', tea, 'slip')}
+          {contact('晚餐時間與店址')}
+        </aside>
+        <div className="hearth">
+          <img src={photo('brasa', menu.art)} alt={menu.alt} key={menu.art} />
+          <h1>Brasa</h1>
+          <p>一爐龍眼木，慢烤今晚的山海。</p>
+        </div>
+        <article>
+          <nav>
+            {menus.map(({ name }, i) => (
+              <button key={name} aria-pressed={course === i} onClick={() => setCourse(i)}>
+                {name}
+              </button>
+            ))}
+          </nav>
+          <div key={course}>
+            <ol>
+              {menu.courses.map((dish, i) => (
+                <li key={dish}>
+                  <i>0{i + 1}</i>
+                  {dish}
+                </li>
+              ))}
+            </ol>
+            <h2>主廚的菜單筆記</h2>
+            <p>{menu.note}</p>
+          </div>
+        </article>
+      </>,
+    )
   return (
-    <Site brand="brasa" note="炭室台北店　週二至週日 17:30 – 22:30">
+    <Site brand="brasa" note={hours}>
       <header>
         <img src={photo('brasa', 'cellar')} alt="炭室內的長窗與餐桌" fetchPriority="high" />
         <div className="brasa-evening">
@@ -71,38 +157,9 @@ export default function Brasa() {
             </section>
           ))}
         </div>
-        <section className="brasa-origin">
-          <div>
-            <small>FROM THE HEARTH</small>
-            <h2>晚餐從午後三點生火</h2>
-          </div>
-          <div>
-            <p>
-              第一批龍眼木在下午送進爐裡。明火最旺的時候，我們先把番茄和洋蔥烤出焦邊，讓它們在湯鍋裡待上兩小時。傍晚客人抵達時，爐床已經鋪滿紅炭。
-            </p>
-            <p>炭室的兩份晚餐共用這一爐火。靠近火心的位置給海鮮和肉，外圈慢慢烘蔬菜，最後一點餘溫留給鳳梨和焦糖。</p>
-          </div>
-        </section>
-        <section className="brasa-room">
-          <img loading="lazy" src={photo('brasa', 'cellar')} alt="炭室內的木桌與長窗" />
-          <Reveal>
-            <small>THE DINING ROOM</small>
-            <h2>長窗邊的晚餐</h2>
-            <p>廚房與餐桌只隔著一道矮牆。從窗邊望進去，能看見主廚把龍眼木撥開，將火候最柔和的位置留給最後一道甜點。</p>
-          </Reveal>
-        </section>
-        <section className="brasa-pairing">
-          <div>
-            <small>AT THE TABLE</small>
-            <h2>餐桌上的兩壺茶</h2>
-          </div>
-          <div>
-            <p>
-              開席先倒一杯冰鎮金萱，搭配番茄的酸和青豆的清甜。主菜上桌時換成溫熱的炭焙烏龍，焙火的香氣與爐邊的木頭味正好接得上。
-            </p>
-            <p>完整用餐約兩小時。菜色會依當日漁獲與農園採收更換。兩份菜單共用爐台，料理可能含有海鮮、乳製品與堅果。</p>
-          </div>
-        </section>
+        <section className="brasa-origin">{origin}</section>
+        <section className="brasa-room">{room}</section>
+        <section className="brasa-pairing">{tea}</section>
       </main>
     </Site>
   )

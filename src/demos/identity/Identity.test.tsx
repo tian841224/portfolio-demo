@@ -1,3 +1,4 @@
+import { testViewport } from '../testViewport.ts'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -8,6 +9,8 @@ import Brasa from './Brasa.tsx'
 import Hanahi from './Hanahi.tsx'
 import Luma from './Luma.tsx'
 import Pace from './Pace.tsx'
+
+testViewport(390)
 
 afterEach(() => {
   cleanup()

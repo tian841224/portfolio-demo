@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Reveal, Site, Wordmark, photo, scrollTo } from './shared.tsx'
+import { Reveal, useShowroom, Site, Wordmark, photo, scrollTo } from './shared.tsx'
 import './aoba.css'
 
 const services = [
@@ -29,8 +29,88 @@ const services = [
 export default function Aoba() {
   const [department, setDepartment] = useState(-1)
   const current = services[department]
+  const hours = '青禾牙醫診所　週一至週六 09:00 – 18:30'
+  const { wide, page, link, contact } = useShowroom('aoba', hours)
+  const first = (
+    <>
+      <div>
+        <h2>第一次來到青禾</h2>
+        <p>
+          有人在意器械的聲音，有人擔心躺下來就說不了話。青禾的每間診室都有一張面對醫師的椅子。剛進門的幾分鐘，我們會先坐在這裡聊聊。
+        </p>
+      </div>
+      <ol>
+        <li>
+          <h3>從最近一次看牙聊起</h3>
+          <p>櫃台先協助核對基本資料。進入獨立診間後，可以告訴醫師最想處理的問題，以及過去看牙時讓你不自在的經驗。</p>
+        </li>
+        <li>
+          <h3>先約好暫停的手勢</h3>
+          <p>開始檢查前，醫師會先介紹用到的器具。過程中想休息或有問題，可以舉起左手，讓團隊知道你需要停一下。</p>
+        </li>
+        <li>
+          <h3>一起回顧檢查結果</h3>
+          <p>離開診間前，醫師會把觀察結果、後續選擇和需要留意的事分開說明，並留一段時間讓本人和陪同家人提問。</p>
+        </li>
+      </ol>
+    </>
+  )
+  const faq = (
+    <>
+      <h2>初診須知</h2>
+      <div>
+        <details open>
+          <summary>第一次來，需要準備什麼？</summary>
+          <p>建議攜帶健保卡並提早 15 分鐘報到。如果手邊有近期檢查資料、用藥清單或過敏紀錄，也可以一併帶來。</p>
+        </details>
+        <details>
+          <summary>孩子可以由家長陪同嗎？</summary>
+          <p>可以，初診時會保留家長陪同的位置，也可以帶一件孩子熟悉的玩具。</p>
+        </details>
+        <details>
+          <summary>如何抵達診所？</summary>
+          <p>院址位於台中市西區青禾路 16 號，一樓入口提供無障礙坡道。</p>
+        </details>
+      </div>
+    </>
+  )
+
+  if (wide)
+    return page(
+      <>
+        <nav>
+          <Wordmark brand="aoba" />
+          <span>週一至週六　09:00 – 18:30</span>
+          {link('第一次來看診', first)}
+          {contact('診所資訊')}
+        </nav>
+        <div className="reception">
+          <h1>
+            先坐下來，
+            <br />
+            聊聊你的牙齒。
+          </h1>
+          <div>
+            {['門診環境', ...services.map((s) => s.name)].map((name, i) => (
+              <button key={name} onClick={() => setDepartment(i - 1)} aria-pressed={i === department + 1}>
+                <span>0{i + 1}</span>
+                {name}　↗
+              </button>
+            ))}
+          </div>
+        </div>
+        <figure key={department}>
+          <img src={photo('aoba', current?.photo ?? 'consult')} alt={current?.alt ?? '牙醫師與來訪者面對面諮詢'} />
+          <figcaption>
+            <h2>{current ? current.doctor + ' 醫師　/　' + current.name : '青禾的獨立診間'}</h2>
+            <p>{current ? current.note : '每間診室都有一張面對醫師的椅子。剛進門的幾分鐘，我們會先坐在這裡聊聊。'}</p>
+          </figcaption>
+        </figure>
+        <aside>{faq}</aside>
+      </>,
+    )
   return (
-    <Site brand="aoba" note="青禾牙醫診所　週一至週六 09:00 – 18:30">
+    <Site brand="aoba" note={hours}>
       <header>
         <nav aria-label="青禾導覽">
           <Wordmark brand="aoba" />
@@ -91,47 +171,10 @@ export default function Aoba() {
           </div>
         </section>
         <section id="aoba-first" className="aoba-first">
-          <div>
-            <h2>第一次來到青禾</h2>
-            <p>
-              有人在意器械的聲音，有人擔心躺下來就說不了話。青禾的每間診室都有一張面對醫師的椅子。剛進門的幾分鐘，我們會先坐在這裡聊聊。
-            </p>
-          </div>
-          <ol>
-            <li>
-              <h3>從最近一次看牙聊起</h3>
-              <p>
-                櫃台先協助核對基本資料。進入獨立診間後，可以告訴醫師最想處理的問題，以及過去看牙時讓你不自在的經驗。
-              </p>
-            </li>
-            <li>
-              <h3>先約好暫停的手勢</h3>
-              <p>開始檢查前，醫師會先介紹用到的器具。過程中想休息或有問題，可以舉起左手，讓團隊知道你需要停一下。</p>
-            </li>
-            <li>
-              <h3>一起回顧檢查結果</h3>
-              <p>離開診間前，醫師會把觀察結果、後續選擇和需要留意的事分開說明，並留一段時間讓本人和陪同家人提問。</p>
-            </li>
-          </ol>
+          {first}
         </section>
         <Reveal>
-          <section id="aoba-faq">
-            <h2>初診須知</h2>
-            <div>
-              <details open>
-                <summary>第一次來，需要準備什麼？</summary>
-                <p>建議攜帶健保卡並提早 15 分鐘報到。如果手邊有近期檢查資料、用藥清單或過敏紀錄，也可以一併帶來。</p>
-              </details>
-              <details>
-                <summary>孩子可以由家長陪同嗎？</summary>
-                <p>可以，初診時會保留家長陪同的位置，也可以帶一件孩子熟悉的玩具。</p>
-              </details>
-              <details>
-                <summary>如何抵達診所？</summary>
-                <p>院址位於台中市西區青禾路 16 號，一樓入口提供無障礙坡道。</p>
-              </details>
-            </div>
-          </section>
+          <section id="aoba-faq">{faq}</section>
         </Reveal>
       </main>
     </Site>

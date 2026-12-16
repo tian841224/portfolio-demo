@@ -1,8 +1,11 @@
+import { testViewport } from '../testViewport.ts'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test } from 'vitest'
 import { App } from '../../App.tsx'
 import StudioPage from './StudioPage.tsx'
+
+testViewport(390)
 
 afterEach(cleanup)
 

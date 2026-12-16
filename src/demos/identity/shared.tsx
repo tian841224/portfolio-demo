@@ -1,4 +1,6 @@
-import { useEffect, type ReactNode } from 'react'
+import { Reader, useWide, type Sheet } from '../WideView.tsx'
+import './showroom.css'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { MotionConfig } from 'motion/react'
 import { Contact, scrollTo } from '../shared.tsx'
@@ -40,4 +42,53 @@ export function Site({ brand, children, note }: { brand: Brand; children: ReactN
       </div>
     </MotionConfig>
   )
+}
+
+export function useShowroom(brand: Brand, note: string) {
+  const wide = useWide()
+  const [sheet, set] = useState<Sheet | null>(null)
+  useEffect(() => {
+    if (!wide) set(null)
+    else document.documentElement.scrollTop = 0
+  }, [wide])
+  function link(title: string, content: ReactNode, format: Sheet['format'] = 'side') {
+    return (
+      <button
+        className="open-journal"
+        onClick={() => set({ title, content: <article className="feature">{content}</article>, format })}
+      >
+        {title}
+      </button>
+    )
+  }
+  function contact(title: string) {
+    return (
+      <button
+        className="open-visit"
+        onClick={() =>
+          set({
+            title,
+            format: 'slip',
+            content: (
+              <article className="feature">
+                <Wordmark brand={brand} />
+                <Contact brand={brand} address={addresses[brand]} note={note + '　／　品牌資訊為示意'} />
+              </article>
+            ),
+          })
+        }
+      >
+        {title}
+      </button>
+    )
+  }
+  function page(children: ReactNode) {
+    return (
+      <div className={'showroom show-' + brand}>
+        <main>{children}</main>
+        {sheet && <Reader id={brand + '-01'} sheet={sheet} close={() => set(null)} />}
+      </div>
+    )
+  }
+  return { wide, link, contact, page }
 }

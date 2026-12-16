@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Reveal, Site, Wordmark, photo, scrollTo } from './shared.tsx'
+import { Reveal, useShowroom, Site, Wordmark, photo, scrollTo } from './shared.tsx'
 import './arc.css'
 
 const cars = [
@@ -43,8 +43,104 @@ export default function Arc() {
   const vehicle = cars[index]
   const changeCar = (step: number) => setIndex((i) => (i + step + cars.length) % cars.length)
 
+  const hours = '弧線跑車展間　週二至週日 10:00 – 19:00'
+  const { wide, page, link, contact } = useShowroom('arc', hours)
+  const lights = (
+    <>
+      <img alt="暮色下的跑車尾燈" loading="lazy" src={photo('arc', 'lights')} />
+      <Reveal>
+        <h2>入夜，看見輪廓。</h2>
+        <p>日光下，車頂和肩線勾出每一款車的姿態。等街燈亮起，從後方看過去，只剩一道尾燈的弧線，就能認出它。</p>
+      </Reveal>
+    </>
+  )
+  const exhibit = (
+    <>
+      <h2>城市裡的夜間攝影</h2>
+      <div>
+        <p>
+          展間最裡面有一面長牆，掛著攝影師連續三個雨夜拍下的街景。同一個路口，車漆映著號誌、商店和高架橋下的燈，原本筆直的光帶在輪拱上彎了起來。
+        </p>
+        <p>
+          弧線每季邀請一位攝影師記錄車輛和城市。現場另有三款車的側面比例圖，依同一軸線並排，可以近看座艙位置和前後懸長度的差異。
+        </p>
+      </div>
+    </>
+  )
+
+  const [compare, setCompare] = useState(false)
+  if (wide)
+    return page(
+      <>
+        <nav>
+          <Wordmark brand="arc" />
+          <button aria-pressed={compare} onClick={() => setCompare(!compare)}>
+            {compare ? '返回展車' : '車款比較'}
+          </button>
+          {link(
+            '夜間攝影',
+            <>
+              {lights}
+              <img src={photo('arc', 'drive')} alt="夜色與細雨中的城市街景" />
+              {exhibit}
+            </>,
+          )}
+          {contact('展間資訊')}
+        </nav>
+        {compare ? (
+          <div className="car-matrix">
+            {cars.map((c, i) => (
+              <button
+                key={c.name}
+                onClick={() => {
+                  setIndex(i)
+                  setCompare(false)
+                }}
+              >
+                <small>{c.make}</small>
+                <h2>{c.name}</h2>
+                <img alt={c.alt} src={photo('arc', c.file)} />
+                <p>
+                  {c.type}　 /　{c.seats} 座　/　{c.drive}
+                </p>
+                <h3>{c.line}　↗</h3>
+                <p>{c.copy}</p>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <>
+            <img className="car-photo" key={vehicle.file} src={photo('arc', vehicle.file)} alt={vehicle.alt} />
+            <div className="car-title" key={vehicle.name}>
+              <small>{vehicle.make}</small>
+              <h1>{vehicle.name}</h1>
+              <p>
+                {vehicle.type}　 /　{vehicle.seats} 座　 /　{vehicle.drive}
+              </p>
+            </div>
+            <aside>
+              <h2>{vehicle.line}</h2>
+              <p>{vehicle.copy}</p>
+            </aside>
+            <div className="gear">
+              <button aria-label="上一款車" onClick={() => changeCar(-1)}>
+                ←
+              </button>
+              {cars.map((c, i) => (
+                <button key={c.name} aria-pressed={i === index} onClick={() => setIndex(i)}>
+                  {c.name}
+                </button>
+              ))}
+              <button aria-label="下一款車" onClick={() => changeCar(1)}>
+                →
+              </button>
+            </div>
+          </>
+        )}
+      </>,
+    )
   return (
-    <Site brand="arc" note="弧線跑車展間　週二至週日 10:00 – 19:00">
+    <Site brand="arc" note={hours}>
       <header id="arc-showroom">
         <nav>
           <Wordmark brand="arc" />
@@ -104,13 +200,7 @@ export default function Arc() {
             </button>
           ))}
         </section>
-        <section id="arc-design">
-          <img alt="暮色下的跑車尾燈" loading="lazy" src={photo('arc', 'lights')} />
-          <Reveal>
-            <h2>入夜，看見輪廓。</h2>
-            <p>日光下，車頂和肩線勾出每一款車的姿態。等街燈亮起，從後方看過去，只剩一道尾燈的弧線，就能認出它。</p>
-          </Reveal>
-        </section>
+        <section id="arc-design">{lights}</section>
         <section className="arc-lines">
           <div className="arc-index">
             <small>DESIGN STUDIES　/　01 – 03</small>
@@ -132,17 +222,7 @@ export default function Arc() {
         <Reveal>
           <img className="arc-street" src={photo('arc', 'drive')} loading="lazy" alt="夜色與細雨中的城市街景" />
         </Reveal>
-        <section className="arc-exhibit">
-          <h2>城市裡的夜間攝影</h2>
-          <div>
-            <p>
-              展間最裡面有一面長牆，掛著攝影師連續三個雨夜拍下的街景。同一個路口，車漆映著號誌、商店和高架橋下的燈，原本筆直的光帶在輪拱上彎了起來。
-            </p>
-            <p>
-              弧線每季邀請一位攝影師記錄車輛和城市。現場另有三款車的側面比例圖，依同一軸線並排，可以近看座艙位置和前後懸長度的差異。
-            </p>
-          </div>
-        </section>
+        <section className="arc-exhibit">{exhibit}</section>
       </main>
     </Site>
   )
