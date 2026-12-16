@@ -48,3 +48,14 @@ export function identityPreview(brand: Brand) {
     )
   }
 }
+
+export function posPreview(kind: string) {
+  return function PosPreview() {
+    return (
+      <div className={'portfolio-art pos-art art-' + kind} aria-hidden="true">
+        <img alt="" loading="lazy" src={import.meta.env.BASE_URL + 'pos/' + kind + '-cover.webp'} />
+        <img alt="" loading="lazy" src={import.meta.env.BASE_URL + 'pos/' + kind + '-detail.webp'} />
+      </div>
+    )
+  }
+}

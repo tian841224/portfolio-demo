@@ -1,0 +1,109 @@
+.cafe-head, .cafe-store, .cafe-word, .cafe-head nav, .cafe-user, .cafe-tools, .cafe-filters { display: flex; align-items: center; }
+.cafe-head {
+  flex: none;
+  background: var(--paper);
+  padding: 0 var(--gap);
+  height: 76px;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.cafe-word { gap: 7px; color: var(--action); font-size: 34px; font-weight: 800; letter-spacing: -.07em; line-height: 1; }
+.cafe-word svg { fill: currentColor; width: 37px; height: 37px; }
+.cafe-store { padding-left: 21px; border-left: 1px solid var(--line); gap: 9px; font-size: 14px; }
+.cafe-head nav { height: 100%; margin: auto; gap: clamp(16px, 2.9vw, 54px); }
+.cafe-head nav button { height: 100%; position: relative; color: var(--muted); padding: 0 4px; }
+.cafe-head nav [aria-current], .cafe-head nav button:hover { color: var(--accent); font-weight: 700; }
+.cafe-head nav [aria-current]::after { position: absolute; content: ''; background: var(--action); bottom: 0; left: 0; right: 0; height: 3px; border-radius: 4px; }
+.cafe-head nav b { font-size: 12px; border-radius: 50%; min-width: 19px; line-height: 19px; color: var(--accent); background: var(--tint); }
+.cafe-user { gap: 10px; font-size: 14px; }
+.cafe-user time { margin-right: 13px; }
+.cafe-user > span { background: #f5e2ce; color: #88542a; border-radius: 50%; width: 35px; line-height: 35px; text-align: center; font-weight: 700; }
+.cafe-tools { margin: clamp(15px, 2.6vh, 34px) var(--gap) 0; justify-content: space-between; }
+.cafe-tools h1 { font-size: 26px; letter-spacing: .01em; }
+.cafe-tools .pos-search { width: clamp(200px,19vw,320px); border-radius: 50px; }
+.cafe-filters { gap: 10px; padding: clamp(15px, 2.3vh, 24px) var(--gap); overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
+.cafe-filters button { flex-shrink: 0; padding: 0 18px; height: 42px; background: var(--paper); border-radius: 28px; border: 1px solid var(--line); font-size: 14px; }
+.cafe-filters button:hover { border-color: var(--ink); }
+.cafe-filters button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cafe-grid {
+  display: grid;
+  gap: clamp(12px,1.25vw,22px);
+  padding: 2px var(--gap) var(--gap);
+  overflow: auto;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  align-content: start;
+}
+.pos .cafe-tile { display: block; text-align: left; position: relative; background: var(--paper); border-radius: 17px; box-shadow: 0 2px 4px #40290a09, 0 0 0 1px #40290a0b; }
+.cafe-tile .pos-photo { width: 100%; aspect-ratio: 1.46; border-radius: 17px 17px 0 0; }
+.cafe-count { position: absolute; right: 10px; top: 10px; min-width: 27px; line-height: 24px; border-radius: 18px; color: #fff; text-align: center; padding-inline: 6px; border: 2px solid #fff; font-size: 14px; font-weight: 800; background: var(--action); }
+.cafe-label { display: grid; gap: 3px; grid-template-columns: 1fr auto; align-items: center; padding: 12px 14px 14px; }
+.cafe-label b { font-size: clamp(15px,1.15vw,20px); }
+.cafe-label strong { grid-row: 2; font-size: 15px; color: var(--accent); }
+.cafe-label i { grid-column: 2; grid-row: 1/3; display: grid; place-items: center; border-radius: 50%; height: 32px; width: 32px; background: var(--tint); color: var(--accent); }
+@media (hover: hover) {
+  .cafe-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #40290a14; }
+  .cafe-tile:hover i { background: var(--action); color: white; }
+}
+@media (max-height: 800px) {
+  .cafe-head { height: 64px; }
+  .cafe-tools { margin-top: 14px; }
+  .cafe-tools h1 { font-size: 23px; }
+  .cafe-filters { padding-block: 13px; }
+  .cafe-filters button { height: 37px; }
+  .cafe-label { padding-block: 9px; }
+  .cafe-tile .pos-photo { aspect-ratio: 1.6; }
+}
+@media (min-width: 1600px) {
+  .cafe-tile .pos-photo { aspect-ratio: 1.6; }
+}
+@media (max-width: 1130px) {
+  .cafe-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .cafe-filters button { padding-inline: 14px; }
+  .cafe-head { gap: 14px; }
+  .cafe-store { font-size: 13px; padding-left: 14px; }
+  .cafe-user b { display: none; }
+}
+@media (max-width: 900px) {
+  .cafe-head { height: 66px; }
+  .cafe-store { display: none; }
+  .cafe-head nav { gap: 3vw; }
+}
+@media (max-width: 640px) {
+  .cafe-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cafe-head { height: auto; flex-wrap: wrap; gap: 0; padding-top: 12px; }
+  .cafe-word { font-size: 28px; }
+  .cafe-word svg { width: 29px; height: 29px; }
+  .cafe-store { display: flex; margin-left: 15px; font-size: 12px; gap: 6px; }
+  .cafe-head nav { order: 3; width: 100%; justify-content: space-between; height: 49px; gap: 3px; font-size: 13px; }
+  .cafe-head nav button { gap: 5px; }
+  .cafe-user { margin-left: auto; }
+  .cafe-user > span { font-size: 12px; width: 30px; line-height: 30px; }
+  .cafe-tools { margin-top: 16px; }
+  .cafe-tools h1 { font-size: 21px; }
+  .cafe-tools .pos-search { width: 52%; height: 39px; }
+  .cafe-filters { gap: 7px; padding-block: 13px; }
+  .cafe-filters button { font-size: 13px; padding-inline: 13px; height: 38px; gap: 5px; }
+  .cafe-label { padding: 10px; }
+  .cafe-label b { font-size: 14px; }
+  .cafe-label strong { font-size: 14px; }
+  .cafe-label i { width: 27px; height: 27px; }
+  .cafe-tile .pos-photo { aspect-ratio: 1.25; }
+}
+@media (max-width: 370px) {
+  .cafe-label i { grid-row: 2; }
+  .cafe-label b { grid-column: 1/-1; }
+}
+
+/* 實拍菜單，按品項設定橫幅卡片與方形縮圖的取景位置。 */
+.pos-cafe [data-photo="0"] { background-image: url("./photos/latte.webp"); background-position: 65% 50%; }
+.pos-cafe [data-photo="1"] { background-image: url("./photos/americano.webp"); background-position: 50% 56%; }
+.pos-cafe [data-photo="2"] { background-image: url("./photos/matcha.webp"); background-position: 50% 65%; }
+.pos-cafe [data-photo="3"] { background-image: url("./photos/croissant.webp"); }
+.pos-cafe [data-photo="4"] { background-image: url("./photos/oat.webp"); background-position: 83% 66%; }
+.pos-cafe [data-photo="5"] { background-image: url("./photos/basque.webp"); background-position: 50% 74%; }
+.pos-cafe [data-photo="6"] { background-image: url("./photos/cappuccino.webp"); background-position: 50% 75%; }
+.pos-cafe [data-photo="7"] { background-image: url("./photos/grapefruit.webp"); background-position: 41% 50%; }
+.pos-cafe [data-photo="8"] { background-image: url("./photos/toast.webp"); background-position: 65% 48%; }
+.pos-cafe [data-photo="9"] { background-image: url("./photos/espresso.webp"); }
+.pos-cafe [data-photo="10"] { background-image: url("./photos/lemon.webp"); background-position: 50% 51%; }
+.pos-cafe [data-photo="11"] { background-image: url("./photos/tiramisu.webp"); }

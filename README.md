@@ -4,13 +4,20 @@
 
 ## 目前進度
 
-目前提供 23 個形象網站與 8 個購物網站，共 31 個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版點「網站類型」展開目錄。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
+目前提供 23 個形象網站、8 個購物網站與 5 套 POS 系統，共 36 個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
 
 | 入口 | 可體驗內容 |
 | --- | --- |
 | `#/`、`#/?type=identity` | 形象網站目錄，可按美業、產品、企業、餐飲、旅宿、運動、醫療、花藝、汽車、藝文、旅遊和生活服務篩選 |
 | `#/?type=shop` | [八款購物網站](docs/shop.md)，可選購、模擬結帳、查詢與取消訂單 |
 | `#/?type=shop&industry=女裝` | 晴日 MORI 雙色試穿、FRIDAY CLUB 快速選尺寸、序衣 SÉRIE 整套搭配 |
+| `#/?type=pos` | POS 系統目錄，可按咖啡廳、餐飲、零售、美業或自助結帳篩選 |
+| `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
+| `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
+| `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
+| `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
+| `#/demos/pos/kiosk` | 日日堡 BUN DAY 的自助點餐、套餐、優惠及取餐號碼 |
+| [澄川 POS 版面比較](POS-Layouts.html) | 在同一筆示範訂單上切換快捷點餐、訂單看板與分席結帳 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的護理項目、團隊、文章與店址 |
 | `#/demos/brand/product` | 聆 One 的五張亮點圖、部件特寫、音景、規格與三款配色 |
 | `#/demos/brand/sevra` | 汐序建築 SEVRA 的作品圖集、案例詳情、現場手記與設計流程 |
@@ -25,6 +32,22 @@
 
 - [產品與開發計畫](docs/roadmap.md)列出原訂 12 個主題、60 款設計與額外的形象網站。購物網站已擴充到八款，下一個規劃主題是線上點餐。
 - [Demo 開發手冊](docs/demo-guide.md)說明如何加入新版本、共用功能、隔離示範資料，以及量產與驗收方式。
+
+## POS 試用方式與設計參考
+
+從「網站類型」選「POS 系統」。每套都有範例訂單，可直接試用。手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
+
+- **日隅咖啡 hibi** 參考 [Square 咖啡店](https://squareup.com/us/en/restaurants/coffee-shop) 的快速點單與 [iCHEF](https://www.ichefpos.com/zh-tw) 的圖像化加購。暖色照片搭配品項數量標記，選拿鐵後可換燕麥奶。客人還在考慮時可先暫存，取單時會保留當前未結訂單。
+- **澄川 SUMI** 參考 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 的平面圖與桌位管理。配色參考 [TouchBistro](https://www.touchbistro.com/restaurant-pos/) 的淺底深色桌位圖與 [Toast POS](https://pos.toasttab.com/products/point-of-sale) 的暖色點餐選項。米白底圖上的白色、琥珀色、炭灰色桌面分別表示空桌、已開桌與用餐中。朱紅外框與勾號標出目前操作的桌位。選 A02 開桌、加點後切到 A03，再切回 A02 核對餐點。每桌可分別結帳。
+- **OUTLINE 選物** 參考 [Shopify POS 服飾門市](https://www.shopify.com/pos/clothing-shoes-store) 的款式、尺寸與條碼庫存。藍色側欄旁並排顯示銷售明細和商品清單。輸入模擬條碼 `470032` 並按 Enter 可加入 M 號工裝褲，`470013` 示範缺貨。庫存依尺寸扣除已售、暫存與目前訂單數量，未結帳的商品移除後會釋回。無須實體掃描器。
+- **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
+- **日日堡 BUN DAY** 參考 [Square Kiosk](https://squareup.com/us/en/hardware/kiosk) 的高對比操作畫面。可切換內用外帶、選套餐、加購、套用優惠並取得取餐號碼。
+
+[配色參考及試用方式](docs/pos-colors.md)列出各套設計的參考畫面、實際配色與操作狀態。結帳時可試 95 折、9 折、8 折，折後應收金額四捨五入至新台幣整元。現金不足會顯示差額，可改金額再送出。信用卡按鈕只模擬收款。完成後可從「交易紀錄」重看收據，不連接金流、發票或庫存服務。
+
+五套均為虛構品牌。35 張餐飲實拍照片及 3 張髮藝師示意照取自 Unsplash 和 Pexels，詳見[攝影參考與逐張出處](docs/pos-photos.md)。OUTLINE 的服飾配件圖集 `public/pos/retail.webp` 為本專案使用 OpenAI 圖像工具產生的示意圖。目錄縮圖以實際 Demo 畫面製作。操作圖示使用 [Lucide](https://lucide.dev/license)。
+
+在澄川桌位頁選「比較三種版面」可另開比較頁。三個版面共用一筆獨立的 A03 範例訂單，參考 [Airレジ](https://airregi.jp/jp/function/order_input/) 的點餐鍵盤、[Odoo](https://www.odoo.com/app/point-of-sale-restaurant) 的出餐看板及 [Square](https://squareup.com/us/en/point-of-sale/restaurants) 的分席結帳。比較頁不改動原本的桌位訂單，重新整理後會還原範例。
 
 ## 本機開發
 
@@ -48,6 +71,8 @@ npm run preview  # 預覽 build 結果
 - `src/demos/tea/` 收錄山澗茶席，使用獨立的直式導覽、滿版攝影、互動茶譜與沖泡指南。[茶品牌設計參考](docs/brand-references.md#山澗茶席的設計取捨)
 - `src/demos/collection/` 收錄新增形象網站中的 29 款，按品牌設計首屏與閱讀順序（[同業參考與版面設計](docs/brand-references.md)），搭配品牌專文、專屬線稿、圖文介紹、主題指南和實用資訊。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
 - `src/demos/shop/` 收錄五種商店首頁、商品規格、庫存、購物車、折扣、模擬付款與訂單流程。生成的圖片位於 `public/shop/`。
+- `src/demos/pos/` 收錄五套 POS 展示頁與澄川的版面比較頁。
+- `src/features/pos.ts` 處理品項合併、折扣、庫存與收款驗證。
 - `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件。目錄封面採用各品牌的主視覺與情境照
 - `src/demos/registry.ts`：Demo 清單，首頁與 `src/App.tsx` 從這裡取得可展示的版本及延遲載入路由
 

@@ -3,7 +3,7 @@ import { shops } from './shop/catalog.tsx'
 import { TeaPreview } from './tea/Brand.tsx'
 import { collection } from './collection/catalog.ts'
 import { collectionPreview } from './collection/Preview.tsx'
-import { identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
+import { posPreview, identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
 
 export const categories = {
   shop: ['購物網站', '日常女裝、運動休閒、法式選品、家居、珠寶、潮流服飾、3C、旅行箱'],
@@ -162,6 +162,71 @@ export const demos: Demo[] = [
     Page: lazy(() => import('./collection/Page.tsx').then(module => ({ default: module.makePage(brand) }))),
   })),
   ...shops,
+  {
+    id: 'pos-cafe',
+    category: 'pos',
+    name: '日隅咖啡 hibi',
+    path: '/demos/pos/cafe',
+    industry: ['咖啡廳', '烘焙', '輕食'],
+    style: ['溫暖', '日系'],
+    color: ['暖橘', '米白'],
+    layout: '照片快捷格',
+    features: ['內用外帶', '加料', '暫存訂單', '折扣', '模擬收款', '找零', '收據'],
+    Preview: posPreview('cafe'),
+    Page: lazy(() => import('./pos/cafe/CafePage.tsx')),
+  },
+  {
+    id: 'pos-restaurant',
+    category: 'pos',
+    name: '澄川 SUMI',
+    path: '/demos/pos/restaurant',
+    industry: ['餐飲', '餐廳', '居酒屋'],
+    style: ['和風', '溫暖'],
+    color: ['炭灰', '米白', '朱紅'],
+    layout: '餐飲桌位圖',
+    features: ['開桌', '分桌點餐', '加點', '折扣', '模擬收款', '找零', '收據'],
+    Preview: posPreview('restaurant'),
+    Page: lazy(() => import('./pos/restaurant/RestaurantPage.tsx')),
+  },
+  {
+    id: 'pos-retail',
+    category: 'pos',
+    name: 'OUTLINE 選物',
+    path: '/demos/pos/retail',
+    industry: ['服飾', '零售', '鞋包'],
+    style: ['俐落', '機能'],
+    color: ['鈷藍', '冷白'],
+    layout: '零售條碼清單',
+    features: ['條碼搜尋', '尺寸庫存', '暫存訂單', '折扣', '模擬收款', '找零', '收據'],
+    Preview: posPreview('retail'),
+    Page: lazy(() => import('./pos/retail/RetailPage.tsx')),
+  },
+  {
+    id: 'pos-salon',
+    category: 'pos',
+    name: 'LUNE 髮藝',
+    path: '/demos/pos/salon',
+    industry: ['美業', '美髮', '沙龍'],
+    style: ['簡約', '專業'],
+    color: ['炭黑', '白色', '薰衣草紫'],
+    layout: '設計師日程表',
+    features: ['美業服務單', '現場客', '加購', '折扣', '模擬收款', '找零', '收據'],
+    Preview: posPreview('salon'),
+    Page: lazy(() => import('./pos/salon/SalonPage.tsx')),
+  },
+  {
+    id: 'pos-kiosk',
+    category: 'pos',
+    name: '日日堡 BUN DAY',
+    path: '/demos/pos/kiosk',
+    industry: ['自助結帳', '餐飲', '速食'],
+    style: ['美式', '活力'],
+    color: ['黑色', '奶油白', '金黃'],
+    layout: '自助點餐機',
+    features: ['內用外帶', '套餐', '加購', '折扣', '模擬收款', '找零', '取餐號碼', '收據'],
+    Preview: posPreview('kiosk'),
+    Page: lazy(() => import('./pos/kiosk/KioskPage.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。

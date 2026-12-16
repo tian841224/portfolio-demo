@@ -61,12 +61,14 @@ export function PortalPage() {
   const [params, setParams] = useSearchParams()
   const { state } = useLocation()
   const type = currentType(params)
-  const shop = type.id === 'shop'
-  const tabKey = shop ? 'industry' : 'category'
+  const tabKey = type.id === 'shop' || type.id === 'pos' ? 'industry' : 'category'
   const category = params.get(tabKey)
   const filterOptions = filtersFor(type.entries)
-  const tabs = shop
-    ? [...new Set(type.entries.flatMap(demo => demo.industry))].map(name => [name, name])
+  const industries = type.id === 'pos'
+    ? ['咖啡廳', '餐飲', '零售', '美業', '自助結帳']
+    : [...new Set(type.entries.flatMap(demo => demo.industry))]
+  const tabs = tabKey === 'industry'
+    ? industries.map(name => [name, name])
     : type.available.map(key => [key, categories[key][0]])
   const query = params.get('q') ?? ''
   // 保留同步輸入值，避免路由 transition 覆蓋較新的輸入。

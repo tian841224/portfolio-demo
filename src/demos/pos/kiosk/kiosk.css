@@ -1,0 +1,197 @@
+.pos-kiosk {
+  --ink: #201e19;
+  --muted: #675f55;
+  --line: #e5e0d8;
+  --canvas: #faf8f3;
+  --action: #1c1b17;
+  --accent: #794504;
+  --tint: #fff3ce;
+  --gold: #ffcb38;
+  --radius: 16px;
+  --space: clamp(18px, 2.6vw, 50px);
+}
+.bun-head, .bun-head h1, .bun-head > div, .bun-cart, .bun-mini, .bun-footer, .bun-total b, .bun-line small, .bun-review aside > div, .bun-review aside b { display: flex; align-items: center; }
+.bun-head { position: relative; flex: none; height: 85px; padding: 0 var(--space); justify-content: space-between; background: white; border-bottom: 1px solid var(--line); }
+.bun-head h1 { gap: 10px; }
+.bun-head h1 strong { font: italic 1000 30px/1 'Arial Black','Manrope Variable',sans-serif; letter-spacing: -.055em; -webkit-text-stroke: 1px; }
+.bun-head h1 span { font-size: 17px; margin-left: 3px; letter-spacing: .12em; }
+.bun-head h1 svg { width: 46px; stroke-width: 3; }
+.bun-head > div { position: absolute; left: 50%; transform: translateX(-50%); background: #f3f1ed; border-radius: 50px; padding: 4px; }
+.bun-head > div button, .bun-head > button { border-radius: 36px; height: 44px; padding: 0 26px; font-size: 16px; font-weight: 700; }
+.bun-head [aria-pressed=true] { background: var(--ink); color: white; }
+.bun-head > button { border: 1px solid var(--line); padding-inline: 18px; font-size: 14px; }
+.pos-kiosk > main, .bun-body { display: flex; min-height: 0; flex: 1; }
+.pos-kiosk > main { flex-direction: column; }
+.bun-body > nav { display: flex; flex-direction: column; gap: 12px; background: white; border-right: 1px solid var(--line); padding: 24px 14px; width: clamp(140px,12vw,198px); flex: none; overflow-y: auto; }
+.bun-body nav button { flex-direction: column; border-radius: 18px; min-height: clamp(80px,11.5vh,126px); font-weight: 700; font-size: 16px; }
+.bun-body nav svg { width: 30px; height: 30px; }
+.bun-body nav button:hover, .bun-head > button:hover { background: var(--tint); }
+.bun-body nav button[aria-pressed=true] { background: var(--gold); }
+.bun-scroll { flex: 1; padding: clamp(18px,2vw,36px) var(--space) 38px; overflow: auto; }
+.bun-scroll > *, .bun-scroll .bun-special { width: 100%; max-width: 1480px; margin-inline: auto; }
+.bun-scroll .bun-special { display: flex; position: relative; isolation: isolate; padding: 22px 4%; text-align: left; border-radius: 22px; overflow: hidden; background: #090806; color: white; min-height: clamp(158px,21vh,280px); justify-content: start; gap: 5%; }
+.bun-special .pos-photo { position: absolute; inset: 0 0 0 auto; width: 49%; height: 100%; background-color: #000; background-size: auto 134%; background-position: 55% 59%; z-index: -1; mask-image: linear-gradient(90deg,transparent,black 22%,black 82%,transparent); }
+.bun-special > span:not(.pos-photo) { display: grid; gap: 7px; justify-items: start; }
+.bun-special small { display: flex; align-items: center; gap: 7px; color: var(--gold); font-weight: 700; font-size: 15px; letter-spacing: .12em; }
+.bun-special strong { font-size: clamp(28px,2.8vw,54px); letter-spacing: .035em; }
+.bun-special > span > span { color: #f2efe6; font-size: 16px; }
+.bun-special b { font-size: clamp(26px,2.7vw,50px); color: var(--gold); display: flex; align-items: center; gap: 16px; letter-spacing: -.045em; }
+.bun-special b span, .bun-label i { display: grid; place-items: center; background: var(--gold); color: var(--ink); width: 44px; height: 44px; border-radius: 50%; }
+.bun-section h2 { font-size: clamp(21px,1.8vw,30px); margin-bottom: 16px; }
+.bun-section h2 span { font-size: 14px; color: #796e60; margin-left: 8px; letter-spacing: .11em; }
+.bun-scroll > * + .bun-section { margin-top: 26px; }
+.bun-tiles { display: grid; gap: clamp(14px,1.6vw,32px); grid-template-columns: repeat(4,minmax(0,1fr)); }
+.bun-tiles button { position: relative; text-align: left; display: block; background: white; border-radius: 19px; box-shadow: 0 0 0 1px #251d0f0c,0 3px 6px #20190607; overflow: hidden; }
+.bun-tiles .pos-photo { width: 100%; aspect-ratio: 1.42; }
+.bun-count { position: absolute; top: 12px; right: 12px; background: white; padding: 3px 10px; border-radius: 24px; font-weight: 800; }
+.bun-label { padding: 13px clamp(12px,1.25vw,24px) 17px; display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 4px; }
+.bun-label b { font-size: clamp(15px,1.22vw,22px); }
+.bun-label strong { font-size: clamp(18px,1.4vw,26px); }
+.bun-label i { grid-area: 1/2/3; width: 38px; height: 38px; }
+.bun-tiles button:hover i, .bun-special:hover b span { background: #f2aa05; }
+.bun-footer { position: relative; background: white; gap: 22px; padding: 18px var(--space) max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); box-shadow: 0 -6px 22px #211d1107; }
+.bun-cart { gap: 13px; font-size: 20px; }
+.bun-cart b { background: var(--gold); min-width: 29px; text-align: center; font-size: 16px; padding: 2px 7px; border-radius: 26px; }
+.bun-mini button { border: 3px solid white; border-radius: 50%; margin-left: -9px; }
+.bun-mini button:hover { border-color: var(--gold); }
+.bun-mini .pos-photo { width: 51px; height: 51px; border-radius: 50%; }
+.pos-kiosk button.bun-next { background: var(--ink); color: #fff; padding: 0 25px; min-height: 64px; min-width: min(32vw,400px); border-radius: 48px; font-size: 19px; font-weight: 700; margin-left: auto; gap: 15px; }
+.bun-next b { margin-right: auto; font-size: 22px; }
+.pos-kiosk button.bun-next:hover:enabled { background: #383733; }
+.bun-number { text-align: center; margin: 16px 0 22px; }
+.bun-number strong { display: block; font-size: 46px; line-height: 1.3; }
+.bun-review { overflow: auto; display: grid; grid-template-columns: minmax(0,1.8fr) minmax(300px,1fr); gap: var(--space); padding: var(--space); margin-inline: auto; width: min(1250px,100%); align-items: start; }
+.bun-review h2 { font-size: 28px; margin: 20px 0; }
+.bun-review h2 span { color: var(--muted); font-size: 16px; margin-left: 8px; }
+.bun-line { display: grid; grid-template-columns: 1fr auto minmax(68px,15%); align-items: center; padding: 20px 0; border-top: 1px solid var(--line); gap: 8px; }
+.bun-line > button { justify-content: start; gap: 18px; text-align: left; font-size: 18px; }
+.bun-line .pos-photo { width: clamp(70px,9vw,116px); aspect-ratio: 1.18; border-radius: 15px; }
+.bun-line > b { text-align: right; font-size: 18px; }
+.bun-line small { margin-top: 7px; color: var(--muted); font-size: 14px; }
+.bun-review .pos-stepper button { height: 42px; width: 38px; }
+.bun-review .pos-stepper { grid-template-columns: 38px minmax(32px,auto) 38px; }
+.bun-review aside { background: white; padding: 26px; border-radius: 20px; border: 1px solid var(--line); }
+.bun-review h3 { font-size: 22px; margin-bottom: 20px; }
+.bun-review aside > button { width: 100%; border-radius: 10px; padding: 12px; }
+.bun-review aside > button:first-of-type { background: var(--tint); justify-content: start; }
+.bun-review aside > button:first-of-type svg:last-child { margin-left: auto; }
+.bun-review aside > button.bun-next { min-width: 0; margin-block: 24px 8px; }
+.bun-review aside > div { justify-content: space-between; margin-top: 20px; font-size: 17px; }
+.bun-review aside > .bun-total { font-size: 24px; padding-top: 17px; border-top: 1px dashed var(--line); }
+.pos-kiosk .pos-toast { bottom: 115px; }
+@media (max-width: 1130px) {
+  .bun-head h1 span { display: none; }
+  .bun-body > nav { width: 118px; padding-inline: 8px; }
+  .bun-special .pos-photo { width: 46%; }
+  .bun-label b { grid-column: 1/-1; }
+  .bun-label i { grid-area: 2/2; width: 32px; height: 32px; }
+  .bun-label i svg { width: 20px; }
+  .bun-label { padding-block: 10px; }
+}
+@media (max-width: 940px) {
+  .bun-head { height: 74px; }
+  .bun-head > div button { padding: 0 16px; }
+  .bun-head h1 strong { font-size: 23px; }
+  .bun-head h1 svg { width: 36px; }
+  .bun-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bun-review { display: block; }
+  .bun-scroll > .bun-special { flex-direction: column; align-items: start; }
+  .bun-special b { font-size: 22px; margin-top: 8px; }
+  .bun-special b span { width: 26px; height: 26px; }
+  .bun-special b svg { width: 18px; }
+  .bun-special .pos-photo { width: 53%; background-size: cover; }
+  .bun-review aside { margin-top: 20px; }
+  .bun-next b { margin-right: 12px; }
+}
+@media (max-width: 700px) {
+  .pos-kiosk { --space: 15px; }
+  .bun-head { height: 66px; }
+  .bun-head h1 { gap: 5px; }
+  .bun-head h1 svg { width: 30px; }
+  .bun-head h1 strong { font-size: 18px; }
+  .bun-head > div { position: static; transform: none; padding: 3px; margin-left: auto; }
+  .bun-head > div button { font-size: 14px; height: 34px; padding: 0 13px; }
+  .bun-head > div button svg, .bun-head > button span, .bun-mini { display: none; }
+  .bun-head > button { padding: 0; width: 38px; height: 40px; border: none; margin-left: 5px; }
+  .bun-body { flex-direction: column; }
+  .bun-body > nav { flex-direction: row; width: auto; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); padding: 8px 7px; gap: 2px; }
+  .bun-body nav button { min-height: 62px; min-width: 58px; font-size: 12px; gap: 5px; flex: 1; border-radius: 12px; }
+  .bun-body nav button svg { width: 23px; height: 23px; }
+  .bun-scroll .bun-special { min-height: 134px; padding: 14px; border-radius: 16px; }
+  .bun-special > span:not(.pos-photo) { gap: 4px; }
+  .bun-special .pos-photo { width: 52%; background-position: 46% center; }
+  .bun-special small, .bun-special > span > span { font-size: 12px; }
+  .bun-special strong { font-size: clamp(16px,4.7vw,24px); }
+  .bun-special b { font-size: 19px; gap: 10px; }
+  .bun-scroll > * + .bun-section { margin-top: 20px; }
+  .bun-section h2 { font-size: 19px; margin-bottom: 12px; }
+  .bun-section h2 span { font-size: 12px; }
+  .bun-count { font-size: 13px; right: 7px; top: 7px; }
+  .bun-tiles { gap: 12px; }
+  .bun-tiles button { border-radius: 14px; }
+  .bun-label { padding: 9px 10px; gap: 3px; }
+  .bun-label b { font-size: 14px; }
+  .bun-label strong { font-size: 16px; }
+  .bun-footer { padding-block: 12px max(12px,env(safe-area-inset-bottom)); gap: 13px; }
+  .bun-cart { gap: 6px; }
+  .bun-cart strong { display: none; }
+  .pos-kiosk button.bun-next { min-height: 52px; flex: 1; font-size: 16px; gap: 10px; padding: 0 16px; }
+  .bun-next b { margin-right: auto; font-size: 17px; }
+  .bun-line { grid-template-columns: 1fr auto; padding: 13px 0; }
+  .bun-line .pos-stepper { justify-self: start; margin-left: min(84px,20vw); }
+  .bun-line > button { grid-column: 1/-1; gap: 14px; font-size: 16px; }
+  .bun-review aside { padding: 20px; }
+  .bun-review h2 { font-size: 23px; }
+  .bun-review h3 { font-size: 19px; }
+}
+@media (max-height: 480px) {
+  .pos-kiosk { height: 100dvh; min-height: 0; }
+  .bun-head { height: 54px; }
+  .bun-footer { padding-block: 5px; }
+}
+.pos-kiosk [data-photo="0"] { background-image: url("./photos/classic.webp"); }
+.pos-kiosk [data-photo="1"] { background-image: url("./photos/chicken.webp"); background-position: 50% 46%; }
+.pos-kiosk [data-photo="2"] { background-image: url("./photos/double.webp"); }
+.pos-kiosk [data-photo="3"] { background-image: url("./photos/bacon.webp"); }
+.pos-kiosk [data-photo="4"] { background-image: url("./photos/fries.webp"); background-position: 50% 64%; }
+.pos-kiosk [data-photo="5"] { background-image: url("./photos/rings.webp"); }
+.pos-kiosk [data-photo="6"] { background-image: url("./photos/nuggets.webp"); background-position: 50% 59%; }
+.pos-kiosk [data-photo="7"] { background-image: url("./photos/wings.webp"); background-position: 50% 48%; }
+.pos-kiosk [data-photo="8"] { background-image: url("./photos/cola.webp"); background-position: 50% 52%; }
+.pos-kiosk [data-photo="9"] { background-image: url("./photos/lemon.webp"); background-position: 50% 52%; }
+.pos-kiosk [data-photo="10"] { background-image: url("./photos/chocolate.webp"); background-position: 50% 39%; }
+.pos-kiosk [data-photo="11"] { background-image: url("./photos/berry.webp"); background-position: 50% 48%; }
+.pos-kiosk [data-photo="12"] { background-image: url("./photos/combo.webp"); }
+.pos-kiosk [data-photo="13"] { background-image: url("./photos/fish.webp"); }
+.pos-kiosk .pos-choice-head .pos-photo { width: 45%; aspect-ratio: 1.25; }
+.pos-kiosk .pos-option-submit { gap: 8px; }
+.pos-kiosk .pos-options button, .pos-kiosk .pos-extra { min-height: 52px; }
+@media (max-width: 365px) {
+  .pos-kiosk .pos-option-submit .pos-stepper { grid-template-columns: 32px minmax(23px,auto) 32px; }
+  .pos-kiosk .pos-option-submit .pos-primary { font-size: 14px; }
+}
+
+/* 窄螢幕只捲動餐點清單，讓總額和付款鍵保持可見。 */
+@media (max-width: 940px) and (min-height: 540px) {
+  .bun-review { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; overflow: hidden; padding: 0; gap: 0; }
+  .bun-review > div { flex: 1; padding: 16px var(--space); overflow-y: auto; }
+  .bun-review h2 { margin: 12px 0; font-size: 22px; }
+  .bun-review aside { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 14px var(--space) max(14px,env(safe-area-inset-bottom)); border: none; border-top: 1px solid var(--line); border-radius: 0; }
+  .bun-review aside h3 { display: none; }
+  .bun-review aside > button { padding: 7px; font-size: 14px; }
+  .bun-review aside > button:first-of-type { justify-content: center; }
+  .bun-review aside > button:first-of-type svg { width: 18px; }
+  .bun-review aside > button:first-of-type svg:last-child { display: none; }
+  .bun-review aside > button:last-child { grid-area: 1/2; border: 1px solid var(--line); }
+  .bun-review aside > div { margin: 0; font-size: 14px; gap: 8px; justify-content: start; color: var(--muted); }
+  .bun-review aside > div:nth-of-type(2) { justify-content: end; }
+  .bun-review aside > div.bun-total { grid-column: 1/-1; justify-content: space-between; padding-top: 8px; color: var(--ink); font-size: 20px; }
+  .bun-review aside > button.bun-next { grid-column: 1/-1; margin: 0; min-height: 50px; }
+}
+.pos-kiosk .pos-slip > svg { display: none; }
+@media (max-width: 600px) {
+  .pos-kiosk .bun-number { margin: 10px auto; }
+  .pos-kiosk .pos-slip > div { margin: 6px 0; font-size: 14px; }
+  .pos-kiosk .pos-slip hr { margin-block: 12px; }
+  .pos-kiosk .pos-slip p:last-child { margin: 12px auto; }
+}

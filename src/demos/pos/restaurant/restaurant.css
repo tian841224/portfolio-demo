@@ -1,0 +1,182 @@
+/* 桌面顏色代表用餐進度，朱紅外框獨立標記目前操作的桌。 */
+.pos-restaurant {
+  --canvas: #f7f5f0;
+  --paper: #fffefa;
+  --line: #e0dcd3;
+  --ink: #2c2925;
+  --muted: #69635b;
+  --action: #b63720;
+  --accent: #aa301b;
+  --tint: #fff1e9;
+  --contrast: white;
+  --floor: #f2eee5;
+  --empty: #fffefa;
+  --open: #f2c578;
+  --busy: #403c38;
+  --timber: #e3c8a4;
+  --radius: 8px;
+  color-scheme: light;
+}
+.pos-restaurant .pos-demo { background: #191815; }
+.sumi-head, .sumi-head > div, .sumi-head nav, .sumi-head > span, .sumi-title, .sumi-title h1, .sumi-legend, .sumi-legend span,
+.sumi-bar, .sumi-table > span:not(.sumi-chairs), .sumi-windows, .sumi-entrance { display: flex; align-items: center; }
+.sumi-head { height: 77px; flex: none; padding: 0 var(--gap); gap: 28px; background: #2c2926; color: #fffaf3; border-bottom: 1px solid #282522; }
+.sumi-head > div { gap: 12px; font: 600 24px 'Noto Serif TC','Noto Serif CJK TC','Songti TC',serif; letter-spacing: .16em; }
+.sumi-head > div svg { width: 38px; aspect-ratio: 1; padding: 6px; border-radius: 7px; color: white; background: #c64024; }
+.sumi-head small { color: #efceaa; font: 700 12px 'Manrope Variable',sans-serif; letter-spacing: .22em; }
+.pos-restaurant .sumi-head button:focus-visible { outline: 2px solid #ff926e; outline-offset: -4px; }
+.sumi-head nav { align-self: stretch; margin-inline: auto; gap: 12px; }
+.sumi-head nav button { height: 100%; padding-inline: 20px; color: #d3cdc4; border-bottom: 3px solid transparent; padding-top: 3px; font-size: 16px; }
+.sumi-head nav button:hover { color: white; background: #3e3934; }
+.sumi-head nav button[aria-pressed=true] { color: #fffaf3; border-bottom-color: #ff744b; font-weight: 700; }
+.sumi-head > span { gap: 8px; color: #d3cdc4; font-size: 14px; }
+.sumi-title { gap: 16px; margin: clamp(16px,3vh,34px) var(--gap) 0; justify-content: space-between; }
+.sumi-title h1 { font-size: 25px; gap: 8px; }
+.sumi-title > div { padding: 3px; background: #eae6de; border-radius: var(--radius); }
+.sumi-title > div button { height: 36px; padding-inline: 20px; color: #59534a; font-size: 14px; border-radius: 6px; }
+.sumi-title button[aria-pressed=true] { color: white; background: var(--busy); }
+.sumi-title .pos-search { margin-left: auto; width: 30%; }
+.sumi-title > button { color: var(--accent); }
+.sumi-legend { margin: 20px var(--gap); gap: 22px; font-size: 14px; color: var(--muted); }
+.sumi-legend span { gap: 8px; }
+.sumi-legend b { color: var(--ink); }
+.sumi-legend span::before { content: ''; width: 12px; height: 12px; background: var(--empty); border: 1px solid #aeaa9f; border-radius: 3px; }
+.sumi-legend span:nth-child(2)::before { background: var(--open); border-color: #d99e43; }
+.sumi-legend span:nth-child(3)::before { background: var(--busy); border-color: var(--busy); }
+.sumi-legend p { margin-left: auto; }
+.sumi-plan-scroll { flex: 1; display: grid; overflow: auto; padding: 0 var(--gap) var(--gap); }
+.sumi-plan {
+  --table: clamp(100px,10vw,158px);
+  --seat: clamp(92px,12vh,130px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-columns: repeat(4,1fr);
+  grid-template-rows: repeat(3,1fr);
+  min-height: 480px;
+  background: var(--floor);
+  padding: 35px 2%;
+  border: 1px solid #e2dbce;
+  border-radius: 10px;
+}
+.sumi-plan.plan-1 { grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(2,1fr); }
+.sumi-windows, .sumi-entrance { position: absolute; justify-content: center; gap: 18px; font-size: 12px; letter-spacing: .24em; color: #706758; }
+.sumi-windows { top: 12px; left: 6%; right: 6%; }
+.sumi-windows::before, .sumi-windows::after { content: ''; height: 6px; flex: 1; border-block: 1px solid #c6beae; background: repeating-linear-gradient(to right,#c6beae 0 1px,transparent 1px 25%); border-right: 1px solid #c6beae; }
+.sumi-entrance { bottom: 11px; width: 33%; }
+.sumi-entrance::before, .sumi-entrance::after { content: ''; width: 32px; height: 2px; background: #c6beae; }
+.sumi-bar {
+  grid-column: 2/4; grid-row: 2; gap: 14px; justify-content: center;
+  border: 1px solid #c7a37b; color: #634525; width: 88%; height: 48%;
+  background: var(--timber); border-radius: 7px 7px 30px 30px;
+  font: 600 16px 'Noto Serif TC','Noto Serif CJK TC','Songti TC',serif; letter-spacing: .24em;
+  box-shadow: inset 0 0 0 5px var(--timber),inset 0 0 0 6px #cbab81;
+}
+.sumi-bar svg { width: 28px; }
+.sumi-plan .sumi-table {
+  --fill: var(--empty);
+  --edge: #d2cbbc;
+  --label: #49443e;
+  --detail: var(--muted);
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  width: var(--table);
+  height: var(--seat);
+  color: var(--label);
+  background: var(--fill);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  line-height: 1.35;
+  box-shadow: 0 2px 2px #4033270a;
+}
+.sumi-table strong { font-size: clamp(18px,1.6vw,29px); letter-spacing: .025em; }
+.sumi-table > span:not(.sumi-chairs), .sumi-table small { color: var(--detail); font-size: 13px; gap: 5px; }
+.sumi-table small { font-weight: 700; color: var(--label); }
+.sumi-table > svg { position: absolute; right: -11px; top: -11px; padding: 3px; width: 23px; height: 23px; border-radius: 50%; background: var(--action); color: white; stroke-width: 3; }
+.sumi-table.seats-2 { width: calc(var(--table) * .74); }
+.sumi-table.seats-6 { width: calc(var(--seat) * 1.05); height: calc(var(--seat) * 1.05); border-radius: 50%; }
+.sumi-table.seats-6 > svg { right: 2px; top: 2px; }
+.sumi-table[data-status=用餐中] { --fill: var(--busy); --edge: var(--busy); --label: #fffefa; --detail: #e2dfd8; }
+.sumi-table[data-status=已開桌] { --fill: var(--open); --edge: #da9d3c; --label: #4d320c; --detail: #614418; }
+.sumi-table[data-status=用餐中] .sumi-chairs i { background: #968d82; }
+.sumi-table[aria-pressed=true] { outline: 3px solid var(--action); outline-offset: 2px; }
+.sumi-table[aria-pressed=true] .sumi-chairs i { background: var(--action); }
+.sumi-plan .sumi-table:focus-visible { outline: 2px dashed var(--action); outline-offset: 8px; }
+.sumi-table:hover { border-color: var(--action); }
+.sumi-chairs { position: absolute; inset: 0; pointer-events: none; }
+.sumi-chairs i { position: absolute; width: 27%; height: 9%; background: var(--edge); border-radius: 4px; }
+
+.sumi-chairs i:nth-child(odd) { top: -18%; }
+.sumi-chairs i:nth-child(even) { bottom: -18%; }
+.sumi-chairs i:nth-child(-n+2) { left: 16%; }
+.sumi-chairs i:nth-child(n+3) { right: 16%; }
+.seats-2 i { width: 42%; }
+.seats-2 .sumi-chairs i { left: 29%; }
+.seats-6 .sumi-chairs { transform: rotate(30deg); }
+.seats-6 .sumi-chairs i { width: 30%; height: 10%; top: 45%; left: 35%; transform: rotate(60deg) translateY(-618%); }
+.seats-6 i:nth-child(1) { transform: translateY(-618%); }
+.seats-6 i:nth-child(2) { transform: rotate(120deg) translateY(-618%); }
+.seats-6 i:nth-child(3) { transform: rotate(180deg) translateY(-618%); }
+.seats-6 i:nth-child(4) { transform: rotate(240deg) translateY(-618%); }
+.seats-6 i:nth-child(5) { transform: rotate(300deg) translateY(-618%); }
+.ticket-guests { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ticket-guests button { font-size: 14px; }
+.ticket-guests button + button { font-weight: 700; padding: 9px 14px; color: var(--accent); border: 1px solid #e7bfaf; border-radius: 7px; background: var(--tint); }
+.ticket-guests button:hover { color: #782512; border-color: var(--accent); }
+.sumi-menu { display: grid; grid-auto-rows: max-content; align-content: start; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; overflow: auto; padding: var(--gap); }
+.sumi-menu button:has(.pos-photo) { display: grid; grid-template-columns: 1fr auto; grid-template-rows: max-content max-content; align-content: start; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-align: left; gap: 0; }
+.sumi-menu .pos-photo { grid-column: span 2; width: 100%; aspect-ratio: 1.65; }
+.sumi-menu button > span + span { padding: 12px; font-weight: 700; }
+.sumi-menu small { display: block; font-size: 14px; color: var(--accent); }
+.sumi-menu button:has(.pos-photo):hover { border-color: var(--accent); }
+.sumi-menu button > svg { margin-right: 14px; color: var(--accent); }
+@media (min-width: 901px) and (max-height: 880px) {
+  .pos-restaurant .pos-basket { --thumb: 57px; padding-block: 17px; }
+  .pos-restaurant .ticket-line { padding-block: 10px; gap: 4px; }
+  .pos-restaurant .ticket-detail .pos-photo { top: 10px; }
+  .ticket-guests { padding-block: 10px; }
+  .pos-restaurant .ticket-summary { margin: 13px 0 10px; padding-top: 11px; }
+}
+@media (max-width: 1120px) {
+  .sumi-head { gap: 12px; }
+  .sumi-head nav button { padding-inline: 13px; }
+  .sumi-head > span { display: none; }
+  .sumi-plan { --seat: 90px; --table: 100px; }
+  .sumi-table > svg { width: 19px; height: 19px; top: -10px; right: -9px; }
+}
+@media (max-width: 740px) {
+  .sumi-head { height: auto; padding-top: 14px; flex-wrap: wrap; justify-content: space-between; }
+  .sumi-head > div { font-size: 19px; gap: 7px; }
+  .sumi-head > div svg { width: 31px; padding: 5px; }
+  .sumi-head nav { order: 4; margin: 0 0 -1px; width: 100%; justify-content: space-between; font-size: 14px; }
+  .sumi-head nav button { padding: 0 10px; height: 43px; }
+  .sumi-head > span { display: flex; font-size: 12px; margin-left: auto; }
+  .sumi-title { margin-top: 15px; gap: 10px; }
+  .sumi-title h1 { font-size: 20px; }
+  .sumi-title > div button { padding: 0 10px; font-size: 13px; height: 32px; }
+  .sumi-title:has(.pos-search) h1 { font-size: 16px; gap: 3px; }
+  .sumi-title .pos-search { width: 39%; height: 39px; padding-inline: 9px; }
+  .sumi-legend { font-size: 12px; gap: 14px; margin-block: 16px; }
+  .sumi-legend span { gap: 5px; }
+  .sumi-legend p { display: none; }
+  .sumi-menu { grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .sumi-menu button > span + span { padding: 9px; font-size: 14px; }
+  .sumi-menu button > svg { margin-right: 9px; }
+}
+@media (max-width: 600px) {
+  .sumi-plan, .sumi-plan.plan-1 { grid-template-columns: 1fr 1fr; --table: 111px; --seat: 86px; gap: 43px 0; padding-block: 53px; grid-template-rows: none; align-content: start; min-height: max-content; }
+  .sumi-bar { grid-row: 3; grid-column: 1/-1; height: 50px; }
+  .sumi-table > span:not(.sumi-chairs), .sumi-table small { font-size: 12px; }
+}
+
+/* 實拍菜單，按品項設定橫幅卡片與方形縮圖的取景位置。 */
+.pos-restaurant [data-photo="0"] { background-image: url("./photos/yakitori.webp"); }
+.pos-restaurant [data-photo="1"] { background-image: url("./photos/salmon.webp"); background-position: 43% 47%; }
+.pos-restaurant [data-photo="2"] { background-image: url("./photos/tempura.webp"); background-position: 59% 0%; }
+.pos-restaurant [data-photo="3"] { background-image: url("./photos/tamagoyaki.webp"); background-position: 50% 36%; }
+.pos-restaurant [data-photo="4"] { background-image: url("./photos/beef.webp"); background-position: 38% 55%; }
+.pos-restaurant [data-photo="5"] { background-image: url("./photos/edamame.webp"); background-position: 50% 69%; }
+.pos-restaurant [data-photo="6"] { background-image: url("./photos/eel.webp"); background-position: 50% 65%; }
+.pos-restaurant [data-photo="7"] { background-image: url("./photos/oolong.webp"); background-position: 53% 65%; }
+.pos-restaurant [data-photo="8"] { background-image: url("./photos/icecream.webp"); background-position: 50% 52%; }

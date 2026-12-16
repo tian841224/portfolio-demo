@@ -3,8 +3,9 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { demos } from '../demos/registry.ts'
 import { PortalPage } from './PortalPage.tsx'
+import { directory } from './catalog.ts'
 
-const brands = demos.filter(demo => demo.category !== 'shop')
+const brands = directory.find(type => type.id === 'identity')!.entries
 
 afterEach(() => {
   cleanup()
