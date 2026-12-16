@@ -17,7 +17,7 @@
 .edition :where(h1,h2,h3) { font-family: var(--display); font-weight: var(--weight); text-wrap: balance; }
 .edition h1 { white-space: pre-line; font-size: clamp(36px,4.6vw,105px); line-height: 1.32; }
 .edition h2 { font-size: clamp(28px,3vw,66px); line-height: 1.48; letter-spacing: .035em; }
-:is(.ed-crux,.ed-velo,.ed-snow,.ed-muse,.ed-helios,.ed-relay,.ed-desk,.ed-layer,.ed-paws,.ed-blue) { --display: var(--sans); --weight: 750; }
+:is(.ed-crux,.ed-snow,.ed-muse,.ed-helios,.ed-relay,.ed-desk,.ed-layer,.ed-paws,.ed-blue) { --display: var(--sans); --weight: 750; }
 .edition nav button:hover { text-decoration: underline; text-underline-offset: 6px; }
 .ed-location { display: none; font-size: 12px; letter-spacing: .1em; }
 

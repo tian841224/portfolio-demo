@@ -10,21 +10,6 @@
  .rules dl{display:flex;gap:4vw}
  .rules #contact{flex:none}
 }
-.visit-velo{
- display:grid;grid-template-columns:1.1fr 1fr;background:#151817;
- .start{position:relative;isolation:isolate;padding:4vw var(--edge);color:#def652}
- img{position:absolute;inset:0;height:100%;z-index:-1;filter:brightness(.32) grayscale(1)}
- h2{font:italic 900 2.5vw var(--sans);margin-bottom:3em}
- dt{font-weight:800}
- .start dt{display:inline;margin-right:1em}
- .start dd{display:inline}
- strong{display:block;font:italic 900 11vw/1.1 var(--sans);letter-spacing:-.08em;margin:.05em 0 .15em}
- .kit{padding:5vw;background:#def652;color:#151817;align-content:center}
- .kit dt{font-size:1.45em}
- .kit dt:before{content:'↗';padding-right:1em}
- .kit .visit-point{border-top:2px solid;padding:1.3em 0}
- .row{margin-top:1.5em;flex-wrap:wrap}
-}
 .visit-tide{
  padding-top:var(--edge);background:#d5e9df;
  .row,.pair{margin-inline:10vw}
@@ -88,9 +73,6 @@
  .visit-crux{
   .gym{padding-block:1em 2em}strong{font-size:12vw;margin:.4em 0}
   .rules,.rules dl{display:grid;gap:2em}
- }
- .visit-velo{grid-template-columns:1fr;
-  .start,.kit{padding:3em 8vw}h2{font-size:1.6em}strong{font-size:23vw}
  }
  .visit-tide{
   .visit-name{font-size:2.4em}.row{margin:1em 8vw 2em}

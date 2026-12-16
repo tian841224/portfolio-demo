@@ -31,19 +31,6 @@
  .wall figure img { height:auto; }
  .wall figcaption { padding:2em; font-weight:650; }
 }
-.ed-velo {
- header nav { background:white; color:#191919; padding:.75em 4vw; }
- nav i { font:italic bold 44px/.95 Georgia; letter-spacing:-.06em; }
- nav small { margin-right:auto; }
- .cycling { position:relative; height:55svh; }
- h1 { position:absolute; inset:auto 0 0; padding:6vw 5vw 2vw; background:linear-gradient(transparent,#151817); font-size:clamp(46px,6vw,130px); font-style:italic; }
- h1 small { display:block; margin-top:14px; }
- .profile { margin:0 5vw; display:grid; align-items:center; grid-template-columns:1fr 1.4fr 1fr; gap:5vw; padding:2em 0; border-bottom:4px solid var(--accent); }
- .profile svg { color:var(--accent); background:repeating-linear-gradient(#ffffff26 0 1px,transparent 1px 25%); }
- .profile button { font-style:italic; padding:10px; font-weight:800; }
- .profile [aria-current=true] { background:var(--accent); color:black; transform:skew(-10deg); }
- .profile p { margin-top:1em; font-size:13px; }
-}
 .ed-tide {
  nav { padding:.8em 5vw; }
  nav strong { font:italic bold 3em Georgia; margin-right:auto; }
@@ -72,10 +59,6 @@
  .ed-crux .wall figure img { width:41%; }
  .ed-crux .wall figcaption { padding:1em; font-size:13px; }
  .ed-crux .wall > div { padding:5vw; }
- .ed-velo nav small { display:none; }
- .ed-velo .cycling { height:43vh; }
- .ed-velo .profile { grid-template-columns:1fr; gap:16px; }
- .ed-velo .profile p { display:inline-block; margin-left:8px; }
  .ed-tide nav strong { font-size:2em; }
  .ed-tide #lesson { flex-direction:column; }
  .ed-tide #lesson img { width:70%; }
@@ -100,15 +83,6 @@
  .chalk{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding-right:6vw;background:var(--accent);color:var(--contrast)}
  .chalk .ed-prose{padding-block:3vw}
 }
-.ed-velo{
- .ed-entries article{display:grid;grid-template-columns:22% 25% 1fr 13%;align-items:center;gap:2%;margin:0;border-top:1px solid var(--line);padding:28px 0}
- .ed-entries span{font:italic 800 4vw/1 var(--sans);letter-spacing:-.06em;margin:0}
- #reading .ed-entries p{margin:0;font-size:14px}
- .ascent-gain{grid-column:4;grid-row:1;color:var(--accent);text-align:right}
- .peloton{display:grid;grid-template-columns:1fr;background:var(--accent);color:var(--contrast)}
- .club{display:grid;grid-template-columns:1fr 1fr;gap:10vw;padding:var(--space) 10vw}
- .club .ed-prose h2{font-size:4vw;letter-spacing:-.05em;font-style:italic}
-}
 .ed-tide {
  .breaks{padding:var(--space) 7vw;background:var(--ink);color:var(--paper)}
  .ed-entries{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}
@@ -119,7 +93,7 @@
  .beach .ed-prose{width:42%;position:relative;margin-left:-7%;padding:4vw;background:var(--accent)}
 }
 @media(max-width:760px){
- .ed-soma .ed-guide,.ed-soma .mat,.ed-crux .boulder,.ed-crux .chalk,.ed-velo .peloton,.ed-velo .club,.ed-tide .ed-entries{grid-template-columns:1fr}
+ .ed-soma .ed-guide,.ed-soma .mat,.ed-crux .boulder,.ed-crux .chalk,.ed-tide .ed-entries{grid-template-columns:1fr}
  .ed-soma .guide-title{position:static}
  .ed-soma .ed-entries article{grid-template-columns:23% 1fr}
  .ed-soma .mat .ed-detail img{aspect-ratio:1.25}
@@ -129,9 +103,6 @@
  .ed-crux .ed-entries span{font-size:40px}
  .ed-crux .chalk{padding:0}
  .ed-crux .chalk .ed-prose{padding:28px}
- .ed-velo .ed-entries article{display:block}
- .ed-velo .ed-entries span,.ed-velo .club .ed-prose h2{font-size:32px;margin-bottom:10px}
- .ed-velo .ascent-gain{float:right}
  .ed-tide .beach{display:block;padding:8vw 0 0}
  .ed-tide .beach .ed-detail{width:100%}
  .ed-tide .beach .ed-prose{width:90%;margin:-9vw auto 0;padding:7vw}
@@ -185,17 +156,5 @@
   .wall figcaption{padding:1em 2em}
  }
 }
-.ed-velo {
- .cycling{overflow:hidden}
- .profile svg{width:100%}
- .profile h2{font-size:clamp(30px,3vw,64px);font-style:italic}
-}
 @media(min-width:761px){
- .ed-velo {
-  header{background:#111514}
-  .cycling{height:64svh}
-  .profile{position:relative;padding:1.5em 0;gap:3vw;grid-template-columns:.93fr 1.5fr 1fr}
-  .profile button{font-size:clamp(14px,1.3vw,24px)}
-  .profile svg{margin-top:-7vw;background:linear-gradient(transparent,#161d1691),repeating-linear-gradient(#ffffff26 0 1px,transparent 1px 25%)}
- }
 }

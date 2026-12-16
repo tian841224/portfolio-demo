@@ -83,8 +83,8 @@
    }
   }
   :is(.ed-soma,.ed-vow,.ed-paws,.ed-sail,.ed-dawn,.ed-scent,.ed-clay) :is(.ed-entries img,.ed-detail img){animation-name:bloom}
-  :is(.ed-velo,.ed-snow,.ed-relay,.ed-helios,.ed-layer,.ed-crux,.ed-desk) .ed-entries article{animation-name:approach}
-  :is(.ed-tide,.ed-levain,.ed-dawn,.ed-rill,.ed-ridge) .ed-detail img{animation-name:crest}
+  :is(.ed-snow,.ed-relay,.ed-helios,.ed-layer,.ed-crux,.ed-desk) .ed-entries article{animation-name:approach}
+  :is(.ed-tide,.ed-levain,.ed-dawn,.ed-ridge) .ed-detail img{animation-name:crest}
   :is(.ed-muse,.ed-note,.ed-form,.ed-reel,.ed-hours,.ed-nagi,.ed-rouge) :is(.ed-detail img,.ed-chapters img,.grain img){animation-name:unroll}
   :is(.ed-still,.ed-blue,.ed-reel,.ed-ridge,.ed-desk) :is(.ed-entries img,.ed-detail img){animation-name:proof}
   :is(.ed-axis,.ed-folio,.ed-vow,.ed-nagi,.ed-clay,.ed-scent) :is(.ed-chapters article,.ed-prose h2){animation-name:lift}

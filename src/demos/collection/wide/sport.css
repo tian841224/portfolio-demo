@@ -39,20 +39,6 @@
  .holds button:last-child{top:59%;left:50%}
  .holds [aria-current=true]{background:var(--accent);color:#101010;rotate:-5deg}
 }
-.spread.wide-velo{
- display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr auto;align-items:end;gap:4vw;padding:2vh 5vw 5vh;
- .backdrop{background:#111}
- .backdrop img{mask-image:linear-gradient(#0006,#000 30%,#0006 67%,transparent)}
- nav{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:16px}
- h1{font:bold italic 4vw Georgia;letter-spacing:-.06em}
- .km{grid-column:1/-1;display:flex;flex-direction:column;align-items:start}
- .km button{font:italic 900 3vw/1.3 var(--sans);letter-spacing:-.05em;text-shadow:0 4px 25px #050505;transition:font-size .45s}
- .km [aria-current=true]{color:var(--accent);font-size:7vw}
- h2{font-size:3vw;font-weight:800;margin:.3em 0}
- p{text-shadow:0 1px 6px #000}
- figure{color:var(--accent);text-align:right;font-weight:700}
- svg{width:100%;height:19vh;background:repeating-linear-gradient(#fff4 0 1px,transparent 1px 25%)}
-}
 .spread.wide-tide{
  color:white;display:grid;grid-template-rows:auto 1fr auto;
  .backdrop{filter:brightness(.74);animation:wide-enter .6s}
