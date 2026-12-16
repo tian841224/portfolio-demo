@@ -12,11 +12,35 @@ import { Shift, Garment } from './Shift.tsx'
 import { Eclat, Jewel } from './Eclat.tsx'
 import { Hiyori, ObjectPage } from './Hiyori.tsx'
 import { Rove, Gear } from './Rove.tsx'
+import { Mori, Friday, Serie } from './Womenswear.tsx'
+import { WomensDetail } from './WomensDetail.tsx'
+import './women.css'
 
-const shopPages = { grid: Grid, shift: Shift, eclat: Eclat, hiyori: Hiyori, rove: Rove }
-const details = { grid: Device, shift: Garment, eclat: Jewel, hiyori: ObjectPage, rove: Gear }
+const shopPages = {
+  mori: Mori,
+  friday: Friday,
+  serie: Serie,
+  grid: Grid,
+  shift: Shift,
+  eclat: Eclat,
+  hiyori: Hiyori,
+  rove: Rove,
+}
+const details = {
+  mori: WomensDetail,
+  friday: WomensDetail,
+  serie: WomensDetail,
+  grid: Device,
+  shift: Garment,
+  eclat: Jewel,
+  hiyori: ObjectPage,
+  rove: Gear,
+}
 
 const storyLinks: Record<Exclude<Shop, 'grid'>, string> = {
+  mori: '版型與洗護',
+  friday: '街頭實穿',
+  serie: '剪裁筆記',
   hiyori: '日用手記',
   eclat: '佩戴與收藏',
   shift: '街拍與試穿',
@@ -40,7 +64,7 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
   const modal = useRef<HTMLDialogElement>(null)
   const { panel, setPanel } = s
   const Detail = details[s.shop]
-  const detailKey = s.shop === 'shift' || s.shop === 'grid' ? s.selected.id : s.shop
+  const detailKey = s.shop === 'rove' ? s.shop : s.selected.id
   const back =
     panel === 'checkout' && !s.direct ? 'bag' : panel === 'review' ? 'checkout' : panel === 'cancel' ? 'receipt' : null
   useEffect(() => {
@@ -102,7 +126,7 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
           )}
           <Link
             className="sh-exit"
-            to={{ pathname: '/', search: state?.portalSearch }}
+            to={{ pathname: '/', search: state?.portalSearch || '?type=shop' }}
             state={{ focusDemo: 'shop-' + s.shop }}
           >
             ← 返回展示中心

@@ -176,3 +176,7 @@
 .sp-shift > span,.sp-grid > span,.sp-rove > span { font: 850 33px/1 'Manrope Variable',sans-serif; letter-spacing: -.05em; }
 .portfolio-art.sp-shift > span { top: auto; bottom: 7%; color: #dbff38; transform: skewX(-12deg); }
 .sp-rove > span { letter-spacing: .06em; font-weight: 600; }
+
+.sp-mori > span { font: 750 31px/1 'Manrope Variable', sans-serif; letter-spacing: .12em; }
+.portfolio-art.sp-friday > span { top: auto; bottom: 7%; color: #f4ff56; font: italic 850 clamp(22px,2vw,34px)/1 'Manrope Variable',sans-serif; letter-spacing: -.07em; }
+.sp-serie > span { font: 35px/1 Georgia, serif; letter-spacing: .14em; }

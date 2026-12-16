@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { imagePath } from './catalog.tsx'
+import { photoId } from './women.ts'
+import { imagePath, stores } from './catalog.tsx'
 import {
   coupon,
   delivery,
@@ -24,7 +25,7 @@ function Lines({ s, rows, edit = false }: ShopProps & { rows: Line[]; edit?: boo
         const max = s.stock(item, variant)
         return (
           <li key={lineId(row)}>
-            <img src={imagePath(s.shop, item.id)} alt="" />
+            <img src={imagePath(s.shop, photoId(s.shop, item.id, variant))} alt="" />
             <div>
               <h3>{item.name}</h3>
               <p>
@@ -147,6 +148,21 @@ function OrderLayout({
   const footer = <div className="sh-foot">{actions}</div>
   const preview = s.panel === 'checkout' && <Lines s={s} rows={s.lines} />
   switch (s.shop) {
+    case 'mori':
+    case 'friday':
+    case 'serie':
+      return (
+        <div className="wm-order">
+          <header>
+            {stores[s.shop].mark}
+            <span>0{stage + 1} / 04　{labels[stage]}</span>
+          </header>
+          {preview}
+          {children}
+          {totals}
+          {footer}
+        </div>
+      )
     case 'hiyori':
       return (
         <div className="hy-paper">
@@ -469,7 +485,7 @@ export function Orders({ s }: ShopProps) {
             s.setPanel('receipt')
           }}
         >
-          <img alt="" src={imagePath(s.shop, o.lines[0].item.id)} />
+          <img alt="" src={imagePath(s.shop, photoId(s.shop, o.lines[0].item.id, o.lines[0].variant))} />
           <span>
             <b>{o.id}</b>
             <small>

@@ -2,6 +2,9 @@ import { lazy } from 'react'
 import type { Demo } from '../registry.ts'
 
 export const stores = {
+  mori: { name: '晴日 MORI', mark: 'MORI', industry: '女裝', style: ['日系', '甜美'], color: ['薄荷綠', '米白'], layout: '日常女裝型錄', feature: '雙色試穿與現貨尺寸', focus: '76%' },
+  friday: { name: 'FRIDAY CLUB', mark: 'FRIDAY CLUB', industry: '女裝', style: ['街頭', '運動'], color: ['鈷藍', '檸檬黃'], layout: '每週新品榜', feature: '按尺碼快速加購', focus: '50%' },
+  serie: { name: '序衣 SÉRIE', mark: 'SÉRIE', industry: '女裝', style: ['法式', '極簡'], color: ['象牙白', '墨黑'], layout: '穿搭畫冊', feature: '整套搭配選購', focus: '50%' },
   hiyori: { name: '日和生活選物', mark: '日和', industry: '家居', style: ['日系', '自然'], color: ['米白', '朱紅'], layout: '早餐桌提案', feature: '多人份搭配', focus: '61%' },
   eclat: { name: '映澤 ÉCLAT', mark: 'ÉCLAT', industry: '珠寶', style: ['極簡', '精品'], color: ['珍珠白', '暖灰'], layout: '藝廊式雙欄', feature: '送禮預算與包裝', focus: '43%' },
   shift: { name: '換檔 SHIFT', mark: 'SHIFT', industry: '服飾', style: ['街頭', '潮流'], color: ['炭黑', '白色'], layout: '實穿型錄', feature: '尺寸快選', focus: '46%' },

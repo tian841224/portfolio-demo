@@ -113,7 +113,7 @@ export function Logo({ s, children }: { children: ReactNode } & ShopProps) {
 export function Actions({ s }: ShopProps) {
   return (
     <div className="sh-actions">
-      {s.shop !== 'grid' && (
+      {s.shop !== 'grid' && s.shop !== 'mori' && (
         <button aria-label="搜尋商品" title="搜尋商品" onClick={() => s.setPanel('search')}>
           <Icon name="search" />
         </button>

@@ -1,3 +1,4 @@
+import { isWomens, pieces } from './women.ts'
 import { useEffect, useRef, useState } from 'react'
 import type { Shop } from './catalog.tsx'
 import { products, type Product } from './products.ts'
@@ -62,6 +63,8 @@ export function useShop(shop: Shop) {
         p.variants[index].name,
         shop === 'grid' ? deviceTerms(p, index) : '',
         shop === 'shift' ? clothingTerms(p.id) : '',
+        isWomens(shop) ? pieces[shop][p.id - 1].fabric : '',
+        shop === 'friday' || shop === 'serie' ? pieces[shop][p.id - 1].colors[0] : '',
       ].join(' '),
     )
     return keywords.every(

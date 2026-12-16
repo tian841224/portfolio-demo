@@ -1,3 +1,4 @@
+import { isWomens, measurements as garmentSize, pieces as clothing, sizes } from './women.ts'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest'
@@ -257,6 +258,14 @@ test.each(Object.keys(stores) as Shop[])('%s 每件商品都提供對應規格�
   const catalogs = { hiyori: homeNotes, eclat: jewels, rove: travelNotes }
   for (const item of products[shop]) {
     const { id } = item
+    if (isWomens(shop)) {
+      const piece = clothing[shop][id - 1]
+      expect(piece.name).toBe(item.name)
+      const notes = item.variants.map((v, i) => v.name + JSON.stringify(garmentSize(piece, i % sizes[shop].length)))
+      expect(new Set(notes).size).toBe(piece.colors.length * sizes[shop].length)
+      expect(piece.cut.length + piece.fitting.length + piece.style.length + piece.care.length).toBeGreaterThan(135)
+      continue
+    }
     const tips =
       shop === 'shift' ? fittingNotes[id].sizes : shop === 'grid' ? guides[id].versions : catalogs[shop][id].choices
     expect(tips).toHaveLength(item.variants.length)
@@ -362,4 +371,64 @@ test('SHIFT 可以用常用別名和系列搜尋', () => {
     click('送出搜尋')
     expect(screen.getAllByRole('article')).toHaveLength(count)
   }
+})
+
+test('晴日由現貨篩選帶入顏色和尺碼，換色保留 M，購物車與相簿都使用所選色', () => {
+  open('mori')
+  const filters = within(screen.getByRole('group', { name: '現貨尺寸' }))
+  fireEvent.click(filters.getByRole('button', { name: '3XL' }))
+  expect(screen.getByRole('button', { name: '雲朵混色落肩毛衣 霧紫' }).hasAttribute('disabled')).toBe(true)
+  fireEvent.click(filters.getByRole('button', { name: 'M' }))
+  fireEvent.click(screen.getByRole('button', { name: '雲朵混色落肩毛衣 奶霜白' }))
+  view('mori')
+  const photo = () => modal().getByRole('button', { name: '放大照片' }).querySelector('img')!.getAttribute('src')
+  expect(photo()).toContain('/mori/alt-1.webp')
+  click('細節')
+  expect(photo()).toContain('/mori/alt-detail-1.webp')
+  click('霧紫')
+  expect(photo()).toContain('/mori/1.webp')
+  expect(modal().getByRole('button', { name: '霧紫 / M' }).getAttribute('aria-pressed')).toBe('true')
+  click('奶霜白')
+  click(/^加入購物車/)
+  expect(modal().getByText('奶霜白 / M')).toBeTruthy()
+  expect(document.querySelector('dialog .sh-lines img')!.getAttribute('src')).toContain('/mori/alt-1.webp')
+})
+
+test('FRIDAY CLUB 可切換人氣榜與千元專區，直接從列表選尺碼加入', () => {
+  open('friday')
+  fireEvent.click(screen.getByRole('button', { name: '人氣排行' }))
+  expect(screen.getAllByRole('article')[0].textContent).toContain('刷色滑板牛仔寬褲')
+  fireEvent.click(screen.getByRole('button', { name: '千元以下' }))
+  expect(screen.getAllByRole('article')).toHaveLength(5)
+  fireEvent.click(screen.getByRole('button', { name: '加入 雙線 V 領球衣 L' }))
+  expect(modal().getByText('雙線 V 領球衣')).toBeTruthy()
+  expect(modal().getByText('L')).toBeTruthy()
+})
+
+test('序衣切換造型後上下身能分開選碼，整套加入並各自調整數量', () => {
+  open('serie')
+  fireEvent.click(screen.getByRole('button', { name: /午後剪影/ }))
+  const select = (name: string, size: string) =>
+    fireEvent.click(within(screen.getByRole('group', { name: name + ' 尺寸' })).getByRole('button', { name: size }))
+  select('亞麻收腰西裝背心', 'S')
+  select('雙褶亞麻西裝長褲', 'M')
+  fireEvent.click(screen.getByRole('button', { name: /整套加入購物車.*5,460/ }))
+  const rows = modal().getAllByRole('listitem')
+  expect(rows).toHaveLength(2)
+  expect(within(rows[0]).getByText('S')).toBeTruthy()
+  expect(within(rows[1]).getByText('M')).toBeTruthy()
+  fireEvent.click(within(rows[0]).getByRole('button', { name: '增加數量' }))
+  expect(modal().getAllByText('NT$7,940').length).toBeGreaterThan(0)
+})
+
+test('同尺寸換色遇缺貨時不擅自換成其他尺寸', () => {
+  open('mori')
+  view('mori')
+  click('奶霜白')
+  click('奶霜白 / 3XL')
+  click('霧紫')
+  expect(modal().getByRole('button', { name: '霧紫 / 3XL 售完' }).getAttribute('aria-pressed')).toBe('true')
+  expect(modal().getByRole('button', { name: '加入購物車' }).hasAttribute('disabled')).toBe(true)
+  click('奶霜白')
+  expect(modal().getByRole('button', { name: '奶霜白 / 3XL' }).getAttribute('aria-pressed')).toBe('true')
 })

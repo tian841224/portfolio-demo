@@ -22,8 +22,21 @@ const fieldLabels = [
   '外接硬碟',
 ]
 
-export function photosFor(shop: Shop, id: number): Photo[] {
+export function photosFor(shop: Shop, id: number, alternate = false): Photo[] {
   switch (shop) {
+    case 'mori':
+    case 'friday':
+    case 'serie': {
+      const color = shop === 'mori' && alternate ? 'alt-' : ''
+      const photos: Photo[] = [
+        [color, '實穿'],
+        [color + 'flat-', '單品'],
+        [color + 'detail-', '細節'],
+        [color + 'street-', '穿搭'],
+      ]
+      if (shop === 'mori') photos.push([alternate ? '' : 'alt-', '另一色'])
+      return photos
+    }
     case 'shift':
       return [
         ['wear-', '實穿'],
@@ -66,8 +79,8 @@ export function photosFor(shop: Shop, id: number): Photo[] {
   }
 }
 
-export function Gallery({ item, shop }: Pick<ItemProps, 'item'> & { shop: Shop }) {
-  const frames = photosFor(shop, item.id)
+export function Gallery({ item, shop, alternate }: Pick<ItemProps, 'item'> & { shop: Shop; alternate?: boolean }) {
+  const frames = photosFor(shop, item.id, alternate)
   const [index, select] = useState(0)
   const [zoom, enlarge] = useState(false)
   const start = useRef<[number, number] | undefined>(undefined)

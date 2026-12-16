@@ -6,7 +6,7 @@ import { collectionPreview } from './collection/Preview.tsx'
 import { identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
 
 export const categories = {
-  shop: ['購物網站', '極簡精品、日系生活、潮流服飾、大型商城、品牌直營'],
+  shop: ['購物網站', '日常女裝、運動休閒、法式選品、家居、珠寶、潮流服飾、3C、旅行箱'],
   company: ['企業形象', '科技企業、專業商務、極簡質感、創意設計、永續自然'],
   brand: ['美業形象', '韓系清新、法式優雅、暗黑奢華、日系無印、粉嫩甜美'],
   product: ['產品形象', '科技沉浸、精品展示、動態敘事、極簡產品、活力行銷'],

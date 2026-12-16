@@ -1,3 +1,4 @@
+import { collections } from './women.ts'
 import type { Shop } from './catalog.tsx'
 
 export type Variant = { name: string; price: number; stock: number }
@@ -22,6 +23,7 @@ function suitcase(id: number, color: string, en: string, finish: string) {
 }
 
 export const products: Record<Shop, Product[]> = {
+  ...collections,
   hiyori: [
     item(1, '餐桌', '白磁手沖咖啡組', 'Morning dripper', '白磁濾杯內側的直線刻紋，替熱水留出均勻的流道。配一只耐熱玻璃分享壺，晨間一人喝，或分給剛起床的家人。細長的壺嘴便於輪流分杯，壺身透光，可以一邊注水一邊觀察滴落的速度。整套附同尺寸濾紙十張，另備咖啡粉和手沖壺即可開始。', '沖煮份量', [['1–2 人', 1280, 5], ['3–4 人', 1580, 2], ['5–6 人', 1980, 0]]),
     item(2, '餐桌', '粉引陶杯', 'Sand mug', '杯壁細小的黑點來自陶土中的鐵質。圓弧把手可讓兩指自然穿過。淺米色的杯內很容易看出茶湯濃淡，握把留了一點間隔，裝熱飲時手指也不必緊貼杯身。小杯適合早餐的美式咖啡，大杯還能留一層奶泡。', '容量', [['280 ml', 480, 8], ['380 ml', 580, 3]]),
