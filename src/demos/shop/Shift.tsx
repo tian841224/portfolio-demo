@@ -1,9 +1,11 @@
+import { scrollTo } from '../shared.tsx'
 import { streetNotes } from './streetNotes.ts'
 import { Gallery } from './Gallery.tsx'
-import { edits, pieces, fittingNotes } from './wardrobe.ts'
-import { useState } from 'react'
+import { edits, pieces, fittingNotes, measurements } from './wardrobe.ts'
+import { useState, useRef, useEffect } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money, delivery } from './commerce.ts'
+import type { Product } from './products.ts'
 import type { ShopProps } from './useShop.ts'
 import {
   returnToItem,
@@ -19,27 +21,52 @@ import {
 } from './Controls.tsx'
 import './shift.css'
 const look = (id: number, wear = true) => imagePath('shift', (wear ? 'wear-' : '') + id)
-const fit = [
-  ['衣長', '胸寬', [64, 67, 70, 73], [56, 59, 62, 65], '身高 180 cm　穿著 L'],
-  ['衣長', '胸寬', [47, 50, 53], [47, 50, 53], '身高 168 cm　穿著 M'],
-  ['腰圍', '褲長', [71, 76, 81], [100, 103, 106], '身高 178 cm　穿著 30 吋'],
-  ['腰圍', '褲長', [71, 76, 81], [101, 104, 107], '身高 173 cm　穿著 28 吋'],
-  ['帽深', '帽簷', [10, 11], [7, 7.5], '頭圍 56 cm　配戴小碼'],
-  ['鏡寬', '鏡腳', [14, 14.8], [13.5, 14], '配戴 140 mm'],
-] as const
+
+// 依常用的穿搭順序排列圖像入口，每類選一件顯示單品照。
+const sections = [8, 9, 11, 13, 1, 3, 15, 18, 5]
+const firstNewItem = 7
+const fibers = ['棉', '羊毛', '聚酯纖維', '尼龍', '合成皮', '丹寧']
+function inMaterial(id: number, term: string) {
+  const { composition, fabric } = pieces[id]
+  return (fabric + composition).includes(term)
+}
+
 function Collection({ s }: ShopProps) {
   const [wear, mode] = useState(true),
     [list, layout] = useState(false),
-    [size, pick] = useState('')
-  const sizes = [...new Set(s.results.flatMap((p) => p.variants.map((v) => v.name)))]
-  const rows = s.results.filter((p) => !size || p.variants.some((v, i) => v.name === size && s.available(p, i) > 0))
+    [size, pick] = useState(''),
+    [material, setMaterial] = useState('')
+  const materials = fibers.filter((term) => s.results.some((item) => inMaterial(item.id, term)))
+  const matched = s.results.filter((p) => inMaterial(p.id, material))
+  const paired = Boolean(s.group) && !list
+  const sizes = [...new Set(matched.flatMap((p) => p.variants.map((v) => v.name)))]
+  const sequence = ['XS', 'S', 'M', 'L', 'XL']
+  const rank = (name: string) => (sequence.includes(name) ? sequence.indexOf(name) : sequence.length)
+  sizes.sort((a, b) => rank(a) - rank(b))
+  const rows = matched.filter((p) => !size || p.variants.some((v, i) => v.name === size && s.available(p, i) > 0))
+  if (!s.sort) rows.sort((a, b) => Number(b.id >= firstNewItem) - Number(a.id >= firstNewItem))
   return (
     <>
       <Keyword s={s} />
       <div className="sf-filter">
         <h1>
-          {s.group || '新品上市'} <small>({rows.length})</small>
+          {s.group || (s.query ? '搜尋結果' : '全部商品')} <small>({rows.length})</small>
         </h1>
+        {materials.length > 0 && (
+          <select
+            aria-label="布料材質"
+            value={material}
+            onChange={(e) => {
+              setMaterial(e.target.value)
+              pick('')
+            }}
+          >
+            <option value="">所有材質</option>
+            {materials.map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
+        )}
         <select value={size} aria-label="現貨尺寸" onChange={(e) => pick(e.target.value)}>
           <option value="">所有尺寸</option>
           {sizes.map((k) => (
@@ -60,18 +87,32 @@ function Collection({ s }: ShopProps) {
         </button>
       </div>
       {!rows.length && <Empty s={s} />}
-      <div className={'sf-items' + (list ? ' sf-rows' : '')}>
+      <div className={'sf-items' + (list ? ' sf-rows' : paired ? ' sf-duo' : '')}>
         {rows.map((p) => (
           <article key={p.id}>
             <button
               aria-label={'查看 ' + p.name}
               onClick={() => s.view(p, size ? p.variants.findIndex((v) => v.name === size) : undefined)}
             >
-              <img src={look(p.id, wear)} alt={p.name} />
+              {paired ? (
+                <div className="sf-duo-photos">
+                  <img loading="lazy" src={look(p.id, wear)} alt={p.name} />
+                  <img
+                    loading="lazy"
+                    src={imagePath('shift', (wear ? 'street-' : 'back-') + p.id)}
+                    alt={wear ? '街拍' : '背面'}
+                  />
+                </div>
+              ) : (
+                <img loading="lazy" className={wear ? undefined : 'sf-flat'} src={look(p.id, wear)} alt={p.name} />
+              )}
               <div>
                 <small>{p.en}</small>
                 <h2>{p.name}</h2>
-                <span className="sh-card-note">{pieces[p.id].fabric}</span>
+                <span className="sh-card-note">
+                  {pieces[p.id].fabric}
+                  {paired && '　 /　' + pieces[p.id].composition}
+                </span>
                 <Price s={s} item={p} />
               </div>
             </button>
@@ -94,47 +135,131 @@ function Collection({ s }: ShopProps) {
     </>
   )
 }
-function Lookbook({ s }: ShopProps) {
-  const [page, open] = useState(0)
+function Outfit({ s, page }: ShopProps & { page: number }) {
   const edit = edits[page]
+  const items = edit.ids.map((id) => s.items.find((item) => item.id === id)!)
+  const [selections, select] = useState(() =>
+    items.map((item) =>
+      Math.max(
+        0,
+        item.variants.findIndex((_, i) => s.available(item, i) > 0),
+      ),
+    ),
+  )
+  const lines = items.map((item, i) => ({ item, variant: selections[i], qty: 1 }))
+  const total = lines.reduce((sum, row) => sum + row.item.variants[row.variant].price, 0)
+  const ready = lines.every((row) => s.available(row.item, row.variant) > 0)
+  return (
+    <div className="sf-spread sf-outfit">
+      <div aria-live="polite">
+        <small>SHOP THE LOOK　 /　 {String(page + 1).padStart(2, '0')}</small>
+        <h3>{edit.title}</h3>
+        <p>{edit.copy}</p>
+        <p>{edit.tip}</p>
+      </div>
+      {lines.map(({ item, variant }, index) => (
+        <section key={item.id}>
+          <button className="sf-pick" onClick={() => s.view(item, variant)}>
+            <img loading="lazy" src={look(item.id)} alt="" />
+            <img loading="lazy" src={imagePath('shift', 'detail-' + item.id)} alt={pieces[item.id].fabric} />
+            <b>{item.name} ↗</b>
+            <small>{money(item.variants[variant].price)}</small>
+          </button>
+          <select
+            aria-label={item.name + ' 尺寸'}
+            value={variant}
+            onChange={(e) => select(selections.map((v, i) => (i === index ? Number(e.target.value) : v)))}
+          >
+            {item.variants.map((v, i) => (
+              <option key={v.name} value={i} disabled={!s.available(item, i)}>
+                {v.name}
+                {!s.available(item, i) ? ' · 無可用庫存' : ''}
+              </option>
+            ))}
+          </select>
+        </section>
+      ))}
+      <button className="sf-together" disabled={!ready} onClick={() => s.addSet(lines)}>
+        {ready ? '整套加入購物車　' + money(total) : '請改選有庫存的尺寸'}
+      </button>
+    </div>
+  )
+}
+
+function Lookbook({ s, covers }: ShopProps & { covers: Product[] }) {
+  const [page, open] = useState(0)
+  const lookMenu = useRef<HTMLElement>(null)
+  function jumpToLook(i: number) {
+    open(i)
+    if (lookMenu.current) lookMenu.current.scrollLeft = 0
+    const target = document.getElementById('sf-looks')
+    target?.focus({ preventScroll: true })
+    scrollTo('sf-looks')
+  }
   return (
     <section className="sf-campaign" aria-label="系列穿搭">
       <div className="sf-cover">
-        <img src={imagePath('shift', 'cover')} alt="藍色滾邊風衣與短版騎士夾克街頭穿搭" />
-        <h2>City Track</h2>
-        <button onClick={() => s.browse()}>選購全系列 ↘</button>
-      </div>
-      <nav>
-        {edits.map((e, i) => (
-          <button key={e.title} aria-pressed={page === i} onClick={() => open(i)}>
-            <i>0{i + 1}</i>
-            {e.name}
+        <img
+          src={imagePath('shift', 'campaign')}
+          alt="莓紅開襟衫配炭灰百褶裙，橄欖綠開領襯衫內搭白色短袖"
+          fetchPriority="high"
+        />
+        <div>
+          <small>SHIFT　 /　日常穿搭系列</small>
+          <h2>
+            Daily
+            <br />
+            Layers
+          </h2>
+          <button onClick={() => s.browse()}>選購全系列　↘</button>
+        </div>
+        {[0, 1].map((i) => (
+          <button
+            key={i}
+            className={'sf-spot sf-spot-' + i}
+            aria-label={'選購' + edits[i].name + '穿搭'}
+            onClick={() => jumpToLook(i)}
+          >
+            <span>＋</span>
+            <small>{edits[i].name}</small>
           </button>
         ))}
+      </div>
+      <nav className="sf-categories" aria-label="依品類選購">
+        {covers.map((p) => (
+          <button key={p.id} onClick={() => s.browse(p.group)} aria-label={'選購' + p.group}>
+            <img src={look(p.id, false)} alt="" />
+            {p.group}
+          </button>
+        ))}
+        <button className="sf-all" onClick={() => s.browse()} aria-label="選購全部商品">
+          <span>↘</span>全部
+        </button>
       </nav>
-      <div className="sf-spread" key={page}>
-        <div aria-live="polite">
-          <small>SHIFT　/　LOOK 0{page + 1}</small>
-          <h3>{edit.title}</h3>
-          <p>{edit.copy}</p>
-          <p>{edit.tip}</p>
-        </div>
-        {edit.ids.map((id) => {
-          const p = s.items.find((x) => x.id === id)!
-          return (
-            <button key={id} onClick={() => s.view(p)}>
-              <img src={look(id)} alt="" />
-              <img src={imagePath('shift', 'detail-' + id)} alt={pieces[id].fabric} />
-              <b>{p.name} ↗</b>
-              <small>{pieces[id].fabric}</small>
+      <div id="sf-looks" tabIndex={-1}>
+        <nav ref={lookMenu} className="sf-looks" aria-label="穿搭提案">
+          {edits.map((e, i) => (
+            <button key={e.title} aria-pressed={page === i} onClick={() => open(i)}>
+              <i>0{i + 1}</i>
+              {e.name}
             </button>
-          )
-        })}
+          ))}
+        </nav>
+        <Outfit s={s} page={page} key={page} />
       </div>
     </section>
   )
 }
 export function Shift({ s }: ShopProps) {
+  const covers = sections.map((id) => s.items.find((item) => item.id === id)!)
+  const menu = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = menu.current
+    const active = nav?.querySelector<HTMLButtonElement>('[aria-pressed=true]')
+    if (nav && active && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = active.offsetLeft + (active.offsetWidth - nav.clientWidth) / 2
+    }
+  }, [s.group, s.query])
   return (
     <>
       <header className="sh-head">
@@ -143,19 +268,19 @@ export function Shift({ s }: ShopProps) {
           <br />
           IFT
         </Logo>
-        <nav>
-          {['', ...s.groups].map((k) => (
-            <button key={k} aria-pressed={k === s.group} onClick={() => s.browse(k)}>
+        <nav ref={menu} aria-label="商品分類">
+          {['', ...covers.map((item) => item.group)].map((k) => (
+            <button key={k} aria-pressed={k === s.group && !s.query} onClick={() => s.browse(k)}>
               {k || '全部商品'}
             </button>
           ))}
         </nav>
         <Actions s={s} />
       </header>
-      {!s.group && !s.query && <Lookbook s={s} />}
+      {!s.group && !s.query && <Lookbook s={s} covers={covers} />}
       <main id="shop-list" className="sh-list" tabIndex={-1}>
         <div className="sf-notice">
-          SHIFT　/　CITY TRACK　　<span>點選尺寸快速加入購物車</span>
+          SHIFT　/　DAILY LAYERS　　<span>點選尺寸快速加入購物車</span>
         </div>
         <Collection s={s} key={s.browseId} />
       </main>
@@ -170,7 +295,7 @@ export function Garment({ item, s }: ItemProps) {
   const story = streetNotes[item.id]
   const edit = edits.find((e) => e.ids.includes(item.id))!
   const other = s.items.find((p) => edit.ids.includes(p.id) && p.id !== item.id)!
-  const [one, two, a, b, note] = fit[item.id - 1]
+  const [one, two, a, b, note] = measurements[item.id]
   return (
     <>
       <div className="sf-fitting">
@@ -239,7 +364,7 @@ export function Garment({ item, s }: ItemProps) {
       <article className="sf-street" data-category={item.group} aria-label="街拍手記">
         <header>
           <small>
-            SHIFT　/　{edit.name}　　0{item.id} — 06
+            SHIFT　/　{edit.name}　　{String(item.id).padStart(2, '0')} — {s.items.length}
           </small>
           <h3>{story.headline}</h3>
           <p>{story.scene}</p>

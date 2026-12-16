@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Shop } from './catalog.tsx'
 import { products, type Product } from './products.ts'
 import { addLines, initial, remaining, setUnits, totals, units, type Line, type Order } from './commerce.ts'
+import { clothingTerms } from './wardrobe.ts'
 import { deviceTerms } from './devices.ts'
 import { scrollTo } from '../shared.tsx'
 
@@ -60,6 +61,7 @@ export function useShop(shop: Shop) {
         p.spec,
         p.variants[index].name,
         shop === 'grid' ? deviceTerms(p, index) : '',
+        shop === 'shift' ? clothingTerms(p.id) : '',
       ].join(' '),
     )
     return keywords.every(

@@ -8,7 +8,8 @@ import { stores, type Shop } from './catalog.tsx'
 import { money } from './commerce.ts'
 import { homeNotes, jewels, travelNotes } from './buyingNotes.ts'
 import { deviceAdvice, guides } from './deviceGuide.ts'
-import { fittingNotes } from './wardrobe.ts'
+import { streetNotes } from './streetNotes.ts'
+import { edits, measurements, pieces, fittingNotes } from './wardrobe.ts'
 
 // jsdom 尚未實作 dialog 的兩個方法。
 const prototype = HTMLDialogElement.prototype
@@ -298,4 +299,67 @@ test.each(Object.keys(stores) as Shop[])('%s 相簿能循環切換，每個品�
   expect(story.textContent!.length).toBeGreaterThan(280)
   click('返回商品列表')
   expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('SHIFT 服飾分類、穿搭、尺碼以及照片逐件對應', () => {
+  const items = products.shift
+  expect(new Set(items.map((p) => p.group)).size).toBe(9)
+  expect(edits.flatMap((edit) => edit.ids).sort((a, b) => a - b)).toEqual(items.map((item) => item.id))
+  for (const item of items) {
+    const [, , length, width] = measurements[item.id]
+    expect(length).toHaveLength(item.variants.length)
+    expect(width).toHaveLength(item.variants.length)
+    expect(pieces[item.id].composition).toBeTruthy()
+    expect(streetNotes[item.id].scene).toBeTruthy()
+    expect(photosFor('shift', item.id)).toHaveLength(5)
+  }
+})
+
+test('SHIFT 依品類、材質和現貨尺寸找衣服，切換商品正背面後帶入規格', () => {
+  open('shift')
+  fireEvent.click(screen.getByRole('button', { name: '選購洋裝' }))
+  expect(screen.getAllByRole('article')).toHaveLength(2)
+  fireEvent.change(screen.getByLabelText('布料材質'), { target: { value: '丹寧' } })
+  fireEvent.change(screen.getByLabelText('現貨尺寸'), { target: { value: 'M' } })
+  fireEvent.click(screen.getByRole('button', { name: '單品' }))
+  const card = within(screen.getByRole('article'))
+  expect(card.getByAltText('背面').getAttribute('src')).toContain('back-18.webp')
+  fireEvent.click(card.getByRole('button', { name: '查看 靛藍綁帶襯衫洋裝' }))
+  expect(modal().getByRole('button', { name: 'M' }).getAttribute('aria-pressed')).toBe('true')
+  expect(modal().getByText('115').closest('tr')?.getAttribute('aria-current')).toBe('true')
+  click('加入購物車 · NT$2,390')
+  expect(modal().getByText('M')).toBeTruthy()
+})
+
+test('SHIFT 主視覺可選整套，售完尺碼停用，上下身分別選碼送往結帳', () => {
+  open('shift')
+  fireEvent.click(screen.getByRole('button', { name: '選購莓紅午後穿搭' }))
+  const sizes = screen.getByLabelText('莓紅羅紋針織開襟衫 尺寸')
+  const skirt = screen.getByLabelText('炭灰高腰百褶中長裙 尺寸')
+  fireEvent.change(skirt, { target: { value: '2' } })
+  fireEvent.click(screen.getByRole('button', { name: /整套加入購物車.*3,080/ }))
+  expect(modal().getByText('XS')).toBeTruthy()
+  expect(modal().getByText('M')).toBeTruthy()
+  click('關閉')
+  expect(within(sizes).getByRole('option', { name: /XS/ }).hasAttribute('disabled')).toBe(true)
+  expect(screen.getByRole('button', { name: '請改選有庫存的尺寸' }).hasAttribute('disabled')).toBe(true)
+  fireEvent.change(sizes, { target: { value: '1' } })
+  fireEvent.click(screen.getByRole('button', { name: /整套加入購物車/ }))
+  expect(modal().getByText('S')).toBeTruthy()
+  click('前往結帳')
+  click('核對訂單')
+  expect(modal().getByRole('button', { name: /送出模擬訂單.*6,160/ })).toBeTruthy()
+})
+
+test('SHIFT 可以用常用別名和系列搜尋', () => {
+  open('shift')
+  for (const [term, count] of [
+    ['帽T', 1],
+    ['綠蔭散步', 2],
+  ] as const) {
+    fireEvent.click(screen.getByRole('button', { name: '搜尋商品' }))
+    fireEvent.change(modal().getByRole('searchbox'), { target: { value: term } })
+    click('送出搜尋')
+    expect(screen.getAllByRole('article')).toHaveLength(count)
+  }
 })
