@@ -6,11 +6,9 @@ import { readings } from './collection/reading.ts'
 import { stories } from './collection/stories.ts'
 import { makePage } from './collection/Page.tsx'
 import Aoba from './identity/Aoba.tsx'
-import Arc from './identity/Arc.tsx'
 import Brasa from './identity/Brasa.tsx'
 import Hanahi from './identity/Hanahi.tsx'
 import Luma from './identity/Luma.tsx'
-import Pace from './identity/Pace.tsx'
 import StudioPage from './studio/StudioPage.tsx'
 
 import { testViewport } from './testViewport.ts'
@@ -59,8 +57,6 @@ test.each([
   [StudioPage, '下一件作品', '雨落在哪一片石板上'],
   [Aoba, '兒童牙科', '周以晴'],
   [Hanahi, '朝陽', 'Soleil'],
-  [Arc, 'R8', '車門後方的切面'],
-  [Pace, '12 KM', '長坡耐力跑'],
   [Luma, '暖木家庭套房', '獨立起居空間'],
   [Brasa, '田園晚餐', '青豆冷湯'],
 ] as const)('桌機 %s 可在原地切換主題並檢視地址', (Page, item, copy) => {

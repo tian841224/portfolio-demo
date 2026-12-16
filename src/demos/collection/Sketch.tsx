@@ -14,13 +14,6 @@ function Hills() {
 }
 
 const drawings = {
-  rill: () => <>
-    <ellipse cx="146" cy="141" rx="112" ry="18"/><path d="M34 141Q45 166 146 166T258 141M76 71Q79 121 120 139V143Q148 151 174 143V139Q214 120 218 71"/>
-    <ellipse cx="147" cy="71" rx="71" ry="15"/><path d="M83 77C99 60 193 60 211 77M217 79C260 60 267 112 196 119M216 87C247 73 250 103 204 109"/>
-    {repeat(3, i => <path d="M117 52C144 34 102 29 128 10" transform={'translate('+ (30*i)+' 0)'} opacity=".7"/>)}
-    {repeat(8, i => <path d={'M'+(86+i*2)+' 91q5 22 28 39'} opacity=".45"/>)}
-    <path d="M118 73q25 13 57 0q-26 7-42-1t16-4q16 3-2 5" />
-  </>,
   levain: () => <>
     <g transform="rotate(-12 150 100)">
       <path d="M39 119C24 75 85 43 155 45S279 88 263 125Q252 148 153 149T39 119ZM43 125C74 140 218 145 260 128"/>
@@ -48,14 +41,6 @@ const drawings = {
     {[[85,144],[141,126],[143,100],[99,84],[98,59],[182,37]].map(([x,y],i)=>
       <path key={i} transform={'translate('+x+' '+y+') rotate('+i*32+')'} d="M-13 2q4-19 26-4L5 7H-9Z" fill="currentColor"/>)}
     {repeat(5, i=><path transform={'translate(0 '+(i*22)+')'} d="M50 39h3m0 0h-3m118 0h2m34 0h2" />)}
-  </>,
-  velo: () => <>
-    {[80,223].map(x=><g key={x}>
-      <circle cx={x} cy="110" r="53"/><circle cx={x} cy="110" r="49"/>
-      {repeat(12,i=><path transform={'rotate('+i*15+' '+x+' 110)'} d={'M'+x+' 61v98'} opacity=".26"/>)}
-    </g>)}
-    <path strokeWidth="2.5" d="M80 110 122 48 198 41 145 114 80 110M145 114 115 29M98 29h32M223 110 192 26h22q18 1 11 15l-7 4M145 114l10 15h7"/>
-    <circle cx="145" cy="114" r="11"/>
   </>,
   tide: () => <>
     {repeat(10,i => <path transform={'translate('+(-2*i)+' '+i*5+')'} d="M29 100C124 100 119 7 210 34C133 21 141 125 279 106" opacity={1-.048*i}/>)}

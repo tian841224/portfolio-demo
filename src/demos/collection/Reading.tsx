@@ -46,8 +46,6 @@ function Guide({ brand }: Props) {
                 loading="lazy"
               />
             )}
-            {brand.slug === 'velo' && <b className="ascent-gain">↗ +{[48, 485, 920][i]} m</b>}
-            {brand.slug === 'rill' && <i className="roast-bean" aria-hidden="true" />}
             {brand.slug === 'folio' && (
               <i className="book-spine" aria-hidden="true">
                 0{i + 1}

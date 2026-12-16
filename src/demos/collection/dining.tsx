@@ -3,60 +3,6 @@ import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
 import './dining.css'
 
-export function Rill() {
-  const { cover, title, article, story, image, guide, drawing } = parts('rill')
-  const [cups, setCups] = useState(1)
-  return (
-    <>
-      <header>
-        <nav className="ed-row">
-          <b>
-            Rill<sup>®</sup>
-          </b>
-          <span>溪間咖啡　/　台中西區</span>
-          <button onClick={() => go('guide')}>本月豆單</button>
-          <button onClick={() => go('contact')}>來店資訊</button>
-        </nav>
-        <div className="roast">
-          {cover}
-          <div>
-            <small>Rill Coffee Roasters</small>
-            <h1>{title}</h1>
-            <button onClick={() => go('brew')}>在家手沖　↘</button>
-          </div>
-        </div>
-      </header>
-      <main id="reading">
-        <div id="brew" className="ed-row">
-          <b>早班配方　/　手沖筆記</b>
-          <div>
-            {[1, 2, 3].map((n) => (
-              <button key={n} aria-current={cups === n} onClick={() => setCups(n)}>
-                {n} 杯
-              </button>
-            ))}
-          </div>
-          <output key={cups}>
-            咖啡粉 {cups * 15} g　／　熱水 {cups * 240} ml　／　90°C
-          </output>
-        </div>
-
-        <div className="beans">
-          {guide}
-          <aside>
-            {drawing}
-          </aside>
-        </div>
-        <div className="roastery">
-          {image}
-          {article}
-          {story}
-        </div>
-      </main>
-    </>
-  )
-}
-
 export function Levain() {
   const { cover, shot, title, entries, article, story, image, guide } = parts('levain')
 

@@ -5,13 +5,11 @@ import './continuation.css'
 
 // 依品牌決定閱讀順序。主視覺能直接操作，後面則可以一直往下讀。
 const formats = {
-  rill: 'notebook',
   levain: 'letter',
   nagi: 'cinema',
   rouge: 'menu',
   soma: 'garden',
   crux: 'poster',
-  velo: 'timeline',
   tide: 'cinema',
   axis: 'press',
   helios: 'report',

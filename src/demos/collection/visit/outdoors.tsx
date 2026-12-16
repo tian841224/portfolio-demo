@@ -20,27 +20,6 @@ export const outdoors = {
       </>
     )
   },
-  velo({ title, top, contact, fact, pic }: Parts) {
-    return (
-      <>
-        <div className="start">
-          {pic('cover')}
-          {title}
-          <dl>{fact(0)}</dl>
-        </div>
-        <div className="kit">
-          <dl>
-            {fact(1)}
-            {fact(2)}
-          </dl>
-          <div className="row">
-            {contact}
-            {top}
-          </div>
-        </div>
-      </>
-    )
-  },
   tide({ title, top, contact, fact, mark }: Parts) {
     return (
       <>

@@ -58,13 +58,13 @@ test.each(collection)('$name 主圖與細節照使用本地路徑，專文、指
 })
 
 test('從展示中心以新主題搜尋，導覽可直接跳到對應段落', async () => {
-  render(<MemoryRouter initialEntries={['/?q=本月豆單']}><App /></MemoryRouter>)
-  fireEvent.click(screen.getByRole('link', { name: '體驗 溪間咖啡 Rill' }))
-  const guide = await screen.findByRole('region', { name: '本月豆單' })
+  render(<MemoryRouter initialEntries={['/?q=今夜酒單']}><App /></MemoryRouter>)
+  fireEvent.click(screen.getByRole('link', { name: '體驗 紅幕酒吧 Rouge' }))
+  const guide = await screen.findByRole('region', { name: '今夜酒單' })
   guide.scrollIntoView = vi.fn()
-  click('本月豆單')
+  click('翻開酒單 ↓')
   expect(guide.scrollIntoView).toHaveBeenCalledOnce()
-  expect(guide.textContent).toContain('早班配方')
+  expect(guide.textContent).toContain('洛神花')
 })
 
 test('搜尋與分類保留，回到剛才瀏覽的作品', async () => {
@@ -109,8 +109,6 @@ test('光座戲院的兩個放映時段分別導向對應的劇情介紹', () =>
 })
 
 test.each([
-  ['rill', '3 杯', '咖啡粉 45 g'],
-  ['velo', '62 km', '+920 m'],
   ['helios', '15 時', '65 kW'],
   ['form', '顯示尺寸', '76 cm'],
   ['scent', '尾調', '雪松與白麝香'],

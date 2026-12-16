@@ -2,53 +2,6 @@ import { useState } from 'react'
 import { num, type Props } from './model.tsx'
 import './dining.css'
 
-export function Rill({ b }: Props) {
-  const [bean, pick] = useState(0),
-    [cups, pour] = useState(1)
-  return (
-    <>
-      <header>
-        <h1>
-          Rill<sup>®</sup>
-        </h1>
-        <small>{b.subject}</small>
-        {b.journal('烘豆日記')}
-        {b.visit('手沖小抄與店址')}
-      </header>
-      <div className="coffee-photo">
-        {b.img('cover')}
-        <em>{b.title}</em>
-      </div>
-      <article className="coffee-list">
-        <small>Today’s beans　/　{b.place}</small>
-        <h2>本月豆單</h2>
-        {b.entries.map(([label, name, copy], i) => (
-          <div key={name}>
-            <button aria-expanded={bean === i} onClick={() => pick(i)}>
-              <span>{label}</span>
-              {name}
-              <i>{i === bean ? '−' : '＋'}</i>
-            </button>
-            {bean === i && <p className="change">{copy}</p>}
-          </div>
-        ))}
-      </article>
-      <aside>
-        <small>早班配方　/　手沖筆記</small>
-        <div>
-          {[1, 2, 3].map((v) => (
-            <button key={v} aria-current={v === cups} onClick={() => pour(v)}>
-              {v} 杯
-            </button>
-          ))}
-        </div>
-        <output key={cups} className="change">
-          咖啡粉 {cups * 15} g　·　熱水 {cups * 240} ml　·　90°C
-        </output>
-      </aside>
-    </>
-  )
-}
 export function Levain({ b }: Props) {
   const [loaf, choose] = useState(0)
   return (

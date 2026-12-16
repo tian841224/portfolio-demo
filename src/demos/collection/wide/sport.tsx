@@ -65,47 +65,6 @@ export function Crux({ b }: Props) {
     </>
   )
 }
-export function Velo({ b }: Props) {
-  const [ride, set] = useState(1)
-  return (
-    <>
-      <div className="backdrop">{b.img('cover')}</div>
-      <nav>
-        <h1>vélo</h1>
-        <small className="stamp">輪界 / 新店公路車隊</small>
-        {b.visit('集合前一晚')}
-        {b.journal('車隊故事')}
-      </nav>
-      <div className="km">
-        {b.entries.map(([km], i) => (
-          <button key={km} aria-current={i === ride} onClick={() => set(i)}>
-            {km}
-          </button>
-        ))}
-      </div>
-      <section key={ride} className="change">
-        <small>THE SUNDAY RIDE　/　06:00</small>
-        <h2>{b.entries[ride][1]}</h2>
-        <p>{b.entries[ride][2]}</p>
-      </section>
-      <figure>
-        <svg viewBox="0 0 300 95" aria-label="路線海拔示意" role="img" preserveAspectRatio="none">
-          <polygon points={'0,95 ' + profiles[ride] + ' 300,95'} fill="currentColor" opacity=".1" />
-          <polyline
-            className="trace"
-            key={ride}
-            pathLength="1"
-            points={profiles[ride]}
-            stroke="currentColor"
-            strokeWidth="1.25"
-            fill="none"
-          />
-        </svg>
-        <figcaption>爬升 +{[48, 485, 920][ride]} m　/　路線海拔示意</figcaption>
-      </figure>
-    </>
-  )
-}
 export function Tide({ b }: Props) {
   const [step, show] = useState(-1)
   return (

@@ -100,64 +100,6 @@ export function Crux() {
   )
 }
 
-export function Velo() {
-  const { cover, title, entries, article, story, image, guide } = parts('velo')
-  const [ride, setRide] = useState(1)
-  return (
-    <>
-      <header>
-        <nav className="ed-row">
-          <i>vélo</i>
-          <small>輪界　/　新店公路車隊</small>
-          <button onClick={() => go('story')}>關於車隊</button>
-          <button onClick={() => go('guide')}>騎乘路線</button>
-        </nav>
-        <div className="cycling">
-          {cover}
-          <h1>
-            {title}
-            <small>THE SUNDAY RIDE　/　06:00</small>
-          </h1>
-        </div>
-        <div className="profile">
-          <div>
-            <small>週末團騎・路線海拔示意</small>
-            <h2>{entries[ride][1]}</h2>
-          </div>
-          <svg viewBox="0 0 300 95" aria-hidden="true">
-            <polyline
-              key={ride}
-              pathLength="1"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              points={profiles[ride]}
-            />
-          </svg>
-          <div>
-            {entries.map(([km], i) => (
-              <button key={km} aria-current={ride === i} onClick={() => setRide(i)}>
-                {km}
-              </button>
-            ))}
-            <p>累積爬升　+{[48, 485, 920][ride]} m</p>
-          </div>
-        </div>
-      </header>
-      <main id="reading">
-        {guide}
-        <div className="peloton">
-          {image}
-        </div>
-        <div className="club">
-          {article}
-          {story}
-        </div>
-      </main>
-    </>
-  )
-}
-
 export function Tide() {
   const { cover, shot, title, entries, article, story, image, guide } = parts('tide')
   const [step, setStep] = useState(0)
