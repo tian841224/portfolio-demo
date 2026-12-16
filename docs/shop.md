@@ -7,7 +7,7 @@
 八間店共 69 件示範商品。列表先交代材質、用途或版本差異，商品詳情會隨規格切換建議。`products.ts` 匯整各店的商品與庫存，三間女裝店的規格與說明在 `women.ts`。說明往下捲即可閱讀，底部可回到選購區，保留當下的選項。
 
 - 日和、映澤和漫行的 `buyingNotes.ts` 分別說明餐具與燈飾的使用、珠寶佩戴與保養、行李裝載與輪組整理。漫行首頁的天數比較也會連動裝箱建議。
-- SHIFT 的 `wardrobe.ts` 另列各尺碼的落點、活動時的試穿重點及穿搭變化。
+- SHIFT 的 `wardrobe.ts` 另列各尺寸的落點、活動時的試穿重點及穿搭變化。
 - 方格 3C 的 `deviceGuide.ts` 補上購買前的相容性檢查與常見使用問題。更改版本時，列表和商品頁會使用同一則版本說明。
 
 ## 八種選購入口
@@ -15,7 +15,7 @@
 | 品牌與路徑 | 版面 | 建議試用方式 |
 | --- | --- | --- |
 | 晴日 MORI `#/demos/shop/mori` | 雙色日常女裝 | 選現貨 M，再點毛衣的奶霜白。進入商品頁可換色，比對尺寸表和試穿筆記。 |
-| FRIDAY CLUB `#/demos/shop/friday` | 運動街頭新品榜 | 從人氣榜切到千元以下，直接在球衣下方選尺碼加入購物車。 |
+| FRIDAY CLUB `#/demos/shop/friday` | 運動街頭新品榜 | 從人氣榜切到千元以下，直接在球衣下方選尺寸加入購物車。 |
 | 序衣 SÉRIE `#/demos/shop/serie` | 三套穿搭畫冊 | 切換到午後剪影，選 S 背心和 M 長褲，整套加入後仍可各自調整數量。 |
 | 日和生活選物 `#/demos/shop/hiyori` | 早餐桌選物 | 點餐桌上的數字看材質與照料方式。切到四人份，壺換大、杯盤各四件。可取消不需要的品項，整組加入。 |
 | 映澤 ÉCLAT `#/demos/shop/eclat` | 首飾畫廊 | 依送禮預算、首飾類型縮小範圍，放大看細節。看戒指時可以用內徑換算歐規戒圍。袋內可選緞帶禮盒並附小卡。 |
@@ -31,10 +31,10 @@
 | --- | ---: | --- | --- |
 | 晴日 | 48 | 每款兩色，依選色同步更換模特兒、單品、細節與穿搭照，另可比對另一色。購物車與訂單沿用所選的色款。 | `women.ts` |
 | FRIDAY CLUB | 24 | 細看球衣袖條、網眼布、牛仔褲袋和外套滾邊，依款式提供活動時的鬆量建議。 | `women.ts` |
-| 序衣 | 24 | 除了衣料近照與街拍，商品頁可直接連到同一套的另一件，並列出平量值和洗護方式。 | `women.ts` |
+| 序衣 | 24 | 除了衣料近照與街拍，商品頁可直接連到同一套的另一件，也能查看平量尺寸、洗滌與保養方式。 | `women.ts` |
 | 日和 | 24 | 日用手記穿插沖煮與擺盤、材質近照、尺寸比較。手沖組選 3–4 人，配方會換成 30 g 粉和 480 ml 水。 | `homeJournal.ts` |
 | 映澤 | 24 | 比對佩戴比例、工藝與靜物，閱讀各款尺寸的差別與搭配方法。戒圍可用內徑換算。 | `jewelStudies.ts` |
-| 換檔 | 90 | 九類商品各兩款。從分類頁並排比較棚拍和街拍，切到單品照可看正反面。詳情另有試穿筆記、材質特寫與洗護說明。換到另一件會重設相簿與尺寸。 | `streetNotes.ts`、`wardrobe.ts` |
+| 換檔 | 90 | 九類商品各兩款。從分類頁並排比較棚拍和街拍，切到單品照可看正反面。詳情另有試穿筆記、材質特寫和洗滌保養說明。換到另一件會重設相簿與尺寸。 | `streetNotes.ts`、`wardrobe.ts` |
 | 方格 | 63 | 鍵鼠看桌面配置，耳機與喇叭看佩戴、擺位，充電和擴充設備看連線方式。選 H8 降噪版後，規格表顯示 260 g、36 小時。 | `fieldTests.ts`、`deviceGuide.ts`、`devices.ts` |
 | 漫行 | 24 | 比較含輪外徑與容量後直接選尺寸。換箱色保留尺寸和相簿位置，跟著更換內裝、細節與各趟旅行的裝箱清單。 | `packLists.ts` |
 
@@ -42,11 +42,11 @@
 
 ## SHIFT 服飾選購
 
-原有外套、褲裝、配件，另加 T 恤、襯衫、衛衣、針織、裙裝及洋裝。新增十二款各有五張生成商品圖，另有一張獨立生成的穿搭主視覺。網站上的服飾、成分、身高和尺寸紀錄均為示範資料。
+原有外套、褲裝、配件，另加 T 恤、襯衫、厚棉上衣、針織、裙裝及洋裝。新增十二款各有五張生成商品圖，另有一張獨立生成的穿搭主視覺。網站上的服飾、成分、身高和尺寸紀錄均為示範資料。
 
 - 點首頁穿搭照片上的「莓紅午後」或「綠蔭散步」，也可以在穿搭提案中切換九組搭配。各自選擇兩件商品的規格後點「整套加入購物車」。各款價格相加，結帳仍能分別改數量或移除。任一選項庫存不足時，必須改選可用尺寸才可整組加入。
 - 點「洋裝」並選材質「丹寧」，再選現貨尺寸 M。開啟靛藍綁帶襯衫洋裝後，尺寸表會標出全長 115 cm、胸寬 53 cm。裙裝改以腰圍及裙長判讀。
-- 搜尋支援商品、系列、用料及常用別名。例如「帽T」可找到花灰連帽衛衣，「綠蔭散步」會找出開領襯衫和白 T。
+- 搜尋支援商品、系列、用料及常用別名。例如「帽T」可找到花灰毛圈帽 T，「綠蔭散步」會找出開領襯衫和白 T。
 - 新增款式需在 `wardrobe.ts` 補齊搭配、用料、試穿、量測和搜尋詞，在 `streetNotes.ts` 補街拍內文。若新增品類，另在 `Shift.tsx` 的 `sections` 選一件代表單品。
 
 ## 模擬結帳
@@ -63,16 +63,16 @@
 
 ## 同業設計與素材
 
-- [OB 嚴選的針織商品頁](https://www.obdesign.com.tw/SalePage/Index/12384215)提供顏色、尺寸和版型說明。晴日另將現貨尺碼和顏色放到列表，減少來回查找。
-- [50-shop](https://www.50-shop.com/) 當時顯示忙碌，改參考 [50 PERCENT 官方 App](https://apps.apple.com/tw/app/50-percent/id6770785606) 的新品與分類入口。FRIDAY CLUB 另設人氣榜與一鍵選碼。
+- [OB 嚴選的針織商品頁](https://www.obdesign.com.tw/SalePage/Index/12384215)提供顏色、尺寸和版型說明。晴日另將現貨尺寸和顏色放到列表，減少來回查找。
+- [50-shop](https://www.50-shop.com/) 當時顯示忙碌，改參考 [50 PERCENT 官方 App](https://apps.apple.com/tw/app/50-percent/id6770785606) 的新品與分類入口。FRIDAY CLUB 另設人氣榜，可在商品列表直接選尺寸。
 - [HARPER](https://www.harper.com.tw/Shop/) 在工作環境無法讀取。序衣以早晨、午後、夜晚三個場合編排原創造型選集，可整套或分開選購。三間女裝店均使用自行生成的圖片與虛構資料。
 - 方格借鏡 [PChome 24h](https://24h.pchome.com.tw/) 的分類搜尋與 [momo](https://www.momoshop.com.tw/main/Main.jsp) 的促銷分區。參考 [Logitech](https://www.logitech.com/zh-tw/products/keyboards.html) 的連線條件與 [Keychron](https://www.keychron.com/collections/75-layout-keyboards) 的配列分法。搜尋、加入、比較和直接下單共用選定規格。
-- SHIFT 參考 [UNIQLO](https://www.uniqlo.com/us/en/women) 和 [GU](https://www.gu-global.com/us/en/women) 的品類入口，將連帽衛衣與針織分開，也讓洋裝、裙裝可以直接選購。[Everlane](https://www.everlane.com/collections/womens-all) 依羊毛、棉和丹寧等用料導覽，[MUJI](https://www.muji.us/collections/women) 在款名和品類標示織法與材質。SHIFT 將材質和現貨尺寸並列篩選，另參考 [UNIQLO 單品頁](https://www.uniqlo.com/us/en/products/E465185-000/00) 的量測方式。
+- SHIFT 參考 [UNIQLO](https://www.uniqlo.com/us/en/women) 和 [GU](https://www.gu-global.com/us/en/women) 的品類入口，將厚棉上衣與針織衫分開，也讓洋裝、裙裝可以直接選購。[Everlane](https://www.everlane.com/collections/womens-all) 依羊毛、棉和丹寧等用料導覽，[MUJI](https://www.muji.us/collections/women) 在款名和品類標示織法與材質。SHIFT 將材質和現貨尺寸並列篩選，另參考 [UNIQLO 單品頁](https://www.uniqlo.com/us/en/products/E465185-000/00) 的量測方式。
 - 日和參考 [MUJI](https://www.muji.com/jp/ja/store) 以日常情境整理生活用品，讓一個早餐場景可直接配齊。
 - 映澤參考 [Tiffany](https://www.tiffany.com/jewelry/rings/) 依品類瀏覽及 [Pandora](https://tw.pandora.net/zh/) 的送禮體驗。預算以有庫存規格的最低價計算。
 - 漫行參考 [Away](https://www.awaytravel.com/suitcases/carry-on) 的箱體細節與 [Samsonite](https://www.samsonite.com.tw/) 的行李尺寸標示。航空公司對登機箱的限制仍須個別確認。
 
-商品和情境圖均為生成素材。本次依照原商品圖增加 12 張服飾與配件照片，以及 30 張 3C 情境和細節照片。尺碼、身高、重量、容量、產品規格與庫存皆為示範資料。實穿圖供展示搭配，無法作為實品尺寸保證。
+商品和情境圖均為生成素材。本次依照原商品圖增加 12 張服飾與配件照片，以及 30 張 3C 情境和細節照片。尺寸、身高、重量、容量、產品規格與庫存皆為示範資料。實穿圖供展示搭配，無法作為實品尺寸保證。
 
 ## 程式與驗證
 

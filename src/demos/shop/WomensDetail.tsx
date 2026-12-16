@@ -119,10 +119,10 @@ export function WomensDetail({ s, item }: ItemProps) {
         <figure className="wm-texture">
           <img alt={item.name + ' 布面近照'} src={image('detail-')} />
           <figcaption>
-            <h2>面料與剪裁</h2>
+            <h2>布料與剪裁</h2>
             <b>{garment.fabric}</b>
             <p>{garment.cut}</p>
-            <h3>洗護方式</h3>
+            <h3>洗滌與保養</h3>
             <p>{garment.care}</p>
           </figcaption>
         </figure>

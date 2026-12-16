@@ -304,13 +304,17 @@ test.each(Object.keys(stores) as Shop[])('%s 相簿能循環切換，每個品�
   fireEvent.keyDown(cover, { key: 'ArrowRight' })
   expect(cover.querySelector('img')?.getAttribute('src')).toContain(frames[0][0] + '1.webp')
   const story = modal().getByRole('article')
+  if (isWomens(shop)) {
+    expect(within(story).getByRole('heading', { name: '布料與剪裁' })).toBeTruthy()
+    expect(within(story).getByRole('heading', { name: '洗滌與保養' })).toBeTruthy()
+  }
   expect(story.querySelectorAll('img').length).toBeGreaterThanOrEqual(2)
   expect(story.textContent!.length).toBeGreaterThan(280)
   click('返回商品列表')
   expect(screen.queryByRole('dialog')).toBeNull()
 })
 
-test('SHIFT 服飾分類、穿搭、尺碼以及照片逐件對應', () => {
+test('SHIFT 服飾分類、穿搭、尺寸以及照片逐件對應', () => {
   const items = products.shift
   expect(new Set(items.map((p) => p.group)).size).toBe(9)
   expect(edits.flatMap((edit) => edit.ids).sort((a, b) => a - b)).toEqual(items.map((item) => item.id))
@@ -340,7 +344,7 @@ test('SHIFT 依品類、材質和現貨尺寸找衣服，切換商品正背面�
   expect(modal().getByText('M')).toBeTruthy()
 })
 
-test('SHIFT 主視覺可選整套，售完尺碼停用，上下身分別選碼送往結帳', () => {
+test('SHIFT 主視覺可選整套，售完尺寸停用，上下身分別選尺寸送往結帳', () => {
   open('shift')
   fireEvent.click(screen.getByRole('button', { name: '選購莓紅午後穿搭' }))
   const sizes = screen.getByLabelText('莓紅羅紋針織開襟衫 尺寸')
@@ -373,7 +377,7 @@ test('SHIFT 可以用常用別名和系列搜尋', () => {
   }
 })
 
-test('晴日由現貨篩選帶入顏色和尺碼，換色保留 M，購物車與相簿都使用所選色', () => {
+test('晴日由現貨篩選帶入顏色和尺寸，換色保留 M，購物車與相簿都使用所選色', () => {
   open('mori')
   const filters = within(screen.getByRole('group', { name: '現貨尺寸' }))
   fireEvent.click(filters.getByRole('button', { name: '3XL' }))
@@ -394,7 +398,7 @@ test('晴日由現貨篩選帶入顏色和尺碼，換色保留 M，購物車與
   expect(document.querySelector('dialog .sh-lines img')!.getAttribute('src')).toContain('/mori/alt-1.webp')
 })
 
-test('FRIDAY CLUB 可切換人氣榜與千元專區，直接從列表選尺碼加入', () => {
+test('FRIDAY CLUB 可切換人氣榜與千元專區，直接從列表選尺寸加入', () => {
   open('friday')
   fireEvent.click(screen.getByRole('button', { name: '人氣排行' }))
   expect(screen.getAllByRole('article')[0].textContent).toContain('刷色滑板牛仔寬褲')
@@ -405,7 +409,7 @@ test('FRIDAY CLUB 可切換人氣榜與千元專區，直接從列表選尺碼�
   expect(modal().getByText('L')).toBeTruthy()
 })
 
-test('序衣切換造型後上下身能分開選碼，整套加入並各自調整數量', () => {
+test('序衣切換造型後上下身能分開選尺寸，整套加入並各自調整數量', () => {
   open('serie')
   fireEvent.click(screen.getByRole('button', { name: /午後剪影/ }))
   const select = (name: string, size: string) =>

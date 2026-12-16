@@ -38,7 +38,7 @@ const details = {
 }
 
 const storyLinks: Record<Exclude<Shop, 'grid'>, string> = {
-  mori: '版型與洗護',
+  mori: '版型與洗滌',
   friday: '街頭實穿',
   serie: '剪裁筆記',
   hiyori: '日用手記',

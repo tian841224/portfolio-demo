@@ -10,7 +10,7 @@
 | --- | --- |
 | `#/`、`#/?type=identity` | 形象網站目錄，可按美業、產品、企業、餐飲、旅宿、運動、醫療、花藝、汽車、藝文、旅遊和生活服務篩選 |
 | `#/?type=shop` | [八款購物網站](docs/shop.md)，可選購、模擬結帳、查詢與取消訂單 |
-| `#/?type=shop&industry=女裝` | 晴日 MORI 雙色試穿、FRIDAY CLUB 快速選碼、序衣 SÉRIE 整套搭配 |
+| `#/?type=shop&industry=女裝` | 晴日 MORI 雙色試穿、FRIDAY CLUB 快速選尺寸、序衣 SÉRIE 整套搭配 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的護理項目、團隊、文章與店址 |
 | `#/demos/brand/product` | 聆 One 的五張亮點圖、部件特寫、音景、規格與三款配色 |
 | `#/demos/brand/sevra` | 汐序建築 SEVRA 的作品圖集、案例詳情、現場手記與設計流程 |

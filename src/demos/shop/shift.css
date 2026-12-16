@@ -179,7 +179,7 @@
 .sf-street[data-category="襯衫"]{background:#edf1ee;color:#232a2a}
 .sf-street[data-category="襯衫"] figcaption{color:inherit}
 .sf-street[data-category="T 恤"]{background:#1b2430}
-.sf-street[data-category="衛衣"]{background:#323537}
+.sf-street[data-category="厚棉上衣"]{background:#323537}
 .sf-street[data-category="配件"] header{grid-column:1/-1;text-align:center;max-width:740px;margin:auto;padding:0}
 .sf-street[data-category="配件"] section{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:5%}
 @media(min-width:801px){
