@@ -131,6 +131,13 @@ export function PortalPage() {
           {upcoming ? <ComingSoon type={type} /> : (
             <>
               <div id="filters" className="filters" hidden={!expanded}>
+                {/* 手機隱藏細分類型的分頁，改由這裡選擇；桌機仍用下方分頁 */}
+                <label className="tab-filter">細分類型
+                  <select value={category ?? ''} onChange={event => change(tabKey, event.target.value)}>
+                    <option value="">不限</option>
+                    {tabs.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                  </select>
+                </label>
                 {filterOptions.filter(({ key }) => key !== tabKey).map(({ key, label, values }) => (
                   <label key={key}>{label}
                     <select value={params.get(key) ?? ''} onChange={event => change(key, event.target.value)}>
