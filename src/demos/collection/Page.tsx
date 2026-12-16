@@ -7,6 +7,7 @@ import { stories } from './stories.ts'
 import './edition.css'
 import './reading.css'
 import { sites } from './Front.tsx'
+import './motion.css'
 
 export function makePage(brand: Brand) {
   const { slug } = brand

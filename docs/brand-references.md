@@ -10,23 +10,23 @@
 | 日麥 | [Levain Bakery](https://levainbakery.com/) | 三爐麵包櫥窗 | 品項照片比長篇製程更早出現。三個拱窗按出爐時間排列，手機改成橫向麵包券。 |
 | 鮨凪 | [すきやばし次郎](https://www.sushi-jiro.jp/) | 板前逐貫品鑑 | 將焦點留給單貫食材。墨黑背景上點「序、漬、炙」換食材和調味筆記。 |
 | 紅幕酒吧 | [The Savoy · American Bar](https://www.thesavoylondon.com/restaurant/american-bar/) | 暗場翻頁酒單 | 先交代夜間氣氛與營業時段。翻開酒單後，按杯瀏覽酒色與風味。 |
-| 緩身 | [YogaWorks](https://www.yogaworks.com/) | 每週練習日曆 | 依練習主題找課。採光教室旁以星期切換姿勢、時段和練習方式。 |
+| 緩身 | [YogaWorks](https://www.yogaworks.com/) | 每週練習日曆 | 依練習主題找課。首屏的呼吸圓環慢慢張合，下方可按星期切換姿勢、時段和練習方式。 |
 | 岩點 | [Brooklyn Boulders](https://www.brooklynboulders.com/) | 岩館分區指標 | 場館與初訪資訊並重。用大寫區碼切換各區的岩壁照片，保留第一次到館入口。 |
 | 輪界 | [Rapha](https://www.rapha.cc/) | 騎乘海拔剖面 | 以車隊騎行攝影帶入路線。點里程比較海拔剖面與累積爬升。 |
 | 浪岸 | [Corky Carroll’s Surf School](https://www.surfschool.net/) | 浪線與教學時間軸 | 浪況與初學課程放在前面。波浪分隔海景與教學，按三段分鐘數看下水過程。 |
-| 衡理法律 | [Baker McKenzie](https://www.bakermckenzie.com/en) | 契約實務專欄 | 由專業議題帶入業務。折角建築照片下方可展開合作、授權及合約管理問題。 |
+| 衡理法律 | [Baker McKenzie](https://www.bakermckenzie.com/en) | 契約實務專欄 | 由專業議題帶入業務。橫幅建築照片下方可展開合作、授權及合約管理問題。 |
 | 日禾能源 | [Enel Green Power](https://www.enelgreenpower.com/) | 太陽能案場觀測 | 以案場和能源數據說明技術。換看工程師巡檢照，再點柱狀圖比較晴天不同時段的示意功率。 |
 | 聯航物流 | [Maersk](https://www.maersk.com/) | 港口航線圖 | 按出發港與目的港組織服務。高雄出發的三條線可在示意圖上切換，文字列直達各港說明。 |
 | 鄰座 | [WeWork](https://www.wework.com/zh-TW) | 工作空間巡覽 | 空間類型與使用人數放在一起。從全景切換長桌、安靜席和會議室，照片下方解釋用途。 |
 | 時敘 | [Rolex](https://www.rolex.com/zh-hant) | 腕錶微距展台 | 從整錶逐步看工藝。墨綠展台可在面盤、機芯與錶冠間切換，規格另外閱讀。 |
-| 木序 | [Vitra](https://www.vitra.com/en-us/home) | 家具尺寸圖錄 | 將產品攝影與技術資料相鄰排列。椅身旁可開關尺寸標線，也能切到工房照片。 |
+| 木序 | [Vitra](https://www.vitra.com/en-us/home) | 家具尺寸圖錄 | 將產品攝影與技術資料相鄰排列。在照片下方開關尺寸標線，也能切到工房照片。 |
 | 浮香 | [Diptyque](https://www.diptyqueparis.com/en_us/) | 香材標本籤 | 香水瓶身和原料各有位置。瓶身下的橢圓標本籤隨初、中、尾調換圖及文案。 |
 | 疊衣 | [LifeWear Magazine](https://www.uniqlo.com/jp/ja/contents/lifewear-magazine/) | 秋冬穿搭展開頁 | 按穿著情境看整套造型。三套穿搭照並排，選取一套便放大該欄並更新剪裁說明。 |
-| 界面美術館 | [MoMA](https://www.moma.org/) | 展覽海報與樓層導覽 | 當期展覽先行。大色塊海報下以作品縮圖和樓層連到三處展間。 |
-| 藍調現場 | [Blue Note New York](https://www.bluenotejazz.com/nyc/) | 爵士演出海報 | 節目時段是主要入口。演出照與三場曲目對排，點唱片聽四個合成和弦。 |
+| 界面美術館 | [MoMA](https://www.moma.org/) | 展覽海報與樓層導覽 | 當期展覽先行。錯位疊字海報下以作品縮圖和樓層連到三處展間。 |
+| 藍調現場 | [Blue Note New York](https://www.bluenotejazz.com/nyc/) | 爵士演出海報 | 節目時段是主要入口。演出照下方橫列三場曲目，點唱片聽四個合成和弦。 |
 | 頁間書店 | [Shakespeare and Company](https://www.shakespeareandcompany.com/) | 書架試讀頁 | 以選書帶出店員觀點。三本原創封面可翻讀不同摘句，再往下看短評。 |
 | 土日陶所 | [Heath Ceramics](https://www.heathceramics.com/) | 器物陳列架 | 同角度比較器形與釉面。點小杯、飯碗或花器，顯示口徑、高度與表面手感。 |
-| 光座戲院 | [Metrograph](https://www.metrograph.com/) | 雙片場次看板 | 從場次連到電影。兩張劇照對應日場與晚場，旁邊可切換影廳及放映室。 |
+| 光座戲院 | [Metrograph](https://www.metrograph.com/) | 雙片場次看板 | 從場次連到電影。切換影廳與放映室時拉開銀幕，下方的劇照對應日場與晚場。 |
 | 稜行 | [Alpine Ascents](https://www.alpineascents.com/) | 山徑行程選圖 | 用山景和行程強度選擇路線。照片上標示時長，點選即可閱讀杉林、稜線或過夜路線。 |
 | 帆嶼 | [The Moorings](https://www.moorings.com/) | 航海日誌 | 將航線沿途的活動排成日程。從午後開船到燈塔，時刻、舷窗照片與航程文字一起變換。 |
 | 朝空 | [Napa Valley Balloons](https://www.napavalleyballoons.com/) | 晨光弧幕 | 景色先於飛行介紹。弧形天幕可以在縱谷與球頂之間換景，再認識空地勤分工。 |
@@ -39,7 +39,7 @@
 | 澄隅 | [Aman](https://www.aman.com/) | 海岸客房畫廊 | 以旅宿地景及房間導覽為主。居中識別下用整幅橫景搭配說明，可用箭頭或房名選圖。 |
 | 序速跑團 | [Tracksmith](https://www.tracksmith.com/) | 團練里程號碼布 | 從跑步影像和社群活動開始。號碼布式版面突出距離，里程會連動集合地點及訓練照片。 |
 | 青禾牙醫 | [Grand Street Dental](https://www.grandstreetdental.com/) | 診間與科別導覽 | 先介紹照護環境與人。圓弧診間照片可按科別切換，接著看醫師與初診流程。 |
-| 枝日花室 | [Nicolai Bergmann](https://www.nicolaibergmann.com/) | 季節花束色票 | 花束特寫與系列並列。選色票後，顯示該束的花材組合、顏色和綁法。 |
+| 枝日花室 | [Nicolai Bergmann](https://www.nicolaibergmann.com/) | 季節花束色票 | 花束從圓心向外展開，選色票時紙張底色跟著花材改變。 |
 | 弧線 | [Porsche](https://www.porsche.com/taiwan/zh-tw/) | 車系側欄展間 | 車款是導覽主軸。直式車系列表搭配橫幅車照，座位與驅動資料連動，手機將列表移至圖下。 |
 | 汐序建築 | [Snøhetta](https://www.snohetta.com/) | 建築索引與大圖 | 以事務所識別和作品為主。白底側欄呈現地點及年份，右邊是大圖，下方可以圖集或清單瀏覽。 |
 | 霧白 | [MAGNOLiA](https://www.hairmake-magnolia.co.jp/) | 沉浸長頁 | 把沙龍識別和形象照留在不同區域。暖白紙面搭配拱窗攝影、三幅手動切換的主視覺及護膚捲動敘事。 |
@@ -72,7 +72,7 @@
 | 餐飲 | [Intelligentsia](https://www.intelligentsia.com/)、[鮨 よしたけ](https://www.sushi-yoshitake.com/)、[Death & Co](https://www.deathandcompany.com/) | 溪間依烘焙程度排豆單並附沖煮小抄。日麥把出爐時間和店休放在一起。鮨凪從板前細節進入席間說明。紅幕將酒單印成淺色頁，回到暗色介紹吧台。炭室交錯展示兩套晚餐。 |
 | 運動 | [Glo](https://www.glo.com/)、[Touchstone](https://touchstoneclimbing.com/)、[Surfline](https://www.surfline.com/) | 緩身用課程照片安排一週。岩點依岩壁區碼介紹場館。輪界同時比較里程與爬升。浪岸按分鐘讀教學。序速以四天的時間、里程與跑姿並列。 |
 | 企業 | [White & Case](https://www.whitecase.com/)、[First Solar](https://www.firstsolar.com/)、[Spaces](https://www.spacesworks.com/) | 衡理從常見問題進入契約專文。日禾從發電圖表接到巡檢與運維。聯航讓航線代號與文件清單相鄰。鄰座按人數與辦公用途比較空間。 |
-| 設計產品 | [Herman Miller](https://www.hermanmiller.com/products/seating/office-chairs/aeron-chairs/)、[OMEGA](https://www.omegawatches.com/)、[HASAMI PORCELAIN](https://www.hasami-porcelain.com/) | 時敘讓機芯停在說明旁。木序把尺寸線稿與技術資料放在方格紙上。浮香按香調讀三種原料。疊衣在直式刊頭旁展開三套造型。土日隨作品介紹釉色與製程。 |
+| 設計產品 | [Herman Miller](https://www.hermanmiller.com/products/seating/office-chairs/aeron-chairs/)、[OMEGA](https://www.omegawatches.com/)、[HASAMI PORCELAIN](https://www.hasami-porcelain.com/) | 時敘以機芯照片為背景，捲動時逐段讀面盤、機芯與錶殼。木序把尺寸線稿與技術資料放在方格紙上。浮香按香調讀三種原料。疊衣在直式刊頭旁展開三套造型。土日隨作品介紹釉色與製程。 |
 | 藝文 | [Tate](https://www.tate.org.uk/whats-on)、[Village Vanguard](https://www.villagevanguard.com/)、[Film Forum](https://filmforum.org/)、[Aperture](https://www.aperture.org/) | 界面以作品大小引導參觀。藍調以開演時間編排三場演出。光座將電影劇照對應場次。頁間沿用選書封面配色連接短評。定格讓黑白照片佔主要篇幅。 |
 | 戶外旅宿 | [REI](https://www.rei.com/learn/expert-advice/hiking-for-beginners.html)、[Sunsail](https://www.sunsail.com/)、[Whistler Blackcomb](https://www.whistlerblackcomb.com/)、[Rainbow Ryders](https://www.rainbowryders.com/) | 稜行以三段步道影像搭配行前清單。帆嶼以航海日誌串起時間與沿岸景色。雪線以標記區分地點。朝空先提供清晨到訪資訊。澄隅把切換房間的控制留在景觀上。 |
 | 生活服務 | [School of Rock](https://www.schoolofrock.com/)，另延續前表各站的同業參考 | 毛球用三種毛質介紹照護。誓日把相冊、時程及分工拆開。和音先試彈再讀課程。枝日依色票換花束。青禾把醫師與科別併排。弧線提供三款車並列比較。 |
@@ -80,3 +80,17 @@
 ### 聆 One
 
 月光銀、深海藍、暖沙三色與五張部件特寫取自以同一張首圖為參照生成的兩組影像，放在 `public/product/finishes/`。輪播、仔細看看與頁尾皆透過 `assets.ts` 讀取相同的 WebP。更新時先核對外殼的徑向髮絲紋、旋鈕和耳墊，再確認三種顏色與順序。產品為虛構，所有圖片為示意。
+
+## 動畫與操作檢查
+
+這一輪涵蓋 `collection` 的 29 站與 `identity` 的 6 站。兩組動態樣式分別放在 `src/demos/collection/motion.css` 與 `src/demos/identity/shared.css`，各站自己的樣式檔決定構圖。山澗茶席、霧白、聆 One 和 SEVRA 沿用原設計。
+
+| 檢查位置 | 操作與預期 |
+| --- | --- |
+| 輪界、雪線、聯航 | 換里程、雪場區段或港口，路線重新繪製。核對數值與選中項目。 |
+| 時敘、藍調 | 時敘點各部件會轉動錶盤刻度。往下捲動，機芯留在背景。藍調的唱片隨捲動旋轉，試聽另由按鈕啟動。 |
+| 定格、疊衣 | 點底片框，影像沿快門方向展開。續讀時，下一張人像從下方覆住前一張。疊衣在寬螢幕捲到穿搭細節時，三套造型依序橫向移動。 |
+| 誓日、頁間、光座 | 按婚禮時段翻相冊、按書封翻摘文、按放映室切換場景。 |
+| 緩身、枝日、毛球日 | 核對呼吸圓環和星期課表。換花束會連動色票與底色。選犬種會同步換主照與照護內容。 |
+
+在系統開啟「減少動態效果」再檢查一次，文字、照片和操作都要保留。不支援 CSS 捲動時間軸時，保留一般排版及按鈕操作。疊衣的橫向段落只在寬度至少 1000 像素、高度至少 660 像素且支援捲動動畫時啟用。

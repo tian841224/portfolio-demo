@@ -109,12 +109,11 @@
  .guide-title{display:flex;align-items:baseline;gap:4vw}
  .guide-title h2{margin-right:auto}
  .ed-entries{margin:5vw auto}
- .ed-entries article{display:grid;grid-template-columns:1fr 34%;grid-template-rows:1fr auto 1fr;column-gap:7vw;max-width:1200px;margin:6vw auto}
- .ed-entries img{grid-row:span 3;aspect-ratio:1.18}
- .ed-entries article:nth-child(2){grid-template-columns:34% 1fr}
- .ed-entries article:nth-child(2) img{grid-area:1/2/4/3}
- .ed-entries span{font:14px monospace;align-self:end;padding-bottom:20px;color:#fa764d}
- .ed-entries h3{font-size:2vw}
+ .ed-entries article{position:relative;isolation:isolate;margin:40px auto 0;min-height:76svh;display:flex;flex-direction:column;align-items:start;justify-content:end;padding:5vw;background:#101010;overflow:hidden}
+ .ed-entries img{position:absolute;inset:0;z-index:-2;height:100%;object-position:center 34%}
+ .ed-entries article:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000e,transparent 63%)}
+ .ed-entries span{font:14px monospace;padding-bottom:12px;color:#ffa37e}
+ .ed-entries h3{font-size:clamp(28px,3vw,56px)}
  #reading>.ed-guide{padding-bottom:0}
  .monograph{display:grid;grid-template-columns:1fr 1fr;gap:4vw 8vw;align-items:center;background:#efeee8;color:#141414;--line:#0004;padding:var(--space) var(--pad)}
  .monograph .ed-detail img{aspect-ratio:1}
@@ -138,8 +137,74 @@
  .ed-vow .reception span{font-size:6vw}
  .ed-vow .reception .ed-facts,.ed-note .scale .ed-facts{padding:28px}
  .ed-vow .letters .ed-chapters article,.ed-still .ed-entries span{margin-top:22px}
- .ed-still .ed-entries article{margin-block:50px}
+ .ed-still .ed-entries article{margin-block:38px;display:flex;min-height:65svh}
  .ed-still .ed-entries h3,.ed-note .metronome .ed-prose h2{font-size:24px}
  .ed-note .scale .ed-entries article{margin-left:65px}
  .ed-note .scale .ed-entries span{width:48px;height:48px;line-height:48px;left:-65px}
+}
+
+/* 印相紙、底片條、鋼琴譜架 */
+.ed-vow {
+ .wedding{display:flex;flex-direction:column;padding-top:1vw}
+ .wedding figure{width:min(52vw,76svh);background:#fff;padding:1vw 1vw 2.4vw;box-shadow:0 15px 38px #5945381c;transform:rotate(-2deg)}
+ .wedding figure img{height:49svh;border-radius:0}
+ .wedding aside{left:69%;width:min(18vw,32svh);top:25%;bottom:auto;transform:rotate(11deg)}
+ .wedding .vow-print{left:auto;right:70%;top:8%;transform:rotate(-13deg)}
+ .wedding>div{padding:3.5vw 0 0}
+ h1{margin:.25em 0 .4em}
+ #album{display:grid;justify-items:center;gap:3vw}
+ #album figure{grid-row:1;max-width:680px;box-shadow:0 14px 50px #46341b27}
+ #album figure img{width:100%;height:46svh}
+ #album>div{display:flex;max-width:1100px;gap:4vw;align-items:start}
+ #album button{padding:16px 0;flex:1}
+}
+.ed-still {
+ header{display:block}
+ .series{height:67svh;overflow:hidden}
+ .series img{object-position:center 30%}
+ .series:after{content:"";position:absolute;inset:0;background:linear-gradient(126deg,#000a,transparent 43%);pointer-events:none}
+ .proofs{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:3vw;padding:2.5vw 4vw}
+ .proofs h1{position:absolute;inset:3% auto auto 4%;font-size:13vw;color:white;text-shadow:0 3px 30px #0006}
+ .proofs div{order:-1;flex:none;margin:0;width:36%;gap:12px;border-block:6px dashed #777;padding:16px 0 10px}
+ .proofs div img{height:8vw;object-position:50% 25%}
+ .proofs p,.proofs>button{margin:0}
+ .proofs p:first-of-type{position:absolute;bottom:calc(100% - 63svh);left:4%;background:#000b;color:white;padding:6px 12px;letter-spacing:.2em}
+ .proofs>button{white-space:nowrap}
+}
+.ed-note {
+ header{padding-inline:5vw}
+ .tutor{position:relative;display:grid;grid-template-columns:1fr;place-items:center;isolation:isolate;text-align:center;min-height:45svh;color:white}
+ .tutor>img{position:absolute;inset:0;height:100%;z-index:-1;filter:brightness(.54)}
+ .tutor h1{white-space:normal;letter-spacing:.13em}
+ .keyboard{position:relative}
+}
+@media(min-width:761px){
+ .ed-paws {
+  .wash{display:flex;flex-direction:column;position:relative;text-align:center}
+  .wash h1{white-space:normal;font-size:6vw;margin:0}
+  .wash section>div{position:absolute;left:4vw;top:25%;width:10vw;flex-direction:column}
+  .wash button{width:100%;border-radius:36% 46%}
+  .wash figure{width:49vw}
+  .wash figcaption{right:-17vw;bottom:16%;text-align:left;transform:rotate(4deg);max-width:25vw}
+ }
+}
+@media(max-width:760px){
+ .ed-vow {
+  .wedding figure{width:78%}
+  .wedding figure img{height:40svh}
+  .wedding aside{width:27%;top:37%;left:76%}
+  .wedding .vow-print{right:77%}
+  .wedding>div{padding:9vw 0}
+  #album{display:flex;gap:30px}
+  #album figure img{height:34svh}
+  #album>div{display:block}
+ }
+ .ed-still {
+  .series{height:54svh}
+  .proofs{display:grid;grid-template-columns:1fr auto;padding:20px}
+  .proofs h1{font-size:22vw}
+  .proofs div{grid-column:1/-1;width:100%}
+  .proofs div img{height:19vw}
+  .proofs p:first-of-type{bottom:calc(100% - 52svh)}
+ }
 }

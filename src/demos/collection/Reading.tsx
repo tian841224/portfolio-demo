@@ -119,8 +119,8 @@ export function parts(slug: Brand['slug']) {
   const brand = collection.find((item) => item.slug === slug)!
   const story = stories[slug]
   return {
-    cover: <img src={photo(slug, 'cover')} alt={story.cover} />,
-    closeup: <img src={photo(slug, 'detail')} alt={story.detail} />,
+    cover: <img key="cover" src={photo(slug, 'cover')} alt={story.cover} />,
+    closeup: <img key="detail" src={photo(slug, 'detail')} alt={story.detail} />,
     guide: <Guide brand={brand} />,
     facts: <Facts brand={brand} />,
     story: <Story brand={brand} />,

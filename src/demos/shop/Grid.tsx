@@ -1,3 +1,5 @@
+import { Gallery } from './Gallery.tsx'
+import { guides } from './deviceGuide.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money } from './commerce.ts'
@@ -37,7 +39,7 @@ function Specials({ s }: ShopProps) {
             查看商品 <Icon name="next" size={14} />
           </button>
         </div>
-        <img src={photo(active === 0 ? 'cover' : p.id)} alt="" />
+        <img key={active} src={photo('scene-' + p.id)} alt="" />
         <nav>
           {themes.map((name, i) => (
             <button key={name} aria-pressed={i === active} onClick={() => set(i)}>
@@ -66,6 +68,45 @@ function Specials({ s }: ShopProps) {
           {s.applied ? '已領用 9 折券 · 取消' : '領取全館 9 折券　DEMO10'}
         </button>
       </aside>
+    </section>
+  )
+}
+const useCases = [
+  ['小桌工作', '留出滑鼠移動空間，平板與筆電輪流使用。', [1, 2, 8]],
+  ['影音剪輯', '用數字區輸入時間碼，接上讀卡機和監聽耳機。', [7, 5, 3]],
+  ['遊戲桌面', '為快速移動、連續輸入和左右聲道挑選設備。', [10, 1, 4]],
+  ['長途通勤', '比較入耳與耳罩的佩戴感，再挑適合的隨身電量。', [12, 11, 6]],
+  ['外出簡報', '依投影需求選擴充座，再確認筆電供電瓦數。', [5, 15, 14]],
+] as const
+function Advisor({ s }: ShopProps) {
+  const [active, change] = useState(0)
+  const [, copy, ids] = useCases[active]
+  return (
+    <section className="gd-guide" aria-label="情境選購">
+      <nav>
+        <h2>情境選購</h2>
+        {useCases.map(([name], i) => (
+          <button key={name} aria-pressed={i === active} onClick={() => change(i)}>
+            {name}
+          </button>
+        ))}
+      </nav>
+      <p aria-live="polite">{copy}</p>
+      <div key={active}>
+        {ids.map((id) => {
+          const p = s.items.find((x) => x.id === id)!
+          return (
+            <button key={id} onClick={() => s.view(p)}>
+              <img loading="lazy" src={photo('scene-' + id)} alt="" />
+              <span>
+                <small>{p.en}</small>
+                <b>{guides[id].title} ↗</b>
+                {devices[id].feature}
+              </span>
+            </button>
+          )
+        })}
+      </div>
     </section>
   )
 }
@@ -186,6 +227,7 @@ export function Grid({ s }: ShopProps) {
           ))}
         </nav>
         <Specials s={s} />
+        {!s.query && !s.group && <Advisor s={s} />}
         <section className="sh-list" id="shop-list" tabIndex={-1}>
           <nav className="gd-cats">
             {['', ...kinds].map((k) => (
@@ -252,10 +294,84 @@ export function Grid({ s }: ShopProps) {
 export function Device({ s, item }: ItemProps) {
   const c = useChoice(s, item)
   const device = devices[item.id]
+  const g = guides[item.id]
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ block: 'start' })
   return (
-    <div className="gd-device">
-      <div>
-        <img src={photo(item.id)} alt={item.name} />
+    <div className="gd-page">
+      <div className="gd-device" id="gd-buy">
+        <div>
+          <Gallery shop="grid" item={item} />
+        </div>
+        <div>
+          <div className="sh-overline">
+            {device.kind}　/　{item.en}
+            <Like item={item} s={s} />
+          </div>
+          <h2>{item.name}</h2>
+          <p>{item.description}</p>
+          <strong>網路價　{money(c.current.price)}</strong>
+          <div className="sh-label">
+            {item.spec}
+            {c.stock}
+          </div>
+          {c.options}
+          <p className="gd-advice" aria-live="polite">
+            {g.versions[c.variant]}
+          </p>
+          {c.buy}
+          <button
+            className="sh-primary"
+            disabled={!c.left}
+            onClick={() => s.buyNow({ item, variant: c.variant, qty: c.amount })}
+          >
+            立即結帳
+          </button>
+        </div>
+      </div>
+      <nav className="gd-links">
+        <button onClick={() => jump('gd-story')}>商品特色</button>
+        <button onClick={() => jump('gd-spec')}>規格比較</button>
+        <button onClick={() => jump('gd-box')}>連接與配件</button>
+        <button onClick={() => jump('gd-buy')}>選購 ↑</button>
+      </nav>
+      <section id="gd-story">
+        <div>
+          <img loading="lazy" src={photo('scene-' + item.id)} alt={item.en + ' 使用情境'} />
+          <div>
+            <small>{item.en}</small>
+            <h3>{g.title}</h3>
+            <p>{g.scene}</p>
+          </div>
+        </div>
+        <div>
+          <img loading="lazy" src={photo('detail-' + item.id)} alt={item.en + ' 細節'} />
+          <div>
+            <small>DESIGN</small>
+            <h3>{device.feature}</h3>
+            <p>{g.detail}</p>
+          </div>
+        </div>
+      </section>
+      <section id="gd-spec">
+        <h3>版本怎麼選</h3>
+        <div className="gd-versions">
+          {item.variants.map((v, i) => (
+            <button
+              key={v.name}
+              aria-label={'選擇版本 ' + v.name}
+              aria-pressed={i === c.variant}
+              disabled={!s.stock(item, i)}
+              onClick={() => c.choose(i)}
+            >
+              <b>
+                {v.name}　{money(v.price)}
+              </b>
+              {g.versions[i]}
+              <small>{!s.stock(item, i) ? '缺貨' : i === c.variant ? '✓ 已選擇' : '選擇此款'}</small>
+            </button>
+          ))}
+        </div>
+        <h3>詳細規格　/　{c.current.name}</h3>
         <dl>
           {Object.keys(device.specs).map((k) => (
             <div key={k}>
@@ -264,29 +380,17 @@ export function Device({ s, item }: ItemProps) {
             </div>
           ))}
         </dl>
-      </div>
-      <div>
-        <div className="sh-overline">
-          {device.kind}　/　{item.en}
-          <Like item={item} s={s} />
-        </div>
-        <h2>{item.name}</h2>
-        <p>{item.description}</p>
-        <strong>網路價　{money(c.current.price)}</strong>
-        <div className="sh-label">
-          {item.spec}
-          {c.stock}
-        </div>
-        {c.options}
-        {c.buy}
-        <button
-          className="sh-primary"
-          disabled={!c.left}
-          onClick={() => s.buyNow({ item, variant: c.variant, qty: c.amount })}
-        >
-          立即結帳
+      </section>
+      <section id="gd-box">
+        <h3>連接與使用</h3>
+        <p>{g.setup}</p>
+        <h3>盒內配件</h3>
+        <p>{g.box}</p>
+        <small>圖片為產品示意，展示標準配置。規格與配件依所選版本為準。</small>
+        <button className="sh-primary" onClick={() => jump('gd-buy')}>
+          回到選購　{money(c.current.price)} ↑
         </button>
-      </div>
+      </section>
     </div>
   )
 }

@@ -39,7 +39,7 @@ export default function Brasa() {
               </button>
             ))}
           </div>
-          <ol>
+          <ol key={course}>
             {menus[course].courses.map((dish, i) => (
               <li key={dish}>
                 <i>0{i + 1}</i>

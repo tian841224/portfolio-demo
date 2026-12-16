@@ -97,16 +97,6 @@
  .byline img{aspect-ratio:.8}
  .byline .ed-prose{border-bottom:1px solid;padding-bottom:40px;margin-bottom:40px}
 }
-@media(min-width:990px){
- .ed-axis header{display:grid;grid-template-columns:22% 1fr}
- .ed-axis header nav.ed-row{align-items:start;justify-content:start;flex-direction:column;padding:4vw 3vw;border-right:1px solid #b8b7ac}
- .ed-axis header nav b{font-size:5.3vw;border:0;padding:0}
- .ed-axis header nav span{margin-bottom:auto}
- .ed-axis header nav button{border-top:1px solid #b8b7ac;width:100%;text-align:left}
- .ed-axis .opinion img{clip-path:none;height:68svh}
- .ed-axis .opinion>div{padding:3vw}
- .ed-axis h1{font-size:3.3vw}
-}
 .ed-helios {
  .panel-array{display:grid;grid-template-columns:1fr 1fr}
  .ed-guide{grid-column:span 2;padding:var(--space) var(--paper-edge)}
@@ -157,4 +147,34 @@
  .ed-desk .ed-entries article{display:block;padding:0 16px}
  .ed-desk .resident img{width:100%;height:55vw}
  .ed-desk .resident .ed-prose{margin:-6vw auto 0;width:89%;padding:24px}
+}
+
+.ed-axis {
+ .opinion{display:flex;flex-direction:column;align-items:center;text-align:center}
+ .opinion>div{padding:4.5vw 6vw 3vw}
+ .opinion h1{white-space:normal;margin:.25em 0}
+ .opinion p{margin:auto}
+ .opinion button{margin-top:1.5em}
+ .opinion img{height:36svh;clip-path:none;object-position:center 58%}
+}
+.ed-desk {
+ .workspace{display:flex;flex-direction:column}
+ .workspace section{display:grid;grid-template-columns:repeat(4,1fr);width:100%;padding:0;align-items:center}
+ .workspace h1{grid-area:1/1/2/4;white-space:normal;margin:0 0 .5em}
+ .workspace small{grid-column:4;justify-self:end}
+ .workspace button{border-top:0;padding:14px;border-left:1px solid var(--line)}
+ .workspace figure{width:100%;height:57svh;border-radius:0}
+ .workspace figcaption{background:#fffffff5;width:fit-content;border-radius:0}
+}
+@media(max-width:760px){
+ .ed-axis .opinion>div{padding:36px 7vw}
+ .ed-axis .opinion h1{white-space:pre-line;font-size:30px}
+ .ed-desk {
+  .workspace section{grid-template-columns:1fr 1fr}
+  .workspace small{display:none}
+  .workspace h1{grid-column:1/-1}
+  .workspace button{font-size:13px;padding:12px 8px}
+  .workspace figure{height:46svh}
+  .workspace figcaption{font-size:13px}
+ }
 }

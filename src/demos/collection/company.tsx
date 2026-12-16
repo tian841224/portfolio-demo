@@ -159,7 +159,9 @@ export function Relay() {
             <svg viewBox="0 0 360 240" aria-hidden="true">
               {routes.map((d, i) => (
                 <path
-                  key={d}
+                  key={d + port}
+                  className={port === i ? 'shipping-route' : undefined}
+                  pathLength={port === i ? 1 : undefined}
                   d={d}
                   fill="none"
                   stroke={port === i ? '#1047c3' : '#97b5cd'}
@@ -221,7 +223,7 @@ export function Desk() {
               </button>
             ))}
           </section>
-          <figure>
+          <figure key={room}>
             {cover}
             {room >= 0 && shot(room)}
             <figcaption>{room < 0 ? '鄰座　/　台中西區綠廊街 7 號 2 樓' : entries[room][2]}</figcaption>

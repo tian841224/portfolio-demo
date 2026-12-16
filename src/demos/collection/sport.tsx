@@ -9,16 +9,21 @@ export function Soma() {
   return (
     <>
       <header>
+        <nav className="ed-row">
+          <b>soma</b>
+          <button onClick={() => go('story')}>緩身瑜珈</button>
+          <button onClick={() => go('info')}>課前須知</button>
+        </nav>
         <div className="studio-light">
           {cover}
+          <div className="breath" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
           <h1>{title}</h1>
         </div>
         <div className="soma-day">
-          <nav className="ed-row">
-            <b>soma</b>
-            <button onClick={() => go('story')}>緩身瑜珈</button>
-            <button onClick={() => go('info')}>課前須知</button>
-          </nav>
           <h2>這週，練習什麼？</h2>
           <div className="days">
             {entries.map(([day], i) => (
@@ -75,7 +80,7 @@ export function Crux() {
               </button>
             ))}
           </div>
-          <figure>
+          <figure key={wall}>
             {shot(wall)}
             <figcaption aria-live="polite">{entries[wall][2]}</figcaption>
           </figure>
@@ -126,7 +131,14 @@ export function Velo() {
             <h2>{entries[ride][1]}</h2>
           </div>
           <svg viewBox="0 0 300 95" aria-hidden="true">
-            <polyline fill="none" stroke="currentColor" strokeWidth="2" points={profiles[ride]} />
+            <polyline
+              key={ride}
+              pathLength="1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              points={profiles[ride]}
+            />
           </svg>
           <div>
             {entries.map(([km], i) => (

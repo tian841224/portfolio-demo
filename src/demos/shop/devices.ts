@@ -50,7 +50,7 @@ export const devices: Record<number, Device> = {
   6: {
     kind: '充電',
     feature: '20W 快充・電量顯示',
-    specs: { 類型: '行動電源', 輸出: '20 W', 插槽: 'USB-A / USB-C', 重量: ['195 g', '370 g'] },
+    specs: { 類型: '行動電源', 輸出: '20 W', 插槽: 'USB-C', 重量: ['195 g', '370 g'] },
   },
   7: {
     kind: '鍵盤',

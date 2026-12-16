@@ -29,7 +29,7 @@ export default function Hanahi() {
   const bouquet = collection[bloom]
   return (
     <Site brand="hanahi" note="枝日花室　台南中西區　週二休息">
-      <header>
+      <header data-bloom={bouquet.art}>
         <div className="hanahi-florist">
           <Wordmark brand="hanahi" />
           <button onClick={() => scrollTo('hanahi-story')}>枝日花室</button>
@@ -41,7 +41,7 @@ export default function Hanahi() {
           </figure>
           <div>
             <small>季 節 花 束　/　0{bloom + 1}</small>
-            <h1>{bouquet.en}</h1>
+            <h1 key={bouquet.en}>{bouquet.en}</h1>
             <p>{bouquet.detail}</p>
             <div className="hanahi-tones">
               {collection.map(({ title }, i) => (

@@ -58,7 +58,7 @@ export default function Pace() {
         </div>
         <div className="pace-track">
           <div>
-            <h1>{session.distance}</h1>
+            <h1 key={session.image}>{session.distance}</h1>
             <p>
               週{'日一二三四五六'[session.day]} ・ {session.time}　{session.location}
             </p>

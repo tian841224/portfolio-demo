@@ -33,6 +33,7 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
   const modal = useRef<HTMLDialogElement>(null)
   const { panel, setPanel } = s
   const Detail = details[s.shop]
+  const detailKey = s.shop === 'shift' || s.shop === 'grid' ? s.selected.id : s.shop
   const back =
     panel === 'checkout' && !s.direct ? 'bag' : panel === 'review' ? 'checkout' : panel === 'cancel' ? 'receipt' : null
   useEffect(() => {
@@ -45,7 +46,7 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
     dialog.scrollTop = 0
     const target = panel === 'search' ? 'input' : '#shop-title'
     dialog.querySelector<HTMLElement>(target)?.focus({ preventScroll: true })
-  }, [panel])
+  }, [panel, detailKey])
 
   if (!panel) return null
   const close = () => {
@@ -89,7 +90,7 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
           </button>
         </div>
         <div className="sh-body">
-          {panel === 'item' && <Detail s={s} item={s.selected} />}
+          {panel === 'item' && <Detail key={detailKey} s={s} item={s.selected} />}
           {panel === 'search' && (
             <>
               <Search s={s} />

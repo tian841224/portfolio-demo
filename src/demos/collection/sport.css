@@ -1,6 +1,6 @@
 
 .ed-soma {
- header { display:grid; grid-template-columns:56% 44%; min-height:88svh; }
+ header { text-align:center; }
  .studio-light { position:relative; }
  .studio-light img { position:absolute; }
  h1 { position:absolute; inset:auto 0 0; color:white; padding:8vw 5vw 4vw; background:linear-gradient(transparent,#302f1c88); }
@@ -141,13 +141,65 @@
  .ed-tide .beach .ed-prose{width:90%;margin:-9vw auto 0;padding:7vw}
 }
 
-@media(min-width:990px){
- .ed-velo header{display:grid;grid-template-columns:66% 1fr}
- .ed-velo header nav{grid-column:1/-1}
- .ed-velo .cycling{height:73svh}
- .ed-velo .profile{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:2vw;margin:0;padding:3vw;background:#121514}
- .ed-velo .profile h2{font-size:2.75vw}
- .ed-velo .profile svg{width:100%}
-}
 .ed-tide nav.ed-row{position:absolute;inset:0 0 auto;z-index:2;color:white;text-shadow:0 1px 8px #00404e;background:linear-gradient(#003849aa,transparent)}
 .ed-tide .surf{height:78svh}
+
+/* 吐納的圓環與橫向課表 */
+.ed-soma {
+ header nav{padding:4px var(--pad)}
+ .studio-light{height:clamp(380px,61svh,800px);isolation:isolate;display:grid;place-items:center;overflow:hidden;border-radius:50% 50% 0 0/15% 15% 0 0}
+ .studio-light img{inset:0;z-index:-2;object-position:50% 42%;filter:brightness(.77)}
+ .breath,.breath i{position:absolute;border:1px solid #fffa;border-radius:100%;aspect-ratio:1}
+ .breath{width:min(41svh,73vw)}
+ .breath i{inset:-8%;opacity:.72}
+ .breath i+i{inset:-18%;opacity:.56}
+ .breath i:last-child{inset:-30%;opacity:.38}
+ .studio-light h1{position:static;background:none;font-size:clamp(30px,3.4vw,67px);line-height:1.65;letter-spacing:.14em;padding:0;text-shadow:0 2px 18px #343d31}
+ .soma-day h2{margin:0;font-size:22px}
+ .soma-day{padding:32px 5vw}
+ .days{justify-content:center;margin:15px auto}
+ .pose{justify-content:center;margin:16px 0;text-align:left}
+ .pose img{width:85px;aspect-ratio:1;border-radius:50%}
+ .soma-day>p{margin:auto}
+}
+@media(min-width:940px){
+ .ed-soma {
+  .soma-day{display:grid;grid-template-columns:auto auto 1fr;gap:0 4vw;align-items:center;text-align:left}
+  .days{grid-area:2/1;margin:0}
+  .pose{grid-area:1/2/3/3;margin:0}
+  .soma-day>button{margin:0;width:fit-content}
+  .soma-day>p{margin:0}
+  .ed-guide{display:block;text-align:center}
+  .guide-title{position:static;max-width:38em;margin:auto}
+  .ed-entries{display:flex;gap:6vw;margin-top:4vw}
+  .ed-entries article{display:flex;flex:1;align-items:center;flex-direction:column;border:0}
+  .ed-entries img{width:72%;margin-bottom:24px}
+  .ed-entries article:nth-child(2){padding-top:7vw}
+ }
+ .ed-crux {
+  header{position:relative;isolation:isolate}
+  header>.ed-row{position:absolute;inset:0 0 auto;z-index:1;padding:2vw 5vw;text-shadow:0 3px 20px #0007}
+  header>.ed-row button{background:#191919}
+  .wall{display:block;padding:28vw 5vw 3vw}
+  .wall>img{position:absolute;inset:0;z-index:-1;mask-image:linear-gradient(#0009,#000 30%,transparent 91%);object-position:center 36%}
+  .wall>div{background:#1119;display:flex;gap:2vw;padding:1vw 2% 2vw;align-items:center}
+  .wall button{border-bottom:3px solid;transform:none}
+  .wall figure{display:flex;align-items:center;width:70%;margin:auto;transform:rotate(-3deg)}
+  .wall figure img{width:25%;aspect-ratio:1.6}
+  .wall figcaption{padding:1em 2em}
+ }
+}
+.ed-velo {
+ .cycling{overflow:hidden}
+ .profile svg{width:100%}
+ .profile h2{font-size:clamp(30px,3vw,64px);font-style:italic}
+}
+@media(min-width:761px){
+ .ed-velo {
+  header{background:#111514}
+  .cycling{height:64svh}
+  .profile{position:relative;padding:1.5em 0;gap:3vw;grid-template-columns:.93fr 1.5fr 1fr}
+  .profile button{font-size:clamp(14px,1.3vw,24px)}
+  .profile svg{margin-top:-7vw;background:linear-gradient(transparent,#161d1691),repeating-linear-gradient(#ffffff26 0 1px,transparent 1px 25%)}
+ }
+}

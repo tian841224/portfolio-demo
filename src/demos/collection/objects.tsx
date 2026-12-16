@@ -15,7 +15,21 @@ export function Hours() {
           <button onClick={() => go('info')}>作品規格</button>
         </nav>
         <div className="watch">
-          <div>
+          <div key={view}>
+            <svg className="dial" viewBox="0 0 300 300" aria-hidden="true">
+              {Array.from({ length: 60 }, (_, i) => (
+                <line
+                  key={i}
+                  x1="150"
+                  y1="2"
+                  x2="150"
+                  y2={i % 5 ? 5 : 12}
+                  stroke="currentColor"
+                  strokeWidth={i % 5 ? 0.6 : 1}
+                  transform={'rotate(' + i * 6 + ' 150 150)'}
+                />
+              ))}
+            </svg>
             {cover}
             {view === 1 && closeup}
             {view === 2 && shot(0, '錶殼與錶冠特寫')}
@@ -140,7 +154,7 @@ export function Scent() {
             <small>浮香　/　Eau de Parfum</small>
             <h1>{title}</h1>
           </div>
-          <figure>
+          <figure key={note}>
             {shot(note)}
             <figcaption>{entries[note][1]}</figcaption>
           </figure>

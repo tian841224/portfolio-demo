@@ -50,31 +50,26 @@
   .aoba-visit-grid h3 { align-self: center; margin: 0; font-size: 17px; text-wrap: balance; }
 }
 
-.aoba-clinic { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:2vw; padding:3vw 7vw; background:#e4f1eb; }
-.aoba-clinic small { letter-spacing:.16em; }
-.aoba-clinic h1 { font:clamp(29px,4.1vw,94px)/1.45 var(--serif); margin:.45em 0; }
-.aoba-clinic button { border-bottom:1px solid; margin-top:2em; }
-.aoba-clinic img { width:100%; height:53svh; border-radius:50% 50% 5px 5px / 70% 70% 5px 5px; }
-.aoba-clinic figcaption { text-align:center; padding:1em; }
+.aoba-clinic {background:#e4f1eb;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2vw 4vw 0}
+.aoba-clinic h1{font:clamp(26px,3.5vw,72px)/1.45 var(--serif);margin:.2em auto}
+.aoba-clinic h1 br{display:none}
+.aoba-clinic p{display:inline-block;margin-right:2em}
+.aoba-clinic button{border-bottom:1px solid}
+.aoba-clinic figure{width:min(100%,1060px);margin-top:1.5vw}
+.aoba-clinic figure img{width:100%;height:41svh;object-position:center 43%;border-radius:20vw 20vw 0 0/40% 40% 0 0}
+.aoba-clinic figcaption{padding:.7em}
+.aoba-clinic small{letter-spacing:.15em}
 .aoba-nav { display:grid; grid-template-columns:repeat(4,1fr); }
 .aoba-nav button { padding:2em .5em; border-bottom:1px solid #cfded5; }
 .aoba-nav [aria-current=true] { background:#185e54; color:white; }
 @media(max-width:800px) {
- .aoba-clinic { grid-template-columns:1fr; padding-top:8vw; }
- .aoba-clinic img { height:34svh; }
- .aoba-nav button { padding:1.4em 0; }
+ .aoba-clinic{padding:32px 0 0}
+ .aoba-clinic h1 br{display:block}
+ .aoba-clinic p{display:block;margin:0 auto 12px}
+ .aoba-clinic figure{margin-top:24px}
+ .aoba-nav button{padding:1.4em 0;font-size:13px}
 }
-
 @media(min-width:970px){
- .aoba header{display:grid;grid-template-columns:1fr 18%}
- .aoba header nav{grid-column:1/-1}
- .aoba-clinic{padding:4vw;background:#e3f3ed}
- .aoba-clinic h1{font-size:3.65vw}
- .aoba-clinic img{height:49svh}
- .aoba-nav{grid-template-columns:1fr;background:#eff7f4}
- .aoba-nav button{padding:18px 8%;text-align:left}
- .aoba-nav button:after{content:'＋';float:right}
- .aoba-nav button[aria-current=true]:after{content:'←'}
  #aoba-visit{display:block}
  .aoba-directory{position:static;display:flex;align-items:center;gap:3vw;padding-bottom:2vw}
  .aoba-directory h2{margin-right:auto}

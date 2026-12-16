@@ -70,9 +70,7 @@ export function Blue() {
         <div className="poster">
           {cover}
           <h1>
-            Blue
-            <br />
-            Hour
+            Blue <i>Hour</i>
           </h1>
           <b>午夜三重奏</b>
         </div>
@@ -149,7 +147,7 @@ export function Folio() {
               </button>
             ))}
           </div>
-          <blockquote>
+          <blockquote key={book}>
             <small>本月選書　/　試讀第 0{book + 1} 冊</small>
             <p aria-live="polite">{excerpts[book]}</p>
             <button onClick={() => go('entry-' + book)}>讀店員短評 →</button>
@@ -195,7 +193,7 @@ export function Clay() {
             </button>
           ))}
         </div>
-        <div className="weight">
+        <div className="weight" key={item}>
           <b>{['口徑 7 cm　高 6 cm', '口徑 13 cm　高 8 cm', '口徑 2 cm　高 17 cm'][item]}</b>
           <p>{entries[item][2]}</p>
         </div>

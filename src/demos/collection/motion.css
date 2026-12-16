@@ -1,0 +1,119 @@
+/* 進場與切換由原生動畫處理。捲動轉場只加在支援 view timeline 的瀏覽器。 */
+@keyframes trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes iris {from{clip-path:circle(2% at 50% 50%)}to{clip-path:circle(72% at 50% 50%)}}
+@keyframes open-drape {from{clip-path:inset(0 49%)}to{clip-path:inset(0)}}
+@keyframes shutter {from{clip-path:inset(47% 0);filter:brightness(2)}to{clip-path:inset(0);filter:brightness(1)}}
+@keyframes horizon {from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@keyframes turn-leaf {from{transform:perspective(1100px) rotateY(-56deg);opacity:.1}to{transform:perspective(1100px) rotateY(0);opacity:1}}
+@keyframes settle {from{translate:0 12%;rotate:5deg;opacity:.1}to{translate:0;rotate:0;opacity:1}}
+@keyframes dial-tick {from{rotate:-72deg;opacity:.2}to{rotate:0;opacity:1}}
+@keyframes dash {from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+@keyframes side-light {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes breathe {0%,100%{scale:.86;opacity:.6}48%{scale:1.1;opacity:1}}
+@keyframes lift {from{translate:0 26px;opacity:.1}to{translate:0;opacity:1}}
+@keyframes rise {from{scale:1 0}to{scale:1 1}}
+@keyframes grow {from{scale:.68;opacity:.15}70%{scale:1.04}to{scale:1;opacity:1}}
+@keyframes uncork {from{filter:blur(14px);scale:.9;opacity:.15}to{filter:blur(0);scale:1;opacity:1}}
+@keyframes beat {0%,100%{translate:0}40%{translate:0 9px;box-shadow:none}}
+@keyframes sea {from{translate:-7%}to{translate:0}}
+@keyframes rack {from{translate:9% 0;opacity:0}to{translate:0;opacity:1}}
+@keyframes room {from{clip-path:inset(4% 37% round 60%)}to{clip-path:inset(0 round 0)}}
+@media(prefers-reduced-motion:no-preference){
+ .edition {
+  --curve:cubic-bezier(.16,.74,.22,1);
+  .profile polyline,.trail,.snowfield path[stroke-width="7"],.shipping-route{stroke-dasharray:1;animation:trace 1.45s ease-in-out both}
+  .trail{animation-duration:2.1s}
+  .dial{animation:dial-tick 1.25s var(--curve)}
+  .watch img:last-child,.log figure{animation:iris 1s var(--curve)}
+  .log figure i{animation:dial-tick 1s var(--curve)}
+  .log>div:last-child,.omakase+h1,.power output,.weight,.pose>div{animation:lift .65s var(--curve)}
+  .chair figure>div{animation:side-light .7s var(--curve)}
+  .chair figure img,.workspace figure img:last-of-type,.opinion img,.freight img{animation:side-light 1.15s var(--curve)}
+  .power span{transform-origin:bottom;animation:rise .9s var(--curve) backwards;transition:background .35s}
+  .power button:nth-child(2) span{animation-delay:.1s}
+  .power button:nth-child(3) span{animation-delay:.2s}
+  .power button:nth-child(4) span{animation-delay:.3s}
+  .power button:nth-child(5) span{animation-delay:.4s}
+  .plant img,.daybreak img,.tutor img{animation:horizon 1.3s var(--curve)}
+  .opinion h1,.ascent h1,.velvet h1{animation:lift 1s var(--curve) .25s backwards}
+  .roast div,.herb figure,.cocktails img,.pose img{animation:uncork .85s ease-out}
+  .loaves button,.wash figure,.omakase [aria-current=true] img,#brew output{animation:grow .75s var(--curve) backwards}
+  .wedding>*,.exhibit strong,.wall figure,.stoneware button,.caption,.cocktails[open]{animation:settle .93s var(--curve) backwards}
+  .runway button{animation:rack .85s var(--curve) backwards}
+  :is(.loaves,.runway,.stoneware) button:nth-child(2),.wedding aside{animation-delay:.12s}
+  :is(.loaves,.runway,.stoneware) button:nth-child(3),.wedding .vow-print{animation-delay:.24s}
+  .wedding>div{animation-delay:.38s}
+  #album figure,.shelf blockquote{transform-origin:left center;animation:turn-leaf .72s var(--curve)}
+  .series img:last-child{animation:shutter .72s var(--curve)}
+  .marquee>div,.bookroom,.exhibit>img{background:#130b09}
+  .marquee>div>img,.bookroom img,.exhibit>img{animation:open-drape 1.25s var(--curve)}
+  .breath{animation:breathe 7s ease-in-out 1}
+  .studio-light img{animation:room 1.6s var(--curve)}
+  .cycling h1,.snowfield h1,.wall>img,.poster h1{animation:dash 1s var(--curve)}
+  .snowfield svg{animation:lift .8s var(--curve)}
+  .surf svg{width:110%;animation:sea 3.25s ease-in-out alternate 2}
+  .stoneware button img{transition:clip-path .7s,filter .7s;clip-path:inset(4% 4% 4% round 45% 45% 0 0);filter:saturate(.6)}
+  .stoneware button[aria-current=true] img{clip-path:inset(0);filter:none}
+  .keyboard button{animation:beat .65s ease-in-out}
+  .keyboard button:nth-child(2n){animation-delay:.15s}
+  .keyboard button:nth-child(3n){animation-delay:.3s}
+  .keyboard button:nth-child(4n){animation-delay:.45s}
+ }
+ .ed-rouge .panorama{animation:open-drape 1.2s ease-out}
+ .ed-axis details[open] p{animation:lift .42s ease-out}
+ .ed-blue .needle:disabled span{animation:ed-vinyl 2.8s linear}
+ @supports (animation-timeline:view()){
+  @keyframes drift {to{translate:0 18%;scale:1.12}}
+  @keyframes close-frame {to{clip-path:inset(10% 16% round 6px)}}
+  @keyframes crest {from{clip-path:ellipse(52% 15% at 50% 0%)}to{clip-path:ellipse(104% 140% at 50% 0%)}}
+  @keyframes unroll {from{clip-path:inset(0 30%)}to{clip-path:inset(0)}}
+  @keyframes proof {from{filter:grayscale(1) contrast(.45);opacity:.42}to{filter:none;opacity:1}}
+  @keyframes bloom {from{scale:.76;opacity:.35}to{scale:1;opacity:1}}
+  @keyframes approach {from{translate:-7% 0;opacity:.35}to{translate:0;opacity:1}}
+  .edition :is(.voyage,.surf,.daybreak>div,.perfume,.freight){overflow:clip}
+  :is(.ed-ridge .panorama,.voyage,.cycling,.surf,.perfume,.roast)>img{
+    animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%
+  }
+  :is(.ed-reel .marquee>div,.ed-form .chair figure,.ed-desk .workspace figure,.ed-muse .exhibit,.ed-helios .plant){
+    animation:close-frame linear both;animation-timeline:view();animation-range:exit 12% exit 85%
+  }
+  .edition {
+   :is(.ed-detail img,.ed-entries img,.ed-chapters img,.grain img,.ed-sketch,.ed-entries article,.ed-chapters article,.ed-prose h2){
+    animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view();animation-range:entry 0% cover 34%
+   }
+  }
+  :is(.ed-soma,.ed-vow,.ed-paws,.ed-sail,.ed-dawn,.ed-scent,.ed-clay) :is(.ed-entries img,.ed-detail img){animation-name:bloom}
+  :is(.ed-velo,.ed-snow,.ed-relay,.ed-helios,.ed-layer,.ed-crux,.ed-desk) .ed-entries article{animation-name:approach}
+  :is(.ed-tide,.ed-levain,.ed-dawn,.ed-rill,.ed-ridge) .ed-detail img{animation-name:crest}
+  :is(.ed-muse,.ed-note,.ed-form,.ed-reel,.ed-hours,.ed-nagi,.ed-rouge) :is(.ed-detail img,.ed-chapters img,.grain img){animation-name:unroll}
+  :is(.ed-still,.ed-blue,.ed-reel,.ed-ridge,.ed-desk) :is(.ed-entries img,.ed-detail img){animation-name:proof}
+  :is(.ed-axis,.ed-folio,.ed-vow,.ed-nagi,.ed-clay,.ed-scent) :is(.ed-chapters article,.ed-prose h2){animation-name:lift}
+  .ed-hours .ed-sketch{animation-name:dial-tick}
+  .ed-hours .movement{view-timeline:--mechanism}
+  .ed-hours .movement .ed-detail img{
+   animation:unroll linear both;animation-timeline:--mechanism;animation-range:entry 0% entry 75%
+  }
+  @keyframes vinyl-turn{from{rotate:-85deg}to{rotate:85deg}}
+  .ed-blue .vinyl{view-timeline:--record}
+  .ed-blue .vinyl img{animation:vinyl-turn linear both;animation-timeline:--record}
+  @media(min-height:650px){
+   .ed-still .ed-entries article{position:sticky;top:10svh}
+  }
+  @media(min-width:1000px) and (min-height:660px){
+   @keyframes rails{from{translate:0}to{translate:-77vw}}
+   .ed-layer #reading>.ed-guide{view-timeline:--looks;min-height:201svh;padding:4vw 0 0}
+   .ed-layer .guide-title{padding-inline:5vw}
+   .ed-layer .ed-entries{display:flex;gap:6vw;position:sticky;top:14svh;width:100%;padding-inline:5vw;animation:rails linear both;animation-timeline:--looks;animation-range:contain 5% contain 95%}
+   .ed-layer .ed-entries article{display:grid;flex:0 0 51.5vw;grid-template-columns:1fr .8fr;gap:0 2vw;align-content:center;animation-name:none}
+   .ed-layer .ed-entries #entry-1{padding:0}
+   .ed-layer .ed-entries img{grid-row:span 3;height:67svh;object-position:50% 30%}
+   .ed-layer .ed-entries span{align-self:end}
+  }
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .ed-hours .movement .ed-detail{position:static;height:50svh}
+ .ed-hours .movement .ed-guide{margin:0}
+ .ed-hours .movement article{margin-top:2em}
+ .edition header *,.edition .runway button{animation:none!important;transition:none!important}
+}

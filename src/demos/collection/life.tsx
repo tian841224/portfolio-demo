@@ -28,8 +28,8 @@ export function Paws() {
               ))}
             </div>
           </section>
-          <figure>
-            {cover}
+          <figure key={coat}>
+            {coat === 2 ? cover : shot(coat)}
             <figcaption>
               <b>{entries[coat][1]}</b>
               <p>{entries[coat][2]}</p>
@@ -63,6 +63,7 @@ export function Vow() {
         </nav>
         <div className="wedding">
           <figure>{cover}</figure>
+          <aside className="vow-print">{shot(0)}</aside>
           <div>
             <small>三義　·　花園證婚</small>
             <h1>{title}</h1>
@@ -82,7 +83,7 @@ export function Vow() {
               </button>
             ))}
           </div>
-          <figure>
+          <figure key={scene}>
             {shot(scene)}
             <figcaption>Under the trees　·　0{scene + 1}</figcaption>
           </figure>
@@ -108,7 +109,7 @@ export function Still() {
   return (
     <>
       <header>
-        <div className="series">
+        <div key={frame} className="series">
           {cover}
           {frame >= 0 && shot(frame)}
         </div>

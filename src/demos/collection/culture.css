@@ -175,3 +175,58 @@
  .ed-reel .playbill aside,.ed-reel .projectionist .ed-prose{padding:26px}
  .ed-reel .projectionist{padding:0;gap:0}
 }
+
+.ed-blue {
+ header{display:block}
+ .poster{min-height:49svh;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden}
+ .poster h1{font-size:16vw;letter-spacing:-.095em;line-height:1;padding-right:.07em}
+ .poster b{font-size:1em;letter-spacing:.48em}
+ .poster img{object-position:50% 52%}
+ .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw 3vw;align-items:center;padding:3vw 6vw}
+ .sets h2{grid-column:1/-1;grid-row:1;margin:0}
+ .sets small{grid-column:1/3;grid-row:2}
+ .sets .ed-row{grid-row:3}
+ .needle{grid-area:1/3/3/4;margin:0;justify-self:end;gap:12px}
+ .needle span{width:86px;height:86px;padding:16px}
+}
+.ed-reel {
+ .marquee{display:block}
+ .marquee>div{height:51svh;overflow:hidden}
+ .marquee section{display:flex;align-items:center;padding:12px 3vw;gap:3vw;text-align:left}
+ .marquee section small{writing-mode:vertical-rl;letter-spacing:.3em}
+ .marquee section button{padding:0;flex:1}
+ .marquee section img{width:36%;height:clamp(100px,10vw,175px)}
+ .marquee section button+button{border:0;border-left:2px dashed;padding-left:3vw}
+}
+.ed-muse {
+ .exhibit{display:block;position:relative;isolation:isolate;overflow:hidden}
+ .exhibit>img{position:absolute;inset:0;z-index:-1}
+ .exhibit>div{background:none;display:flex;flex-direction:column;align-items:start;justify-content:center;min-height:54svh}
+ .exhibit strong{background:#f0f6ff;color:var(--accent);display:block;line-height:1;padding:0 .2em .12em .12em;rotate:-4deg;margin-left:3vw}
+ .exhibit :is(h1,small,p){background:var(--accent);padding:.13em .24em;margin:0}
+ .exhibit p{margin-top:1.8em}
+ .exhibit h1{z-index:1;margin-bottom:-.05em}
+ .floors button img{height:12vw}
+}
+@media(max-width:760px){
+ .ed-muse {
+  .exhibit>div{justify-content:end;min-height:55svh}
+  .exhibit>img{object-position:center 15%;height:80%}
+  .exhibit h1{font-size:9vw}
+  .exhibit strong{font-size:10vw}
+  .exhibit p{align-self:end;margin:-1em 0 0}
+  .floors button img{height:24vw}
+ }
+ .ed-reel {
+  .marquee>div{height:37svh}
+  .marquee section{display:grid;gap:12px}
+  .marquee section small{writing-mode:initial}
+  .marquee section button+button{border-left:0;padding:0}
+ }
+ .ed-blue {
+  .poster{min-height:45svh}
+  .poster h1{font-size:18vw}
+  .sets{display:flex;flex-direction:column;align-items:stretch;padding:24px}
+  .needle{margin-top:12px}
+ }
+}

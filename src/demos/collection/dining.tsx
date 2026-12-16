@@ -36,7 +36,7 @@ export function Rill() {
               </button>
             ))}
           </div>
-          <output>
+          <output key={cups}>
             咖啡粉 {cups * 15} g　／　熱水 {cups * 240} ml　／　90°C
           </output>
         </div>
@@ -123,7 +123,7 @@ export function Nagi() {
             </button>
           ))}
         </div>
-        <h1>{entries[piece][1]}</h1>
+        <h1 key={piece}>{entries[piece][1]}</h1>
         <p aria-live="polite">{entries[piece][2]}</p>
         <button onClick={() => go('guide')}>季 節 握 鮨　 ↓</button>
       </header>

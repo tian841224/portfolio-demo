@@ -20,6 +20,14 @@ export function Ridge() {
           <h1>{title}</h1>
         </div>
         <div className="treks">
+          <svg className="trail" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M0 87 L46 79 94 81 166 60 215 68 253 58 340 70 430 45 475 52 510 31 545 41 573 35 602 55 680 60 695 69 741 48 770 54 824 14 849 5 875 23 926 46 963 41 1000 59"
+              fill="none"
+              stroke="currentColor"
+              pathLength="1"
+            />
+          </svg>
           {entries.map(([time, name], i) => (
             <button key={name} onClick={() => go('entry-' + i)}>
               {shot(i)}
@@ -74,8 +82,11 @@ export function Sail() {
               </button>
             ))}
           </div>
-          {shot(leg)}
-          <div>
+          <figure key={leg}>
+            {shot(leg)}
+            <i aria-hidden="true">✦</i>
+          </figure>
+          <div key={'log-' + leg}>
             <small>Log 0{leg + 1}　/　船長日誌</small>
             <h2>{entries[leg][1]}</h2>
             <p>{entries[leg][2]}</p>
@@ -162,7 +173,8 @@ export function Snow() {
               ].map((d, i) => (
                 <path
                   d={d}
-                  key={i}
+                  key={i + '-' + level}
+                  pathLength="1"
                   fill="none"
                   stroke={level === i ? '#f44513' : '#143353'}
                   strokeWidth={level === i ? 7 : 3}

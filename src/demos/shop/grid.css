@@ -52,9 +52,9 @@
 .gd-compare th:first-child{width:80px;background:#edf0f6}
 .gd-compare img{width:65px;margin:auto}
 .gd-device{display:grid;grid-template-columns:42% 1fr;gap:5%;padding:var(--inset)}
-.gd-device img{width:100%;max-height:36vh;object-fit:contain;background:#eef0f4}
-.gd-device dl div{display:flex;padding:8px;border-bottom:1px solid var(--line);font-size:14px}
-.gd-device dt{width:30%;color:#59677c}
+
+#gd-spec dl div{display:flex;padding:8px;border-bottom:1px solid var(--line);font-size:14px}
+#gd-spec dt{width:30%;color:#59677c}
 .gd-device h2{font-size:26px;font-weight:700}
 .gd-device p{margin:10px 0}
 .gd-device strong{display:block;background:#fff2f2;padding:12px;font-size:21px}
@@ -85,9 +85,70 @@
 .gd-cards article>div{gap:2px;font-size:12px}
 .gd-cards h3{font-size:14px}
 .gd-device{display:block}
-.gd-device img{max-height:24vh}
-.gd-device dl{display:grid;grid-template-columns:1fr 1fr}
-.gd-device dl div{font-size:12px;gap:5px}
-.gd-device dt{flex-shrink:0}
+
+#gd-spec dl{display:grid;grid-template-columns:1fr 1fr}
+#gd-spec dl div{font-size:12px;gap:5px}
+#gd-spec dt{flex-shrink:0}
 .sh-theme-grid .sh-list{scroll-margin-top:110px}
+}
+
+.gd-guide{background:white;border-radius:10px;margin:18px 0;padding:18px 22px}
+.gd-guide nav,.gd-guide>div,.gd-guide>div button,.gd-links,.gd-versions{display:flex;align-items:center;gap:16px}
+.gd-guide h2{font-size:18px;font-weight:780}
+.gd-guide nav button{font-weight:600;padding:4px 12px;white-space:nowrap}
+.gd-guide nav [aria-pressed=true]{background:#182b53;color:white;border-radius:20px}
+.gd-guide p{margin:10px 0 14px;color:#525e70;font-size:14px}
+.gd-guide>div button{flex:1;text-align:left;font-size:13px;background:#f4f6fa;padding-right:8px;border-radius:8px;overflow:hidden;align-self:stretch}
+.gd-guide button b{display:block;font-size:15px}
+.gd-guide button small{color:#28519a;font-weight:750}
+.gd-guide button img{width:clamp(82px,8vw,118px);aspect-ratio:1;align-self:stretch}
+.gd-guide button:hover b,.gd-links button:hover{color:var(--accent)}
+.gd-page{max-width:1220px;margin:auto}
+.gd-page>[id]{scroll-margin-top:132px}
+.gd-links{position:sticky;top:65px;z-index:2;gap:0;background:#fff;border-block:1px solid var(--line);justify-content:space-between}
+.gd-links button{flex:1;font-weight:700;padding:16px 2px}
+.gd-links button:last-child{background:#182b53;color:white}
+.gd-advice{font-size:14px;padding:10px 15px;background:#eff5ff;color:#1c4893}
+.gd-page h3{font-size:22px;font-weight:750;margin-bottom:14px;text-wrap:pretty}
+.gd-page section p{line-height:2}
+#gd-story>div{display:flex;align-items:center;background:#111a28;color:white}
+#gd-story>div+div{flex-direction:row-reverse;background:#f0f3f8;color:#192030}
+#gd-story img{width:46%;aspect-ratio:1}
+#gd-story>div>div{padding:6%}
+#gd-story h3{font-size:clamp(23px,3vw,39px);line-height:1.38;margin:15px 0}
+#gd-story small{letter-spacing:.18em;text-transform:uppercase}
+#gd-spec,#gd-box{padding:4% 6%}
+.gd-versions{align-items:stretch;margin-bottom:42px}
+.gd-versions button{flex:1;text-align:left;padding:20px;display:grid;gap:10px;font-size:14px;border:1px solid #ccd3df;border-radius:8px}
+.gd-versions button[aria-pressed=true]{border-color:#1d50a4;background:#f4f8ff}
+.gd-versions b{font-size:16px}
+.gd-versions small{color:#1d50a4;font-weight:700;align-self:end}
+#gd-spec dl div{padding:14px}
+#gd-spec dl div:nth-child(odd){background:#f6f8fa}
+#gd-box{background:#f6f8fa;margin-bottom:40px}
+#gd-box p,#gd-box button{margin-bottom:24px}
+#gd-box button{margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.gd-guide>div,.gd-feature img{animation:shop-expose .45s ease}}
+@media(max-width:950px){
+ .gd-guide>div button{display:block;padding:0 0 12px}
+ .gd-guide button img{width:100%;aspect-ratio:1.45;object-position:center}
+ .gd-guide button span{display:block;padding:8px}
+ .gd-guide nav{gap:4px;flex-wrap:wrap;font-size:13px}
+}
+@media(max-width:700px){
+ .gd-guide{padding:12px}
+ .gd-guide nav button{padding:6px 8px}
+ .gd-guide nav h2{width:100%}
+ .gd-guide>div{display:grid;gap:8px}
+ .gd-guide>div button{display:flex;width:100%;padding:0;gap:4px}
+ .gd-guide button img{width:27%;aspect-ratio:1}
+ .gd-guide button b{font-size:14px}
+ .gd-device h2{font-size:22px}
+ .gd-device .sh-overline{margin-top:20px}
+ .gd-links button{font-size:13px}
+ #gd-story>div,#gd-story>div+div,.gd-versions{display:block}
+ #gd-story img,.gd-versions button{width:100%}
+ #gd-story>div>div,#gd-spec,#gd-box{padding:24px 6% 36px}
+ .gd-versions button{display:grid;gap:4px;margin-bottom:10px;padding:12px}
+ #gd-spec dl{display:block}
 }

@@ -64,7 +64,7 @@ export default function Arc() {
             <img key={vehicle.file} src={photo('arc', vehicle.file)} alt={vehicle.alt} fetchPriority="high" />
             <div>
               <span>{vehicle.make}</span>
-              <h1>{vehicle.name}</h1>
+              <h1 key={vehicle.file}>{vehicle.name}</h1>
             </div>
           </div>
         </div>

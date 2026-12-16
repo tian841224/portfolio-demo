@@ -44,7 +44,7 @@
 .edition header :where(b,strong) { font-weight:750; }
 .edition header > *, .edition header :where(div,section) { min-width:0; }
 @media(prefers-reduced-motion:no-preference) {
-  .edition header img, .ed-change { animation:ed-switch .65s both; }
+  .ed-change { animation:ed-switch .65s both; }
   .edition header button:hover img { transform:scale(1.04); }
   .edition header button img { transition:transform .7s; }
   @keyframes ed-switch { from { opacity:0; } }
