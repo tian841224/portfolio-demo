@@ -68,3 +68,22 @@
  .luma header nav { gap:8px; }
  .luma-scenes { gap:8px; font-size:12px; }
 }
+
+.luma header{position:relative;display:flex;flex-direction:column;min-height:88svh;justify-content:space-between;isolation:isolate;color:white;background:#122d2f;padding-bottom:0}
+.luma header figure,.luma header::before{position:absolute;inset:0;z-index:-2}
+.luma header figure img{height:100%}
+.luma header::before{content:'';z-index:-1;background:linear-gradient(#12282b94,transparent 27%,transparent 47%,#0a262cdd 100%)}
+.luma header nav{padding:28px 5vw;border-bottom:1px solid #fff6}
+.luma header nav .id-mark{color:#fff}
+.luma-view{margin:auto 5vw 4vw;padding-top:32vh}
+.luma-view h1{font-size:clamp(27px,4.2vw,85px);text-shadow:0 2px 14px #131f20aa}
+.luma-scenes{padding:16px 4vw 32px;gap:4vw}
+.luma-scenes button{letter-spacing:.12em}
+.luma .luma-origin{display:block;text-align:center}
+.luma-origin>div{max-width:42em;margin:1.6em auto 0}
+@media(max-width:650px){
+ .luma header{min-height:78svh}
+ .luma-view{padding-top:24vh}
+ .luma-scenes{gap:12px}
+ .luma-scenes button{letter-spacing:0}
+}

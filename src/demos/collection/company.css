@@ -86,3 +86,75 @@
  .ed-desk section button span { display:none; }
  .ed-desk figure { height:51vh; }
 }
+
+.ed-axis {
+ .brief{display:grid;grid-template-columns:1.65fr 1fr;gap:8vw;padding:var(--space) 8vw;background:#f9f8f5;color:#12243c;--line:#adb3b9}
+ .brief .ed-entries article{border-top:2px solid;padding-top:20px}
+ .brief .ed-entries span{float:right;color:#853f2c;font:26px Georgia}
+ .brief .ed-facts{align-self:start;border-left:3px solid;padding:2vw 0 0 3vw}
+ .byline{display:grid;grid-template-columns:35% 1fr;gap:7vw;padding:var(--space) 10vw}
+ .byline .ed-detail{position:sticky;top:12vh;align-self:start}
+ .byline img{aspect-ratio:.8}
+ .byline .ed-prose{border-bottom:1px solid;padding-bottom:40px;margin-bottom:40px}
+}
+@media(min-width:990px){
+ .ed-axis header{display:grid;grid-template-columns:22% 1fr}
+ .ed-axis header nav.ed-row{align-items:start;justify-content:start;flex-direction:column;padding:4vw 3vw;border-right:1px solid #b8b7ac}
+ .ed-axis header nav b{font-size:5.3vw;border:0;padding:0}
+ .ed-axis header nav span{margin-bottom:auto}
+ .ed-axis header nav button{border-top:1px solid #b8b7ac;width:100%;text-align:left}
+ .ed-axis .opinion img{clip-path:none;height:68svh}
+ .ed-axis .opinion>div{padding:3vw}
+ .ed-axis h1{font-size:3.3vw}
+}
+.ed-helios {
+ .panel-array{display:grid;grid-template-columns:1fr 1fr}
+ .ed-guide{grid-column:span 2;padding:var(--space) var(--paper-edge)}
+ .ed-entries{display:flex;gap:3vw}
+ .ed-entries article{flex:1;margin:0;padding:2vw;border-top:5px solid;background:var(--shade)}
+ .ed-entries span{font:700 3vw var(--sans);letter-spacing:-.05em}
+ .ed-facts{background:var(--ink);color:var(--paper);padding:4vw}
+ .ed-facts dl>div{display:grid;grid-template-columns:6em 1fr;gap:12px;border-color:#ffffff4f}
+ .generation{display:grid;grid-template-columns:1fr 1fr;gap:10vw;padding:var(--space) var(--paper-edge)}
+ .generation .ed-prose h2{font-size:3vw}
+}
+.ed-relay{
+ .manifest{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:6vw;padding:var(--space) var(--paper-edge)}
+ .manifest aside{background:#ecf3fb;padding:2vw}
+ .manifest .ed-sketch{width:50%}
+ .ed-entries article{padding:1.4em 0;margin:0;border-top:1px dashed var(--line);display:grid;grid-template-columns:25% 1fr;column-gap:4%}
+ .ed-entries small{font:600 16px monospace;color:var(--accent)}
+ .ed-entries span{grid-area:2/1;font:bold 3vw/1 var(--sans);color:var(--accent)}
+ .ed-entries p{grid-column:2}
+ .terminal{display:grid;grid-template-columns:1fr 1.2fr;background:var(--ink);color:var(--paper);align-items:center}
+ .terminal .ed-prose{padding:5vw}
+ .terminal .ed-chapters{grid-column:1/-1;display:flex;gap:8vw;padding:4vw var(--pad);background:var(--accent);color:white}
+ .terminal .ed-chapters article{margin:0;flex:1}
+}
+.ed-desk {
+ .spaces{padding:var(--space) var(--pad);display:grid;grid-template-columns:24% 1fr;gap:8vw;background:#f1efe9}
+ .spaces .ed-facts{position:sticky;top:12vh;align-self:start}
+ .ed-facts dl>div{border-top:none;padding-left:15px;border-left:2px solid var(--accent)}
+ .ed-entries article{display:grid;grid-template-columns:45% 1fr;gap:0 6%;align-content:center;background:white}
+ .ed-entries img{grid-row:span 3;aspect-ratio:1.35;height:100%}
+ .ed-entries span{padding-top:22px;color:var(--accent)}
+ .ed-entries p{padding:0 20px 20px 0}
+ .resident{position:relative;padding-top:6vw}
+ .resident img{width:86%;height:46vw}
+ .resident .ed-prose{position:relative;padding:3vw;background:white;width:47%;margin:-15vw 5vw 0 auto}
+}
+@media(max-width:760px){
+ .ed-axis .brief,.ed-axis .byline,.ed-helios .panel-array,.ed-helios .generation,.ed-relay .manifest,.ed-relay .terminal,.ed-desk .spaces{grid-template-columns:1fr}
+ .ed-axis .byline .ed-detail,.ed-desk .spaces .ed-facts{position:static}
+ .ed-axis .byline img{aspect-ratio:1.6}
+ .ed-axis .brief .ed-facts,.ed-helios .ed-facts,.ed-relay .manifest aside{padding:24px}
+ .ed-helios .ed-guide{grid-column:1}
+ .ed-helios .ed-entries,.ed-relay .terminal .ed-chapters{flex-direction:column}
+ .ed-helios .ed-entries article{padding:22px}
+ .ed-helios .ed-entries span,.ed-helios .generation .ed-prose h2,.ed-relay .ed-entries span{font-size:25px}
+ .ed-relay .ed-entries small{font-size:11px}
+ .ed-desk .spaces .ed-facts{order:2}
+ .ed-desk .ed-entries article{display:block;padding:0 16px}
+ .ed-desk .resident img{width:100%;height:55vw}
+ .ed-desk .resident .ed-prose{margin:-6vw auto 0;width:89%;padding:24px}
+}

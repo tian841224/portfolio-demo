@@ -9,8 +9,12 @@ import { money } from './commerce.ts'
 // jsdom 尚未實作 dialog 的兩個方法。
 const prototype = HTMLDialogElement.prototype
 beforeAll(() => {
-  prototype.showModal = function () { this.open = true }
-  prototype.close = function () { this.open = false }
+  prototype.showModal = function () {
+    this.open = true
+  }
+  prototype.close = function () {
+    this.open = false
+  }
 })
 afterAll(() => {
   Reflect.deleteProperty(prototype, 'showModal')
@@ -27,7 +31,7 @@ const click = (name: string | RegExp) => fireEvent.click(modal().getByRole('butt
 const view = (shop: Shop) => fireEvent.click(screen.getByRole('button', { name: '查看 ' + products[shop][0].name }))
 const finish = () => act(() => vi.advanceTimersByTime(600))
 
-test.each(Object.keys(stores) as Shop[])('%s 可選規格、辨識缺貨並完成結帳', shop => {
+test.each(Object.keys(stores) as Shop[])('%s 可選規格、辨識缺貨並完成結帳', (shop) => {
   vi.useFakeTimers()
   open(shop)
   view(shop)
@@ -131,4 +135,78 @@ test('SHIFT 切換清單後可從尺寸直接下單，售完尺寸不能加購',
   expect(modal().getByText('M')).toBeTruthy()
   click('前往結帳')
   expect(modal().getByText('DELIVERY')).toBeTruthy()
+})
+
+test('3C 比較表跟著清單的軸體與價格更新', () => {
+  open('grid')
+  const cards = screen.getAllByRole('article')
+  for (const card of cards.slice(0, 2)) fireEvent.click(within(card).getByRole('checkbox', { name: '比較' }))
+  fireEvent.click(screen.getByRole('button', { name: '比較規格' }))
+  fireEvent.change(within(cards[0]).getByRole('combobox'), { target: { value: '1' } })
+  const table = screen.getByRole('table')
+  expect(table.textContent).toContain('75% 緊湊')
+  expect(table.textContent).toContain('98% 含數字區')
+  expect(table.textContent).toContain('段落茶軸')
+  expect(table.textContent).toContain('NT$1,790')
+})
+
+test('立即結帳只購買指定品項，保留原購物車', () => {
+  vi.useFakeTimers()
+  open('grid')
+  view('grid')
+  click(/^加入購物車/)
+  click('關閉')
+  fireEvent.click(screen.getByLabelText('查看 M2 無線靜音滑鼠'))
+  click('立即結帳')
+  click('核對訂單')
+  expect(modal().queryByText('K75 三模機械鍵盤')).toBeNull()
+  click(/^送出模擬訂單/)
+  finish()
+  click('關閉')
+  fireEvent.click(screen.getByLabelText('購物車，1 件'))
+  expect(modal().getByText('K75 三模機械鍵盤')).toBeTruthy()
+})
+
+test('四人餐桌按份量配杯盤及手沖組，超過剩餘庫存時不能重複購買', () => {
+  open('hiyori')
+  fireEvent.click(screen.getByRole('button', { name: '4 人份' }))
+  fireEvent.click(screen.getByRole('button', { name: /加入所選/ }))
+  expect(modal().getByText('3–4 人')).toBeTruthy()
+  expect(modal().getAllByText('4')).toHaveLength(2)
+  click('關閉')
+  expect(screen.getByRole('button', { name: /加入所選/ }).hasAttribute('disabled')).toBe(true)
+})
+
+test('包裝和小卡會保留至珠寶訂單', () => {
+  vi.useFakeTimers()
+  open('eclat')
+  view('eclat')
+  click(/^加入購物車/)
+  fireEvent.change(modal().getByLabelText(/禮物包裝/), { target: { value: '緞帶禮盒' } })
+  fireEvent.change(modal().getByLabelText(/祝福小卡/), { target: { value: '生日快樂' } })
+  click('前往結帳')
+  click('核對訂單')
+  click(/^送出模擬訂單/)
+  finish()
+  expect(modal().getByText(/緞帶禮盒.*生日快樂/)).toBeTruthy()
+})
+
+test('服飾尺寸反白與指定門市同步至結帳', () => {
+  open('shift')
+  view('shift')
+  click('M')
+  expect(modal().getByText('67').closest('tr')?.getAttribute('aria-current')).toBe('true')
+  fireEvent.change(modal().getByLabelText('取貨店家'), { target: { value: '1' } })
+  click('加入並選用門市取貨')
+  click('前往結帳')
+  expect(modal().getByLabelText(/取貨門市/)).toHaveProperty('value', '1')
+})
+
+test('旅行天數、顏色和加購品同步加入', () => {
+  open('rove')
+  fireEvent.click(screen.getByRole('button', { name: /一週 4–7 天/ }))
+  fireEvent.click(screen.getByLabelText('象牙白'))
+  fireEvent.click(screen.getByRole('checkbox', { name: /行李分裝收納袋/ }))
+  fireEvent.click(screen.getByRole('button', { name: /整組加入購物車/ }))
+  for (const label of ['26 吋', 'Transit 01・象牙白', '行李分裝收納袋']) expect(modal().getByText(label)).toBeTruthy()
 })

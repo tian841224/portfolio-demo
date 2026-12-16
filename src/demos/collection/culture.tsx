@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './culture.css'
 import { useInstrument } from './useInstrument.ts'
 
 export function Muse() {
-  const { cover, shot, entries, article, story, facts, image, guide, drawing } = parts('muse')
+  const { cover, shot, entries, article, story, facts, image, guide } = parts('muse')
 
   return (
     <>
@@ -44,24 +44,19 @@ export function Muse() {
       </header>
       <main id="reading">
         {guide}
-        <Spread treatment="edge">
+        <div className="exhibition">
+          {article}
           {image}
-          <div>
-            {article}
-            {story}
-          </div>
-        </Spread>
-        <Spread treatment="band">
           {facts}
-          {drawing}
-        </Spread>
+        </div>
+        {story}
       </main>
     </>
   )
 }
 
 export function Blue() {
-  const { cover, shot, entries, article, story, facts, image, guide, drawing } = parts('blue')
+  const { cover, shot, entries, article, story, facts, image, guide } = parts('blue')
   const [playing, setPlaying] = useState(false)
   useEffect(() => {
     if (!playing) return
@@ -109,20 +104,17 @@ export function Blue() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="liner">
+        <div className="gig">
+          {facts}
           {guide}
+        </div>
+        <div className="vinyl">
           {image}
-        </Spread>
-        <Spread treatment="record">
           <div>
-            {drawing}
             {article}
-          </div>
-          <div>
             {story}
-            {facts}
           </div>
-        </Spread>
+        </div>
       </main>
     </>
   )
@@ -165,22 +157,22 @@ export function Folio() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="folio-pages">
+        <div className="shortlist">
+          {guide}
+          {image}
+        </div>
+        <div className="colophon">
           {article}
-          <div>
-            {image}
-            {story}
-          </div>
-        </Spread>
-        {guide}
-        {facts}
+          {story}
+          {facts}
+        </div>
       </main>
     </>
   )
 }
 
 export function Clay() {
-  const { cover, shot, entries, article, story, facts, image, guide, drawing } = parts('clay')
+  const { cover, shot, entries, article, story, facts, image, guide } = parts('clay')
   const [item, setItem] = useState(1)
   return (
     <>
@@ -209,27 +201,22 @@ export function Clay() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="kiln">
+        <div className="vessels">
           {article}
-          <div>
-            {image}
-            {story}
-          </div>
-        </Spread>
-        <Spread treatment="ceramics">
-          {guide}
-          <div>
-            {drawing}
-            {facts}
-          </div>
-        </Spread>
+          {image}
+        </div>
+        {guide}
+        <div className="glaze">
+          {facts}
+          {story}
+        </div>
       </main>
     </>
   )
 }
 
 export function Reel() {
-  const { cover, closeup, shot, chapters, article, story, facts, image, guide, drawing } = parts('reel')
+  const { cover, closeup, shot, chapters, article, story, facts, image, guide } = parts('reel')
   const [projector, setProjector] = useState(false)
   return (
     <>
@@ -262,18 +249,17 @@ export function Reel() {
         </div>
       </header>
       <main id="reading">
-        {story}
-        <Spread treatment="projection">
-          {image}
-          <div>
-            {article}
+        <div className="playbill">
+          {story}
+          <aside>
             {guide}
-          </div>
-        </Spread>
-        <Spread treatment="band">
-          {drawing}
-          {facts}
-        </Spread>
+            {facts}
+          </aside>
+        </div>
+        <div className="projectionist">
+          {image}
+          {article}
+        </div>
       </main>
     </>
   )

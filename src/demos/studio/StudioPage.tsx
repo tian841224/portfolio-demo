@@ -162,7 +162,7 @@ export default function StudioPage() {
       </main>
       <footer id="contact">
         <Contact brand="sevra" address="台北市大安區汐序街 32 號 3 樓" note="汐序建築 SEVRA（示範品牌）" />
-        <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "studio-01" } : null}>← 返回展示中心</Link>
+        <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "studio-01" } : null}>返回展示中心</Link>
         <button onClick={() => scrollTo('sv-top')}>回頂端 ↑</button>
       </footer>
       <dialog aria-labelledby="sv-dialog-title" ref={modal} onClose={() => setPanel(null)}

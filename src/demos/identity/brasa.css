@@ -53,3 +53,14 @@
  .brasa-card { width:min(100%,420px); padding:2.5em 1.75em; }
  .brasa-card li { font-size:15px; }
 }
+
+@media(min-width:850px){
+ #brasa-menu{display:block;padding:0}
+ .brasa .brasa-course{grid-template-columns:1fr 1fr;padding:0;gap:0;align-items:stretch}
+ .brasa .brasa-course>img{height:100%}
+ .brasa .brasa-course>div{padding:5vw 7vw;align-self:center}
+ .brasa .brasa-course+.brasa-course{border:none}
+ .brasa-course+.brasa-course img{grid-column:2;grid-row:1}
+ .brasa .brasa-origin{display:block;text-align:center}
+ .brasa .brasa-origin p{margin-inline:auto}
+}

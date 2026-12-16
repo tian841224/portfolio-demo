@@ -54,8 +54,6 @@
  .runway [aria-current=true] span { background:black; color:white; }
  .caption { padding:1.5em 0; }
  .caption strong { font-size:28px; }
- .fabric { display:grid; grid-template-columns:2fr 1fr; gap:6px; }
- .fabric img { width:100%; height:44vw; }
 }
 @media(max-width:760px) {
  .ed-hours .watch,.ed-form .chair,.ed-scent .herb { grid-template-columns:1fr; }
@@ -76,4 +74,75 @@
  .ed-layer .runway [aria-current=true] { flex:4; }
  .ed-layer .runway span { writing-mode:vertical-rl; left:4px; padding:4px; }
  .ed-layer .runway [aria-current=true] span { writing-mode:horizontal-tb; }
+}
+
+.ed-hours{
+ .movement{display:grid;grid-template-columns:57% 43%;background:#061510}
+ .movement .ed-detail{align-self:start;position:sticky;top:38px}
+ .movement img{height:90svh;mask-image:linear-gradient(90deg,black 80%,transparent)}
+ .movement .ed-guide{padding:7vw 5vw}
+ .movement article{padding-top:24px;border-top:1px solid var(--line)}
+ .movement span{font:italic 2em Georgia;color:var(--accent)}
+ .calibre{padding:var(--space) var(--pad);background:#eee7d8;color:var(--paper);--line:#b5ae99;display:grid;grid-template-columns:1fr .75fr 1fr;align-items:center;gap:4vw}
+ .calibre .ed-sketch{border:1px solid;border-radius:50%;aspect-ratio:1/1;padding:6%}
+ .ed-chapters{text-align:center}
+}
+.ed-form{
+ .oak{display:grid;grid-template-columns:60% 1fr;gap:6vw;padding:var(--space) var(--paper-edge);align-items:end}
+ .oak .ed-entries article{border-top:1px solid;padding:24px 0;margin:0 0 0 58px;position:relative}
+ .oak .ed-entries span{position:absolute;font:500 30px var(--sans);left:-58px}
+ .oak .ed-prose{border:1px solid var(--line);padding:3vw}
+ .blueprint{display:grid;grid-template-columns:38% 1fr;gap:8vw;align-items:center;padding:var(--space) 7vw;background-color:white;background-image:linear-gradient(#7d7b6512 1px,transparent 1px),linear-gradient(90deg,#7d7b6512 1px,transparent 1px);background-size:25px 25px}
+ .blueprint dl>div{display:grid;grid-template-columns:6em 1fr}
+ .joinery{display:grid;grid-template-columns:45% 1fr;align-items:center}
+ .joinery .ed-chapters{padding:6vw}
+}
+.ed-scent{
+ .pyramid{padding:var(--space) 12vw;background:#faf9f6}
+ .pyramid .ed-prose,.pyramid .guide-title{margin:auto;text-align:center;max-width:37em}
+ .pyramid .ed-entries{margin:4vw auto 8vw;max-width:850px}
+ .pyramid .ed-entries article{display:grid;grid-template-columns:24% 1fr;gap:0 7%;align-items:center;border-bottom:1px solid var(--line);padding:2vw 0;margin:0}
+ .pyramid img{aspect-ratio:1;border-radius:50%;grid-row:span 3}
+ .pyramid span{font:400 18px var(--serif);letter-spacing:.38em;color:var(--accent)}
+ .apothecary{display:grid;grid-template-columns:1fr 1fr;gap:3vw 7vw;padding:var(--space) 8vw}
+ .apothecary .ed-detail{grid-row:span 2}
+ .apothecary img{position:sticky;top:12vh;height:73vh;border-radius:45% 45% 0 0 / 20% 20% 0 0}
+}
+.ed-layer{
+ .ed-guide{background:#fff}
+ .guide-title{display:flex;align-items:end;gap:5vw}
+ .guide-title h2{margin-right:auto}
+ .ed-entries article{display:grid;grid-template-columns:52% 1fr;grid-template-rows:1fr auto 1fr;gap:0 6vw;border-top:1px solid;padding-top:2em}
+ .ed-entries img{grid-row:span 3;aspect-ratio:1;object-position:50% 27%}
+ .ed-entries span{align-self:end;font:750 5.8vw/.9 var(--sans);letter-spacing:-.08em}
+ .ed-entries article:nth-child(2){grid-template-columns:1fr 52%}
+ .ed-entries article:nth-child(2) img{grid-column:2;grid-row:1/4}
+ .selvedge{position:relative;background:#1b1b1a}
+ .selvedge .ed-detail img{height:42vw;opacity:.62}
+ .selvedge .ed-prose{position:absolute;bottom:5vw;left:6vw;color:white}
+ .seams{display:grid;grid-template-columns:1fr 1fr;gap:9vw;padding:var(--space) var(--pad)}
+}
+@media(max-width:760px){
+ .ed-hours .movement,.ed-hours .calibre,.ed-form .oak,.ed-form .blueprint,.ed-form .joinery,.ed-scent .apothecary,.ed-layer .seams{grid-template-columns:1fr}
+ .ed-hours .movement .ed-detail,.ed-scent .apothecary img{position:static}
+ .ed-hours .movement .ed-detail img{mask-image:none;height:38vh}
+ .ed-hours .calibre .ed-sketch{width:52%}
+ .ed-scent .pyramid{padding:48px 6vw}
+ .ed-scent .pyramid .ed-entries article{padding:22px 0}
+ .ed-scent .pyramid .ed-entries p{grid-column:1/-1}
+ .ed-scent .apothecary{gap:28px}
+ .ed-layer .ed-entries article,.ed-layer .guide-title,.ed-layer .ed-entries article:nth-child(2){display:block}
+ .ed-layer .ed-entries span{font-size:42px;margin:25px 0 14px}
+ .ed-layer .selvedge .ed-prose{position:static;padding:7vw}
+}
+
+.ed-layer .seams img{width:100%;aspect-ratio:1.8;margin-bottom:32px}
+
+@media(min-width:1040px){
+ .ed-layer header{display:grid;grid-template-columns:11vw 1fr;gap:0 1vw}
+ .ed-layer header>.ed-row:first-child{grid-row:span 2;flex-direction:column;align-items:start;padding-top:1vw}
+ .ed-layer h1{writing-mode:vertical-rl;font-size:min(9vw,15vh);line-height:1.3;transform:rotate(180deg)}
+ .ed-layer header .ed-row div{margin-right:0;font-size:12px}
+ .ed-layer .runway{height:72svh}
+ .ed-layer .caption p{max-width:55%}
 }

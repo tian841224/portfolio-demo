@@ -22,45 +22,23 @@
 .sh :is(h1,h2,h3) { text-wrap: balance; }
 .sh img { display: block; object-fit: cover; }
 .sh button { touch-action: manipulation; }
-.sh .demo-strip { padding-inline: var(--pad); }
-.sh .demo-strip button { text-decoration: underline; text-underline-offset: 3px; padding-block: 6px; }
-.sh-head, .sh-logo, .sh-actions, .sh-actions button, .sh-head nav, .sh-link, .sh-primary, .sh-title, .sh-title > div, .sh-filters,
+.sh-head, .sh-logo, .sh-actions, .sh-actions button, .sh-head nav, .sh-link, .sh-primary,
 .sh footer, .sh-panel-head, .sh-qty, .sh-label, .sh-buy, .sh-options, .sh-options button, .sh-overline { display: flex; align-items: center; }
 .sh-list, .rv-buy { scroll-margin-top: 94px; }
-.sh-head { position: sticky; z-index: 10; top: 0; background: var(--paper); padding: 12px var(--pad); min-height: 85px; gap: 4vw; justify-content: space-between; }
+.sh-head { position: sticky; z-index: 10; top: var(--demo-bar,0px); background: var(--paper); padding: 12px var(--pad); min-height: 85px; gap: 4vw; justify-content: space-between; }
 .sh-head nav { gap: clamp(18px,2.3vw,54px); font-size: 14px; }
 .sh-head nav button { padding-block: 10px; white-space: nowrap; }
 .sh-head nav button:hover, .sh footer :is(a,button):hover, .sh-text { text-decoration: underline; text-underline-offset: 5px; }
 .sh-logo { gap: 9px; font-size: 32px; line-height: 1; letter-spacing: -.05em; font-weight: 850; white-space: nowrap; }
 .sh-action-name { display: none; }
 .sh-actions { gap: .4vw; margin-right: -7px; }
-.sh-actions button, .sh-like, .sh-panel-head button, .ec-index button { display: grid; place-items: center; height: 44px; min-width: 42px; }
+.sh-actions button, .sh-like, .sh-panel-head button { display: grid; place-items: center; height: 44px; min-width: 42px; }
 .sh-actions button:last-child { display: flex; gap: 6px; justify-content: center; padding-right: 5px; }
 .sh-actions span[aria-live] { font-size: 14px; font-weight: 650; }
 .sh-link { gap: 28px; border-bottom: 1px solid; padding: 9px 0; width: fit-content; font-weight: 500; letter-spacing: .08em; }
 .sh-primary { padding: 15px 24px; justify-content: center; gap: 18px; background: var(--accent); color: var(--contrast); font-size: 15px; font-weight: 650; border-radius: var(--radius); min-height: 54px; }
 .sh-text { font-size: 14px; padding-block: 10px; }
-.sh-announcement { display: flex; justify-content: center; gap: 1.8em; padding: 15px 10px; font-size: 14px; letter-spacing: .07em; background: var(--accent); color: var(--contrast); }
-.sh-announcement span + span { border-left: 1px solid; padding-left: 1.8em; }
-.sh-list { padding: clamp(50px,6vw,110px) var(--pad) 110px; outline: none; }
-.sh-title { justify-content: space-between; gap: 16px; }
-.sh-title > div { gap: 20px; align-items: baseline; }
-.sh-title h2 { font: var(--weight) clamp(31px,3vw,64px)/1.25 var(--display); }
-.sh-title small { font-size: 12px; letter-spacing: .16em; }
-.sh-title select { padding-block: 10px; font-size: 14px; background: var(--paper); color: inherit; }
-.sh-filters { margin-block: 28px; gap: clamp(18px,2vw,48px); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-.sh-filters span { margin-left: auto; font-size: 13px; }
-.sh-filters button { padding: 12px 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.sh-filters button[aria-pressed=true] { border-color: currentColor; color: var(--ink); font-weight: 600; }
 .sh-keyword { margin-bottom: 22px; overflow-wrap: anywhere; }
-.sh-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(32px,4vw,75px) 2vw; }
-.sh-card { position: relative; }
-.sh-picture { display: block; aspect-ratio: 1; overflow: hidden; background: var(--light); margin-bottom: 18px; }
-.sh-picture img { width: 100%; height: 100%; }
-.sh-open { text-align: left; width: 100%; }
-.sh-open small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.sh-price { font-size: clamp(15px,1.1vw,22px); }
-.sh-card .sh-like { position: absolute; top: 6px; right: 6px; color: var(--ink); }
 .sh-like[aria-pressed=true] { color: #ac232c; }
 .sh footer { padding: 48px var(--pad); border-top: 1px solid var(--line); gap: 24px; flex-wrap: wrap; font-size: 13px; }
 .sh footer strong { font: var(--weight) 24px var(--display); }
@@ -82,14 +60,9 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 .sh-surface { min-height: 100%; }
 .sh-panel-head { position: sticky; top: 0; z-index: 5; gap: 14px; border-bottom: 1px solid var(--line); background: var(--paper); padding: 10px calc(var(--inset) - 9px) 10px var(--inset); }
 .sh-panel-head h2 { font: var(--weight) 21px/1.5 var(--display); outline: none; }
-.sh-panel-head button:last-child { margin-left: auto; }
+.sh-exit { margin-left:auto; white-space:nowrap; font: 12px var(--sans); letter-spacing:0; }
 .sh-panel-head button:first-child { margin-left: -10px; }
 .sh-body { padding: 26px var(--inset) 42px; }
-.sh-item .sh-body { display: grid; grid-template-columns: 48% 1fr; gap: var(--inset); padding: var(--inset); align-items: center; }
-.sh-item-photo { width: 100%; aspect-ratio: 1; }
-.sh-purchase h2 { font: var(--weight) clamp(25px,2.3vw,44px)/1.4 var(--display); margin: 4px 0 12px; }
-.sh-purchase .sh-price { font-size: 21px; }
-.sh-purchase p { color: var(--muted); font-size: 15px; line-height: 1.95; margin: 18px 0 24px; }
 .sh-overline { justify-content: space-between; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; }
 .sh-label { gap: 14px; justify-content: space-between; font-size: 14px; margin: 22px 0 12px; }
 .sh-label span { color: var(--muted); font-size: 13px; }
@@ -105,7 +78,6 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 .sh-empty h3 { font: var(--weight) 23px/1.55 var(--display); }
 .sh-empty p { color: var(--muted); }
 .sh-empty .sh-primary { margin-top: 10px; min-width: 205px; }
-.sh-panel .sh-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 12px; }
 .sh-banner { background: var(--light); padding: 14px 15px; font-size: 14px; }
 .sh-lines li { display: grid; grid-template-columns: 22% minmax(0,1fr) auto; align-items: start; gap: 16px; padding-block: 24px; border-bottom: 1px solid var(--line); }
 .sh-lines img { width: 100%; aspect-ratio: 1; }
@@ -146,65 +118,68 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .sh button, .sh-link svg { transition: background .25s, color .25s, transform .25s, opacity .25s; }
-  .sh-picture img, .sf-item img { transition: transform .62s cubic-bezier(.2,.6,.2,1); }
+  .sh-picture img { transition: transform .62s cubic-bezier(.2,.6,.2,1); }
   .sh-panel[open] { animation: sh-open .36s cubic-bezier(.2,.8,.2,1); }
-  .sh-panel.sh-item[open], .sh-body, .ec-feature > img, .ec-letter > div:first-child, .rv-buy > img, .sf-item img { animation: sh-fade .5s ease; }
+  .sh-panel.sh-item[open], .sh-body { animation: sh-fade .5s ease; }
   .sh-panel::backdrop { animation: sh-darken .2s ease; }
   @keyframes sh-open { from { transform: translateX(100%); } }
   @keyframes sh-darken { from { opacity: 0; } }
   @keyframes sh-fade { from { opacity: 0; transform: translateY(8px); } }
   @media (hover:hover) {
-    .sh-open:hover img, .sf-item:hover img { transform: scale(1.045); }
+    .sh-open:hover img { transform: scale(1.045); }
     .sh-link:hover svg { transform: translateX(5px); }
     .sh-like:hover, .sh-actions button:hover { transform: translateY(-3px); }
     .sh-primary:enabled:hover { opacity: .86; }
   }
 }
-@media (max-width: 940px) {
-  .sh-list, .rv-buy { scroll-margin-top: 76px; }
-  .sh-head { min-height: 70px; }
-  .sh-head nav { display: none; }
-  .sh-item .sh-body { grid-template-columns: 41% 1fr; }
-  .sh { --pad: 4.5vw; }
-  .sh-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 38px 20px; }
+
+.sh :where(select) { max-width:100%; background:var(--paper); font-size:14px; padding:10px 0; }
+.sh :where(main) { overflow:clip; }
+.sh .stock { font-size:13px; color:var(--muted); }
+.sh :where(h1,h2,h3) { font-family:var(--display); }
+.sh-item .sh-body { padding:0; }
+.sh-item .sh-body :where(p) { line-height:1.9; }
+.sh-item .sh-body :where(img) { width:100%; }
+.sh-item details { border-block:1px solid var(--line); padding-block:14px; margin-top:20px; font-size:14px; }
+.sh-item summary { font-weight:650; }
+.sh-item details p { margin-block:10px; }
+.sh .sh-keyword { margin-block:14px; }
+.saved-list > div,.saved-list button:first-child { display:flex; align-items:center; text-align:left; gap:1em; }
+.saved-list > div { padding-block:1em; border-bottom:1px solid var(--line); justify-content:space-between; }
+.saved-list img { width:84px; }
+.sh .sh-buy button { letter-spacing:0; }
+.sh [aria-pressed=true]:focus-visible { outline-offset:2px; }
+.sh .sh-body .sh-select select { min-width:0; }
+.sh .sh-order-flow :where(select,fieldset,div,button) { min-width:0; }
+.sh .sh-order-flow .sh-qty button { width:36px; }
+.sh .sh-order-flow .sh-qty { max-width:100%; }
+.sh .sh-order-flow .sh-select { min-width:0; }
+@media(max-width:760px) {
+.sh { --pad:5vw; }
+.sh .sh-actions { gap:0; }
+.sh .sh-actions button,.sh-like { min-width:35px; }
+.sh .sh-actions button svg { width:19px; }
+.sh .sh-head { gap:10px; min-height:62px; padding-block:10px; }
+.sh .sh-head .sh-logo { font-size:23px; }
+.sh .sh-list { scroll-margin-top:76px; }
+.sh .sh-item { width:100%; height:100dvh; max-height:100dvh; }
+.sh-panel-head h2 { font-size:18px; }
+.sh .sh-lines li { gap:10px; font-size:14px; }
+.sh .sh-lines strong { font-size:13px; }
+.sh .sh-qty { width:94px; }
+.sh .sh-buy { flex-wrap:wrap; gap:9px; }
+.sh .sh-buy .sh-primary { min-width:min(165px,100%); font-size:13px; padding-inline:4px; }
+.sh .sh-select select { padding:12px 7px; font-size:14px; }
+.sh .sh-body { --inset:5vw; }
+.sh footer { gap:16px; }
+.sh footer p { width:100%; }
+.sf-pay { grid-template-columns:1fr; gap:0; }
 }
-@media (max-width: 760px) {
-  .sh-head { gap: 8px; padding-block: 9px; }
-  .sh-actions button, .sh-like { min-width: 35px; }
-  .sh-actions svg { width: 20px; }
-  .sh-actions button:last-child { gap: 3px; }
-  .sh-actions { margin-right: -4px; }
-  .sh-logo { font-size: 25px; }
-  .sh .demo-strip { gap: 8px; font-size: 10px; letter-spacing: .02em; }
-  .sh-announcement { font-size: 12px; gap: .8em; letter-spacing: .02em; }
-  .sh-announcement span + span { padding-left: .8em; }
-  .sh-title h2 { font-size: 27px; }
-  .sh-title small { display: none; }
-  .sh-title select { font-size: 13px; }
-  .sh-filters { font-size: 13px; margin: 16px 0 22px; flex-wrap: wrap; gap: 0 14px; }
-  .sh-filters span { font-size: 12px; }
-  .sh-grid { gap: 31px 12px; }
-  .sh-open small { font-size: 10px; letter-spacing: .05em; }
-  .sh-picture { margin-bottom: 12px; }
-  .sh-card .sh-like { top: 0; right: 0; background: #ffffffbd; height: 35px; }
-  .sh footer { padding-block: 35px; gap: 15px; justify-content: space-between; }
-  .sh footer strong,.sh footer p { width: 100%; }
-  .sh-panel.sh-item { width: 100vw; max-height: 100dvh; height: 100dvh; }
-  .sh-item .sh-body { grid-template-columns: minmax(0,1fr); gap: 14px; }
-  .sh-item-photo { width: min(100%,38svh); margin: 0 auto; }
-  .sh-purchase p { margin-block: 12px 17px; font-size: 14px; }
-  .sh-label { margin: 16px 0 9px; }
-  .sh-options button { font-size: 13px; padding: 9px 12px; }
-  .sh-buy { gap: 9px; margin-top: 22px; }
-  .sh-buy .sh-primary { padding-inline: 6px; font-size: 13px; white-space: nowrap; }
-  .sh-qty { width: 99px; }
-  .sh-qty button { width: 33px; min-height: 40px; }
-  .sh-lines li { gap: 12px; font-size: 14px; }
-  .sh-lines strong { font-size: 13px; }
+@media(max-width:370px) {
+.sh .sh-lines li { grid-template-columns:19% minmax(0,1fr) auto; gap:6px; }
+.sh .sh-lines h3 { font-size:13px; }
+.sh .sh-fields label { gap:8px; padding:12px 8px; font-size:13px; }
 }
-@media (max-width: 360px) {
-  .sh .demo-strip { padding-inline: 9px; font-size: 9px; }
-  .sh-announcement { font-size: 11px; }
-  .sh-buy { flex-wrap: wrap; }
-  .sh-buy .sh-primary { min-width: 167px; }
-}
+
+.sh-wrap { display:grid; margin-block:15px; gap:10px; }
+@media(max-width:480px){.sh-panel-head{gap:5px}.sh-panel-head h2{font-size:16px}.sh-exit{font-size:11px}}

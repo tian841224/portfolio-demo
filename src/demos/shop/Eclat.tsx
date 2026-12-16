@@ -1,0 +1,130 @@
+import { useState } from 'react'
+import { imagePath } from './catalog.tsx'
+import { money } from './commerce.ts'
+import type { ShopProps } from './useShop.ts'
+import { Actions, Logo, Keyword, Price, Empty, Sort, useChoice, Like, type ItemProps } from './Controls.tsx'
+import './eclat.css'
+const photo = (id: number | string) => imagePath('eclat', id)
+function Gallery({ s }: ShopProps) {
+  const [limit, set] = useState(0)
+  const rows = s.results.filter((p) => !limit || (s.priceRange(p)?.min ?? Infinity) <= limit)
+  return (
+    <section className="ec-gallery sh-list" id="shop-list" tabIndex={-1}>
+      <Keyword s={s} />
+      <h2>{s.group || '送給她的禮物'}</h2>
+      <div className="ec-filters">
+        <select aria-label="首飾分類" value={s.group} onChange={(e) => s.setGroup(e.target.value)}>
+          <option value="">所有作品</option>
+          {s.groups.map((g) => (
+            <option key={g}>{g}</option>
+          ))}
+        </select>
+        <select aria-label="送禮預算" value={limit} onChange={(e) => set(+e.target.value)}>
+          <option value={0}>送禮預算</option>
+          {[2000, 2500, 3000].map((k) => (
+            <option key={k} value={k}>
+              {money(k)} 內
+            </option>
+          ))}
+        </select>
+        <Sort s={s} />
+      </div>
+      <div className="ec-pieces">
+        {rows.map((p) => (
+          <article key={p.id}>
+            <button aria-label={'查看 ' + p.name} onClick={() => s.view(p)}>
+              <img src={photo(p.id)} alt="" loading="lazy" />
+              <h3>{p.en}</h3>
+              {p.name}
+              <Price item={p} s={s} />
+            </button>
+            <Like item={p} s={s} />
+          </article>
+        ))}
+      </div>
+      {!rows.length && <Empty s={s} />}
+    </section>
+  )
+}
+export function Eclat({ s }: ShopProps) {
+  return (
+    <>
+      <header className="sh-head">
+        <nav>
+          {s.groups.map((g) => (
+            <button key={g} onClick={() => s.browse(g)}>
+              {g}
+            </button>
+          ))}
+        </nav>
+        <Logo s={s}>ÉCLAT</Logo>
+        <Actions s={s} />
+      </header>
+      <main>
+        <section className="ec-hero">
+          <img src={photo('cover')} alt="銀弧與淡水珍珠耳環配戴示意" />
+          <div>
+            <h1>Perle</h1>
+            <p>晨露珍珠系列</p>
+            <button onClick={() => s.browse()}>探索系列與禮物　↓</button>
+          </div>
+        </section>
+        <Gallery key={s.browseId} s={s} />
+      </main>
+    </>
+  )
+}
+export function Jewel({ s, item }: ItemProps) {
+  const [zoom, set] = useState(false)
+  const c = useChoice(s, item)
+  const size = parseInt(c.current.name)
+  const ring = item.group === '戒指'
+  const chain = item.group === '項鍊'
+  return (
+    <div className="ec-jewel">
+      <button aria-label="放大細節" aria-pressed={zoom} onClick={() => set(!zoom)}>
+        <img src={photo(item.id)} alt={item.name} />
+        <span>{zoom ? '－ 縮小' : '＋ 放大細節'}</span>
+      </button>
+      <div>
+        <div className="sh-overline">
+          {item.group}
+          <Like s={s} item={item} />
+        </div>
+        <h2>{item.en}</h2>
+        <h3>
+          {item.name}　{money(c.current.price)}
+        </h3>
+        <p>{item.description}</p>
+        <div className="sh-label">
+          {item.spec}
+          {c.stock}
+        </div>
+        {c.options}
+        {ring ? (
+          <div className="ec-fit">
+            <p>量一下現有戒指的內徑，選擇最接近的尺寸。</p>
+            {item.variants.map((v, i) => (
+              <button key={i} disabled={!s.stock(item, i)} aria-pressed={i === c.variant} onClick={() => c.choose(i)}>
+                Ø {(parseInt(v.name) / Math.PI).toFixed(1)} mm
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="ec-fit">
+            {chain ? (
+              '鍊長 ' + size + ' 公分，約落在' + (size <= 40 ? '頸根到鎖骨之間。' : '鎖骨下方。')
+            ) : (
+              <>
+                <i style={{ width: size * 2, height: size * 2 }} />
+                {size} mm　{item.id === 1 ? '珠徑' : '全長'}比例示意
+              </>
+            )}
+          </p>
+        )}
+        {c.buy}
+        <p>購物袋內可選擇禮盒與祝福卡。</p>
+      </div>
+    </div>
+  )
+}

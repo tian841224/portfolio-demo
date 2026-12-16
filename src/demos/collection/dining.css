@@ -76,3 +76,71 @@
   .ed-rouge .cocktails > div { padding:6vw 10vw; }
   .ed-rouge .cocktails small { margin:20px 0 8px; }
 }
+
+/* 咖啡館：直排店招與豆單 */
+.ed-rill {
+ .beans {display:grid;grid-template-columns:1.55fr 1fr;gap:9vw;padding:var(--space) var(--paper-edge)}
+ .beans aside {background:#e7eeeb;align-self:start;padding:3vw;transform:rotate(1.5deg)}
+ .beans .ed-sketch {width:55%;margin:0 auto 24px}
+ .ed-entries article {padding:24px 0;border-top:1px solid var(--line);margin:0 0 0 62px;position:relative}
+ .ed-entries span {float:right}
+ .roast-bean {position:absolute;top:30px;left:-54px;transform:rotate(36deg);width:24px;height:35px;border-radius:55% 45%;background:linear-gradient(90deg,#563728 45%,transparent 46% 54%,#563728 55%)}
+ .ed-entries article:nth-child(2) i {opacity:.55}
+ .ed-entries article:nth-child(3) i {opacity:.8}
+ .roastery {display:grid;grid-template-columns:1fr 1fr;gap:4vw 8vw;background:#302821;color:#f9f5ed;padding:var(--space) var(--paper-edge)}
+ .ed-detail {grid-column:span 2;height:38vw}
+}
+@media(min-width:940px){
+ .ed-rill header{display:grid;grid-template-columns:19% 1fr}
+ .ed-rill header nav.ed-row{flex-direction:column;align-items:flex-start;justify-content:start;padding:3vw}
+ .ed-rill header nav b{font-size:6vw}
+ .ed-rill header nav span{margin-bottom:auto}
+ .ed-rill header nav button{border-top:1px solid var(--line);width:100%;text-align:left}
+ .ed-rill .roast{height:67svh}
+}
+.ed-levain {
+ .bakery{padding:var(--space) var(--paper-edge);display:grid;grid-template-columns:2fr 1fr;gap:6vw}
+ .bakery aside{background:white;align-self:start;border:2px dashed;padding:2.5vw;margin-top:2em}
+ .ed-entries article{display:grid;grid-template-columns:32% 1fr;border-top:2px dotted;padding:2em 0;margin:0}
+ .ed-entries span{font:bold clamp(30px,4vw,80px)/1 Georgia;grid-row:span 2}
+ .starter{background:var(--sky);display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:4vw;padding:var(--space) var(--pad);align-items:center}
+ .starter img{border-radius:50% 50% 0 0 / 36% 36% 0 0}
+ .starter .ed-prose{align-self:start}
+}
+.ed-nagi {
+ .counter,.seating{padding:var(--space) 10vw;display:flex;align-items:center;gap:9vw}
+ .counter .ed-detail{flex:1}
+ .counter .ed-prose{flex:1.1}
+ .counter h2{writing-mode:vertical-rl;float:right;margin:0 0 20px 28px;letter-spacing:.2em}
+ .fish{background:#201d1a}
+ .fish>img{width:100%}
+ .ed-entries article{border-top:1px solid var(--line);padding-top:1.5em}
+ .ed-entries span{float:left;border:1px solid #a83327;padding:.2em .6em;margin-right:1em}
+ .seating>*{flex:1}
+ .seating .ed-facts{border:1px solid var(--line);padding:3em}
+}
+.ed-rouge {
+ .bar-menu{padding:var(--space) 12vw;background:#f4e7d7;color:#451817;text-align:center}
+ .ed-entries{display:flex;justify-content:center;gap:4vw}
+ .ed-entries article{flex:1;margin:0}
+ .ed-entries img{aspect-ratio:.82;border-radius:50% 50% 0 0;margin-bottom:28px}
+ .ed-entries article:nth-child(2){margin-top:6vw}
+ .bar-menu .ed-facts{margin-top:4em;padding-top:2em;border-top:3px double}
+ .bar-menu dl{display:flex;gap:4vw;font-size:14px}
+ .bar-menu dl>div{flex:1;border:0}
+ .afterhours{display:grid;grid-template-columns:49% 1fr;gap:6vw;align-items:center;padding:var(--space) 7vw}
+ .afterhours .ed-chapters{margin-top:3em}
+ .afterhours .ed-detail{position:sticky;top:60px;align-self:start}
+ .afterhours img{aspect-ratio:.8}
+}
+@media(max-width:760px){
+ .ed-rill .beans,.ed-levain .bakery,.ed-levain .starter,.ed-rouge .afterhours{grid-template-columns:1fr;gap:32px}
+ .ed-rill .roastery,.ed-nagi .counter,.ed-nagi .seating,.ed-rouge .ed-entries,.ed-rouge .bar-menu dl{display:flex;flex-direction:column;gap:32px}
+ .ed-rill .beans aside,.ed-levain .bakery aside,.ed-nagi .seating .ed-facts{padding:25px;margin:0;transform:none}
+ .ed-levain .starter img{aspect-ratio:1.3}
+ .ed-levain .ed-entries article{grid-template-columns:1fr}
+ .ed-rouge .afterhours .ed-detail{position:static}
+ .ed-rouge .bar-menu{padding:44px 7vw}
+ .ed-rouge .ed-entries img{width:65%;margin:0 auto 1em}
+ .ed-rouge .bar-menu dl{gap:2px}
+}

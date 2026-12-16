@@ -79,10 +79,6 @@ export default function SalonPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="atelier">
-        <div className="atelier-return">
-          <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "salon-01" } : null}>← 返回展示中心</Link>
-          <span>品牌與聯絡資訊皆為示意</span>
-        </div>
         <Cover />
         <main className="atelier-paper">
           <section id="intro" className="atelier-wrap atelier-split">

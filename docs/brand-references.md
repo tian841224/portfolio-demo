@@ -62,3 +62,21 @@
 2. 從資料挑出首頁必須先顯示的段落。首頁索引和正文共用條目，讀者點選後可跳到對應內容，直接捲動也可讀完。
 3. 首頁資訊、長文、照片和實用資料可依產業重新排序。檢查網站之間的差異時，同時看手機和桌面尺寸，尤其留意文字與照片主體有無重疊。
 4. 新增品牌時，以該產業最需要的互動決定畫面結構。用手機和桌機查核首屏、內文順序、操作結果，以及返回目錄的搜尋條件。
+
+## 從首屏到頁末的閱讀方式
+
+這輪比對同業的次屏與內容頁。每站由各自的 React 元件安排正文、照片與閱讀順序，原先四種共用內文版型已移除。山澗茶席沿用原設計。所有示範站頂端都能返回展示中心，從目錄進入會帶回篩選條件和焦點。
+
+| 類型 | 補充參考 | 改版重點 |
+| --- | --- | --- |
+| 餐飲 | [Intelligentsia](https://www.intelligentsia.com/)、[鮨 よしたけ](https://www.sushi-yoshitake.com/)、[Death & Co](https://www.deathandcompany.com/) | 溪間依烘焙程度排豆單並附沖煮小抄。日麥把出爐時間和店休放在一起。鮨凪從板前細節進入席間說明。紅幕將酒單印成淺色頁，回到暗色介紹吧台。炭室交錯展示兩套晚餐。 |
+| 運動 | [Glo](https://www.glo.com/)、[Touchstone](https://touchstoneclimbing.com/)、[Surfline](https://www.surfline.com/) | 緩身用課程照片安排一週。岩點依岩壁區碼介紹場館。輪界同時比較里程與爬升。浪岸按分鐘讀教學。序速以四天的時間、里程與跑姿並列。 |
+| 企業 | [White & Case](https://www.whitecase.com/)、[First Solar](https://www.firstsolar.com/)、[Spaces](https://www.spacesworks.com/) | 衡理從常見問題進入契約專文。日禾從發電圖表接到巡檢與運維。聯航讓航線代號與文件清單相鄰。鄰座按人數與辦公用途比較空間。 |
+| 設計產品 | [Herman Miller](https://www.hermanmiller.com/products/seating/office-chairs/aeron-chairs/)、[OMEGA](https://www.omegawatches.com/)、[HASAMI PORCELAIN](https://www.hasami-porcelain.com/) | 時敘讓機芯停在說明旁。木序把尺寸線稿與技術資料放在方格紙上。浮香按香調讀三種原料。疊衣在直式刊頭旁展開三套造型。土日隨作品介紹釉色與製程。 |
+| 藝文 | [Tate](https://www.tate.org.uk/whats-on)、[Village Vanguard](https://www.villagevanguard.com/)、[Film Forum](https://filmforum.org/)、[Aperture](https://www.aperture.org/) | 界面以作品大小引導參觀。藍調以開演時間編排三場演出。光座將電影劇照對應場次。頁間沿用選書封面配色連接短評。定格讓黑白照片佔主要篇幅。 |
+| 戶外旅宿 | [REI](https://www.rei.com/learn/expert-advice/hiking-for-beginners.html)、[Sunsail](https://www.sunsail.com/)、[Whistler Blackcomb](https://www.whistlerblackcomb.com/)、[Rainbow Ryders](https://www.rainbowryders.com/) | 稜行以三段步道影像搭配行前清單。帆嶼以航海日誌串起時間與沿岸景色。雪線以標記區分地點。朝空先提供清晨到訪資訊。澄隅把切換房間的控制留在景觀上。 |
+| 生活服務 | [School of Rock](https://www.schoolofrock.com/)，另延續前表各站的同業參考 | 毛球用三種毛質介紹照護。誓日把相冊、時程及分工拆開。和音先試彈再讀課程。枝日依色票換花束。青禾把醫師與科別併排。弧線提供三款車並列比較。 |
+
+### 聆 One
+
+月光銀、深海藍、暖沙三色與五張部件特寫取自以同一張首圖為參照生成的兩組影像，放在 `public/product/finishes/`。輪播、仔細看看與頁尾皆透過 `assets.ts` 讀取相同的 WebP。更新時先核對外殼的徑向髮絲紋、旋鈕和耳墊，再確認三種顏色與順序。產品為虛構，所有圖片為示意。

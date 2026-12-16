@@ -147,7 +147,7 @@ export default function ProductPage() {
           <section className="one-finishes" aria-label="產品配色">
             {colors.map(color => (
               <figure key={color.id}>
-                <img {...image('hero-' + color.id)} alt={'聆 One ' + color.name} loading="lazy" />
+                <img {...image(color.id)} alt={'聆 One ' + color.name} loading="lazy" />
                 <figcaption>{color.name}</figcaption>
               </figure>
             ))}
@@ -155,7 +155,7 @@ export default function ProductPage() {
         </main>
         <footer id="contact">
           <Contact brand="ling" address="台北市南港區聆音路 10 號" note="聆 One 為虛構示範產品" />
-          <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "product-01" } : null}>← 返回展示中心</Link>
+          <Link to={home} state={state?.portalSearch !== undefined ? { focusDemo: "product-01" } : null}>返回展示中心</Link>
         </footer>
       </div>
     </MotionConfig>

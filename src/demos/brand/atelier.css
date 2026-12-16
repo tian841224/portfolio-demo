@@ -168,7 +168,6 @@
   .atelier-hero { position: relative; }
 }
 
-.atelier-return { display:flex; justify-content:space-between; padding:9px 5.4%; color:#726050; font-size:12px; background:var(--ivory); }
 .atelier-hero {
  position:relative; isolation:isolate; overflow:hidden; padding-inline:5.4%; background:var(--ivory); color:var(--espresso);
  display:grid; grid-template-columns:39% 61%; grid-template-rows:auto 1fr auto;
@@ -195,5 +194,4 @@
  .atelier-caption h1 br { display:none; }
  .atelier-local { margin-bottom:1em; font-size:12px; }
  .atelier-pages { padding-right:0; }
- .atelier-return { font-size:10px; }
 }

@@ -77,7 +77,8 @@ test('輪播換張與視窗尺寸改變時都把目前這張捲到中央', () =>
     </MemoryRouter>,
   )
   // jsdom 不做版面配置：清單寬 1000，每張寬 800、相隔 820
-  const size = (node: Element, key: string, value: number) => Object.defineProperty(node, key, { configurable: true, value })
+  const size = (node: Element, key: string, value: number) =>
+    Object.defineProperty(node, key, { configurable: true, value })
   const cards = screen.getAllByRole('listitem')
   const list = cards[0].parentElement!
   size(list, 'clientWidth', 1000)
@@ -105,11 +106,11 @@ test.each([
   open()
   await screen.findByRole('heading', { level: 1 })
   const closer = () => document.getElementById('closer')!
-  expect(within(closer()).getByRole('img').getAttribute('src')).toBe('/sub/product/hero-silver.png')
+  expect(within(closer()).getByRole('img').getAttribute('src')).toBe('/sub/product/finishes/silver.webp')
 
   fireEvent.click(screen.getByRole('button', { name }))
 
-  expect(within(closer()).getByRole('img').getAttribute('src')).toBe(`/sub/product/${file}.png`)
+  expect(within(closer()).getByRole('img').getAttribute('src')).toBe(`/sub/product/finishes/${file}.webp`)
   expect(screen.getByRole('button', { name }).getAttribute('aria-expanded')).toBe('true')
   expect(closer().textContent).toContain(note)
 })
@@ -117,8 +118,11 @@ test.each([
 test('三種配色並列展示，不需要選色或購買', async () => {
   open()
   const gallery = within(await screen.findByRole('region', { name: '產品配色' }))
-  expect(gallery.getAllByRole('img').map(img => img.getAttribute('alt'))).toEqual(
-    ['聆 One 月光銀', '聆 One 深海藍', '聆 One 暖沙'])
+  expect(gallery.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual([
+    '聆 One 月光銀',
+    '聆 One 深海藍',
+    '聆 One 暖沙',
+  ])
   expect(gallery.queryByRole('button')).toBeNull()
   expect(screen.queryByRole('button', { name: /購買|選購|預購/ })).toBeNull()
 })
@@ -167,8 +171,15 @@ test('產品圖都帶原始尺寸，載入前不會讓版面位移', async () =>
   for (const image of images) {
     if (image.getAttribute('src')!.endsWith('.webp')) {
       const src = image.getAttribute('src')!
-      const square = src.endsWith('one-macro.webp') || (src.includes('product/highlights/') && !src.endsWith('commute.webp'))
-      expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(square ? ['1254', '1254'] : ['1672', '941'])
+      if (src.includes('/finishes/')) {
+        expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(['620', '620'])
+        continue
+      }
+      const square =
+        src.endsWith('one-macro.webp') || (src.includes('product/highlights/') && !src.endsWith('commute.webp'))
+      expect([image.getAttribute('width'), image.getAttribute('height')]).toEqual(
+        square ? ['1254', '1254'] : ['1672', '941'],
+      )
       continue
     }
     expect(Number(image.getAttribute('width')) * 9).toBe(Number(image.getAttribute('height')) * 10)
@@ -191,4 +202,12 @@ test('產品頁可閱讀規格及示意聯絡資訊，沒有價格或購物表�
   expect((await screen.findByLabelText('聯絡資訊（示意）')).textContent).toContain('hello@ling.example')
   expect(screen.queryByText(/NT\$/)).toBeNull()
   expect(document.querySelector('input,select,form')).toBeNull()
+})
+
+test('三色輪播及頁尾共用相同的金屬外殼照片', async () => {
+  open()
+  const finishes = await screen.findByRole('region', { name: '產品配色' })
+  const paths = (root: Element) => [...root.querySelectorAll('img')].map((img) => img.getAttribute('src'))
+  expect(paths(finishes)).toEqual(['silver', 'night', 'sand'].map((id) => '/product/finishes/' + id + '.webp'))
+  expect(paths(document.querySelector('#highlights li:last-child')!)).toEqual(paths(finishes))
 })

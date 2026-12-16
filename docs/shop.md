@@ -6,11 +6,11 @@
 
 | 品牌與路徑 | 版面 | 建議試用方式 |
 | --- | --- | --- |
-| 日和生活選物 `#/demos/shop/hiyori` | 側欄生活誌，米白與朱紅 | 點餐桌照上的「＋」，分別開啟手沖組、陶杯、早餐盤與亞麻巾。桌機左側可按品類翻閱圖文短箋，細節從左側展開，購物車以置中紙本訂單呈現。 |
-| 映澤 ÉCLAT `#/demos/shop/eclat` | 藝廊式雙欄，珍珠白與暖灰 | 翻閱珍珠、潮汐、月相三個系列。選「探索作品」進入全螢幕珠寶圖錄，右側購物袋可直接結帳。 |
-| 換檔 SHIFT `#/demos/shop/shift` | 不對稱穿搭畫報，炭黑與螢光黃 | 切換 LOOK 01 和 LOOK 02，點穿搭單品選尺寸。切換格狀與清單，點選商品下方的尺寸即可加入購物車。詳情由底部展開，黑底全頁結帳。 |
-| 方格 3C `#/demos/shop/grid` | 規格清單，鈷藍與深藍 | 切換桌面裝備、個人音訊與移動辦公。搜尋「茶軸」，在清單換規格確認價格，再快速加入或展開詳情。結帳顯示進度與訂單摘要。 |
-| 漫行 ROVE `#/demos/shop/rove` | 全幅旅行主圖與單品長頁，松綠與沙白 | 選 26 吋，再切換深松綠、象牙白與午夜藍。相片隨選色改變，保留已選尺寸。尺寸會顯示容量和建議天數。桌機結帳時，可在右側松綠色區塊核對旅程裝備與總額。 |
+| 日和生活選物 `#/demos/shop/hiyori` | 早餐桌選物 | 點餐桌上的數字看材質與照料方式。切到四人份，壺換大、杯盤各四件。可取消不需要的品項，整組加入。 |
+| 映澤 ÉCLAT `#/demos/shop/eclat` | 首飾畫廊 | 依送禮預算、首飾類型縮小範圍，放大看細節。看戒指時可以用內徑換算歐規戒圍。袋內可選緞帶禮盒並附小卡。 |
+| 換檔 SHIFT `#/demos/shop/shift` | 實穿型錄 | 切換模特兒和單品照、依現貨尺寸找商品，按尺寸快速加入。詳細頁有實穿資訊與尺寸表，可預先指定取貨門市。 |
+| 方格 3C `#/demos/shop/grid` | 分類商城 | 搜尋「鍵盤」，篩選價格，勾選最多三款並排比較。切換軸體會同步更新價格與規格。可以快速加入，或單獨結帳並保留原購物車。 |
+| 漫行 ROVE `#/demos/shop/rove` | 行李箱選配 | 選一週行程，再切換象牙白。核對容量與外徑，選配收納袋。購物車依出發時間提示配送。 |
 
 ## 模擬結帳
 
@@ -24,15 +24,18 @@
 
 操作只存在該店頁面的記憶體。重設、重新整理或離開店舖會清除購物車、收藏、訂單與庫存變動。所有品牌、商品與交易皆為展示用，無須填寫個資，不會連接金流、寄送通知或實際出貨。
 
-## 設計與素材
+## 同業設計與素材
 
-- [MUJI](https://www.muji.com/jp/ja/store) 的生活特集和 [IKEA](https://www.ikea.com.tw/zh) 的空間導覽提供情境選購的方向。日和以早餐桌串起四件日用品。
-- [Nike](https://www.nike.com/tw/) 的當季主題與穿搭導購，應用在 SHIFT 的雙人畫報和切換商品。參考 [Apple 選購 MacBook Air](https://www.apple.com/tw/shop/buy-mac/macbook-air) 的規格選擇與即時報價，設計 ROVE 的配色與尺寸操作。
-- 透過 [Awwwards 電商案例](https://www.awwwards.com/websites/e-commerce/)、[Lapa Ninja 電商頁面](https://www.lapa.ninja/category/ecommerce/) 和 [Shopify 佈景主題](https://themes.shopify.com/) 比較首頁構圖與商品陳列密度。映澤用留白聚焦單件珠寶，方格以橫向清單逐列展示規格與售價。Dribbble 這次未能讀取作品內容。
-- `public/shop/<品牌代號>/` 內的 30 張商品照、5 張主視覺與 1 張行李箱細節照均為本次以 OpenAI 圖像生成工具製作的虛構素材。每店另有兩張衍生縮圖供展示中心使用。圖片從專案本機載入，沒有下載或嵌入參考站的圖片。
+- 方格借鏡 [PChome 24h](https://24h.pchome.com.tw/) 的分類搜尋與 [momo](https://www.momoshop.com.tw/main/Main.jsp) 的促銷分區。參考 [Logitech](https://www.logitech.com/zh-tw/products/keyboards.html) 的連線條件與 [Keychron](https://www.keychron.com/collections/75-layout-keyboards) 的配列分法。搜尋、加入、比較和直接下單共用選定規格。
+- SHIFT 參考 [UNIQLO](https://www.uniqlo.com/tw/zh_TW/) 的服裝分類與[單品頁](https://www.uniqlo.com/us/en/products/E465185-000/00)的量測方式。外套看衣長和胸寬，褲裝看腰圍和褲長，眼鏡用鏡框與鏡腳長度。
+- 日和參考 [MUJI](https://www.muji.com/jp/ja/store) 以日常情境整理生活用品，讓一個早餐場景可直接配齊。
+- 映澤參考 [Tiffany](https://www.tiffany.com/jewelry/rings/) 依品類瀏覽及 [Pandora](https://tw.pandora.net/zh/) 的送禮體驗。預算以有庫存規格的最低價計算。
+- 漫行參考 [Away](https://www.awaytravel.com/suitcases/carry-on) 的箱體細節與 [Samsonite](https://www.samsonite.com.tw/) 的行李尺寸標示。航空公司對登機箱的限制仍須個別確認。
+
+商品和情境圖均為生成素材。此次增加九張 3C 商品照與六張 SHIFT 實穿圖。尺碼、身高、重量、容量、產品規格與庫存皆為示範資料。實穿圖供展示搭配，無法作為實品尺寸保證。
 
 ## 程式與驗證
 
-- 五間店的目錄資料在 `src/demos/shop/catalog.tsx`。首頁主視覺在 `Campaigns.tsx`，五組商品清單及選購操作在 `Listings.tsx`，各品牌版面在 `themes.css`、`collections.css` 與 `grid.css`。共用瀏覽元件與結帳由 `Store.tsx`、`Controls.tsx`、`Checkout.tsx`、`shop.css` 及 `purchase.css` 組成。
-- `products.ts` 管理各店六筆商品與規格。`commerce.ts` 計算金額、數量與庫存。`useShop.ts` 管理單店狀態與付款結果。
-- 執行 `npm test` 驗證五店正常下單、失敗重試、折扣與運費、換色、庫存和取消。執行 `npm run build` 檢查型別與靜態輸出。手動驗收時可依上表逐一從各店主視覺進入，另測試手機、鍵盤、關閉對話框、返回展示中心和重設。
+各店的首頁及詳細頁在 `src/demos/shop/` 下的 `Hiyori.tsx`、`Eclat.tsx`、`Shift.tsx`、`Grid.tsx` 和 `Rove.tsx`。型錄與規格分別由 `products.ts` 和 `devices.ts` 維護。共用庫存、訂單與計價在 `commerce.ts` 和 `useShop.ts`。套組須全部有足夠庫存才會一次加入。結帳偏好會保存在當次訂單內，所有交易限前端模擬，離開商店後清除。
+
+執行 `npm run build` 和 `npm test`，再用窄螢幕與桌機檢查各店的尺寸、選色、促銷、付款拒絕與重試、訂單查詢、取消及返回展示中心。

@@ -15,7 +15,7 @@
 .one nav {
   position: sticky;
   z-index: 20;
-  top: 0;
+  top: var(--demo-bar,0px);
   height: var(--nav);
   padding: 0 5.5vw;
   gap: 3vw;
@@ -75,7 +75,7 @@
 .one-part > button { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 18px; padding: 14px 0; }
 .one-part > button span { font-size: 22px; font-weight: 300; }
 .one-part p { color: #5d5d62; margin: 2px 0 24px; line-height: 1.8; font-size: 14px; }
-.one-model img { max-height: 620px; width: 100%; object-fit: contain; filter: drop-shadow(0 26px 24px #0002); }
+.one-model img { max-height: 620px; width: 100%; object-fit: contain; margin: auto; mix-blend-mode: multiply; }
 .one-sound { display: grid; grid-template-columns: 48% 45%; gap: 7%; padding-block: 120px; align-items: center; }
 .one-detail { overflow: hidden; }
 .one-sound p { margin: 24px 0; color: var(--fog); line-height: 1.9; text-wrap: pretty; }
@@ -127,7 +127,7 @@
   .one #highlights li img { width: 100%; height: 64%; }
   .one #highlights li p { margin-top: 8px; }
   .one #closer, .one-sound, .one #spec { grid-template-columns: 100%; gap: 0; }
-  .one-model { grid-row: 1; margin-bottom: 30px; position: sticky; top: var(--nav); background: #f1f0ee; z-index: 2; }
+  .one-model { grid-row: 1; margin-bottom: 30px; position: sticky; top: calc(var(--demo-bar,0px) + var(--nav)); background: #f1f0ee; z-index: 2; }
   .one-model img { height: min(34svh,320px); padding: 14px; }
   .one-part button { scroll-margin-top: calc(var(--nav) + min(34svh,320px)); }
   .one-detail { margin-bottom: 36px; }
@@ -160,4 +160,21 @@
  .one-hero-copy p { font-size:clamp(44px,12vw,76px); }
  .one-console { margin:1em 0; }
  .one-bottom { padding-top:0; }
+}
+
+.one #highlights li:has(.one-trio) { flex-direction: column; align-items: start; justify-content: center; gap: 1.5vw; background:#e8e7e6; color:#16181b; }
+.one #highlights li:has(.one-trio) p { max-width:none; margin-top:8px; }
+.one #highlights li:has(.one-trio) span { color:#595c60; }
+.one-trio { display:flex; width:100%; gap:1px; justify-content:center; }
+.one #highlights .one-trio img { width:33.333%; height:auto; max-width:380px; min-width:0; mix-blend-mode:multiply; }
+.one-finishes img { width:100%; }
+@media (max-width:700px){
+ .one #highlights li:has(.one-trio) { gap:24px; }
+ .one-trio { flex-wrap:wrap; }
+ .one #highlights .one-trio img { width:46%; }
+}
+
+@media(max-width:700px){
+ .one-finishes { grid-template-columns:1fr; gap:32px; padding:9vw 10vw; }
+ .one-finishes figcaption{margin-top:14px}
 }

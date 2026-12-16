@@ -64,3 +64,22 @@
  .aoba-clinic img { height:34svh; }
  .aoba-nav button { padding:1.4em 0; }
 }
+
+@media(min-width:970px){
+ .aoba header{display:grid;grid-template-columns:1fr 18%}
+ .aoba header nav{grid-column:1/-1}
+ .aoba-clinic{padding:4vw;background:#e3f3ed}
+ .aoba-clinic h1{font-size:3.65vw}
+ .aoba-clinic img{height:49svh}
+ .aoba-nav{grid-template-columns:1fr;background:#eff7f4}
+ .aoba-nav button{padding:18px 8%;text-align:left}
+ .aoba-nav button:after{content:'＋';float:right}
+ .aoba-nav button[aria-current=true]:after{content:'←'}
+ #aoba-visit{display:block}
+ .aoba-directory{position:static;display:flex;align-items:center;gap:3vw;padding-bottom:2vw}
+ .aoba-directory h2{margin-right:auto}
+ .aoba-directory :is(p,button){margin-top:0}
+ .aoba-visit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+ .aoba-visit-grid>div{display:block}
+ .aoba-visit-grid img{aspect-ratio:1.36;margin-bottom:20px}
+}

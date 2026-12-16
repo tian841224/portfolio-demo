@@ -60,3 +60,24 @@
  .pace-track button { padding:.8em; }
  .pace-track img { height:34svh; }
 }
+
+.pace-track{position:relative;isolation:isolate;display:flex;background:#0c100e;color:white;min-height:72svh}
+.pace-track img{position:absolute;inset:0;height:100%;z-index:-2;object-position:68% center}
+.pace-track::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#04080aee,transparent 83%)}
+.pace-track h1{color:var(--acid);font-size:clamp(80px,13vw,246px)}
+.pace-track [aria-current=true]{background:var(--acid);color:#0c100e}
+@media(min-width:960px){
+ #pace-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+ #pace-list h2{grid-column:1/-1}
+ .pace-row{display:flex;flex-direction:column;align-items:start;gap:18px}
+ .pace-row strong{order:-1}
+ .pace-row img{aspect-ratio:1.25}
+ .pace-row h3{font-size:23px}
+}
+@media(max-width:750px){
+ .pace-track{min-height:65svh;align-items:end}
+ .pace-track::before{background:linear-gradient(0deg,#0d0e0efa,#15170e8c 42%,transparent)}
+ .pace-track h1{font-size:22vw}
+ .pace-track>div{width:100%;padding:6vw}
+ .pace-track button{margin-top:14px}
+}

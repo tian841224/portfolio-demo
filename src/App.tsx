@@ -1,8 +1,20 @@
 import { Suspense } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from './demos/ErrorBoundary.tsx'
 import { PortalPage } from './portal/PortalPage.tsx'
 import { demos } from './demos/registry.ts'
+
+function DemoReturn({ id }: { id?: string }) {
+  const { state } = useLocation()
+  const search = state?.portalSearch
+  return (
+    <div className="demo-return">
+      <Link to={{ pathname: '/', search }} state={id && search !== undefined ? { focusDemo: id } : null}>
+        ← 返回展示中心
+      </Link>
+    </div>
+  )
+}
 
 export function App() {
   const { pathname } = useLocation()
@@ -13,8 +25,27 @@ export function App() {
       <ErrorBoundary key={pathname}>
         <Routes>
           <Route path="/" element={<PortalPage />} />
-          <Route path="/demos/brand" element={<PortalPage />} />
-          {demos.map(({ id, path, Page }) => <Route key={id} path={path} element={<Page />} />)}
+          <Route
+            path="/demos/brand"
+            element={
+              <>
+                <DemoReturn />
+                <PortalPage />
+              </>
+            }
+          />
+          {demos.map(({ id, path, Page }) => (
+            <Route
+              key={id}
+              path={path}
+              element={
+                <>
+                  <DemoReturn id={id} />
+                  <Page />
+                </>
+              }
+            />
+          ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </ErrorBoundary>

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './company.css'
 
 export function Axis() {
-  const { cover, subject, title, entries, article, story, facts, image, guide, drawing } = parts('axis')
+  const { cover, subject, title, entries, article, story, facts, image, guide } = parts('axis')
   const issues = ['驗收標準應該怎麼寫？', '插畫可以給海外門市使用嗎？', '誰來整理每月收到的合約？']
   return (
     <>
@@ -44,25 +44,25 @@ export function Axis() {
             </details>
           ))}
         </section>
-        {guide}
-        <Spread treatment="counsel">
+
+        <div className="brief">
+          {guide}
+          {facts}
+        </div>
+        <div className="byline">
+          {image}
           <div>
             {article}
             {story}
           </div>
-          {image}
-        </Spread>
-        <Spread treatment="quiet">
-          {facts}
-          {drawing}
-        </Spread>
+        </div>
       </main>
     </>
   )
 }
 
 export function Helios() {
-  const { cover, closeup, subject, title, article, story, facts, image, guide, drawing } = parts('helios')
+  const { cover, closeup, subject, title, article, story, facts, image, guide } = parts('helios')
   const [detail, setDetail] = useState(false)
   const [hour, setHour] = useState(2)
   const watts = [8, 53, 88, 65, 17]
@@ -106,18 +106,15 @@ export function Helios() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="edge">
-          {image}
+        <div className="panel-array">
           {guide}
-        </Spread>
-        {facts}
-        <Spread>
+          {image}
+          {facts}
+        </div>
+        <div className="generation">
           {article}
-          <div>
-            {drawing}
-            {story}
-          </div>
-        </Spread>
+          {story}
+        </div>
       </main>
     </>
   )
@@ -184,25 +181,25 @@ export function Relay() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="logistics">
+        <div className="manifest">
           {guide}
-          {facts}
-        </Spread>
-        {story}
-        <Spread treatment="edge">
-          <div>
+          <aside>
             {drawing}
-            {article}
-          </div>
+            {facts}
+          </aside>
+        </div>
+        <div className="terminal">
+          {article}
           {image}
-        </Spread>
+          {story}
+        </div>
       </main>
     </>
   )
 }
 
 export function Desk() {
-  const { cover, shot, subject, title, entries, article, story, facts, image, guide, drawing } = parts('desk')
+  const { cover, shot, subject, title, entries, article, story, facts, image, guide } = parts('desk')
   const [room, setRoom] = useState(-1)
   return (
     <>
@@ -232,18 +229,15 @@ export function Desk() {
         </div>
       </header>
       <main id="reading">
-        {guide}
-        <Spread treatment="office-day">
+        <div className="spaces">
+          {facts}
+          {guide}
+        </div>
+        <div className="resident">
           {image}
-          <div>
-            {article}
-            {facts}
-          </div>
-        </Spread>
-        <Spread treatment="band">
-          {drawing}
-          {story}
-        </Spread>
+          {article}
+        </div>
+        {story}
       </main>
     </>
   )

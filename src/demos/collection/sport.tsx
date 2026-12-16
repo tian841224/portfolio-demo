@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './sport.css'
 
 export function Soma() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('soma')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('soma')
   const [practice, setPractice] = useState(0)
   return (
     <>
@@ -39,25 +39,20 @@ export function Soma() {
         </div>
       </header>
       <main id="reading">
-        <div className="ed-letter">
-          {drawing}
-          {article}
-        </div>
         {guide}
-        <Spread treatment="soft">
-          <div>
-            {story}
-            {facts}
-          </div>
+        <div className="mat">
+          {article}
           {image}
-        </Spread>
+          {facts}
+        </div>
+        {story}
       </main>
     </>
   )
 }
 
 export function Crux() {
-  const { cover, shot, subject, entries, article, story, facts, image, guide, drawing } = parts('crux')
+  const { cover, shot, subject, entries, article, story, facts, image, guide } = parts('crux')
   const [wall, setWall] = useState(2)
   return (
     <>
@@ -87,25 +82,22 @@ export function Crux() {
         </div>
       </header>
       <main id="reading">
-        {guide}
-        <Spread treatment="edge">
-          <div>
-            {facts}
-            {story}
-          </div>
+        <div className="boulder">
+          {guide}
+          {facts}
+        </div>
+        <div className="chalk">
           {image}
-        </Spread>
-        <Spread treatment="band">
           {article}
-          {drawing}
-        </Spread>
+        </div>
+        {story}
       </main>
     </>
   )
 }
 
 export function Velo() {
-  const { cover, title, entries, article, story, facts, image, guide, drawing } = parts('velo')
+  const { cover, title, entries, article, story, facts, image, guide } = parts('velo')
   const [ride, setRide] = useState(1)
   const profiles = [
     '0,81 36,80 46,83 59,80 90,82 120,79 140,83 180,81 220,83 233,77 260,82 300,81',
@@ -147,27 +139,22 @@ export function Velo() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="route-book">
-          {guide}
-          <div>
-            {drawing}
-            {facts}
-          </div>
-        </Spread>
-        <Spread treatment="edge">
+        {guide}
+        <div className="peloton">
           {image}
-          <div>
-            {article}
-            {story}
-          </div>
-        </Spread>
+          <aside>{facts}</aside>
+        </div>
+        <div className="club">
+          {article}
+          {story}
+        </div>
       </main>
     </>
   )
 }
 
 export function Tide() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('tide')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('tide')
   const [step, setStep] = useState(0)
   return (
     <>
@@ -211,16 +198,16 @@ export function Tide() {
             <p>{entries[step][2]}</p>
           </section>
         </div>
-        <Spread treatment="lesson">
-          {article}
-          {drawing}
-        </Spread>
-        <Spread treatment="edge">
+
+        <div className="breaks">
           {guide}
+          {facts}
+        </div>
+        <div className="beach">
           {image}
-        </Spread>
+          {article}
+        </div>
         {story}
-        {facts}
       </main>
     </>
   )

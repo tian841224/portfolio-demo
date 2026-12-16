@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './dining.css'
 
 export function Rill() {
@@ -40,27 +40,26 @@ export function Rill() {
             咖啡粉 {cups * 15} g　／　熱水 {cups * 240} ml　／　90°C
           </output>
         </div>
-        <Spread treatment="coffee-notes">
-          <div>
-            {drawing}
-            {article}
-          </div>
+
+        <div className="beans">
           {guide}
-        </Spread>
-        <Spread treatment="edge">
-          {image}
-          <div>
-            {story}
+          <aside>
+            {drawing}
             {facts}
-          </div>
-        </Spread>
+          </aside>
+        </div>
+        <div className="roastery">
+          {image}
+          {article}
+          {story}
+        </div>
       </main>
     </>
   )
 }
 
 export function Levain() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('levain')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('levain')
 
   return (
     <>
@@ -88,25 +87,23 @@ export function Levain() {
           {cover}
           <p>民生社區的天然酵母麵包房　 · 　週三至週日</p>
         </div>
-        {guide}
-        <Spread treatment="flour">
+
+        <div className="bakery">
+          {guide}
+          <aside>{facts}</aside>
+        </div>
+        <div className="starter">
+          {article}
           {image}
-          <div>
-            {article}
-            {story}
-          </div>
-        </Spread>
-        <Spread treatment="band">
-          {facts}
-          {drawing}
-        </Spread>
+          {story}
+        </div>
       </main>
     </>
   )
 }
 
 export function Nagi() {
-  const { cover, shot, entries, article, story, facts, image, guide, drawing } = parts('nagi')
+  const { cover, shot, entries, article, story, facts, image, guide } = parts('nagi')
   const [piece, setPiece] = useState(1)
   return (
     <>
@@ -131,26 +128,25 @@ export function Nagi() {
         <button onClick={() => go('guide')}>季 節 握 鮨　 ↓</button>
       </header>
       <main id="reading">
-        <Spread treatment="counter-seat">
-          {article}
+        <div className="counter">
           {image}
-          {story}
-        </Spread>
+          {article}
+        </div>
         <div className="fish">
           {cover}
           {guide}
         </div>
-        <Spread treatment="quiet">
-          {drawing}
+        <div className="seating">
+          {story}
           {facts}
-        </Spread>
+        </div>
       </main>
     </>
   )
 }
 
 export function Rouge() {
-  const { cover, shot, entries, article, story, facts, image, guide, drawing } = parts('rouge')
+  const { cover, shot, entries, article, story, facts, image, guide } = parts('rouge')
   const [glass, setGlass] = useState(0)
   const menu = useRef<HTMLDialogElement>(null)
   return (
@@ -192,18 +188,17 @@ export function Rouge() {
         <small>未滿十八歲禁止飲酒　·　飲酒後請勿駕車</small>
       </header>
       <main id="reading">
-        <Spread treatment="drinks">
-          {image}
+        <div className="bar-menu">
           {guide}
-        </Spread>
-        <div className="ed-letter">
-          {drawing}
-          {article}
-        </div>
-        <Spread>
-          {story}
           {facts}
-        </Spread>
+        </div>
+        <div className="afterhours">
+          {image}
+          <div>
+            {article}
+            {story}
+          </div>
+        </div>
       </main>
     </>
   )

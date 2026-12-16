@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { Link, useLocation } from 'react-router'
 import { MotionConfig } from 'motion/react'
 import { Contact, Reveal, scrollTo } from '../shared.tsx'
 import { TeaMark, teaPhoto } from './Brand.tsx'
@@ -20,7 +19,6 @@ const sections = [
 ] as const
 
 function Navigation() {
-  const { state } = useLocation()
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
 
@@ -37,11 +35,7 @@ function Navigation() {
         onClick={() => { dialog.current?.showModal(); setOpen(true) }}>
         <span aria-hidden="true" />目錄
       </button>
-      <Link to={{ pathname: '/', search: state?.portalSearch }}
-        state={state?.portalSearch !== undefined ? { focusDemo: 'tea-01' } : null}
-        aria-label="返回展示中心" className="san-return">
-        <span>返回展示中心</span><Arrow direction="left" />
-      </Link>
+      <button className="san-return" aria-label="前往茶席地址" onClick={() => goTo('visit')}><span>山上喝茶</span><Arrow direction="down" /></button>
     </nav>
     <dialog id="san-contents" className="san-contents" ref={dialog} onClose={() => setOpen(false)}
       aria-label="山澗目錄" onClick={event => { if (event.currentTarget === event.target) dialog.current?.close() }}>

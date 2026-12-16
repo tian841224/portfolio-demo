@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { products } from './products.ts'
-import { initial, remaining, setUnits, totals, units, type Order } from './commerce.ts'
+import { addLines, initial, remaining, setUnits, totals, units, type Order } from './commerce.ts'
 
 const [pot, cup] = products.hiyori
 
@@ -32,4 +32,15 @@ test('取消一筆訂單只釋放該筆的庫存', () => {
   expect(remaining(orders, pot, 1)).toBe(1)
   expect(remaining(orders, pot, 0)).toBe(5)
   expect(setUnits([], orders, pot, 1, 2)).toHaveLength(0)
+})
+
+test('整組加入在任何品項超量時都不變更原購物車', () => {
+  const cart = [{ item: pot, variant: 0, qty: 1 }]
+  const incoming = [
+    { item: cup, variant: 1, qty: 1 },
+    { item: pot, variant: 0, qty: 5 },
+  ]
+  expect(addLines(cart, [], incoming)).toBe(cart)
+  expect(cart).toEqual([{ item: pot, variant: 0, qty: 1 }])
+  expect(addLines(cart, [], [incoming[0], incoming[0]])).toEqual([...cart, { item: cup, variant: 1, qty: 2 }])
 })

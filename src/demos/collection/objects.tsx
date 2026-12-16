@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './objects.css'
 
 export function Hours() {
@@ -36,18 +36,16 @@ export function Hours() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="mechanism">
+        <div className="movement">
           {image}
-          <div>
-            {article}
-            {guide}
-          </div>
-        </Spread>
-        {story}
-        <Spread treatment="quiet">
+          {guide}
+        </div>
+        <div className="calibre">
+          {article}
           {drawing}
           {facts}
-        </Spread>
+        </div>
+        {story}
       </main>
     </>
   )
@@ -105,25 +103,26 @@ export function Form() {
           {shot(0, '白橡木榫接細節')}
           {shot(1, '亞麻椅墊接縫')}
         </div>
-        <Spread treatment="technical">
+
+        <div className="oak">
+          {guide}
+          {article}
+        </div>
+        <div className="blueprint">
           {drawing}
           {facts}
-        </Spread>
-        <Spread treatment="oak">
-          {guide}
-          {image}
-        </Spread>
-        <Spread>
+        </div>
+        <div className="joinery">
           {story}
-          {article}
-        </Spread>
+          {image}
+        </div>
       </main>
     </>
   )
 }
 
 export function Scent() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('scent')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('scent')
   const [note, setNote] = useState(0)
   return (
     <>
@@ -158,25 +157,22 @@ export function Scent() {
         </section>
       </header>
       <main id="reading">
-        <div className="ed-letter">{article}</div>
-        <Spread treatment="essences">
-          {image}
+        <div className="pyramid">
           {guide}
-        </Spread>
-        <Spread>
-          <div>
-            {drawing}
-            {facts}
-          </div>
+          {article}
+        </div>
+        <div className="apothecary">
+          {image}
           {story}
-        </Spread>
+          {facts}
+        </div>
       </main>
     </>
   )
 }
 
 export function Layer() {
-  const { cover, shot, subject, entries, article, story, facts, image, guide, drawing } = parts('layer')
+  const { cover, shot, subject, entries, article, story, facts, image, guide } = parts('layer')
   const [look, setLook] = useState(0)
   return (
     <>
@@ -207,21 +203,18 @@ export function Layer() {
         </div>
       </header>
       <main id="reading">
-        <div className="fabric">
-          {cover}
+        {guide}
+        <div className="selvedge">
           {image}
+          {article}
         </div>
-        <Spread treatment="lookbook">
-          {guide}
+        <div className="seams">
           <div>
-            {article}
+            {cover}
             {story}
           </div>
-        </Spread>
-        <Spread treatment="quiet">
           {facts}
-          {drawing}
-        </Spread>
+        </div>
       </main>
     </>
   )

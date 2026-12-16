@@ -66,7 +66,7 @@ test('選茶杯或按方向鍵，同時改變品茶筆記與三泡時間', () =>
 test('從目錄搜尋茶葉進站，返回時保留搜尋與作品焦點', async () => {
   render(<MemoryRouter initialEntries={['/?category=service&q=茶葉']}><App /></MemoryRouter>)
   fireEvent.click(screen.getByRole('link', { name: '體驗 山澗茶席 SAN' }))
-  fireEvent.click(await screen.findByRole('link', { name: '返回展示中心' }))
+  fireEvent.click(await screen.findByRole('link', { name: '← 返回展示中心' }))
   expect(screen.getByRole('searchbox')).toHaveProperty('value', '茶葉')
   expect(document.activeElement?.id).toBe('work-tea-01')
 })

@@ -59,7 +59,7 @@ function ComingSoon({ type }: { type: WebsiteType }) {
 
 export function PortalPage() {
   const [params, setParams] = useSearchParams()
-  const { pathname, state } = useLocation()
+  const { state } = useLocation()
   const type = currentType(params)
   const shop = type.id === 'shop'
   const tabKey = shop ? 'industry' : 'category'
@@ -167,7 +167,6 @@ export function PortalPage() {
               </section>
             </>
           )}
-          {pathname === '/demos/brand' && <Link className="directory-back" to="/">← 返回展示中心</Link>}
         </div>
       </main>
     </div>

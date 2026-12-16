@@ -1,12 +1,10 @@
-// 圖片由 scripts/render-product.mjs 算出，放在 public/product/
+// 三個展示區共用同一組產品照片。
 export const colors = [
   { id: 'silver', name: '月光銀' },
   { id: 'night', name: '深海藍' },
   { id: 'sand', name: '暖沙' },
-]
+] as const
 
-/** 回傳 <img> 需要的來源與原始尺寸，載入前就保留版面高度 */
 export function image(name: string) {
-  const width = name.startsWith('hero-') ? 1600 : 1200
-  return { src: `${import.meta.env.BASE_URL}product/${name}.png`, width, height: (width * 9) / 10 }
+  return { src: import.meta.env.BASE_URL + 'product/finishes/' + name + '.webp', width: 620, height: 620 }
 }

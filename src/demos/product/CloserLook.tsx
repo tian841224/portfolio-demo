@@ -12,7 +12,7 @@ const parts = [
 export function CloserLook() {
   const [open, setOpen] = useState<string | null>(null)
   const part = parts.find(item => item.id === open)
-  const art = part?.art ?? 'hero-silver'
+  const art = part?.art ?? 'silver'
   const alt = part?.alt ?? '聆 One 月光銀'
 
   return (

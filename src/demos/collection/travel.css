@@ -33,7 +33,6 @@
  .daybreak button { position:absolute; z-index:1; bottom:6%; left:50%; transform:translateX(-50%); padding:1em 2em; background:#fff5df; border-radius:60px; }
  .daybreak > div { margin:auto; height:53svh; position:relative; clip-path:ellipse(60% 100% at 50% 100%); }
  .daybreak img { position:absolute; }
- .wind { padding:6vw; display:flex; justify-content:center; align-items:center; gap:7vw; }
 }
 .ed-snow {
  .snow-brand { display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:white; padding:1em 4vw; }
@@ -62,9 +61,89 @@
  .ed-sail .logbook small { font-size:10px; }
  .ed-dawn .daybreak section { padding:10vw 0; }
  .ed-dawn h1 { white-space:pre-line; }
- .ed-dawn .wind { flex-direction:column; }
  .ed-snow .snowfield { grid-template-columns:1fr; }
  .ed-snow .snowfield > div { height:30svh; }
  .ed-snow .snowfield svg { width:80%; margin:auto; }
  .ed-snow header nav button { padding:12px; }
+}
+
+.ed-ridge{
+ .trailhead{display:grid;grid-template-columns:1.9fr 1fr;align-items:start;gap:6vw;padding:var(--space) var(--paper-edge)}
+ .trailhead aside{background:var(--ink);color:var(--paper);--line:#132b2344;padding:3vw;position:sticky;top:10vh}
+ .trailhead .ed-sketch{width:60%;margin-bottom:1em}
+ .ed-entries article{position:relative;border-left:1px dotted;padding:0 0 36px 4vw;margin:0}
+ .ed-entries article:before{content:"";width:15px;height:15px;border-radius:100%;position:absolute;left:-8px;top:0;background:var(--accent)}
+ .ed-entries img{aspect-ratio:2.6;margin-bottom:20px}
+ .ed-entries span{float:right;color:var(--accent);font:italic 25px Georgia}
+ .field{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw 9vw;padding:0 var(--pad) var(--space)}
+ .field .ed-detail{grid-column:1/-1;height:44vw}
+ .field .ed-prose h2{font-size:3.5vw}
+}
+.ed-sail{
+ .ed-guide{border-top:1px solid var(--line)}
+ .guide-title{max-width:40em;text-align:center;margin:auto}
+ .ed-entries{max-width:1200px;margin:4vw auto 0}
+ .ed-entries article{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto 1fr;column-gap:9vw;position:relative;margin:0;padding-block:2vw}
+ .ed-entries article:before{content:'';height:100%;border-left:1px solid var(--line);position:absolute;left:50%}
+ .ed-entries img{height:100%;max-height:420px;grid-row:span 3;aspect-ratio:1.4}
+ .ed-entries span{align-self:end;font:italic 4vw/1 Georgia}
+ .ed-entries article:nth-child(even) img{grid-area:1/2/4/3}
+ .porthole{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:4vw;padding:var(--space) var(--pad);--line:#ffffff55}
+ .porthole .ed-detail{align-self:center}
+ .porthole .ed-detail img{border-radius:50%;aspect-ratio:1;outline:1px solid;outline-offset:10px}
+}
+.ed-dawn {
+ .balloon{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4vw;padding:var(--space) var(--paper-edge);align-items:center}
+ .balloon img{border-radius:50% / 35%;aspect-ratio:.74}
+ .flight{background:#fffbf4;padding:var(--space) 8vw}
+ .flight .guide-title{margin:auto;text-align:center;max-width:40em}
+ .flight .ed-entries,.flight .ed-chapters{display:flex;gap:5vw}
+ .flight .ed-entries article,.flight .ed-chapters article{flex:1;margin:0}
+ .flight .ed-entries span{font:italic 4vw Georgia;color:var(--accent)}
+ .flight .ed-chapters{border-top:1px solid var(--line);margin-top:5vw;padding-top:4vw}
+}
+.ed-snow {
+ .ski-lifts{display:grid;grid-template-columns:1.7fr 1fr;align-items:start;gap:4vw;padding:var(--space) 4vw;background:#fff}
+ .ski-lifts .ed-facts{padding:3vw;background:var(--paper)}
+ .ski-lifts .ed-entries article{padding:20px 0;margin:0;border-top:1px solid var(--line);display:grid;grid-template-columns:24% 1fr}
+ .ski-lifts .ed-entries span{grid-row:span 2;font:italic 800 3vw var(--sans)}
+ .ski-lifts .ed-entries span:before{content:'●';color:#007657;margin-right:8px;font-size:.6em}
+ .ski-lifts .ed-entries article+article span:before{content:'■';color:#176cc1}
+ .ski-lifts .ed-entries article:last-child span:before{content:'◆';color:#151b23}
+ .ski-lodge{display:grid;grid-template-columns:38% 1fr;align-items:center;background:var(--ink);color:white}
+ .ski-lodge .ed-prose{padding:4vw}
+}
+@media(max-width:760px){
+ .ed-ridge .trailhead,.ed-ridge .field,.ed-sail .porthole,.ed-dawn .balloon,.ed-snow .ski-lifts,.ed-snow .ski-lodge{grid-template-columns:1fr;gap:26px}
+ .ed-ridge .trailhead aside,.ed-snow .ski-lifts .ed-facts,.ed-snow .ski-lodge .ed-prose{padding:26px;position:static}
+ .ed-ridge .field .ed-prose h2{font-size:26px}
+ .ed-ridge .ed-entries article{padding-left:25px}
+ .ed-ridge .ed-entries img{aspect-ratio:1.6}
+ .ed-sail .ed-entries article{display:block;margin-top:30px}
+ .ed-sail .ed-entries article:before{content:none}
+ .ed-sail .ed-entries span{font-size:34px;margin-top:18px}
+ .ed-sail .porthole .ed-detail img,.ed-dawn .balloon img{width:68%;margin:14px auto}
+ .ed-dawn .flight .ed-entries,.ed-dawn .flight .ed-chapters{flex-direction:column;gap:25px;padding-top:28px}
+ .ed-dawn .flight .ed-entries span{font-size:30px}
+ .ed-snow .ski-lifts .ed-entries article{grid-template-columns:28% 1fr}
+ .ed-snow .ski-lifts .ed-entries span{font-size:20px}
+ .ed-snow .ski-lifts .ed-entries p{grid-column:1/-1}
+}
+
+@media(min-width:980px){
+ .ed-ridge header{display:grid;grid-template-columns:1fr 33%;grid-template-rows:auto 1fr;align-items:center;gap:4vw;min-height:82svh;--veil:linear-gradient(65deg,#13271be0,transparent)}
+ .ed-ridge header nav{grid-column:1/-1}
+ .ed-ridge .ascent{margin:0;padding:0}
+ .ed-ridge .treks{flex-direction:column;gap:2px}
+ .ed-ridge .treks button{background:#15271ecc;color:var(--ink);border-left:3px solid var(--accent)}
+ .ed-ridge .treks img{width:29%;aspect-ratio:1.05}
+ .ed-ridge .treks button:hover{color:var(--paper)}
+ .ed-sail header{display:grid;grid-template-columns:1fr 35%}
+ .ed-sail .logbook{grid-column:1/-1}
+ .ed-sail .voyage{height:75svh}
+ .ed-sail .log{display:flex;flex-direction:column;gap:24px;padding:3vw;justify-content:center;text-align:center}
+ .ed-sail .clock{display:flex;gap:0;width:100%}
+ .ed-sail .clock button{padding:14px 0;text-align:center;border:0;border-bottom:1px solid}
+ .ed-sail .clock button[aria-current=true]{background:var(--ink);color:white}
+ .ed-sail .log img{width:59%;aspect-ratio:1}
 }

@@ -6,7 +6,12 @@ export const lineId = (line: Line) => line.item.id + '-' + line.variant
 export const lineAmount = (line: Line) => line.item.variants[line.variant].price * line.qty
 
 export const delivery = {
-  home: { label: '宅配到府', fee: 100, eta: '2–3 個工作天', places: ['台北市大安區示範路 8 號', '台中市西區日光巷 15 號 3 樓'] },
+  home: {
+    label: '宅配到府',
+    fee: 100,
+    eta: '2–3 個工作天',
+    places: ['台北市大安區示範路 8 號', '台中市西區日光巷 15 號 3 樓'],
+  },
   store: { label: '門市取貨', fee: 0, eta: '1–2 個工作天', places: ['台北信義店', '台中草悟店', '高雄港灣店'] },
 }
 export const methods = { card: '信用卡 •••• 4242', cash: '取貨付款', decline: '測試卡 •••• 0002（模擬拒付）' }
@@ -19,6 +24,9 @@ export interface Checkout {
   place: number
   recipient: number
   method: keyof typeof methods
+  wrapping?: string
+  message?: string
+  departure?: string
 }
 export const initial: Checkout = { shipping: 'home', place: 0, recipient: 0, method: 'card' }
 
@@ -39,17 +47,32 @@ export interface Order {
 }
 
 export function units(lines: Line[], item: Product, variant: number) {
-  return lines.find(line => line.item.id === item.id && line.variant === variant)?.qty ?? 0
+  return lines.find((line) => line.item.id === item.id && line.variant === variant)?.qty ?? 0
 }
 
 export function remaining(orders: Order[], item: Product, variant: number) {
-  return orders.reduce((left, order) => left - (order.cancelled ? 0 : units(order.lines, item, variant)), item.variants[variant].stock)
+  return orders.reduce(
+    (left, order) => left - (order.cancelled ? 0 : units(order.lines, item, variant)),
+    item.variants[variant].stock,
+  )
 }
 
 export function setUnits(lines: Line[], orders: Order[], item: Product, variant: number, qty: number) {
   if (!Number.isInteger(qty) || qty < 0 || qty > remaining(orders, item, variant)) return lines
   const line = { item, variant, qty }
   const matches = (row: Line) => lineId(row) === lineId(line)
-  if (!qty) return lines.filter(row => !matches(row))
-  return lines.some(matches) ? lines.map(row => matches(row) ? line : row) : [...lines, line]
+  if (!qty) return lines.filter((row) => !matches(row))
+  return lines.some(matches) ? lines.map((row) => (matches(row) ? line : row)) : [...lines, line]
+}
+
+// 套組按 SKU 合併。任何一項庫存不足就保留原購物車，避免只加入半套。
+export function addLines(cart: Line[], orders: Order[], items: Line[]) {
+  let next = cart
+  for (const { item, variant, qty } of items) {
+    if (!Number.isInteger(qty) || qty <= 0 || !item.variants[variant]) return cart
+    const added = setUnits(next, orders, item, variant, units(next, item, variant) + qty)
+    if (added === next) return cart
+    next = added
+  }
+  return next
 }

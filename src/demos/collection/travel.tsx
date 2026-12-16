@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './travel.css'
 
 export function Ridge() {
@@ -34,25 +34,25 @@ export function Ridge() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="trail">
-          <div>
-            {drawing}
-            {article}
-          </div>
+        <div className="trailhead">
           {guide}
-        </Spread>
-        {facts}
-        <Spread treatment="edge">
+          <aside>
+            {drawing}
+            {facts}
+          </aside>
+        </div>
+        <div className="field">
           {image}
+          {article}
           {story}
-        </Spread>
+        </div>
       </main>
     </>
   )
 }
 
 export function Sail() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('sail')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('sail')
   const [leg, setLeg] = useState(1)
   return (
     <>
@@ -84,24 +84,19 @@ export function Sail() {
       </header>
       <main id="reading">
         {guide}
-        <Spread treatment="captain">
-          <div>
-            {article}
-            {story}
-          </div>
+        <div className="porthole">
+          {article}
           {image}
-        </Spread>
-        <Spread treatment="quiet">
-          {drawing}
           {facts}
-        </Spread>
+        </div>
+        {story}
       </main>
     </>
   )
 }
 
 export function Dawn() {
-  const { cover, closeup, subject, title, article, story, facts, image, guide, drawing } = parts('dawn')
+  const { cover, closeup, subject, title, article, story, facts, image, guide } = parts('dawn')
   const [rise, setRise] = useState(false)
   return (
     <>
@@ -125,25 +120,22 @@ export function Dawn() {
         </div>
       </header>
       <main id="reading">
-        <div className="wind">
-          {drawing}
+        <div className="balloon">
+          {facts}
+          {image}
           {article}
         </div>
-        {guide}
-        <Spread treatment="edge">
-          {image}
-          <div>
-            {facts}
-            {story}
-          </div>
-        </Spread>
+        <div className="flight">
+          {guide}
+          {story}
+        </div>
       </main>
     </>
   )
 }
 
 export function Snow() {
-  const { cover, title, entries, article, story, facts, image, guide, drawing } = parts('snow')
+  const { cover, title, entries, article, story, facts, image, guide } = parts('snow')
   const [level, setLevel] = useState(0)
   return (
     <>
@@ -197,20 +189,15 @@ export function Snow() {
         </nav>
       </header>
       <main id="reading">
-        <Spread treatment="ski-map">
+        <div className="ski-lifts">
           {guide}
-          <div>
-            {drawing}
-            {facts}
-          </div>
-        </Spread>
-        <Spread treatment="edge">
-          <div>
-            {story}
-            {article}
-          </div>
+          {facts}
+        </div>
+        <div className="ski-lodge">
+          {article}
           {image}
-        </Spread>
+        </div>
+        {story}
       </main>
     </>
   )

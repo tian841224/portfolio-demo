@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
-import { parts, Spread } from './Reading.tsx'
+import { parts } from './Reading.tsx'
 import './life.css'
 import { useInstrument } from './useInstrument.ts'
 
 export function Paws() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('paws')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('paws')
   const [coat, setCoat] = useState(2)
   return (
     <>
@@ -38,25 +38,20 @@ export function Paws() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="grooming">
-          {drawing}
-          {story}
-        </Spread>
         {guide}
-        <Spread>
+        <div className="fur">
+          {facts}
           {image}
-          <div>
-            {article}
-            {facts}
-          </div>
-        </Spread>
+          {article}
+        </div>
+        {story}
       </main>
     </>
   )
 }
 
 export function Vow() {
-  const { cover, shot, title, entries, article, story, facts, image, guide, drawing } = parts('vow')
+  const { cover, shot, title, entries, article, story, facts, image, guide } = parts('vow')
   const [scene, setScene] = useState(0)
   return (
     <>
@@ -92,23 +87,23 @@ export function Vow() {
             <figcaption>Under the trees　·　0{scene + 1}</figcaption>
           </figure>
         </div>
-        <div className="ed-letter">{article}</div>
-        <Spread treatment="ceremony">
-          {guide}
+
+        <div className="letters">
+          {article}
           {image}
-        </Spread>
-        {story}
-        <Spread treatment="quiet">
+          {story}
+        </div>
+        <div className="reception">
+          {guide}
           {facts}
-          {drawing}
-        </Spread>
+        </div>
       </main>
     </>
   )
 }
 
 export function Still() {
-  const { cover, shot, subject, entries, article, story, facts, image, guide, drawing } = parts('still')
+  const { cover, shot, subject, entries, article, story, facts, image, guide } = parts('still')
   const [frame, setFrame] = useState(-1)
   return (
     <>
@@ -136,24 +131,19 @@ export function Still() {
       </header>
       <main id="reading">
         {guide}
-        <Spread treatment="edge">
+        <div className="monograph">
+          {story}
           {image}
-          <div>
-            {story}
-            {article}
-          </div>
-        </Spread>
-        <Spread treatment="band">
+          {article}
           {facts}
-          {drawing}
-        </Spread>
+        </div>
       </main>
     </>
   )
 }
 
 export function Note() {
-  const { cover, subject, title, article, story, facts, image, guide, drawing } = parts('note')
+  const { cover, subject, title, article, story, facts, image, guide } = parts('note')
   const { play, failure } = useInstrument()
   const [last, setLast] = useState('')
   const keys = ['Do', 'Do ♯', 'Re', 'Re ♯', 'Mi', 'Fa', 'Fa ♯', 'Sol', 'Sol ♯', 'La', 'La ♯', 'Si', '高音 Do']
@@ -195,18 +185,15 @@ export function Note() {
         </div>
       </header>
       <main id="reading">
-        <Spread treatment="score">
+        <div className="scale">
           {guide}
+          {facts}
+        </div>
+        <div className="metronome">
           {article}
-        </Spread>
-        <Spread treatment="edge">
-          <div>
-            {drawing}
-            {story}
-          </div>
           {image}
-        </Spread>
-        {facts}
+          {story}
+        </div>
       </main>
     </>
   )
