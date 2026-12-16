@@ -23,15 +23,6 @@
 .wide-steps button{border:1px solid;border-radius:50%;width:48px;height:48px;font:24px/1 Arial}
 .wide .wide-steps button:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 .wide-steps span{font:600 13px var(--sans);letter-spacing:.08em}
-.wide :where(.wide-visit,.wide-story>div){padding:clamp(30px,3.3vw,72px)}
-.wide .wide-story img{max-height:36vh}
-.wide .reader-book .wide-story{display:grid;grid-template-columns:40% 1fr}
-.wide .reader-book .wide-story img{height:100%;max-height:calc(93dvh - 58px);position:sticky;top:58px}
-.wide .reader-body h2{font:500 2em/1.5 var(--serif);margin:10px 0 22px}
-.wide .reader-body h3,.reading-facts dt{font-weight:700;font-size:1.12em}
-.wide .reader-body :is(p,dd){font-size:15px;margin-top:.5em}
-.wide .reader-body :is(section,.reading-facts div,address){margin-top:1.6em;border-top:1px solid var(--line);padding-top:1.4em}
-.wide .reader-body address{margin-top:3em}
 @media(prefers-reduced-motion:no-preference){
  .wide .change{animation:wide-enter .52s cubic-bezier(.17,.65,.19,1)}
  .wide .expose{animation:wide-curtain .72s cubic-bezier(.25,.7,.24,1)}

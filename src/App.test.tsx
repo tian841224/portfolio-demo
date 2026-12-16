@@ -57,13 +57,11 @@ test('美業頁面依序呈現參考版型的所有區塊', async () => {
   expect(screen.getAllByText(/NT\$/)).toHaveLength(3)
 })
 
-test('按「閱讀」顯示該篇文章的標題與摘要', async () => {
+test('美學專欄同時顯示標題和摘要', async () => {
   open('/demos/brand/salon')
-
-  fireEvent.click(await screen.findByRole('button', { name: '閱讀：換季時，肌膚需要的三件事' }))
-
-  expect(screen.getByRole('dialog', { name: '換季時，肌膚需要的三件事' }).textContent).toContain('先加強保濕')
-  expect(screen.getByRole('dialog').textContent).toContain('換季時，肌膚需要的三件事')
+  const heading=await screen.findByRole('heading',{name:'換季時，肌膚需要的三件事'})
+  expect(heading.parentElement?.textContent).toContain('先加強保濕')
+  expect(screen.queryByRole('dialog')).toBeNull()
 })
 
 test('聯絡區直接列出示範資訊，沒有模擬聯絡按鈕', async () => {
@@ -121,15 +119,11 @@ test.each([
   expect(scrolled).toEqual([target])
 })
 
-test('護理詳情可用 Esc 關閉，焦點回到原按鈕', async () => {
+test('療程說明可直接閱讀', async () => {
   open('/demos/brand/salon')
-  const trigger = await screen.findByRole('button', { name: '護膚護理詳情' })
-
-  fireEvent.click(trigger)
-  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
-
-  expect(screen.queryByRole('dialog')).toBeNull()
-  expect(document.activeElement).toBe(trigger)
+  expect(await screen.findByText(/先了解最近的膚況/)).toBeTruthy()
+  expect(screen.getByText(/依髮流調整層次/)).toBeTruthy()
+  expect(screen.getByText(/溫熱的植物油/)).toBeTruthy()
 })
 
 test('原形象網站連結與首頁使用相同的美業封面與路由', () => {
@@ -140,16 +134,11 @@ test('原形象網站連結與首頁使用相同的美業封面與路由', () =>
   expect(card.querySelector('img')?.getAttribute('src')).toContain('atelier-muse.webp')
 })
 
-test('焦點不在彈窗按鈕上時，Esc 仍可關閉、Tab 不會離開彈窗', async () => {
+test('閱讀專欄不會攔截鍵盤焦點', async () => {
   open('/demos/brand/salon')
-  fireEvent.click(await screen.findByRole('button', { name: '護膚護理詳情' }))
-  ;(document.activeElement as HTMLElement).blur()
-
-  expect(fireEvent.keyDown(document.body, { key: 'Tab' })).toBe(false)
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: '知道了' }))
-  fireEvent.keyDown(document.body, { key: 'Escape' })
-
+  await screen.findByText(/先加強保濕/)
   expect(screen.queryByRole('dialog')).toBeNull()
+  expect(fireEvent.keyDown(document.body,{key:'Tab'})).toBe(true)
 })
 
 test('美業頁面的照片網址跟著 base 走，且都有替代文字', async () => {
@@ -217,13 +206,11 @@ test('按「了解更多」捲到護理項目', async () => {
   expect(scrolled).toEqual(['care'])
 })
 
-test('點開療程詳情可看時間、價格並返回原按鈕', async () => {
+test('護理名稱、時間、價格與說明列在同一處', async () => {
   open('/demos/brand/salon')
-  const button = await screen.findByRole('button', { name: '護膚護理詳情' })
-  fireEvent.click(button)
-  expect(screen.getByRole('dialog').textContent).toContain('75 分鐘 ｜ NT$ 2,600 起（示範價格）')
-  fireEvent.keyDown(document, { key: 'Escape' })
-  expect(document.activeElement).toBe(button)
+  const price=await screen.findByText(/75 分鐘 ｜ NT\$ 2,600 起/)
+  expect(price.parentElement?.textContent).toContain('護膚')
+  expect(price.parentElement?.textContent).toContain('保濕護理')
 })
 
 test('沒有多餘的社群帶、關於我們與重複的預約區塊', async () => {

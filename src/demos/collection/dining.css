@@ -49,12 +49,6 @@
   h1 { font:italic clamp(86px,14vw,300px)/1 Georgia; letter-spacing:-.07em; padding-right:.08em; }
   .velvet p { margin:2em 0; }
   .velvet button { padding:.85em 3em; border:1px solid; background:#3b081ab0; }
-  .cocktails::backdrop { background:#1e0209d9; }
- .cocktails[open] { position:fixed; inset:0; margin:auto; color:var(--ink); width:min(96vw,1180px); max-height:94svh; background:#350a15; display:grid; grid-template-columns:1fr 1fr; align-items:center; text-align:left; }
-  .cocktails img { min-height:0; }
-  .cocktails > div { padding:6vw; }
-  .cocktails small { margin:6vh 0 18px; display:block; }
-  .cocktails p { margin:1.5em 0 3em; }
 }
 @media(max-width:760px) {
   .ed-rill nav span,.ed-rouge nav small { display:none; }
@@ -72,9 +66,6 @@
   .ed-nagi .omakase button { position:static; }
   .ed-nagi .fish { grid-template-columns:1fr; }
   .ed-rouge header { padding:40px 10vw; }
-  .ed-rouge .cocktails[open] { grid-template-columns:1fr; grid-template-rows:31svh auto; }
-  .ed-rouge .cocktails > div { padding:6vw 10vw; }
-  .ed-rouge .cocktails small { margin:20px 0 8px; }
 }
 
 /* 咖啡館：直排店招與豆單 */

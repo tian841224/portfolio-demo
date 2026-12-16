@@ -1,5 +1,5 @@
 import { Gallery } from './Gallery.tsx'
-import { guides } from './deviceGuide.ts'
+import { guides, deviceAdvice } from './deviceGuide.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money } from './commerce.ts'
@@ -167,6 +167,7 @@ function Stock({
                 <img src={photo(id)} loading="lazy" alt="" />
                 <small>{devices[id].feature}</small>
                 <h3>{item.name}</h3>
+                <span className="sh-card-note">{guides[id].versions[v]}</span>
               </button>
               <select value={v} aria-label={item.spec} onChange={(e) => select(id, Number(e.target.value))}>
                 {opts.map((i) => (
@@ -295,6 +296,7 @@ export function Device({ s, item }: ItemProps) {
   const c = useChoice(s, item)
   const device = devices[item.id]
   const g = guides[item.id]
+  const advice = deviceAdvice[item.id]
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ block: 'start' })
   return (
     <div className="gd-page">
@@ -315,7 +317,7 @@ export function Device({ s, item }: ItemProps) {
             {c.stock}
           </div>
           {c.options}
-          <p className="gd-advice" aria-live="polite">
+          <p className="gd-advice sh-match" aria-live="polite">
             {g.versions[c.variant]}
           </p>
           {c.buy}
@@ -353,6 +355,10 @@ export function Device({ s, item }: ItemProps) {
         </div>
       </section>
       <section id="gd-spec">
+        <div className="gd-before">
+          <h3>購買前先確認</h3>
+          <p>{advice.check}</p>
+        </div>
         <h3>版本怎麼選</h3>
         <div className="gd-versions">
           {item.variants.map((v, i) => (
@@ -384,6 +390,8 @@ export function Device({ s, item }: ItemProps) {
       <section id="gd-box">
         <h3>連接與使用</h3>
         <p>{g.setup}</p>
+        <h3>{advice.question}</h3>
+        <p>{advice.answer}</p>
         <h3>盒內配件</h3>
         <p>{g.box}</p>
         <small>圖片為產品示意，展示標準配置。規格與配件依所選版本為準。</small>

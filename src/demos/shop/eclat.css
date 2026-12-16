@@ -34,3 +34,11 @@
 .ec-fit [aria-pressed=true]{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.ec-jewel>button img{transition:transform .5s}}
 @media(max-width:820px){.sh-theme-eclat .sh-head{display:flex}.sh-theme-eclat .sh-head nav{display:none}.ec-hero{height:58svh}.ec-hero img{object-position:28% center}.ec-hero div{width:100%;align-self:end;background:linear-gradient(transparent,#23150777);padding:30px 0}.ec-hero h1{font-size:66px}.ec-hero button{margin-top:15px}.ec-pieces{grid-template-columns:1fr 1fr;gap:24px 8px}.ec-pieces h3{font-size:22px}.ec-pieces button{font-size:13px}.ec-pieces .sh-like{top:0;right:0}.ec-gallery{padding-block:40px}.ec-filters{font-size:12px;margin:24px 0}.ec-jewel{display:block}.ec-jewel>button{height:34svh;width:100%}.ec-jewel>button img{object-fit:contain}.ec-jewel>div{padding:4% 6% 8%}}
+
+.ec-book{display:grid;grid-template-columns:1fr 1.5fr;gap:7%;padding:7%;background:var(--light);border-top:1px solid var(--line)}
+.ec-book header{position:sticky;top:90px;align-self:start}
+.ec-book i{font:italic 3em Georgia;line-height:1;letter-spacing:-.04em}
+.ec-book h3{font:500 1.3em var(--serif);letter-spacing:.12em;margin-top:1em}
+.ec-book h4{font:600 1.2em var(--serif);margin-bottom:.65em}
+.ec-book>div>div+div{border-top:1px solid var(--line);padding-top:1.7em;margin-top:1.7em}
+@media(max-width:780px){.ec-book{display:block}.ec-book header{position:static;margin-bottom:2em}.ec-book i{font-size:2em}}

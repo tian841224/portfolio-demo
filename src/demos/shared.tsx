@@ -1,10 +1,10 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 // HashRouter 佔用了網址的 #，頁內跳轉改用捲動
 export const scrollTo = (id: string) => {
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+  document.getElementById(id)?.scrollIntoView?.({ behavior: reduced ? 'auto' : 'smooth' })
 }
 
 // 示範品牌僅列出地址與保留網域信箱，不導向實際商家。
@@ -21,7 +21,15 @@ export function Contact({ brand, address, note }: { brand: string; address: stri
 export const pill =
   'inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-9 text-lg font-medium motion-safe:transition motion-safe:hover:scale-105'
 
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode
+  delay?: number
+  className?: string
+}) {
   const reduced = useReducedMotion()
   return (
     <motion.div
@@ -36,49 +44,33 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   )
 }
 
-export type OpenDialog = (event: MouseEvent<HTMLButtonElement>, message: string, title?: string) => void
-
-/** 展示版的說明彈窗：Esc 關閉、焦點回到原按鈕 */
-export function useDemoDialog(buttonClass: string, textClass: string) {
-  const [dialog, setDialog] = useState<{ message: string; title?: string } | null>(null)
-  const trigger = useRef<HTMLButtonElement | null>(null)
-  const confirm = useRef<HTMLButtonElement | null>(null)
-
-  const openDialog: OpenDialog = (event, message, title) => {
-    trigger.current = event.currentTarget
-    setDialog({ message, title })
-  }
-  const closeDialog = () => {
-    setDialog(null)
-    trigger.current?.focus()
-  }
-
-  // 焦點可能因點擊空白處移到 body，按鍵要掛在 document
+// 頁內目錄只負責跳轉，不攔截背景的捲動與點擊。
+export function useContents() {
+  const [expanded, setExpanded] = useState(false)
+  const rail = useRef<HTMLElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (!dialog) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeDialog()
-      // 彈窗只有一個按鈕：Tab 一律停在它上面，焦點不跑到背後頁面
-      if (event.key === 'Tab') {
-        event.preventDefault()
-        confirm.current?.focus()
+    if (!expanded) return
+    const hide = () => setExpanded(false)
+    const outside = (e: Event) => {
+      if (!rail.current?.contains(e.target as Node)) hide()
+    }
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        hide()
+        trigger.current?.focus({ preventScroll: true })
       }
     }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [dialog])
-
-  const dialogElement = dialog && (
-    <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/50 p-6 backdrop-blur-sm">
-      <div role="dialog" aria-modal="true" aria-label={dialog.title ?? '展示版說明'} className={`demo-modal flex max-w-sm flex-col items-center gap-5 rounded-3xl bg-white p-8 text-center ${textClass}`}>
-        {dialog.title && <strong className="text-xl">{dialog.title}</strong>}
-        <p className="text-lg">{dialog.message}</p>
-        <button ref={confirm} type="button" autoFocus className={`${pill} ${buttonClass}`} onClick={closeDialog}>
-          知道了
-        </button>
-      </div>
-    </div>
-  )
-
-  return { openDialog, dialogElement }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    window.addEventListener('scroll', hide, { passive: true })
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+      window.removeEventListener('scroll', hide)
+    }
+  }, [expanded])
+  return { expanded, setExpanded, rail, trigger }
 }

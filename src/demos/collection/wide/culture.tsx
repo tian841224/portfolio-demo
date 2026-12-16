@@ -125,7 +125,7 @@ export function Blue({ b }: Props) {
       </section>
       <nav>
         {b.journal('樂手與安可曲')}
-        {b.visit('聽團指南與位置', 'slip')}
+        {b.visit('聽團指南與位置')}
       </nav>
     </>
   )
@@ -135,7 +135,7 @@ export function Folio({ b }: Props) {
   return (
     <>
       <nav>
-        {b.journal('書店的日常', 'side')}
+        {b.journal('書店的日常')}
         <h1>Folio</h1>
         {b.visit('開門日與展覽')}
       </nav>
@@ -189,13 +189,11 @@ export function Clay({ b }: Props) {
         <h2>{b.entries[piece][1]}</h2>
         <p>{b.entries[piece][2]}</p>
         <b>{['口徑 7 cm　高 6 cm', '口徑 13 cm　高 8 cm', '口徑 2 cm　高 17 cm'][piece]}</b>
-        <button onClick={() => b.open(b.entries[piece][1], <div className="glaze">{b.img(piece)}</div>, 'book')}>
-          看釉面細節　＋
-        </button>
+        <button onClick={() => b.jump('plate-' + piece)}>看釉面細節　↓</button>
       </section>
       <nav>
         {b.journal('工房裡的手與土')}
-        {b.visit('燒製日程與地址', 'slip')}
+        {b.visit('燒製日程與地址')}
       </nav>
     </>
   )
@@ -208,7 +206,7 @@ export function Reel({ b }: Props) {
         <h1>REEL</h1>
         <b>光座戲院　/　台南西門</b>
         {b.index('放映室日誌')}
-        {b.journal('戲院故事', 'side')}
+        {b.journal('戲院故事')}
         {b.visit('影廳指南')}
       </header>
       <figure className="theatre-stage" key={film}>

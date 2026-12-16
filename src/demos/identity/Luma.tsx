@@ -81,7 +81,7 @@ export default function Luma() {
         <div className="ocean-view">
           <img src={photo('luma', room.art)} alt={slide === 0 ? '面海露台、泳池與棕櫚樹' : room.name} key={room.art} />
           <nav>
-            {link('老屋與海', origin, 'slip')}
+            {link('老屋與海')}
             <Wordmark brand="luma" />
             {contact('旅宿位置')}
           </nav>
@@ -108,14 +108,17 @@ export default function Luma() {
               {i === 0 ? '海岸露台' : s.name}
             </button>
           ))}
-          {link(
-            '島上日常　↗',
-            <>
-              {day}
-              {stay}
-            </>,
-          )}
+          {link('島上日常　↓', 'second')}
         </aside>
+      </>,
+      <>
+        <section id="chapter" tabIndex={-1} className="coast-history">
+          {origin}
+        </section>
+        <section id="second" tabIndex={-1} className="coast-day">
+          {day}
+          <article>{stay}</article>
+        </section>
       </>,
     )
   return (

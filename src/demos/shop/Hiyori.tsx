@@ -1,8 +1,20 @@
+import { homeNotes } from './buyingNotes.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money, lineAmount } from './commerce.ts'
 import type { ShopProps } from './useShop.ts'
-import { Actions, Logo, Keyword, Price, Empty, Sort, useChoice, Like, type ItemProps } from './Controls.tsx'
+import {
+  returnToItem,
+  Actions,
+  Logo,
+  Keyword,
+  Price,
+  Empty,
+  Sort,
+  useChoice,
+  Like,
+  type ItemProps,
+} from './Controls.tsx'
 import './hiyori.css'
 const picture = (id: number | string) => imagePath('hiyori', id)
 const tips = [
@@ -116,6 +128,7 @@ export function Hiyori({ s }: ShopProps) {
                 <div>
                   <small>{tips[p.id - 1][0]}</small>
                   <h3>{p.name}</h3>
+                  <span className="sh-card-note">{homeNotes[p.id].summary}</span>
                   <Price s={s} item={p} />
                 </div>
               </button>
@@ -129,25 +142,52 @@ export function Hiyori({ s }: ShopProps) {
 }
 export function ObjectPage({ s, item }: ItemProps) {
   const c = useChoice(s, item)
+  const notes = homeNotes[item.id]
   const [material, care] = tips[item.id - 1]
   return (
-    <div className="hy-product">
-      <img src={picture(item.id)} alt={item.name} />
-      <div>
-        <small>
-          {item.en}　/　{material}
-        </small>
-        <h2>{item.name}</h2>
-        <p>{item.description}</p>
-        <h3>日常照料</h3>
-        <p>{care}</p>
-        <div className="sh-label">
-          {item.spec}
-          {c.stock}
+    <>
+      <div className="hy-product">
+        <img src={picture(item.id)} alt={item.name} />
+        <div>
+          <small>
+            {item.en}　/　{material}
+          </small>
+          <h2>{item.name}</h2>
+          <p>{item.description}</p>
+          <h3>日常照料</h3>
+          <p>{care}</p>
+          <div className="sh-label">
+            {item.spec}
+            {c.stock}
+          </div>
+          {c.options}
+          <p className="sh-match" aria-live="polite">
+            <b>{c.current.name}　</b>
+            {notes.choices[c.variant]}
+          </p>
+          {c.buy}
         </div>
-        {c.options}
-        {c.buy}
       </div>
-    </div>
+      <section className="hy-notebook" aria-label="日用手記">
+        <header>
+          <small>
+            {item.en}　 /　 {material}
+          </small>
+          <h3>日用手記</h3>
+        </header>
+        {notes.sections.map(([h, p], i) => (
+          <div key={h}>
+            <h4>
+              <i>0{i + 1}</i>
+              {h}
+            </h4>
+            <p>{p}</p>
+          </div>
+        ))}
+      </section>
+      <button className="sh-return-buy" onClick={returnToItem}>
+        回到選購　↑
+      </button>
+    </>
   )
 }

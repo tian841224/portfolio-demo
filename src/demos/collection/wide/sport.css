@@ -15,7 +15,7 @@
  .petals p{max-width:23em}
  .breathe-in{align-self:center;margin:18px auto 0;padding:12px 24px;border-radius:50%;border:1px solid var(--line)}
 }
-.wide .wide-reader{
+.wide .continuation{
  .inhale{position:relative;color:white;text-align:center;display:grid;place-items:center}
  .inhale img{height:72vh;filter:brightness(.6)}
  .inhale p,.inhale:after{position:absolute}

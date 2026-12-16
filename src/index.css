@@ -10,11 +10,6 @@ body {
   color: #12141a;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .demo-modal { animation: demo-in .32s ease-out; }
-  @keyframes demo-in { from { transform: translateY(10px); opacity: 0; } }
-}
-
 .brand-contact {
   display: grid;
   gap: 4px;

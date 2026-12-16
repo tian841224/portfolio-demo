@@ -10,7 +10,7 @@ export function Hours({ b }: Props) {
       <nav>
         {b.journal('製錶工藝')}
         <h1>HEURES</h1>
-        {b.visit('作品規格', 'slip')}
+        {b.visit('作品規格')}
       </nav>
       <div className="watch-studio">
         <div>
@@ -134,7 +134,7 @@ export function Scent({ b }: Props) {
       <nav>
         {b.journal('調香手記')}
         <h1>Ambre</h1>
-        {b.visit('香水小箋', 'slip')}
+        {b.visit('香水小箋')}
       </nav>
       <header>
         <small>浮香　/　Eau de Parfum</small>

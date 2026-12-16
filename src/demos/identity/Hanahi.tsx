@@ -64,8 +64,8 @@ export default function Hanahi() {
       <>
         <nav>
           <Wordmark brand="hanahi" />
-          {link('枝日花室', story)}
-          {link('花束照顧', care, 'slip')}
+          {link('枝日花室')}
+          {link('花束照顧', 'second')}
           {contact('台南・中西區')}
         </nav>
         <section data-flower={bouquet.art}>
@@ -84,6 +84,14 @@ export default function Hanahi() {
             <h2>{bouquet.en}</h2>
             <p>{bouquet.detail}</p>
           </article>
+        </section>
+      </>,
+      <>
+        <section className="floral-story" id="chapter" tabIndex={-1}>
+          {story}
+        </section>
+        <section id="second" className="floral-care" tabIndex={-1}>
+          {care}
         </section>
       </>,
     )

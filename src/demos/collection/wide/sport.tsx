@@ -10,7 +10,7 @@ export function Soma({ b }: Props) {
         <h1>soma</h1>
         <small>{b.subject}</small>
         {b.journal('教室裡的日常')}
-        {b.visit('課前須知與地址', 'slip')}
+        {b.visit('課前須知與地址')}
       </header>
       <div className="practice">
         <small>{b.guide[0]}</small>
@@ -27,24 +27,8 @@ export function Soma({ b }: Props) {
           </button>
         ))}
       </div>
-      <button
-        className="breathe-in"
-        onClick={() =>
-          b.open(
-            '在呼吸之間',
-            <div className="inhale">
-              {b.img('cover')}
-              <p>
-                慢慢吸氣，再吐氣。
-                <br />
-                讓肩膀跟著圓圈放鬆。
-              </p>
-            </div>,
-            'book',
-          )
-        }
-      >
-        ◯　跟著圓圈呼吸
+      <button className="breathe-in" onClick={() => b.jump('breathing')}>
+        ◯　跟著圓圈呼吸　↓
       </button>
     </>
   )

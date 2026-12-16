@@ -1,5 +1,5 @@
-import { Reveal, type OpenDialog } from '../shared.tsx'
-import { Arrow, SectionTitle } from './shared.tsx'
+import { Reveal } from '../shared.tsx'
+import { SectionTitle } from './shared.tsx'
 
 
 // 虛構的示範內容，卡片上標明，也不搭配真人肖像
@@ -58,7 +58,7 @@ const articles = [
   { title: '第一次做臉前可以先知道的事', tag: '新客', summary: '前三天避免去角質與曬傷，當天素顏或淡妝前來，有過敏史請先告訴我們。' },
 ]
 
-export function Journal({ onDemo }: { onDemo: OpenDialog }) {
+export function Journal() {
   return (
     <section id="journal" className="atelier-journal">
       <div className="atelier-wrap">
@@ -67,9 +67,7 @@ export function Journal({ onDemo }: { onDemo: OpenDialog }) {
           <Reveal key={article.title} delay={index * .08} className="atelier-article">
             <span>0{index+1}　/　{article.tag}</span>
             <h3>{article.title}</h3>
-            <button aria-label={'閱讀：' + article.title} onClick={event => onDemo(event, article.summary, article.title)}>
-              <Arrow angle={-40} />
-            </button>
+            <p>{article.summary}</p>
           </Reveal>
         ))}
       </div>

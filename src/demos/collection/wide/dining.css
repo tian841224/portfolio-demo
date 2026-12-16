@@ -57,17 +57,8 @@
  nav{width:100%;justify-content:space-between}
  h1{font:italic 11vw/.92 Georgia;letter-spacing:-.065em;margin:2vh 0 4vh}
  header button{margin-top:5vh;border-block:1px solid;padding:.7em 1.8em}
- .drinks{display:grid;grid-template-columns:1fr 1fr;width:min(78vw,111vh);background:#ffefcf;color:#4e1515;box-shadow:0 12px 70px #160002aa;rotate:-2deg;text-align:left}
- .drinks figure img{height:100%;aspect-ratio:.86}
- .drinks>div{display:grid;align-content:space-between;gap:2vh;padding:2.3vw 3vw;box-shadow:inset 20px 0 38px -28px #250400}
- .drinks h1{font-size:5vw;margin:0}
- .drinks h2{font:600 2vw var(--serif);margin:10px 0}
- .fold{justify-self:end;font-size:14px}
+
 }
 @media(prefers-reduced-motion:no-preference){
  .fish-plate,.bag{animation:wide-enter .65s ease}
- .drinks figure{transform-origin:right;animation:menu-paper .68s cubic-bezier(.19,.75,.32,1)}
-
 }
-
-@keyframes menu-paper{from{transform:perspective(1200px) rotateY(83deg);opacity:.15}}

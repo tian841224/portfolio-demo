@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { num, Stepper, type Props } from './model.tsx'
+import { num, type Props } from './model.tsx'
 import './dining.css'
 
 export function Rill({ b }: Props) {
@@ -54,9 +54,9 @@ export function Levain({ b }: Props) {
   return (
     <>
       <nav>
-        {b.journal('天然酵母的兩天', 'side')}
+        {b.journal('天然酵母的兩天')}
         <h1>Levain</h1>
-        {b.visit('店休與保存方式', 'slip')}
+        {b.visit('店休與保存方式')}
       </nav>
       <header>
         <small>日麥麵包　/　{b.place}</small>
@@ -95,7 +95,7 @@ export function Nagi({ b }: Props) {
       </figure>
       <nav>
         {b.journal('板前手記')}
-        {b.visit('席間小事與位置', 'slip')}
+        {b.visit('席間小事與位置')}
       </nav>
       <div className="fish-menu">
         {b.entries.map(([k, name], i) => (
@@ -113,40 +113,20 @@ export function Nagi({ b }: Props) {
   )
 }
 export function Rouge({ b }: Props) {
-  const [glass, choose] = useState(0),
-    [open, show] = useState(false)
   return (
     <>
       <div className="backdrop">{b.img('cover')}</div>
       <nav>
-        {b.journal('關於紅幕', 'side')}
+        {b.journal('關於紅幕')}
         <small>TAINAN　 ·　 EST. 2016</small>
         {b.visit('酒吧位置')}
       </nav>
-      {!open ? (
-        <header>
-          <small>THE COCKTAIL BAR</small>
-          <h1>Rouge</h1>
-          <p>紅 幕 酒 吧　 /　週三至週日　19:00 開門</p>
-          <button onClick={() => show(true)}>翻開酒單　↗</button>
-        </header>
-      ) : (
-        <section className="drinks">
-          <figure key={glass}>{b.img(glass)}</figure>
-          <div>
-            <button className="fold" onClick={() => show(false)}>
-              收起酒單　×
-            </button>
-            <h1>Rouge</h1>
-            <div className="change" key={glass}>
-              <small>COCKTAIL　/　{b.entries[glass][0]}</small>
-              <h2>{b.entries[glass][1]}</h2>
-              <p>{b.entries[glass][2]}</p>
-            </div>
-            <Stepper noun="杯" count={3} value={glass} select={choose} />
-          </div>
-        </section>
-      )}
+      <header>
+        <small>THE COCKTAIL BAR</small>
+        <h1>Rouge</h1>
+        <p>紅 幕 酒 吧　 /　週三至週日　19:00 開門</p>
+        {b.index('翻開酒單　↓')}
+      </header>
       <small>未滿十八歲禁止飲酒　·　飲酒後請勿駕車</small>
     </>
   )

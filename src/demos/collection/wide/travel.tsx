@@ -107,7 +107,7 @@ export function Dawn({ b }: Props) {
       <nav>
         {b.journal('飛行手記')}
         <h1>Dawn</h1>
-        {b.visit('清晨到訪', 'slip')}
+        {b.visit('清晨到訪')}
       </nav>
       <header>
         <small>LUYE　✳　TAITUNG</small>

@@ -5,6 +5,9 @@ import { Store } from './Store.tsx'
 import { products } from './products.ts'
 import { stores, type Shop } from './catalog.tsx'
 import { money } from './commerce.ts'
+import { homeNotes, jewels, travelNotes } from './buyingNotes.ts'
+import { deviceAdvice, guides } from './deviceGuide.ts'
+import { fittingNotes } from './wardrobe.ts'
 
 // jsdom 尚未實作 dialog 的兩個方法。
 const prototype = HTMLDialogElement.prototype
@@ -241,4 +244,27 @@ test('方格從情境進入商品，比較版本連動售價、規格、加入�
   expect(modal().getByRole('button', { name: '降噪版' }).getAttribute('aria-pressed')).toBe('true')
   click('加入購物車 · NT$2,680')
   expect(modal().getByText('降噪版')).toBeTruthy()
+})
+
+test.each(Object.keys(stores) as Shop[])('%s 每件商品都提供對應規格的說明，切換時價格和說明同步', (shop) => {
+  const catalogs = { hiyori: homeNotes, eclat: jewels, rove: travelNotes }
+  for (const item of products[shop]) {
+    const { id } = item
+    const tips =
+      shop === 'shift' ? fittingNotes[id].sizes : shop === 'grid' ? guides[id].versions : catalogs[shop][id].choices
+    expect(tips).toHaveLength(item.variants.length)
+    expect(new Set(tips).size).toBe(tips.length)
+    expect(tips.every((t) => t.trim().length > 0)).toBe(true)
+    if (shop === 'grid') expect(deviceAdvice[id].answer).toBeTruthy()
+    else if (shop === 'shift') expect(fittingNotes[id].test).toBeTruthy()
+    else expect(catalogs[shop][id].sections.length).toBeGreaterThanOrEqual(3)
+  }
+  open(shop)
+  view(shop)
+  const tip = () => document.querySelector('.sh-match')!.textContent
+  const before = tip()
+  const choice = products[shop][0].variants[1]
+  click(choice.name)
+  expect(tip()).not.toBe(before)
+  expect(modal().getByRole('button', { name: '加入購物車 · ' + money(choice.price) })).toBeTruthy()
 })

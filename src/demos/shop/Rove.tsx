@@ -1,8 +1,20 @@
+import { travelNotes } from './buyingNotes.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money, lineAmount } from './commerce.ts'
 import type { ShopProps } from './useShop.ts'
-import { Actions, Logo, Keyword, Price, Empty, Sort, useChoice, Like, type ItemProps } from './Controls.tsx'
+import {
+  returnToItem,
+  Actions,
+  Logo,
+  Keyword,
+  Price,
+  Empty,
+  Sort,
+  useChoice,
+  Like,
+  type ItemProps,
+} from './Controls.tsx'
 import type { Product } from './products.ts'
 import './rove.css'
 const photo = (id: number | string) => imagePath('rove', id)
@@ -81,6 +93,9 @@ function Configure({ s }: ShopProps) {
           ))}
         </div>
         <Specs index={size} />
+        <p className="rv-trip" aria-live="polite">
+          {travelNotes[item.id].choices[size]}
+        </p>
         <details>
           <summary>加購旅行配件　＋{extras.length || ''}</summary>
           {s.items.slice(3).map((p) => (
@@ -141,6 +156,7 @@ export function Rove({ s }: ShopProps) {
               <button aria-label={'查看 ' + p.name} onClick={() => s.view(p)}>
                 <img loading="lazy" src={photo(p.id)} alt="" />
                 <h3>{p.name}</h3>
+                <span className="sh-card-note">{travelNotes[p.id].summary}</span>
                 <Price item={p} s={s} />
               </button>
               <Like item={p} s={s} />
@@ -153,25 +169,49 @@ export function Rove({ s }: ShopProps) {
 }
 export function Gear({ s, item }: ItemProps) {
   const c = useChoice(s, item)
+  const notes = travelNotes[item.id]
   return (
-    <div className="rv-product">
-      <img src={photo(item.id)} alt={item.name} />
-      <div>
-        <h2>{item.name}</h2>
-        <p>{item.description}</p>
-        {item.id <= 3 && (
-          <>
-            <Colors s={s} item={item} pick={(p) => s.view(p)} />
-            <Specs index={c.variant} />
-          </>
-        )}
-        <div className="sh-label">
-          {item.spec}
-          {c.stock}
+    <>
+      <div className="rv-product">
+        <img src={photo(item.id)} alt={item.name} />
+        <div>
+          <h2>{item.name}</h2>
+          <p>{item.description}</p>
+          {item.id <= 3 && (
+            <>
+              <Colors s={s} item={item} pick={(p) => s.view(p, c.variant)} />
+              <Specs index={c.variant} />
+            </>
+          )}
+          <div className="sh-label">
+            {item.spec}
+            {c.stock}
+          </div>
+          {c.options}
+          <p className="sh-match" aria-live="polite">
+            <b>{c.current.name}　</b>
+            {notes.choices[c.variant]}
+          </p>
+          {c.buy}
         </div>
-        {c.options}
-        {c.buy}
       </div>
-    </div>
+      <section className="rv-pack" aria-label="旅行指南">
+        <header>
+          <small>
+            {item.en}　 /　 {c.current.name}
+          </small>
+          <h3>{item.id <= 3 ? '從出發到回家' : '旅行指南'}</h3>
+        </header>
+        {notes.sections.map(([h, p]) => (
+          <div key={h}>
+            <h4>{h}</h4>
+            <p>{p}</p>
+          </div>
+        ))}
+      </section>
+      <button className="sh-return-buy" onClick={returnToItem}>
+        回到選購　↑
+      </button>
+    </>
   )
 }

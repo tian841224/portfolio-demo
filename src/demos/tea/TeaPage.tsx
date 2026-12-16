@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { MotionConfig } from 'motion/react'
-import { Contact, Reveal, scrollTo } from '../shared.tsx'
+import { Contact, Reveal, scrollTo, useContents } from '../shared.tsx'
 import { TeaMark, teaPhoto } from './Brand.tsx'
 import { TeaFlight } from './TeaFlight.tsx'
 import './tea.css'
@@ -19,30 +19,26 @@ const sections = [
 ] as const
 
 function Navigation() {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [open, setOpen] = useState(false)
+  const {expanded:open,setExpanded:setOpen,rail,trigger}=useContents()
 
   function goTo(id: string) {
-    dialog.current?.close()
+    setOpen(false)
     document.getElementById(id)?.focus({ preventScroll: true })
     scrollTo(id)
   }
 
-  return <>
-    <nav className="san-spine" aria-label="山澗茶席導覽">
+  return <nav ref={rail} className="san-spine" aria-label="山澗茶席導覽">
       <button className="san-top" onClick={() => goTo('san-home')} aria-label="山澗茶席，回到首頁"><TeaMark /></button>
-      <button className="san-menu" aria-controls="san-contents" aria-expanded={open} aria-haspopup="dialog"
-        onClick={() => { dialog.current?.showModal(); setOpen(true) }}>
+      <button className="san-menu" aria-controls="san-contents" aria-expanded={open} ref={trigger}
+        onClick={() => setOpen(!open)}>
         <span aria-hidden="true" />目錄
       </button>
       <button className="san-return" aria-label="前往茶席地址" onClick={() => goTo('visit')}><span>山上喝茶</span><Arrow direction="down" /></button>
-    </nav>
-    <dialog id="san-contents" className="san-contents" ref={dialog} onClose={() => setOpen(false)}
-      aria-label="山澗目錄" onClick={event => { if (event.currentTarget === event.target) dialog.current?.close() }}>
+    <div id="san-contents" className="san-contents" hidden={!open}>
       <div>
         <div className="san-menu-top">
           <TeaMark />
-          <button aria-label="關閉目錄" onClick={() => dialog.current?.close()}>
+          <button aria-label="關閉目錄" onClick={() => setOpen(false)}>
             <svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" aria-hidden><path d="M3 3L23 23M3 23L23 3"/></svg>
           </button>
         </div>
@@ -53,8 +49,8 @@ function Navigation() {
             <Arrow />
           </button>)}
       </div>
-    </dialog>
-  </>
+    </div>
+  </nav>
 }
 
 const scenes = [

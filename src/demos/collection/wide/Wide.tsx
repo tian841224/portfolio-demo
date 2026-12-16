@@ -1,7 +1,7 @@
 import type { CSSProperties, ComponentType } from 'react'
-import { Reader } from '../../WideView.tsx'
+import { Continuation } from './Continuation.tsx'
 import type { Brand, Slug } from '../catalog.ts'
-import { useBook, type Props } from './model.tsx'
+import { makeBook, type Props } from './model.tsx'
 import './base.css'
 import { Rill, Levain, Nagi, Rouge } from './dining.tsx'
 import { Soma, Crux, Velo, Tide } from './sport.tsx'
@@ -44,14 +44,16 @@ const layouts: Record<Slug, ComponentType<Props>> = {
 }
 
 export function Wide({ brand, style }: { brand: Brand; style: CSSProperties }) {
-  const b = useBook(brand)
+  const b = makeBook(brand)
   const View = layouts[brand.slug]
   return (
     <div className="wide" style={style}>
-      <main className={'spread wide-' + brand.slug} aria-label={brand.name}>
-        <View b={b} />
+      <main aria-label={brand.name}>
+        <div className={'spread wide-' + brand.slug} id="edition" tabIndex={-1}>
+          <View b={b} />
+        </div>
+        <Continuation b={b} />
       </main>
-      {b.sheet && <Reader sheet={b.sheet} close={b.close} id={brand.slug + '-01'} />}
     </div>
   )
 }

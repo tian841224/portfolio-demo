@@ -1,4 +1,4 @@
-import { Reader, useWide, type Sheet } from '../WideView.tsx'
+import { jump, useWide } from '../WideView.tsx'
 import './archive.css'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
@@ -35,12 +35,12 @@ function Mark() {
 function ProjectInfo({ project }: { project: Project }) {
   return (
     <>
-      <img className="sv-detail-photo" src={photo(project.id)} alt={project.alt} />
+      <img loading="lazy" className="sv-detail-photo" src={photo(project.id)} alt={project.alt} />
       <div className="sv-detail-text">
         <p className="sv-kicker">
           {project.en} &nbsp; / &nbsp; {project.year}
         </p>
-        <h2 id="sv-dialog-title">{project.name}</h2>
+        <h2>{project.name}</h2>
         <p>{project.story}</p>
         <dl>
           <div>
@@ -70,26 +70,24 @@ export default function StudioPage() {
   const home = { pathname: '/', search: state?.portalSearch }
   const [index, setIndex] = useState(0)
   const [list, setList] = useState(false)
-  const [panel, setPanel] = useState<Project | null>(null)
-  const modal = useRef<HTMLDialogElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const current = projects[index]
   const cycle = (step: number) => setIndex((i) => (i + step + projects.length) % projects.length)
 
   const wide = useWide()
-  const [sheet, setSheet] = useState<Sheet | null>(null)
   useEffect(() => {
     document.documentElement.scrollTop = 0
-    setSheet(null)
-    setPanel(null)
   }, [wide])
-  useEffect(() => {
-    if (!panel || !modal.current) return
-    const dialog = modal.current
-    if (!dialog.open) dialog.showModal()
-    dialog.scrollTop = 0
-    dialog.querySelector('button')?.focus({ preventScroll: true })
-  }, [panel])
+  const details = (project: Project) => jump('project-' + project.id)
+  const works = (
+    <div className="built-works">
+      {projects.map((project) => (
+        <article tabIndex={-1} key={project.id} id={'project-' + project.id} aria-label={project.name}>
+          <ProjectInfo project={project} />
+        </article>
+      ))}
+    </div>
+  )
 
   const about = (
     <>
@@ -133,92 +131,88 @@ export default function StudioPage() {
   const contact = <Contact brand="sevra" address="台北市大安區汐序街 32 號 3 樓" note="汐序建築 SEVRA（示範品牌）" />
 
   if (wide) {
-    const details = () => setSheet({ title: current.en, content: <ProjectInfo project={current} /> })
     return (
       <div className="archive-sevra">
-        <main
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') cycle(-1)
-            if (e.key === 'ArrowRight') cycle(1)
-          }}
-        >
-          <aside>
-            <h1>SEVRA</h1>
-            <p>
-              <Mark />
-              汐序建築
-            </p>
-            <nav aria-label="作品索引">
-              <div>作品索引　 /　 Projects</div>
-              {projects.map((p, i) => (
-                <button key={p.id} aria-current={index === i} onClick={() => setIndex(i)}>
-                  <small>{order(i)}</small>
-                  <span>
-                    {p.name}
-                    <em>{p.en}</em>
-                  </span>
-                  {i === index && <Arrow angle={0} />}
+        <main>
+          <div
+            className="archive-front"
+            id="sv-top"
+            tabIndex={-1}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') cycle(-1)
+              if (e.key === 'ArrowRight') cycle(1)
+            }}
+          >
+            <aside>
+              <h1>SEVRA</h1>
+              <p>
+                <Mark />
+                汐序建築
+              </p>
+              <nav aria-label="作品索引">
+                <div>作品索引　 /　 Projects</div>
+                {projects.map((p, i) => (
+                  <button key={p.id} aria-current={index === i} onClick={() => setIndex(i)}>
+                    <small>{order(i)}</small>
+                    <span>
+                      {p.name}
+                      <em>{p.en}</em>
+                    </span>
+                    {i === index && <Arrow angle={0} />}
+                  </button>
+                ))}
+              </nav>
+              <button className="open-journal" onClick={() => jump('sv-about')}>
+                事務所與設計流程 <Arrow angle={90} />
+              </button>
+              <button className="open-visit" onClick={() => jump('contact')}>
+                聯絡資訊 <Arrow angle={90} />
+              </button>
+            </aside>
+            <div className="drawing">
+              <header>
+                <span>
+                  {order(index)} / {order(projects.length - 1)}
+                </span>
+                <span>
+                  {current.kind}　/　{current.place}　{current.year}
+                </span>
+                <button aria-label="上一件作品" onClick={() => cycle(-1)}>
+                  <Arrow angle={180} />
                 </button>
-              ))}
-            </nav>
-            <button
-              className="open-journal"
-              onClick={() =>
-                setSheet({
-                  title: '汐序建築',
-                  content: (
-                    <article>
-                      {about}
-                      {method}
-                    </article>
-                  ),
-                })
-              }
-            >
-              事務所與設計流程 <Arrow />
-            </button>
-            <button
-              className="open-visit"
-              onClick={() => setSheet({ title: '聯絡汐序', format: 'slip', content: <article>{contact}</article> })}
-            >
-              聯絡資訊 <Arrow />
-            </button>
-          </aside>
-          <div className="drawing">
-            <header>
-              <span>
-                {order(index)} / {order(projects.length - 1)}
-              </span>
-              <span>
-                {current.kind}　/　{current.place}　{current.year}
-              </span>
-              <button aria-label="上一件作品" onClick={() => cycle(-1)}>
-                <Arrow angle={180} />
-              </button>
-              <button aria-label="下一件作品" onClick={() => cycle(1)}>
-                <Arrow angle={0} />
-              </button>
-            </header>
-            <figure key={current.id} aria-live="polite">
-              <button onClick={details} aria-label={'查看' + current.name}>
-                <img alt={current.alt} src={photo(current.id)} />
-              </button>
-              <figcaption>
-                <div>
-                  <small>現場手記　/　{current.name}</small>
-                  <h2>{current.observation}</h2>
-                </div>
-                <p>{current.note}</p>
-                <button onClick={details}>
-                  {current.area} m²
-                  <br />
-                  作品詳情　↗
+                <button aria-label="下一件作品" onClick={() => cycle(1)}>
+                  <Arrow angle={0} />
                 </button>
-              </figcaption>
-            </figure>
+              </header>
+              <figure key={current.id} aria-live="polite">
+                <button onClick={() => details(current)} aria-label={'查看' + current.name}>
+                  <img alt={current.alt} src={photo(current.id)} />
+                </button>
+                <figcaption>
+                  <div>
+                    <small>現場手記　/　{current.name}</small>
+                    <h2>{current.observation}</h2>
+                  </div>
+                  <p>{current.note}</p>
+                  <button onClick={() => details(current)}>
+                    {current.area} m²
+                    <br />
+                    作品詳情　↓
+                  </button>
+                </figcaption>
+              </figure>
+            </div>
           </div>
+          {works}
+          <section id="sv-about" tabIndex={-1}>
+            {about}
+          </section>
+          <section className="sv-method">{method}</section>
+          <footer id="contact" tabIndex={-1}>
+            {contact}
+            <button onClick={() => jump('sv-top')}>回作品索引　↑</button>
+          </footer>
         </main>
-        {sheet && <Reader id="studio-01" sheet={sheet} close={() => setSheet(null)} />}
       </div>
     )
   }
@@ -279,7 +273,7 @@ export default function StudioPage() {
               <span />
               {current.place}　{current.year}
             </p>
-            <button onClick={() => setPanel(current)} aria-label={'查看' + current.name}>
+            <button onClick={() => details(current)} aria-label={'查看' + current.name}>
               {current.name} <em lang="en">{current.en}</em> <Arrow />
             </button>
           </div>
@@ -315,7 +309,7 @@ export default function StudioPage() {
           </div>
           <div className={list ? 'sv-list' : 'sv-gallery'}>
             {projects.map((p) => (
-              <button key={p.id} onClick={() => setPanel(p)} aria-label={'開啟' + p.name + '詳情'}>
+              <button key={p.id} onClick={() => details(p)} aria-label={'開啟' + p.name + '詳情'}>
                 <span className="sv-image">
                   <img alt={p.alt} src={photo(p.id)} />
                 </span>
@@ -328,6 +322,7 @@ export default function StudioPage() {
             ))}
           </div>
         </section>
+        {works}
         <section id="sv-notes">
           <div className="sv-heading">
             <h2>現場手記</h2>
@@ -355,21 +350,6 @@ export default function StudioPage() {
         </Link>
         <button onClick={() => scrollTo('sv-top')}>回頂端 ↑</button>
       </footer>
-      <dialog
-        aria-labelledby="sv-dialog-title"
-        ref={modal}
-        onClose={() => setPanel(null)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) modal.current?.close()
-        }}
-      >
-        <div>
-          <button className="sv-close" aria-label="關閉" onClick={() => modal.current?.close()}>
-            ×
-          </button>
-          {panel && <ProjectInfo project={panel} />}
-        </div>
-      </dialog>
     </div>
   )
 }

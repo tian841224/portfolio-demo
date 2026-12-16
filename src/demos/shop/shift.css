@@ -103,3 +103,9 @@
  .sf-textile>div{display:block}
  .sf-spread b{font-size:14px}
 }
+
+.sf-tips{display:grid;grid-template-columns:1fr 1fr;gap:4vw;background:#161616;color:white;padding:4vw max(4vw,calc(50vw - 770px))}
+.sf-tips h3{font-size:1.55em;font-weight:720;margin:.5em 0}
+.sf-tips p{color:#e3e3e3}
+.sf-tips small{letter-spacing:.13em}
+@media(max-width:720px){.sf-tips{grid-template-columns:1fr;gap:2em;padding:32px 5vw}}

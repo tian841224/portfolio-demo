@@ -81,7 +81,7 @@ export default function Aoba() {
         <nav>
           <Wordmark brand="aoba" />
           <span>週一至週六　09:00 – 18:30</span>
-          {link('第一次來看診', first)}
+          {link('第一次來看診')}
           {contact('診所資訊')}
         </nav>
         <div className="reception">
@@ -108,6 +108,9 @@ export default function Aoba() {
         </figure>
         <aside>{faq}</aside>
       </>,
+      <section className="aoba-timeline" id="chapter" tabIndex={-1}>
+        {first}
+      </section>,
     )
   return (
     <Site brand="aoba" note={hours}>

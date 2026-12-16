@@ -1,3 +1,5 @@
+import { useContents } from '../shared.tsx'
+import { jump } from '../WideView.tsx'
 import { useState } from 'react'
 import { Reveal, useShowroom, Site, photo, scrollTo } from './shared.tsx'
 import './brasa.css'
@@ -19,10 +21,58 @@ const menus = [
   },
 ]
 
+const chapters = [
+  ['site-top', '今晚的菜單', '17:30 — 22:30'],
+  ['chapter', '從午後生火', '龍眼木與炭火'],
+  ['dining-room', '長窗邊的晚餐', '走進炭室'],
+  ['pairing', '配茶與食材', '金萱與炭焙烏龍'],
+  ['contact', '晚餐時間與店址', '台北・大安'],
+] as const
+
+function Contents() {
+  const { expanded, setExpanded, rail, trigger } = useContents()
+  const go = (id: string) => {
+    setExpanded(false)
+    jump(id)
+  }
+  return (
+    <nav className="brasa-rail" aria-label="炭室導覽" ref={rail}>
+      <button
+        className="rail-toggle"
+        aria-controls="brasa-contents"
+        aria-expanded={expanded}
+        ref={trigger}
+        onClick={() => setExpanded(!expanded)}
+      >
+        <svg width="24" height="12" stroke="currentColor" aria-hidden="true">
+          <path d="M0 1H24 M0 11H17" />
+        </svg>
+        目錄
+      </button>
+      <div id="brasa-contents" hidden={!expanded}>
+        <p>炭室　 /　 Taipei</p>
+        {chapters.map(([id, title, hint], index) => (
+          <button key={id} onClick={() => go(id)}>
+            <i>0{index + 1}</i>
+            {title}
+            <small>{hint}</small>
+          </button>
+        ))}
+      </div>
+      <button className="rail-name" onClick={() => go('site-top')}>
+        Brasa
+      </button>
+      <button className="rail-visit open-visit" onClick={() => go('contact')}>
+        晚餐時間與店址　↓
+      </button>
+    </nav>
+  )
+}
+
 export default function Brasa() {
   const [course, setCourse] = useState(0)
   const hours = '炭室台北店　週二至週日 17:30 – 22:30'
-  const { wide, page, link, contact } = useShowroom('brasa', hours)
+  const { wide, page } = useShowroom('brasa', hours)
   const origin = (
     <>
       <div>
@@ -66,23 +116,13 @@ export default function Brasa() {
   if (wide)
     return page(
       <>
-        <aside>
-          <small>TAIPEI　/　炭室</small>
-          {link(
-            '從午後生火',
-            <>
-              <img src={photo('brasa', 'fire')} alt="爐間的炭火" />
-              {origin}
-              {room}
-            </>,
-          )}
-          {link('配茶與食材', tea, 'slip')}
-          {contact('晚餐時間與店址')}
-        </aside>
         <div className="hearth">
           <img src={photo('brasa', menu.art)} alt={menu.alt} key={menu.art} />
           <h1>Brasa</h1>
           <p>一爐龍眼木，慢烤今晚的山海。</p>
+          <button className="open-journal" onClick={() => jump('chapter')}>
+            從午後生火　↓
+          </button>
         </div>
         <article>
           <nav>
@@ -106,6 +146,23 @@ export default function Brasa() {
           </div>
         </article>
       </>,
+      <>
+        <section id="chapter" tabIndex={-1} className="brasa-flame">
+          <img loading="lazy" src={photo('brasa', 'fire')} alt="爐間的炭火" />
+          <div>
+            <em>15:00</em>
+            {origin}
+          </div>
+        </section>
+        <section id="dining-room" tabIndex={-1} className="brasa-window">
+          {room}
+        </section>
+        <section id="pairing" tabIndex={-1} className="brasa-tea">
+          {tea}
+          <img loading="lazy" src={photo('brasa', 'table')} alt="餐桌上的季節料理與搭餐飲品" />
+        </section>
+      </>,
+      <Contents />,
     )
   return (
     <Site brand="brasa" note={hours}>
@@ -137,6 +194,7 @@ export default function Brasa() {
         </div>
       </header>
       <main>
+        <section className="brasa-origin">{origin}</section>
         <div id="brasa-menu">
           {menus.map((menu, index) => (
             <section key={menu.art} className="brasa-course">
@@ -157,7 +215,6 @@ export default function Brasa() {
             </section>
           ))}
         </div>
-        <section className="brasa-origin">{origin}</section>
         <section className="brasa-room">{room}</section>
         <section className="brasa-pairing">{tea}</section>
       </main>

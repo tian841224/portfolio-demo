@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Showcase, Team } from './effects.tsx'
 import { Journal, Reviews, Values } from './sections.tsx'
-import { Contact, Reveal, scrollTo, useDemoDialog } from '../shared.tsx'
+import { Contact, Reveal, scrollTo } from '../shared.tsx'
 import { Arrow, atelier, photo, SectionTitle, Signature } from './shared.tsx'
 import '@fontsource/noto-serif-tc/400.css'
 import './atelier.css'
@@ -72,7 +72,6 @@ function Cover() {
 export default function SalonPage() {
   const { state } = useLocation()
   const home = { pathname: '/', search: state?.portalSearch }
-  const { openDialog, dialogElement } = useDemoDialog('bg-[#423529] text-white', 'text-[#423529]')
   const [map, setMap] = useState(false)
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
 
@@ -103,9 +102,7 @@ export default function SalonPage() {
                     <div><img className={category.en === 'Skin' ? 'object-[93%_center]' : undefined} src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
                     <h3>{category.name} <em>{category.en}</em></h3>
                     <p>{category.price}</p>
-                    <button aria-label={category.name + '護理詳情'} onClick={event => openDialog(event, category.note + '　' + category.price + '（示範價格）', category.name + '護理')}>
-                      <Arrow angle={-40} />
-                    </button>
+                    <p className="atelier-note">{category.note}</p>
                   </div>
                 </Reveal>
               ))}
@@ -115,7 +112,7 @@ export default function SalonPage() {
           <Team />
           <Reviews />
           <Values />
-          <Journal onDemo={openDialog} />
+          <Journal />
 
           <section id="contact" className="atelier-wrap atelier-split">
             <Reveal>
@@ -138,7 +135,6 @@ export default function SalonPage() {
             <small>霧白 ATELIER（示範品牌）</small>
           </footer>
         </main>
-        {dialogElement}
       </div>
     </MotionConfig>
   )

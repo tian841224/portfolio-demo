@@ -77,14 +77,7 @@ export default function Arc() {
           <button aria-pressed={compare} onClick={() => setCompare(!compare)}>
             {compare ? '返回展車' : '車款比較'}
           </button>
-          {link(
-            '夜間攝影',
-            <>
-              {lights}
-              <img src={photo('arc', 'drive')} alt="夜色與細雨中的城市街景" />
-              {exhibit}
-            </>,
-          )}
+          {link('夜間攝影')}
           {contact('展間資訊')}
         </nav>
         {compare ? (
@@ -138,6 +131,11 @@ export default function Arc() {
           </>
         )}
       </>,
+      <section className="arc-after" tabIndex={-1} id="chapter">
+        {lights}
+        <img src={photo('arc', 'drive')} loading="lazy" alt="夜色與細雨中的城市街景" />
+        <article>{exhibit}</article>
+      </section>,
     )
   return (
     <Site brand="arc" note={hours}>

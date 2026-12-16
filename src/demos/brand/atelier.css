@@ -87,9 +87,6 @@
 .atelier-service h3 { font-size: 26px; margin: 18px 0 8px; }
 .atelier-service em { margin-left: 9px; }
 .atelier-service p { margin: 0; font-size: 13px; }
-.atelier-service button { position: absolute; inset: 0; width: 100%; height: 100%; }
-.atelier-article button::after { content: ""; position: absolute; inset: 0; }
-.atelier-service button svg { position: absolute; bottom: 40px; right: 0; }
 
 /* 照片和油滴共用一個畫框，以滴管與瓶口的中線為縮放中心。 */
 .atelier-stage { container-type: size; }
@@ -119,14 +116,11 @@
 .atelier-article { display: flex; align-items: center; padding-block: 32px; border-top: 1px solid #ffffff42; }
 .atelier-article span { color: #dfc5aa; font-size: 13px; width: 22%; }
 .atelier-article h3 { flex: 1; font-size: clamp(18px,2vw,28px); }
-.atelier-article:hover h3 { color: #e1bd93; }
 .atelier .brand-contact { margin-bottom: 24px; font-size: 16px; }
 .atelier #contact :is(iframe,img) { height: 420px; width: 100%; object-fit: cover; object-position: 70%; }
 .atelier footer { display: grid; justify-items: center; gap: 35px; padding: 64px 5%; font-size: 13px; }
 .atelier footer nav { flex-wrap: wrap; justify-content: center; gap: 14px 32px; }
 .atelier footer small { opacity: .7; }
-.atelier .demo-modal { background: var(--ivory); border-radius: 0; padding: 48px 36px; line-height: 2; }
-.atelier .demo-modal button { font-size: 15px; border-radius: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .atelier-backdrop { transition: opacity 1.1s ease, transform 1.2s; transform: scale(1.055); }
@@ -195,3 +189,8 @@
  .atelier-local { margin-bottom:1em; font-size:12px; }
  .atelier-pages { padding-right:0; }
 }
+
+.atelier-service .atelier-note{margin-top:1em;line-height:1.95;font-size:16px}
+.atelier-article p{width:40%;line-height:2;color:#f8ebdb}
+.atelier-article h3{padding-right:2vw}
+@media(max-width:900px){.atelier-article{flex-wrap:wrap}.atelier-article p{width:100%;margin-top:10px}}

@@ -32,8 +32,8 @@
   padding-block: clamp(24px,5svh,60px);
 }
 .san-top { align-self: start; }
-.san-spine .san-mark { flex-direction: column; }
-.san-spine .san-mark span { writing-mode: vertical-rl; letter-spacing: .24em; }
+.san-spine > button .san-mark { flex-direction: column; }
+.san-spine > button .san-mark span { writing-mode: vertical-rl; letter-spacing: .24em; }
 .san-menu,.san-return { display: flex; flex-direction: column; align-items: center; font-size: 13px; gap: 13px; letter-spacing: .15em; }
 .san-menu { padding: 16px 10px; }
 .san-menu span { display: block; width: 32px; height: 8px; border-block: 1px solid; }
@@ -41,12 +41,10 @@
 .san-return span { writing-mode: vertical-rl; }
 .san-return svg { width: 25px; }
 .san-spine :is(button,a):hover,.san-link:hover { color: var(--sienna); }
-html:has(.san-contents[open]) { overflow: hidden; }
 .san-contents {
   background: var(--paper); color: var(--ink); margin: 0;
-  width: min(94vw,560px); height: 100dvh; max-height: none; max-width: none;
+  position:absolute;inset:0 auto 0 100%;width:min(86vw,560px);overflow:auto;border-right:1px solid var(--rule);
 }
-.san-contents::backdrop { background: #07140ec2; }
 .san-contents > div { padding: 6vh min(7vw,58px); }
 .san-menu-top,.san-link { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .san-menu-top { margin-bottom: 7svh; }
@@ -189,11 +187,9 @@ html:has(.san-contents[open]) { overflow: hidden; }
   .san-menu:hover span { height: 13px; }
   .san-cups button:hover .san-sample,.san-cups button[aria-selected="true"] .san-sample { transform: translateY(-3%); }
   .san-tasting,.san-method { animation: san-ink .6s both; }
-  .san-contents[open] { animation: san-open .48s cubic-bezier(.18,.79,.22,1); }
-  .san-contents[open]::backdrop { animation: san-dim .48s; }
+  .san-contents:not([hidden]) { animation: san-open .48s cubic-bezier(.18,.79,.22,1); }
   @keyframes san-ink { from { opacity: 0; translate: 0 14px; } }
   @keyframes san-open { from { transform: translateX(-100%); } }
-  @keyframes san-dim { from { opacity: 0; } }
   @supports (animation-timeline: view()) {
     .san-estate img,.san-steep img { animation: san-approach linear both; animation-timeline: view(); }
     @keyframes san-approach { from { transform: scale(1.15); } to { transform: scale(1); } }
@@ -215,9 +211,10 @@ html:has(.san-contents[open]) { overflow: hidden; }
     grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr; height: var(--rail); width: 100%;
     padding: 0 var(--margin); border-bottom: 1px solid var(--rule); border-right: 0;
   }
+  .san-contents { inset:100% 0 auto auto;max-height:calc(100dvh - var(--rail) - var(--demo-bar,0px)); }
   .san-top { grid-column: 2; align-self: center; }
-  .san-spine .san-mark { flex-direction: row; gap: .55em; font-size: 19px; }
-  .san-spine .san-mark span { writing-mode: horizontal-tb; letter-spacing: .17em; }
+  .san-spine > button .san-mark { flex-direction: row; gap: .55em; font-size: 19px; }
+  .san-spine > button .san-mark span { writing-mode: horizontal-tb; letter-spacing: .17em; }
   .san-return { grid-area: 1/1; align-self: center; justify-self: start; padding: 14px 12px 14px 0; }
   .san-return span { display: none; }
   .san-return svg { width: 32px; }

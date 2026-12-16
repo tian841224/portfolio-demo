@@ -1,8 +1,20 @@
+import { jewels } from './buyingNotes.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money } from './commerce.ts'
 import type { ShopProps } from './useShop.ts'
-import { Actions, Logo, Keyword, Price, Empty, Sort, useChoice, Like, type ItemProps } from './Controls.tsx'
+import {
+  returnToItem,
+  Actions,
+  Logo,
+  Keyword,
+  Price,
+  Empty,
+  Sort,
+  useChoice,
+  Like,
+  type ItemProps,
+} from './Controls.tsx'
 import './eclat.css'
 const photo = (id: number | string) => imagePath('eclat', id)
 function Gallery({ s }: ShopProps) {
@@ -36,6 +48,7 @@ function Gallery({ s }: ShopProps) {
               <img src={photo(p.id)} alt="" loading="lazy" />
               <h3>{p.en}</h3>
               {p.name}
+              <span className="sh-card-note">{jewels[p.id].summary}</span>
               <Price item={p} s={s} />
             </button>
             <Like item={p} s={s} />
@@ -77,54 +90,78 @@ export function Eclat({ s }: ShopProps) {
 export function Jewel({ s, item }: ItemProps) {
   const [zoom, set] = useState(false)
   const c = useChoice(s, item)
+  const notes = jewels[item.id]
   const size = parseInt(c.current.name)
   const ring = item.group === '戒指'
   const chain = item.group === '項鍊'
   return (
-    <div className="ec-jewel">
-      <button aria-label="放大細節" aria-pressed={zoom} onClick={() => set(!zoom)}>
-        <img src={photo(item.id)} alt={item.name} />
-        <span>{zoom ? '－ 縮小' : '＋ 放大細節'}</span>
-      </button>
-      <div>
-        <div className="sh-overline">
-          {item.group}
-          <Like s={s} item={item} />
-        </div>
-        <h2>{item.en}</h2>
-        <h3>
-          {item.name}　{money(c.current.price)}
-        </h3>
-        <p>{item.description}</p>
-        <div className="sh-label">
-          {item.spec}
-          {c.stock}
-        </div>
-        {c.options}
-        {ring ? (
-          <div className="ec-fit">
-            <p>量一下現有戒指的內徑，選擇最接近的尺寸。</p>
-            {item.variants.map((v, i) => (
-              <button key={i} disabled={!s.stock(item, i)} aria-pressed={i === c.variant} onClick={() => c.choose(i)}>
-                Ø {(parseInt(v.name) / Math.PI).toFixed(1)} mm
-              </button>
-            ))}
+    <>
+      <div className="ec-jewel">
+        <button aria-label="放大細節" aria-pressed={zoom} onClick={() => set(!zoom)}>
+          <img src={photo(item.id)} alt={item.name} />
+          <span>{zoom ? '－ 縮小' : '＋ 放大細節'}</span>
+        </button>
+        <div>
+          <div className="sh-overline">
+            {item.group}
+            <Like s={s} item={item} />
           </div>
-        ) : (
-          <p className="ec-fit">
-            {chain ? (
-              '鍊長 ' + size + ' 公分，約落在' + (size <= 40 ? '頸根到鎖骨之間。' : '鎖骨下方。')
-            ) : (
-              <>
-                <i style={{ width: size * 2, height: size * 2 }} />
-                {size} mm　{item.id === 1 ? '珠徑' : '全長'}比例示意
-              </>
-            )}
+          <h2>{item.en}</h2>
+          <h3>
+            {item.name}　{money(c.current.price)}
+          </h3>
+          <p>{item.description}</p>
+          <div className="sh-label">
+            {item.spec}
+            {c.stock}
+          </div>
+          {c.options}
+          {ring ? (
+            <div className="ec-fit">
+              <p>量一下現有戒指的內徑，選擇最接近的尺寸。</p>
+              {item.variants.map((v, i) => (
+                <button key={i} disabled={!s.stock(item, i)} aria-pressed={i === c.variant} onClick={() => c.choose(i)}>
+                  Ø {(parseInt(v.name) / Math.PI).toFixed(1)} mm
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="ec-fit">
+              {chain ? (
+                '鍊長 ' + size + ' 公分，約落在' + (size <= 40 ? '頸根到鎖骨之間。' : '鎖骨下方。')
+              ) : (
+                <>
+                  <i style={{ width: size * 2, height: size * 2 }} />
+                  {size} mm　{item.id === 1 ? '珠徑' : '全長'}比例示意
+                </>
+              )}
+            </p>
+          )}
+          <p className="sh-match" aria-live="polite">
+            <b>{c.current.name}　</b>
+            {notes.choices[c.variant]}
           </p>
-        )}
-        {c.buy}
-        <p>購物袋內可選擇禮盒與祝福卡。</p>
+          {c.buy}
+          <p>購物袋內可選擇禮盒與祝福卡。</p>
+        </div>
       </div>
-    </div>
+      <section className="ec-book" aria-label="佩戴與收藏">
+        <header>
+          <i>{item.en}</i>
+          <h3>佩戴與收藏</h3>
+        </header>
+        <div>
+          {notes.sections.map(([h, p]) => (
+            <div key={h}>
+              <h4>{h}</h4>
+              <p>{p}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <button className="sh-return-buy" onClick={returnToItem}>
+        回到選購　↑
+      </button>
+    </>
   )
 }

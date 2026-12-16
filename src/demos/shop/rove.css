@@ -38,3 +38,11 @@
 .rv-product p{font-size:14px;margin-top:12px}
 @media(max-width:960px){.rv-set{grid-template-columns:48% 1fr}}
 @media(max-width:740px){.rv-set,.rv-product{display:block}.rv-gallery{height:42svh}.rv-gallery button{bottom:10px;padding:7px 10px;font-size:11px}.rv-product img{max-height:32vh;object-fit:contain}.rv-set aside{padding:25px 5vw}.sh-theme-rove .sh-head nav{display:none}.rv-days{font-size:12px}.rv-range{grid-template-columns:1fr 1fr;padding-block:45px;gap:20px 10px;font-size:13px}.rv-range h2{font-size:18px}.rv-product>div{padding:5%}}
+
+.rv-set .rv-trip{font-size:14px;max-width:33em;line-height:1.9;margin-bottom:1.25em}
+.rv-pack{display:grid;grid-template-columns:1fr 1fr;gap:2em 5%;background:#f4f1eb;padding:5% 6%}
+.rv-pack header{grid-column:1/-1}
+.rv-pack h3{font-size:1.7em;font-weight:750;margin-top:.35em}
+.rv-pack h4{border-top:1px solid var(--line);padding-top:1em;font-size:1.18em;font-weight:700;margin-bottom:.5em}
+.rv-pack div:last-child:nth-child(even){grid-column:1/-1}
+@media(max-width:720px){.rv-pack{grid-template-columns:1fr;padding-block:32px;gap:1.5em}}

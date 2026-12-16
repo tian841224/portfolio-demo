@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { scrollTo as go } from '../shared.tsx'
 import { parts } from './Reading.tsx'
 import './dining.css'
@@ -146,9 +146,7 @@ export function Nagi() {
 }
 
 export function Rouge() {
-  const { cover, shot, entries, article, story, facts, image, guide } = parts('rouge')
-  const [glass, setGlass] = useState(0)
-  const menu = useRef<HTMLDialogElement>(null)
+  const {cover, article, story, facts, image, guide} = parts('rouge')
   return (
     <>
       <header>
@@ -162,29 +160,8 @@ export function Rouge() {
           <small>✧　THE COCKTAIL BAR　✧</small>
           <h1>Rouge</h1>
           <p>紅 幕 酒 吧　 /　週三至週日　19:00 開門</p>
-          <button
-            onClick={() => {
-              setGlass(0)
-              menu.current?.showModal()
-            }}
-            aria-haspopup="dialog"
-          >
-            翻開酒單
-          </button>
+          <button onClick={()=>go('guide')}>翻開酒單 ↓</button>
         </div>
-        <dialog ref={menu} className="cocktails" aria-label="紅幕酒單">
-          {shot(glass)}
-          <div>
-            <button onClick={() => menu.current?.close()}>收起酒單　×</button>
-            <small>Menu　/　0{glass + 1}</small>
-            <h2>{entries[glass][1]}</h2>
-            <p aria-live="polite">{entries[glass][2]}</p>
-            <div className="ed-row">
-              <button onClick={() => setGlass((glass + 2) % 3)}>← 前一杯</button>
-              <button onClick={() => setGlass((glass + 1) % 3)}>下一杯 →</button>
-            </div>
-          </div>
-        </dialog>
         <small>未滿十八歲禁止飲酒　·　飲酒後請勿駕車</small>
       </header>
       <main id="reading">

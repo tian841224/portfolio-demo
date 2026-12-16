@@ -101,14 +101,8 @@ export default function Pace() {
         <div className="race-head">
           <Wordmark brand="pace" />
           <span>序速跑團　/　TAIPEI</span>
-          {link(
-            '跑團故事',
-            <>
-              {intro}
-              {crew}
-            </>,
-          )}
-          {link('第一次跟跑', kit, 'slip')}
+          {link('跑團故事')}
+          {link('第一次跟跑', 'second')}
           {contact('聯絡跑團')}
         </div>
         <figure key={day}>
@@ -133,6 +127,15 @@ export default function Pace() {
             </button>
           ))}
         </div>
+      </>,
+      <>
+        <section className="pace-history" id="chapter" tabIndex={-1}>
+          {intro}
+        </section>
+        <div className="race-notes">{crew}</div>
+        <aside id="second" tabIndex={-1} className="pace-arrival">
+          {kit}
+        </aside>
       </>,
     )
   return (

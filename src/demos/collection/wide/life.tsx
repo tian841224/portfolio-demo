@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useInstrument } from '../useInstrument.ts'
 import { Stepper, type Props } from './model.tsx'
 import './life.css'
@@ -11,7 +11,7 @@ export function Paws({ b }: Props) {
       <nav>
         <h1 className="stamp">Paws!</h1>
         {b.journal('毛球日的一天')}
-        {b.visit('怎麼來玩？', 'slip')}
+        {b.visit('怎麼來玩？')}
       </nav>
       <div className="dog-bath">
         <div>
@@ -53,7 +53,7 @@ export function Vow({ b }: Props) {
       <nav>
         {b.journal('花園證婚手記')}
         <h1>Vow</h1>
-        {b.visit('聯絡誓日', 'slip')}
+        {b.visit('聯絡誓日')}
       </nav>
       <div className="wedding-book">
         <article>
@@ -83,30 +83,7 @@ export function Vow({ b }: Props) {
   )
 }
 
-const negatives = ['cover', 0, 1, 'detail', 2] as const
-function Print({ b, initial }: Props & { initial: number }) {
-  const [frame, set] = useState(initial)
-  useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
-        set((f) => (f + (e.key === 'ArrowLeft' ? -1 : 1) + negatives.length) % negatives.length)
-    }
-    window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
-  }, [])
-  const id = negatives[frame]
-  const [title, copy] = typeof id === 'number' ? b.entries[id].slice(1) : b.chapters[id === 'cover' ? 0 : 1]
-  return (
-    <figure className="silver-print">
-      {b.img(id)}
-      <figcaption aria-live="polite">
-        <h2>{title}</h2>
-        <p>{copy}</p>
-        <Stepper value={frame} select={set} count={negatives.length} noun="張" />
-      </figcaption>
-    </figure>
-  )
-}
+export const negatives = ['cover', 0, 1, 'detail', 2] as const
 export function Still({ b }: Props) {
   return (
     <>
@@ -116,11 +93,7 @@ export function Still({ b }: Props) {
       {negatives.map((id, i) => {
         const label = typeof id === 'number' ? b.entries[id][0] : id === 'detail' ? 'The Studio' : 'Faces in Light'
         return (
-          <button
-            className="negative"
-            key={id}
-            onClick={() => b.open('定格寫真　 /　 肖像筆記', <Print b={b} initial={i} />, 'gallery')}
-          >
+          <button className="negative" key={id} onClick={() => b.jump('frame-' + i)}>
             {b.img(id)}
             <span>{label}　↗</span>
           </button>

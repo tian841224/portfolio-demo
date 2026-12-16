@@ -71,9 +71,6 @@
  section button{border-bottom:1px solid}
  h2{font:3vw var(--serif);margin:.6em 0}
 }
-.wide .wide-reader{
- .glaze img{height:77vh;object-fit:contain;background:#251b13}
-}
 .spread.wide-reel{
  display:grid;grid-template-rows:auto 1fr auto;gap:2vh;padding:0 4vw 4vh;background:#f6eecf;color:#881e12;
  header{display:flex;align-items:center;gap:3vw;border-bottom:6px double}

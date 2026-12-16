@@ -1,17 +1,15 @@
-import { useState, type ReactNode } from 'react'
 import { Contact } from '../../shared.tsx'
-import type { Sheet } from '../../WideView.tsx'
+import { jump } from '../../WideView.tsx'
 import type { Brand } from '../catalog.ts'
 import { stories } from '../stories.ts'
 import { readings } from '../reading.ts'
 import { Sketch } from '../Sketch.tsx'
 
 export const num = (n: number) => String(n + 1).padStart(2, '0')
-export function useBook(brand: Brand) {
+export function makeBook(brand: Brand) {
   const { slug, mark, guideTitle } = brand
   const story = stories[slug]
   const { guide, entries, info, essay } = readings[slug]
-  const [sheet, set] = useState<Sheet | null>(null)
   const img = (frame: 'cover' | 'detail' | number, alt?: string) => (
     <img
       key={frame}
@@ -26,7 +24,6 @@ export function useBook(brand: Brand) {
       alt={alt ?? (typeof frame === 'number' ? entries[frame][1] : story[frame])}
     />
   )
-  const open = (title: string, content: ReactNode, format?: Sheet['format']) => set({ title, content, format })
   const address = <Contact brand={slug} note="品牌與聯絡資訊皆為示意" address={story.address} />
   const facts = (
     <dl className="reading-facts">
@@ -38,80 +35,18 @@ export function useBook(brand: Brand) {
       ))}
     </dl>
   )
-  const journal = (name: string, format: Sheet['format'] = 'book') => (
-    <button
-      className="open-journal"
-      onClick={() =>
-        open(
-          name,
-          <article className="wide-story">
-            {img('detail')}
-            <div>
-              <small>
-                {story.series}　/　{story.place}
-              </small>
-              <h2>{essay[0]}</h2>
-              <p>{essay[1]}</p>
-              <p>{essay[2]}</p>
-              {story.chapters.map(([title, text]) => (
-                <section key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </section>
-              ))}
-            </div>
-          </article>,
-          format,
-        )
-      }
-    >
+  const journal = (name: string) => (
+    <button className="open-journal" onClick={() => jump('story')}>
       {name}
     </button>
   )
-  const visit = (name: string, format: Sheet['format'] = 'side') => (
-    <button
-      className="open-visit"
-      title="查看地址與聯絡方式"
-      onClick={() =>
-        open(
-          name,
-          <div className="wide-visit">
-            <small>
-              {mark}　/　{story.place}
-            </small>
-            <h2>{info[0]}</h2>
-            {facts}
-            {address}
-          </div>,
-          format,
-        )
-      }
-    >
+  const visit = (name: string) => (
+    <button className="open-visit" onClick={() => jump('info')}>
       {name}
     </button>
   )
   const index = (name = guideTitle) => (
-    <button
-      className="open-index"
-      onClick={() =>
-        open(
-          name,
-          <div className="wide-visit">
-            <small>{guide[0]}</small>
-            <h2>{guideTitle}</h2>
-            <p>{guide[1]}</p>
-            {entries.map(([label, title, copy]) => (
-              <section key={title}>
-                <h3>
-                  {label}　{title}
-                </h3>
-                <p>{copy}</p>
-              </section>
-            ))}
-          </div>,
-        )
-      }
-    >
+    <button className="open-index" onClick={() => jump('guide')}>
       {name}
     </button>
   )
@@ -125,9 +60,8 @@ export function useBook(brand: Brand) {
     essay,
     facts,
     address,
-    sheet,
-    close: () => set(null),
-    open,
+    slug,
+    jump,
     img,
     journal,
     visit,
@@ -135,7 +69,7 @@ export function useBook(brand: Brand) {
     sketch: <Sketch slug={slug} />,
   }
 }
-export type Props = { b: ReturnType<typeof useBook> }
+export type Props = { b: ReturnType<typeof makeBook> }
 
 export function Stepper({
   value,

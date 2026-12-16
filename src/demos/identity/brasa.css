@@ -64,3 +64,45 @@
  .brasa .brasa-origin{display:block;text-align:center}
  .brasa .brasa-origin p{margin-inline:auto}
 }
+
+.show-brasa {
+  --rail:clamp(72px,6vw,98px);
+  display:grid;grid-template-columns:var(--rail) minmax(0,1fr);
+  font-family:var(--serif);
+  background:#240e08;
+  main{background:var(--paper)}
+  .brasa-rail{
+    position:sticky;top:var(--demo-bar,0px);height:calc(100svh - var(--demo-bar,0px));z-index:6;
+    display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#f8e5c7;
+    padding:4vh 0;background:#240e08;border-right:1px solid #fff3;
+  }
+  .rail-toggle{display:grid;justify-items:center;gap:.8em;width:100%;font-size:14px}
+  .rail-name{writing-mode:vertical-rl;font:italic 34px Georgia;letter-spacing:-.06em}
+  .rail-visit{writing-mode:vertical-rl;letter-spacing:.16em}
+  #brasa-contents{
+    position:absolute;inset:0 auto 0 100%;width:min(48vw,690px);
+    background:#32130d;color:#f7e7cb;padding:clamp(30px,8vh,90px) 4vw;overflow:auto;
+  }
+  #brasa-contents p{font:italic 1.6em var(--serif);margin-bottom:7vh}
+  #brasa-contents button{display:flex;align-items:center;width:100%;gap:1.5vw;border-top:1px solid #ffe9c84d;font-size:1.35em;padding:2.6vh 0}
+  #brasa-contents i{font:italic .8em Georgia;color:#c69e73}
+  #brasa-contents small{margin-left:auto;font-size:13px}
+  .hearth>button{align-self:start;border-bottom:1px solid;letter-spacing:.15em}
+  main>section h2{font-size:clamp(30px,3vw,60px);margin:.4em 0 .85em}
+  main>section p{line-height:2.15;max-width:31em}
+  main>section p+p{margin-top:1em}
+  .brasa-flame{position:relative;isolation:isolate;background:#160b06;color:#ffedce;padding:10vh 8vw;min-height:86vh;display:grid;align-content:center;justify-items:end}
+  .brasa-flame>img{position:absolute;inset:0;z-index:-1;height:100%;mask-image:linear-gradient(90deg,#000 5%,#000a 32%,#0002 55%,transparent 93%)}
+  .brasa-flame>div{width:36vw}
+  .brasa-flame em{display:block;font:italic 7vw Georgia;color:#c4875d;margin-bottom:4vh}
+  .brasa-window{padding:8vw 8vw 6vw;display:grid;align-items:center;justify-items:center;text-align:center;gap:3vw}
+  .brasa-window img{width:100%;height:59vh}
+  .brasa-tea{position:relative;isolation:isolate;overflow:hidden;padding:7vw;background:#451b12;color:#f9ebd3;display:grid;grid-template-columns:55% 45%}
+  .brasa-tea>div{grid-column:1;padding-right:5vw}
+  .brasa-tea img{height:100%;position:absolute;inset:0 0 0 auto;width:42%;z-index:-1}
+  .show-address{background:#240e08;color:#f8e5c7}
+}
+@media(prefers-reduced-motion:no-preference){
+ .show-brasa #brasa-contents:not([hidden]){animation:unfold-index .34s ease-out}
+ @keyframes unfold-index{from{translate:-100% 0;clip-path:inset(0 0 0 100%)}to{translate:0 0;clip-path:inset(0)}}
+}

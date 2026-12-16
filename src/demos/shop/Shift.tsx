@@ -1,10 +1,21 @@
 import { Gallery } from './Gallery.tsx'
-import { edits, pieces } from './wardrobe.ts'
+import { edits, pieces, fittingNotes } from './wardrobe.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
 import { money, delivery } from './commerce.ts'
 import type { ShopProps } from './useShop.ts'
-import { Actions, Logo, Keyword, Price, Empty, Sort, useChoice, Like, type ItemProps } from './Controls.tsx'
+import {
+  returnToItem,
+  Actions,
+  Logo,
+  Keyword,
+  Price,
+  Empty,
+  Sort,
+  useChoice,
+  Like,
+  type ItemProps,
+} from './Controls.tsx'
 import './shift.css'
 const look = (id: number, wear = true) => imagePath('shift', (wear ? 'wear-' : '') + id)
 const fit = [
@@ -59,6 +70,7 @@ function Collection({ s }: ShopProps) {
               <div>
                 <small>{p.en}</small>
                 <h2>{p.name}</h2>
+                <span className="sh-card-note">{pieces[p.id].fabric}</span>
                 <Price s={s} item={p} />
               </div>
             </button>
@@ -153,6 +165,7 @@ export function Garment({ item, s }: ItemProps) {
   const [branch, set] = useState(s.checkout.shipping === 'store' ? s.checkout.place : 0)
   const c = useChoice(s, item)
   const piece = pieces[item.id]
+  const notes = fittingNotes[item.id]
   const edit = edits.find((e) => e.ids.includes(item.id))!
   const other = s.items.find((p) => edit.ids.includes(p.id) && p.id !== item.id)!
   const [one, two, a, b, note] = fit[item.id - 1]
@@ -177,6 +190,10 @@ export function Garment({ item, s }: ItemProps) {
             {c.stock}
           </div>
           {c.options}
+          <p className="sh-match" aria-live="polite">
+            <b>{c.current.name}　</b>
+            {notes.sizes[c.variant]}
+          </p>
           <table>
             <caption>商品尺寸表　/　cm</caption>
             <thead>
@@ -241,6 +258,18 @@ export function Garment({ item, s }: ItemProps) {
           ))}
         </div>
       </section>
+      <section className="sf-tips" aria-label="試穿筆記">
+        <div>
+          <small>FIT CHECK</small>
+          <h3>試穿筆記</h3>
+          <p>{notes.test}</p>
+        </div>
+        <div>
+          <small>STYLING</small>
+          <h3>另一種穿法</h3>
+          <p>{notes.style}</p>
+        </div>
+      </section>
       <section className="sf-spread sf-pair">
         <div>
           <small>系列穿搭　/　{edit.name}</small>
@@ -255,6 +284,9 @@ export function Garment({ item, s }: ItemProps) {
           <small>{pieces[other.id].fabric}</small>
         </button>
       </section>
+      <button className="sh-return-buy" onClick={returnToItem}>
+        回到選購　↑
+      </button>
     </>
   )
 }

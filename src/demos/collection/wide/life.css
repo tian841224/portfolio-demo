@@ -44,11 +44,6 @@
  .negative:nth-of-type(4){grid-area:3/3/5/4}
  .negative:nth-of-type(5){grid-area:1/4/4/5}
 }
-.wide .wide-reader{
- .silver-print{display:flex;align-items:center;padding:3vh 4vw;gap:3vw}
- .silver-print img{height:80vh;width:64vw;object-fit:contain}
- .wide-steps{margin-top:5vh}
-}
 .spread.wide-note{
  display:grid;grid-template-rows:auto 1fr auto;padding:1.5vh 5vw 4vh;gap:2vh;justify-items:center;
  .recital{position:relative;width:100%;min-height:320px;background:#201510;display:grid;place-items:center}

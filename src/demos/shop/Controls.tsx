@@ -245,3 +245,14 @@ export function useChoice(s: ShopProps['s'], item: Product) {
   )
   return { variant, choose, current, amount, left, options, stock, buy }
 }
+
+export function returnToItem() {
+  const title = document.getElementById('shop-title')
+  title?.focus({ preventScroll: true })
+  title
+    ?.closest('dialog')
+    ?.scrollTo?.({
+      top: 0,
+      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+}

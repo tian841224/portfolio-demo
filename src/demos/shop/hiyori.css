@@ -31,3 +31,11 @@
 .hy-product p{font-size:14px}
 @media(max-width:810px){.hy-table,.hy-index,.hy-product{display:block}.hy-table{margin-top:30px}.hy-table aside{margin:26px 0}.hy-table h2{margin:0}.hy-product img{max-height:33vh;object-fit:contain;margin-bottom:20px}.sh-theme-hiyori .sh-head nav{display:none}.hy-index{padding-block:38px}.hy-index h2{font-size:18px;margin-bottom:0}.hy-index>div{font-size:13px;margin-bottom:16px}.hy-scene button{width:30px;height:30px}}
 @media(max-width:360px){.sh-theme-hiyori .sh-logo small{display:none}}
+
+.hy-notebook{padding:5% 7%;background:#f2f1ea}
+.hy-notebook header{margin-bottom:2em}
+.hy-notebook h3{font:500 1.8em var(--serif);letter-spacing:.15em;margin-top:.3em}
+.hy-notebook>div{display:grid;grid-template-columns:34% auto;gap:16px;border-top:1px solid var(--line);padding:1.7em 0}
+.hy-notebook h4{font:600 1.14em var(--serif)}
+.hy-notebook i{margin-right:1em;font:italic 1.2em Georgia;color:var(--accent)}
+@media(max-width:680px){.hy-notebook>div{grid-template-columns:1fr}.hy-notebook{padding-block:32px}}

@@ -1,6 +1,6 @@
-import { Reader, useWide, type Sheet } from '../WideView.tsx'
+import { jump, useWide } from '../WideView.tsx'
 import './showroom.css'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { MotionConfig } from 'motion/react'
 import { Contact, scrollTo } from '../shared.tsx'
@@ -46,48 +46,41 @@ export function Site({ brand, children, note }: { brand: Brand; children: ReactN
 
 export function useShowroom(brand: Brand, note: string) {
   const wide = useWide()
-  const [sheet, set] = useState<Sheet | null>(null)
   useEffect(() => {
-    if (!wide) set(null)
-    else document.documentElement.scrollTop = 0
+    if (wide) document.documentElement.scrollTop = 0
   }, [wide])
-  function link(title: string, content: ReactNode, format: Sheet['format'] = 'side') {
+  function link(title: string, id = 'chapter') {
     return (
-      <button
-        className="open-journal"
-        onClick={() => set({ title, content: <article className="feature">{content}</article>, format })}
-      >
+      <button className="open-journal" onClick={() => jump(id)}>
         {title}
       </button>
     )
   }
   function contact(title: string) {
     return (
-      <button
-        className="open-visit"
-        onClick={() =>
-          set({
-            title,
-            format: 'slip',
-            content: (
-              <article className="feature">
-                <Wordmark brand={brand} />
-                <Contact brand={brand} address={addresses[brand]} note={note + '　／　品牌資訊為示意'} />
-              </article>
-            ),
-          })
-        }
-      >
+      <button className="open-visit" onClick={() => jump('contact')}>
         {title}
       </button>
     )
   }
-  function page(children: ReactNode) {
+  function page(front: ReactNode, story: ReactNode, rail?: ReactNode) {
     return (
-      <div className={'showroom show-' + brand}>
-        <main>{children}</main>
-        {sheet && <Reader id={brand + '-01'} sheet={sheet} close={() => set(null)} />}
-      </div>
+      <MotionConfig reducedMotion="user">
+        <div className={'showroom show-' + brand}>
+          {rail}
+          <main>
+            <div className="show-front" id="site-top" tabIndex={-1}>
+              {front}
+            </div>
+            {story}
+            <footer className="show-address" id="contact" tabIndex={-1}>
+              <Wordmark brand={brand} />
+              <Contact brand={brand} address={addresses[brand]} note={note + '　／　品牌資訊為示意'} />
+              <button onClick={() => jump('site-top')}>回頁首　↑</button>
+            </footer>
+          </main>
+        </div>
+      </MotionConfig>
     )
   }
   return { wide, link, contact, page }

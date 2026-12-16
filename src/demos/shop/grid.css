@@ -152,3 +152,7 @@
  .gd-versions button{display:grid;gap:4px;margin-bottom:10px;padding:12px}
  #gd-spec dl{display:block}
 }
+
+.gd-before{margin-bottom:32px;border-left:4px solid var(--accent);padding:22px 5%;background:#f0f5ff}
+.gd-before h3{font-size:18px;color:#1b4086;margin-bottom:.5em}
+.gd-cards .sh-card-note{min-height:3.3em}

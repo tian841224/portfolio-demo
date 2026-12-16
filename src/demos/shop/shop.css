@@ -205,3 +205,14 @@ body:has(.sh-panel[open]) { overflow: hidden; }
  .sh-thumbs button { width:60px; }
  .sh-gallery { gap:9px; }
 }
+
+.sh .sh-card-note{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin:6px 0;text-wrap:pretty}
+.sh-item .sh-match:not(.gd-advice){padding:14px 18px;background:var(--light);color:var(--ink);font-size:15px;margin:14px 0;line-height:1.9;text-align:left}
+.sh-item .sh-match b{font-weight:680}
+.sh-return-buy{display:block;border-block:1px solid var(--line);background:var(--paper);width:100%;padding:20px;letter-spacing:.08em;font-weight:600}
+.sh-return-buy:hover{color:var(--accent)}
+.sh-item :is(.hy-notebook,.ec-book,.rv-pack,.sf-tips) p{line-height:2.05;text-wrap:pretty}
+@media(max-width:540px){
+ .sh .sh-card-note{font-size:12px}
+ .sh-item .sh-match:not(.gd-advice){padding:12px 14px;font-size:14px}
+}

@@ -11,13 +11,6 @@ afterEach(cleanup)
 
 function open() {
   render(<StudioPage />, { wrapper: MemoryRouter })
-  // jsdom 沒有原生對話框方法，僅替本次掛載的元素補上開合行為。
-  const dialog = document.querySelector('dialog')!
-  dialog.showModal = () => { dialog.open = true }
-  dialog.close = () => {
-    dialog.open = false
-    dialog.dispatchEvent(new Event('close'))
-  }
 }
 
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
@@ -60,11 +53,12 @@ test('清單開啟案例後直接呈現設計資料，仍可切回圖集', () =>
   click('清單')
   expect(screen.getByRole('button', { name: '清單' }).getAttribute('aria-pressed')).toBe('true')
   click('開啟杉間茶席詳情')
-  expect(screen.getByRole('dialog', { name: '杉間茶席' }).textContent).toContain('嘉義・阿里山')
-  expect(screen.getByRole('dialog').textContent).toContain('杉木、玄武岩')
+  const project=screen.getByRole('article',{name:'杉間茶席'})
+  expect(document.activeElement).toBe(project)
+  expect(project.textContent).toContain('嘉義・阿里山')
+  expect(project.textContent).toContain('杉木、玄武岩')
   expect(screen.queryByRole('button', { name: /洽詢|初談/ })).toBeNull()
   expect(screen.getByLabelText('聯絡資訊（示意）').textContent).toContain('hello@sevra.example')
-  click('關閉')
   expect(screen.queryByRole('dialog')).toBeNull()
   click('圖集')
   expect(screen.getByRole('button', { name: '圖集' }).getAttribute('aria-pressed')).toBe('true')

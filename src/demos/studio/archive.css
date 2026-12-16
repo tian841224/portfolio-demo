@@ -2,7 +2,7 @@
  --rule:#19231c40;
  font:clamp(15px,1.1vw,20px)/1.65 'Manrope Variable',sans-serif;
  color:#1a211e;background:#f6f5f1;
- main{display:grid;grid-template-columns:clamp(250px,23vw,510px) 1fr;min-height:max(676px,calc(100svh - var(--demo-bar,0px)))}
+ .archive-front{display:grid;grid-template-columns:clamp(250px,23vw,510px) 1fr;min-height:max(676px,calc(100svh - var(--demo-bar,0px)))}
  aside{display:flex;flex-direction:column;padding:3vh 3vw 4vh;border-right:1px solid var(--rule)}
  h1{font-size:max(4.85vw,52px);line-height:1;letter-spacing:-.09em;font-weight:750}
  aside p{display:flex;align-items:center;gap:14px;margin-top:1.4em;letter-spacing:.12em}
@@ -28,10 +28,10 @@
  h2{font-size:1.55em;font-weight:550;line-height:1.45;margin-top:.3em}
  figcaption p{max-width:35em;line-height:1.9}
  figcaption button{border-left:1px solid var(--rule);padding-left:2vw;text-align:left}
- article{padding:3vw}
- article img{margin-bottom:1.4em}
- article p,article dd{margin-bottom:1.6em}
- article dt{font-weight:700;margin:1em 0 .4em}
+ .built-works{padding-inline:4vw}
+ #sv-about,.sv-method{padding:6vw 8vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+ footer{display:flex;align-items:center;justify-content:space-between;padding:4vw 8vw;border-top:1px solid var(--rule)}
+ #sv-about img{width:100%;height:29vw;object-fit:cover}
  @media(prefers-reduced-motion:reduce){figure img{transition:none}}
 }
 @media(prefers-reduced-motion:no-preference){
