@@ -1,3 +1,5 @@
+import { journal } from './homeJournal.ts'
+import { Gallery } from './Gallery.tsx'
 import { homeNotes } from './buyingNotes.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
@@ -143,16 +145,23 @@ export function Hiyori({ s }: ShopProps) {
 export function ObjectPage({ s, item }: ItemProps) {
   const c = useChoice(s, item)
   const notes = homeNotes[item.id]
+  const entry = journal[item.id]
+  const measures = typeof entry.measures === 'function' ? entry.measures(c.variant) : entry.measures
   const [material, care] = tips[item.id - 1]
   return (
     <>
       <div className="hy-product">
-        <img src={picture(item.id)} alt={item.name} />
-        <div>
+        <header>
           <small>
-            {item.en}　/　{material}
+            日和選物　／　{item.group}　　〇{['一', '二', '三', '四', '五', '六'][item.id - 1]}
           </small>
           <h2>{item.name}</h2>
+        </header>
+        <Gallery shop="hiyori" item={item} />
+        <div>
+          <h3>
+            {item.en}　／　{material}
+          </h3>
           <p>{item.description}</p>
           <h3>日常照料</h3>
           <p>{care}</p>
@@ -168,23 +177,47 @@ export function ObjectPage({ s, item }: ItemProps) {
           {c.buy}
         </div>
       </div>
-      <section className="hy-notebook" aria-label="日用手記">
+      <article className="hy-notebook" aria-label="日用手記">
         <header>
-          <small>
-            {item.en}　 /　 {material}
-          </small>
-          <h3>日用手記</h3>
-        </header>
-        {notes.sections.map(([h, p], i) => (
-          <div key={h}>
-            <h4>
-              <i>0{i + 1}</i>
-              {h}
-            </h4>
-            <p>{p}</p>
+          <img loading="lazy" src={picture('scene-' + item.id)} alt={item.name + '的日常使用情境'} />
+          <h3>{entry.title}</h3>
+          <div>
+            <small>日用手記　／　其{['一', '二', '三', '四', '五', '六'][item.id - 1]}</small>
+            <p>{entry.lead}</p>
+            <dl aria-live="polite">
+              {measures.map(([value, label]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        ))}
-      </section>
+        </header>
+        <div className="hy-pages">
+          <section>
+            <img loading="lazy" src={picture('detail-' + item.id)} alt={material + '近照'} />
+            <h4>{material}</h4>
+            <p>{entry.texture}</p>
+          </section>
+          <section>
+            <img loading="lazy" src={picture('extra-' + item.id)} alt={entry.caption} />
+            <h4>{entry.caption}</h4>
+            <p>{entry.practice}</p>
+          </section>
+        </div>
+        <aside>
+          {notes.sections.map(([h, p], i) => (
+            <div key={h}>
+              <h4>
+                <i>0{i + 1}</i>
+                {h}
+              </h4>
+              <p>{p}</p>
+            </div>
+          ))}
+        </aside>
+      </article>
       <button className="sh-return-buy" onClick={returnToItem}>
         回到選購　↑
       </button>

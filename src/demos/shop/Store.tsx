@@ -16,6 +16,13 @@ import { Rove, Gear } from './Rove.tsx'
 const shopPages = { grid: Grid, shift: Shift, eclat: Eclat, hiyori: Hiyori, rove: Rove }
 const details = { grid: Device, shift: Garment, eclat: Jewel, hiyori: ObjectPage, rove: Gear }
 
+const storyLinks: Record<Exclude<Shop, 'grid'>, string> = {
+  hiyori: '日用手記',
+  eclat: '佩戴與收藏',
+  shift: '街拍與試穿',
+  rove: '裝箱指南',
+}
+
 const headings = {
   item: '商品詳情',
   saved: '收藏清單',
@@ -75,9 +82,24 @@ function Panel({ s, reset }: ShopProps & { reset: () => void }) {
             </button>
           )}
           <h2 id="shop-title" tabIndex={-1}>
-            {headings[panel]}
+            {panel === 'item' ? stores[s.shop].mark : headings[panel]}
             {panel === 'bag' && ' (' + s.count + ')'}
           </h2>
+          {panel === 'item' && (
+            <>
+              <button className="sh-browse" onClick={close}>
+                返回商品列表
+              </button>
+              {s.shop !== 'grid' && (
+                <button
+                  className="sh-jump"
+                  onClick={() => modal.current?.querySelector('article')?.scrollIntoView({ block: 'start' })}
+                >
+                  {storyLinks[s.shop]} ↓
+                </button>
+              )}
+            </>
+          )}
           <Link
             className="sh-exit"
             to={{ pathname: '/', search: state?.portalSearch }}

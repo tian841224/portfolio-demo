@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest'
+import { photosFor } from './Gallery.tsx'
 import { Store } from './Store.tsx'
 import { products } from './products.ts'
 import { stores, type Shop } from './catalog.tsx'
@@ -102,8 +103,13 @@ test('過期券、折扣、門市取貨與拒付重試，付款後扣庫存，�
 test('旅行箱換色保留尺寸並更新加入購物車的品項', () => {
   open('rove')
   view('rove')
-  click('26 吋')
+  click('內部')
+  expect(modal().getByText(/3.9 kg/)).toBeTruthy()
+  click('比較選用 26 吋')
+  expect(modal().getByText(/18.8 kg/)).toBeTruthy()
   click('象牙白')
+  expect(modal().getByAltText('Transit 01・象牙白・內部').getAttribute('src')).toContain('rove/extra-2.webp')
+  expect(modal().getByText('一只箱子換三間旅館')).toBeTruthy()
   expect(modal().getByRole('button', { name: '26 吋' }).getAttribute('aria-pressed')).toBe('true')
   click('加入購物車 · NT$6,280')
   expect(modal().getByText('Transit 01・象牙白')).toBeTruthy()
@@ -266,5 +272,30 @@ test.each(Object.keys(stores) as Shop[])('%s 每件商品都提供對應規格�
   const choice = products[shop][0].variants[1]
   click(choice.name)
   expect(tip()).not.toBe(before)
+  if (shop === 'hiyori') expect(modal().getByText('480 ml')).toBeTruthy()
   expect(modal().getByRole('button', { name: '加入購物車 · ' + money(choice.price) })).toBeTruthy()
+})
+
+test.each(Object.keys(stores) as Shop[])('%s 相簿能循環切換，每個品項有獨立圖文可直接捲動閱讀', (shop) => {
+  for (const item of products[shop]) {
+    const frames = photosFor(shop, item.id)
+    expect(new Set(frames.map(([prefix]) => prefix)).size).toBeGreaterThanOrEqual(4)
+    expect(frames.every(([, label]) => !!label)).toBe(true)
+  }
+  open(shop)
+  view(shop)
+  const frames = photosFor(shop, 1)
+  const album = modal().getByRole('region', { name: '商品相簿' })
+  const cover = within(album).getByRole('button', { name: '放大照片' })
+  fireEvent.click(cover)
+  fireEvent.keyDown(cover, { key: 'ArrowLeft' })
+  expect(cover.getAttribute('aria-pressed')).toBe('false')
+  expect(cover.querySelector('img')?.getAttribute('src')).toContain(frames.at(-1)![0] + '1.webp')
+  fireEvent.keyDown(cover, { key: 'ArrowRight' })
+  expect(cover.querySelector('img')?.getAttribute('src')).toContain(frames[0][0] + '1.webp')
+  const story = modal().getByRole('article')
+  expect(story.querySelectorAll('img').length).toBeGreaterThanOrEqual(2)
+  expect(story.textContent!.length).toBeGreaterThan(280)
+  click('返回商品列表')
+  expect(screen.queryByRole('dialog')).toBeNull()
 })

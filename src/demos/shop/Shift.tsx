@@ -1,3 +1,4 @@
+import { streetNotes } from './streetNotes.ts'
 import { Gallery } from './Gallery.tsx'
 import { edits, pieces, fittingNotes } from './wardrobe.ts'
 import { useState } from 'react'
@@ -166,6 +167,7 @@ export function Garment({ item, s }: ItemProps) {
   const c = useChoice(s, item)
   const piece = pieces[item.id]
   const notes = fittingNotes[item.id]
+  const story = streetNotes[item.id]
   const edit = edits.find((e) => e.ids.includes(item.id))!
   const other = s.items.find((p) => edit.ids.includes(p.id) && p.id !== item.id)!
   const [one, two, a, b, note] = fit[item.id - 1]
@@ -234,6 +236,25 @@ export function Garment({ item, s }: ItemProps) {
           </details>
         </div>
       </div>
+      <article className="sf-street" data-category={item.group} aria-label="街拍手記">
+        <header>
+          <small>
+            SHIFT　/　{edit.name}　　0{item.id} — 06
+          </small>
+          <h3>{story.headline}</h3>
+          <p>{story.scene}</p>
+        </header>
+        <img loading="lazy" src={imagePath('shift', 'street-' + item.id)} alt={item.name + '街拍造型'} />
+        <figure>
+          <img loading="lazy" src={imagePath('shift', 'back-' + item.id)} alt={item.name + '背面剪裁與結構'} />
+          <figcaption>{story.profile}</figcaption>
+        </figure>
+        <section>
+          <h4>{item.group === '配件' ? '配戴比例' : '試穿筆記'}</h4>
+          <p>{story.comparison}</p>
+          <p>{notes.test}</p>
+        </section>
+      </article>
       <section className="sf-textile">
         <figure>
           <img loading="lazy" src={imagePath('shift', 'detail-' + item.id)} alt={piece.fabric + '特寫'} />
@@ -244,7 +265,7 @@ export function Garment({ item, s }: ItemProps) {
         </figure>
         <div>
           {[
-            ['用料與工藝', piece.finish],
+            ['用料與工藝', piece.finish + story.detail],
             ['版型與觸感', piece.cut],
             ['清潔保養', piece.care],
           ].map(([title, text], i) => (
@@ -258,24 +279,14 @@ export function Garment({ item, s }: ItemProps) {
           ))}
         </div>
       </section>
-      <section className="sf-tips" aria-label="試穿筆記">
-        <div>
-          <small>FIT CHECK</small>
-          <h3>試穿筆記</h3>
-          <p>{notes.test}</p>
-        </div>
-        <div>
-          <small>STYLING</small>
-          <h3>另一種穿法</h3>
-          <p>{notes.style}</p>
-        </div>
-      </section>
       <section className="sf-spread sf-pair">
         <div>
           <small>系列穿搭　/　{edit.name}</small>
           <h3>{edit.title}</h3>
           <p>{edit.copy}</p>
           <p>{edit.tip}</p>
+          <h4>另一種穿法</h4>
+          <p>{notes.style}</p>
         </div>
         <img loading="lazy" src={look(item.id)} alt={item.name + '造型'} />
         <button onClick={() => s.view(other)}>

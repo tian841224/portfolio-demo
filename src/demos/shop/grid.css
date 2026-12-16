@@ -111,12 +111,6 @@
 .gd-advice{font-size:14px;padding:10px 15px;background:#eff5ff;color:#1c4893}
 .gd-page h3{font-size:22px;font-weight:750;margin-bottom:14px;text-wrap:pretty}
 .gd-page section p{line-height:2}
-#gd-story>div{display:flex;align-items:center;background:#111a28;color:white}
-#gd-story>div+div{flex-direction:row-reverse;background:#f0f3f8;color:#192030}
-#gd-story img{width:46%;aspect-ratio:1}
-#gd-story>div>div{padding:6%}
-#gd-story h3{font-size:clamp(23px,3vw,39px);line-height:1.38;margin:15px 0}
-#gd-story small{letter-spacing:.18em;text-transform:uppercase}
 #gd-spec,#gd-box{padding:4% 6%}
 .gd-versions{align-items:stretch;margin-bottom:42px}
 .gd-versions button{flex:1;text-align:left;padding:20px;display:grid;gap:10px;font-size:14px;border:1px solid #ccd3df;border-radius:8px}
@@ -146,9 +140,9 @@
  .gd-device h2{font-size:22px}
  .gd-device .sh-overline{margin-top:20px}
  .gd-links button{font-size:13px}
- #gd-story>div,#gd-story>div+div,.gd-versions{display:block}
- #gd-story img,.gd-versions button{width:100%}
- #gd-story>div>div,#gd-spec,#gd-box{padding:24px 6% 36px}
+ .gd-versions{display:block}
+ .gd-versions button{width:100%}
+ #gd-spec,#gd-box{padding:24px 6% 36px}
  .gd-versions button{display:grid;gap:4px;margin-bottom:10px;padding:12px}
  #gd-spec dl{display:block}
 }
@@ -156,3 +150,55 @@
 .gd-before{margin-bottom:32px;border-left:4px solid var(--accent);padding:22px 5%;background:#f0f5ff}
 .gd-before h3{font-size:18px;color:#1b4086;margin-bottom:.5em}
 .gd-cards .sh-card-note{min-height:3.3em}
+
+#gd-story h3{font-size:clamp(24px,2.4vw,36px);line-height:1.45;margin:14px 0}
+#gd-story h4{font-size:18px;margin-bottom:8px;font-weight:750}
+#gd-story small{letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+#gd-story header p{font-size:16px;max-width:38em}
+#gd-story img{aspect-ratio:1}
+.gd-desk{display:grid;grid-template-columns:1fr 1fr;background:#e8effb}
+.gd-desk header{padding:10% 11% 6%;align-self:center}
+.gd-desk>img{grid-row:1/3;grid-column:2;align-self:center}
+.gd-desk .gd-macro{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:5%;padding:0 10% 8%}
+.gd-desk .gd-macro img{border-radius:100%}
+[data-kind="滑鼠"] .gd-desk{background:#1c222c;color:#fff}
+[data-kind="滑鼠"] .gd-desk>img{grid-column:1}
+.gd-audio{display:grid;grid-template-columns:1fr .84fr;align-items:center;background:#16191e;color:white;position:relative}
+.gd-audio header{padding:10% 12% 14%}
+.gd-audio .gd-field{position:absolute;width:26%;bottom:-17%;right:38%}
+.gd-audio .gd-field img{border:8px solid white;border-radius:50%}
+.gd-audio .gd-field figcaption{text-align:center;color:#5e6775;position:absolute;top:100%;left:-12%;width:124%}
+[data-kind="喇叭"] .gd-audio{background:#142648;grid-template-columns:1fr 1fr 1fr}
+[data-kind="喇叭"] .gd-audio header{padding:8%}
+[data-kind="喇叭"] .gd-field{position:static;width:100%}
+[data-kind="喇叭"] .gd-field img{border-radius:0;border:none}
+[data-kind="喇叭"] .gd-field figcaption{position:static;width:auto;padding:12px;color:inherit}
+.gd-power{background:#edf2f6;padding:5% 7%}
+.gd-power header{text-align:center;margin:0 auto 4%;max-width:760px}
+.gd-power header p{margin:auto}
+.gd-power>div{display:grid;grid-template-columns:50% 1fr;align-items:start;gap:6%}
+.gd-power .gd-macro img{width:62%;margin:0 auto 24px}
+[data-kind="充電"] .gd-power{background:#ecece6}
+.gd-lab{display:grid;grid-template-columns:44% 1fr;gap:7%;padding:6%;align-items:center}
+[data-kind="耳機"] .gd-lab{padding-top:17%}
+[data-kind="滑鼠"] .gd-lab figure,[data-kind="充電"] .gd-lab figure{grid-column:2;grid-row:1}
+.gd-lab p+p{margin-top:18px}
+.gd-lab figcaption{margin-top:16px}
+.gd-field figcaption{font-size:14px;color:#586477}
+#gd-story aside{display:flex;align-items:center;background:#192c48;color:white}
+#gd-story aside img{width:28%}
+#gd-story aside p{padding:4% 7%;font-size:17px;line-height:2}
+@media(max-width:880px){
+ .gd-desk,.gd-lab,.gd-power>div,.gd-audio,[data-kind="喇叭"] .gd-audio{display:block}
+ #gd-story header,.gd-power,.gd-lab,[data-kind="耳機"] .gd-lab{padding:32px 6vw}
+ .gd-audio .gd-field,[data-kind="喇叭"] .gd-field,.gd-desk .gd-macro{display:flex;gap:18px;align-items:center;width:100%;position:static;padding:24px 6vw}
+ .gd-desk .gd-macro img,.gd-audio .gd-field img{width:35%;border:0}
+ .gd-audio .gd-field figcaption{position:static;color:inherit;text-align:left;width:auto}
+ #gd-story .gd-power header{padding:0 0 12px}
+ .gd-power .gd-macro{margin-top:24px}
+ .gd-power .gd-macro img{width:100%;aspect-ratio:1.8}
+ .gd-lab figure{margin-bottom:32px}
+ #gd-story aside{display:block}
+ #gd-story aside img{width:100%;aspect-ratio:1.35}
+ #gd-story aside p{padding:24px 6vw;font-size:15px}
+}

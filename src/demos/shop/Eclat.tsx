@@ -1,3 +1,5 @@
+import { studies } from './jewelStudies.ts'
+import { Gallery } from './Gallery.tsx'
 import { jewels } from './buyingNotes.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
@@ -17,7 +19,7 @@ import {
 } from './Controls.tsx'
 import './eclat.css'
 const photo = (id: number | string) => imagePath('eclat', id)
-function Gallery({ s }: ShopProps) {
+function Collection({ s }: ShopProps) {
   const [limit, set] = useState(0)
   const rows = s.results.filter((p) => !limit || (s.priceRange(p)?.min ?? Infinity) <= limit)
   return (
@@ -82,25 +84,22 @@ export function Eclat({ s }: ShopProps) {
             <button onClick={() => s.browse()}>探索系列與禮物　↓</button>
           </div>
         </section>
-        <Gallery key={s.browseId} s={s} />
+        <Collection key={s.browseId} s={s} />
       </main>
     </>
   )
 }
 export function Jewel({ s, item }: ItemProps) {
-  const [zoom, set] = useState(false)
   const c = useChoice(s, item)
   const notes = jewels[item.id]
+  const study = studies[item.id]
   const size = parseInt(c.current.name)
   const ring = item.group === '戒指'
   const chain = item.group === '項鍊'
   return (
     <>
       <div className="ec-jewel">
-        <button aria-label="放大細節" aria-pressed={zoom} onClick={() => set(!zoom)}>
-          <img src={photo(item.id)} alt={item.name} />
-          <span>{zoom ? '－ 縮小' : '＋ 放大細節'}</span>
-        </button>
+        <Gallery shop="eclat" item={item} />
         <div>
           <div className="sh-overline">
             {item.group}
@@ -145,20 +144,60 @@ export function Jewel({ s, item }: ItemProps) {
           <p>購物袋內可選擇禮盒與祝福卡。</p>
         </div>
       </div>
-      <section className="ec-book" aria-label="佩戴與收藏">
+      <article className="ec-book" aria-label="佩戴與收藏">
         <header>
-          <i>{item.en}</i>
-          <h3>佩戴與收藏</h3>
+          <div>
+            <small>
+              {item.en}　/　{item.group}
+            </small>
+            <h3>{study.title}</h3>
+            <p>{study.portrait}</p>
+            <p>{study.pairing}</p>
+          </div>
+          <img loading="lazy" src={photo('scene-' + item.id)} alt={item.name + '的佩戴比例'} />
         </header>
-        <div>
-          {notes.sections.map(([h, p]) => (
-            <div key={h}>
-              <h4>{h}</h4>
-              <p>{p}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section className="ec-close">
+          <figure>
+            <img loading="lazy" src={photo('detail-' + item.id)} alt={notes.sections[0][0]} />
+            <figcaption>{notes.sections[0][0]}</figcaption>
+            <p>{notes.sections[0][1]}</p>
+          </figure>
+          <figure>
+            <img loading="lazy" src={photo('extra-' + item.id)} alt={item.name + '靜物近照'} />
+            <figcaption>{item.en}</figcaption>
+            <p>{study.detail}</p>
+          </figure>
+        </section>
+        <section className="ec-ruler">
+          <div>
+            <small>01　／　{item.spec}</small>
+            <h4>{ring ? '戒圍與內徑' : chain ? '試出鍊長的落點' : '耳際的比例'}</h4>
+            <p>{study.fitting}</p>
+            <dl>
+              {item.variants.map((v, i) => (
+                <div key={v.name} aria-current={c.variant === i}>
+                  <dt>
+                    {v.name}
+                    {ring && <small>Ø {(parseInt(v.name) / Math.PI).toFixed(1)} mm</small>}
+                  </dt>
+                  <dd>{notes.choices[i]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            {notes.sections.slice(1).map(([h, p], i) => (
+              <section key={h}>
+                <small>
+                  0{i + 2}　／　{i === 0 ? '佩戴' : '收藏'}
+                </small>
+                <h4>{h}</h4>
+                <p>{p}</p>
+              </section>
+            ))}
+          </div>
+        </section>
+      </article>
       <button className="sh-return-buy" onClick={returnToItem}>
         回到選購　↑
       </button>

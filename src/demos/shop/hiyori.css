@@ -26,16 +26,53 @@
 .hy-index article button:first-child{text-align:left;flex:1}
 .hy-index img{width:29%;aspect-ratio:1}
 .hy-index h3{font:500 clamp(17px,1.4vw,28px) var(--serif);margin:7px 0}
-.hy-product{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:4%;padding:4%}
+.hy-product{display:grid;grid-template-columns:50% 1fr;align-items:center;gap:6%;padding:4%;max-width:1310px;margin:auto}
 .hy-product h3{border-top:1px solid var(--line);margin-top:18px;padding:10px 0;color:var(--accent)}
-.hy-product p{font-size:14px}
-@media(max-width:810px){.hy-table,.hy-index,.hy-product{display:block}.hy-table{margin-top:30px}.hy-table aside{margin:26px 0}.hy-table h2{margin:0}.hy-product img{max-height:33vh;object-fit:contain;margin-bottom:20px}.sh-theme-hiyori .sh-head nav{display:none}.hy-index{padding-block:38px}.hy-index h2{font-size:18px;margin-bottom:0}.hy-index>div{font-size:13px;margin-bottom:16px}.hy-scene button{width:30px;height:30px}}
+@media(max-width:810px){.hy-table,.hy-index,.hy-product{display:block}.hy-table{margin-top:30px}.hy-table aside{margin:26px 0}.hy-table h2{margin:0}.sh-theme-hiyori .sh-head nav{display:none}.hy-index{padding-block:38px}.hy-index h2{font-size:18px;margin-bottom:0}.hy-index>div{font-size:13px;margin-bottom:16px}.hy-scene button{width:30px;height:30px}}
 @media(max-width:360px){.sh-theme-hiyori .sh-logo small{display:none}}
 
-.hy-notebook{padding:5% 7%;background:#f2f1ea}
-.hy-notebook header{margin-bottom:2em}
-.hy-notebook h3{font:500 1.8em var(--serif);letter-spacing:.15em;margin-top:.3em}
-.hy-notebook>div{display:grid;grid-template-columns:34% auto;gap:16px;border-top:1px solid var(--line);padding:1.7em 0}
-.hy-notebook h4{font:600 1.14em var(--serif)}
-.hy-notebook i{margin-right:1em;font:italic 1.2em Georgia;color:var(--accent)}
-@media(max-width:680px){.hy-notebook>div{grid-template-columns:1fr}.hy-notebook{padding-block:32px}}
+.hy-product .sh-photo img{background:#f1eee7;height:auto;aspect-ratio:1;object-fit:cover}
+.hy-product p{font-size:15px}
+.hy-notebook{padding:clamp(45px,6vw,96px) max(6vw,calc(50% - 570px));background:#f1efe5}
+.hy-notebook header{display:grid;grid-template-columns:41% auto 1fr;gap:5%;align-items:center}
+.hy-notebook img{aspect-ratio:1}
+.hy-notebook h3{writing-mode:vertical-rl;font:500 clamp(25px,2.4vw,42px)/1.3 var(--serif);letter-spacing:.22em}
+.hy-notebook small,.hy-notebook i{color:var(--accent);letter-spacing:.12em}
+.hy-notebook p{line-height:2.2;margin-top:1em;letter-spacing:.04em}
+.hy-notebook dl{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;border-block:1px solid var(--line);padding:1.3em 0;margin-top:1.8em}
+.hy-notebook dt{font-size:13px}
+.hy-notebook dd{font:500 clamp(16px,1.6vw,23px) var(--serif);margin-top:.3em}
+.hy-pages{display:grid;grid-template-columns: .88fr 1fr;gap:10%;margin:8% 3%}
+.hy-pages section:first-child{padding-top:22%}
+.hy-pages img{margin-bottom:28px}
+.hy-notebook h4{font:600 clamp(18px,1.5vw,22px)/1.75 var(--serif)}
+.hy-notebook aside{background:var(--paper);padding:3% 6%}
+.hy-notebook aside>div{display:grid;grid-template-columns:31% 1fr;gap:4%;padding:24px 0}
+.hy-notebook aside>div+div{border-top:1px solid var(--line)}
+.hy-notebook i{margin-right:15px;font:italic 21px Georgia}
+.hy-notebook aside p{margin:0}
+@media(max-width:810px){
+  .hy-product{padding:0 6% 36px}
+  .hy-product .sh-gallery{max-width:440px;margin:0 auto 32px}
+  .hy-product .sh-photo img{height:min(88vw,48svh);object-fit:contain}
+  .hy-notebook header{grid-template-columns:1fr auto;row-gap:26px}
+  .hy-notebook header div{grid-column:1/-1}
+  .hy-pages,.hy-notebook aside>div{display:block}
+  .hy-pages{margin:0}
+  .hy-pages section,.hy-pages section:first-child{padding:0;margin:42px auto}
+  .hy-notebook aside p{margin-top:.6em}
+  .hy-notebook img{max-height:65svh}
+}
+.hy-product>header{display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;gap:14px}
+.hy-product>header small{color:var(--accent);letter-spacing:.14em}
+.hy-product>header h2{margin:0}
+.hy-product>div>h3:first-child{margin-top:0;border:0;font:500 18px var(--serif);margin-bottom:6px}
+@media(min-width:1000px){
+  .hy-product{max-width:1450px;grid-template-columns:auto 47% 1fr;gap:5%}
+  .hy-product>header{writing-mode:vertical-rl;flex-direction:row;justify-content:start;gap:34px;align-self:start;padding-top:10px}
+  .hy-product>header h2{font-size:clamp(30px,2.45vw,39px);letter-spacing:.2em}
+}
+@media(max-width:999px){
+  .hy-product>header{grid-column:1/-1;flex-direction:column;gap:6px;margin-bottom:18px}
+  .hy-product{row-gap:0;padding-top:25px}
+}

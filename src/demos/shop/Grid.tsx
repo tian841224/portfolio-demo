@@ -1,4 +1,5 @@
-import { Gallery } from './Gallery.tsx'
+import { fieldTests } from './fieldTests.ts'
+import { Gallery, photosFor } from './Gallery.tsx'
 import { guides, deviceAdvice } from './deviceGuide.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
@@ -336,24 +337,7 @@ export function Device({ s, item }: ItemProps) {
         <button onClick={() => jump('gd-box')}>連接與配件</button>
         <button onClick={() => jump('gd-buy')}>選購 ↑</button>
       </nav>
-      <section id="gd-story">
-        <div>
-          <img loading="lazy" src={photo('scene-' + item.id)} alt={item.en + ' 使用情境'} />
-          <div>
-            <small>{item.en}</small>
-            <h3>{g.title}</h3>
-            <p>{g.scene}</p>
-          </div>
-        </div>
-        <div>
-          <img loading="lazy" src={photo('detail-' + item.id)} alt={item.en + ' 細節'} />
-          <div>
-            <small>DESIGN</small>
-            <h3>{device.feature}</h3>
-            <p>{g.detail}</p>
-          </div>
-        </div>
-      </section>
+      <DeviceStory item={item} />
       <section id="gd-spec">
         <div className="gd-before">
           <h3>購買前先確認</h3>
@@ -400,5 +384,84 @@ export function Device({ s, item }: ItemProps) {
         </button>
       </section>
     </div>
+  )
+}
+
+function DeviceStory({ item }: { item: Product }) {
+  const { id } = item
+  const story = fieldTests[id]
+  const g = guides[id]
+  const { kind, feature } = devices[id]
+  const peripherals = kind === '鍵盤' || kind === '滑鼠'
+  const audio = kind === '耳機' || kind === '喇叭'
+  const kit = photosFor('grid', id).find(([prefix]) => prefix === 'kit-')
+  const closeup = (
+    <figure className="gd-macro">
+      <img loading="lazy" src={photo('detail-' + id)} alt={item.en + ' 結構近照'} />
+      <figcaption>
+        <h4>{feature}</h4>
+        <p>{g.detail}</p>
+      </figcaption>
+    </figure>
+  )
+  const fieldPhoto = (
+    <figure className="gd-field">
+      <img loading="lazy" src={photo('field-' + id)} alt={story.caption} />
+      <figcaption>{story.caption}</figcaption>
+    </figure>
+  )
+
+  return (
+    <article id="gd-story" data-kind={kind}>
+      {peripherals ? (
+        <section className="gd-desk">
+          <header>
+            <small>{item.en}　/　桌面配置</small>
+            <h3>{g.title}</h3>
+            <p>{g.scene}</p>
+          </header>
+          <img src={photo('scene-' + id)} alt={item.en + ' 工作桌配置'} loading="lazy" />
+          {closeup}
+        </section>
+      ) : audio ? (
+        <section className="gd-audio">
+          <img src={photo('scene-' + id)} alt={item.en + ' 聆聽情境'} loading="lazy" />
+          <header>
+            <small>
+              {item.en}　/　{kind === '耳機' ? '個人聆聽' : '空間擺位'}
+            </small>
+            <h3>{g.title}</h3>
+            <p>{g.scene}</p>
+          </header>
+          {fieldPhoto}
+        </section>
+      ) : (
+        <section className="gd-power">
+          <header>
+            <small>
+              {item.en}　/　{kind === '充電' ? '供電配置' : '裝置擴充'}
+            </small>
+            <h3>{g.title}</h3>
+            <p>{g.scene}</p>
+          </header>
+          <div>
+            <img loading="lazy" src={photo('scene-' + id)} alt={item.en + ' 連接示範'} />
+            {closeup}
+          </div>
+        </section>
+      )}
+      <section className="gd-lab">
+        {audio ? closeup : fieldPhoto}
+        <div>
+          <h3>{story.heading}</h3>
+          <p>{story.method}</p>
+          <p>{story.result}</p>
+        </div>
+      </section>
+      <aside>
+        {kit && <img loading="lazy" src={photo(kit[0] + id)} alt={item.en + kit[1]} />}
+        <p>{story.takeaway}</p>
+      </aside>
+    </article>
   )
 }

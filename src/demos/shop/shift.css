@@ -104,8 +104,47 @@
  .sf-spread b{font-size:14px}
 }
 
-.sf-tips{display:grid;grid-template-columns:1fr 1fr;gap:4vw;background:#161616;color:white;padding:4vw max(4vw,calc(50vw - 770px))}
-.sf-tips h3{font-size:1.55em;font-weight:720;margin:.5em 0}
-.sf-tips p{color:#e3e3e3}
-.sf-tips small{letter-spacing:.13em}
-@media(max-width:720px){.sf-tips{grid-template-columns:1fr;gap:2em;padding:32px 5vw}}
+.sf-second{display:none}
+.sf-street{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw 0;padding:5vw max(5vw,calc(50% - 650px));background:#191919;color:white}
+.sf-street h3{font-weight:800;font-size:clamp(40px,5vw,78px);letter-spacing:-.045em;line-height:1.12;margin:24px 0}
+.sf-street header{padding-right:13%}
+.sf-street>img,.sf-street figure img{aspect-ratio:1}
+.sf-street>img{max-width:620px;justify-self:end}
+.sf-street figure{width:77%;margin:auto}
+.sf-street figcaption{padding-top:18px;color:#ccc;font-size:14px;line-height:1.8}
+.sf-street h4,.sf-pair h4{font-size:22px;font-weight:700;margin:20px 0}
+.sf-street small{font-weight:650;letter-spacing:.12em}
+.sf-street section{padding:0 10%}
+.sf-street p{font-size:16px;margin:1em 0;line-height:2}
+.sf-street[data-category="褲裝"]{background:#eae9e6;color:#181817;grid-template-columns:1.25fr 1fr}
+.sf-street[data-category="褲裝"] header{grid-column:2;grid-row:1;padding:0 0 0 12%}
+.sf-street[data-category="褲裝"] figure{grid-column:2;grid-row:2}
+.sf-street[data-category="褲裝"] figcaption{color:inherit}
+.sf-street[data-category="配件"]{background:#232729}
+.sf-street[data-category="配件"] header{grid-column:1/-1;text-align:center;max-width:740px;margin:auto;padding:0}
+.sf-street[data-category="配件"] section{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:5%}
+@media(min-width:801px){
+ .sf-fitting>div:first-child{position:sticky;top:85px;align-self:start}
+ .sf-fitting .sh-gallery{flex-direction:row-reverse}
+ .sf-fitting .sh-thumbs{flex-flow:column;gap:6px}
+ .sf-fitting .sh-thumbs button{width:clamp(52px,4vw,75px);gap:2px}
+ .sf-fitting .sh-photo img{height:min(42vw,70svh);min-height:420px}
+}
+@media(max-width:800px){
+ .sf-street,.sf-street[data-category="配件"] section{display:block;padding:38px 6vw}
+ .sf-street header,.sf-street[data-category="褲裝"] header,.sf-street section,.sf-street[data-category="配件"] section{padding:0}
+ .sf-street>img{margin:25px auto}
+ .sf-street figure{margin:36px 0;width:auto;display:grid;grid-template-columns:42% 1fr;gap:6%;align-items:center}
+ .sf-street figcaption{padding:0}
+ .sf-street p{font-size:15px}
+}
+@media(min-width:1150px){
+ .sf-fitting{grid-template-columns:62% 1fr;gap:3%;padding:32px 2vw;max-width:1830px}
+ .sf-fitting .sh-gallery{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .sf-fitting .sh-photo img,.sf-second img{height:auto;min-height:0;aspect-ratio:1;object-fit:contain}
+ .sf-second{display:block;position:relative}
+ .sf-second figcaption{position:absolute;bottom:10px;left:10px;font:700 11px var(--sans);background:white;padding:7px 11px;letter-spacing:.09em}
+ .sf-fitting .sh-thumbs{grid-column:1/-1;flex-flow:row;gap:12px;margin-top:15px}
+ .sf-fitting .sh-thumbs button{width:min(16%,78px)}
+ .sf-fitting h2{font-size:30px}
+}

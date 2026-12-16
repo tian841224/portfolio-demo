@@ -1,3 +1,5 @@
+import { packLists } from './packLists.ts'
+import { Gallery } from './Gallery.tsx'
 import { travelNotes } from './buyingNotes.ts'
 import { useState } from 'react'
 import { imagePath } from './catalog.tsx'
@@ -69,8 +71,8 @@ function Configure({ s }: ShopProps) {
   return (
     <section className="rv-set">
       <div className="rv-gallery">
-        <img src={photo(detail ? 'detail' : item.id)} alt={detail ? '深松綠款提把與拉鍊特寫' : item.name} />
-        <button onClick={() => flip(!detail)}>{detail ? '← 查看全貌' : '提把細節 · 深松綠 ↗'}</button>
+        <img src={photo(detail ? 'detail-' + item.id : item.id)} alt={item.name + (detail ? '細節' : '')} />
+        <button onClick={() => flip(!detail)}>{detail ? '← 查看全貌' : '查看細節 ↗'}</button>
       </div>
       <aside>
         <small>ROVE　/　HARDSHELL LUGGAGE</small>
@@ -170,10 +172,12 @@ export function Rove({ s }: ShopProps) {
 export function Gear({ s, item }: ItemProps) {
   const c = useChoice(s, item)
   const notes = travelNotes[item.id]
+  const list = packLists[item.id]
+  const isCase = item.id <= 3
   return (
     <>
       <div className="rv-product">
-        <img src={photo(item.id)} alt={item.name} />
+        <Gallery shop="rove" item={item} />
         <div>
           <h2>{item.name}</h2>
           <p>{item.description}</p>
@@ -195,20 +199,88 @@ export function Gear({ s, item }: ItemProps) {
           {c.buy}
         </div>
       </div>
-      <section className="rv-pack" aria-label="旅行指南">
-        <header>
-          <small>
-            {item.en}　 /　 {c.current.name}
-          </small>
-          <h3>{item.id <= 3 ? '從出發到回家' : '旅行指南'}</h3>
-        </header>
-        {notes.sections.map(([h, p]) => (
-          <div key={h}>
-            <h4>{h}</h4>
-            <p>{p}</p>
+      <article className="rv-pack" aria-label="旅行指南">
+        {isCase && (
+          <section className="rv-scale">
+            <h3>這趟要帶多大的箱子？</h3>
+            <div>
+              {info.map(([days, capacity, dims, weight], i) => {
+                const sold = !s.stock(item, i)
+                const name = item.variants[i].name
+                return (
+                  <button
+                    key={name}
+                    disabled={sold}
+                    onClick={() => c.choose(i)}
+                    aria-label={'比較選用 ' + name}
+                    aria-pressed={i === c.variant}
+                  >
+                    <small>{days}</small>
+                    <b>
+                      {name}　/　{capacity}
+                    </b>
+                    {dims}　·　{weight}
+                    <span>{sold ? '售完' : i === c.variant ? '✓ 目前選擇' : '選用此尺寸'}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <p aria-live="polite">
+              {
+                [
+                  '以 7 kg 隨身行李額度試算，扣掉空箱後還能裝約 3.9 kg。若票價包含的額度需合併計算隨身包，記得一起秤重。實際上限與登機外徑依航班規定。',
+                  '以 23 kg 託運額度試算，扣掉空箱還有約 18.8 kg。想帶書或瓶裝伴手禮回家，去程先秤一次整箱，記下回程能多帶的重量。',
+                  '以 23 kg 託運額度試算，扣掉空箱還有約 18.1 kg。容量大，適合裝蓬鬆的冬衣。訂票前也要核對航空公司對箱體三邊總長的規定。',
+                ][c.variant]
+              }
+            </p>
+          </section>
+        )}
+        <section className="rv-inside">
+          <div>
+            <small>
+              ROVE　/　{item.en}　＋　{c.current.name}
+            </small>
+            <h3>{list.trip}</h3>
+            <p>{list.plan}</p>
+            <img
+              loading="lazy"
+              src={photo('extra-' + item.id)}
+              alt={item.name + (item.id === 5 ? '正反對照' : '裝載示範')}
+            />
+            <small>{item.id === 5 ? '正反面對照' : '收納示意'}　·　出貨內容依選項為準</small>
           </div>
-        ))}
-      </section>
+          <ol>
+            {list.contents.map(([heading, text], i) => (
+              <li key={heading}>
+                <span>0{i + 1}</span>
+                <div>
+                  <h4>{heading}</h4>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <div className="rv-journey">
+          <figure>
+            <img loading="lazy" src={photo('scene-' + item.id)} alt={list.field} />
+            <figcaption>{list.field}</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src={photo('detail-' + item.id)} alt={item.name + '結構近照'} />
+            <figcaption>{list.closeup}</figcaption>
+          </figure>
+        </div>
+        <dl>
+          {notes.sections.map(([h, p]) => (
+            <div key={h}>
+              <dt>{h}</dt>
+              <dd>{p}</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
       <button className="sh-return-buy" onClick={returnToItem}>
         回到選購　↑
       </button>

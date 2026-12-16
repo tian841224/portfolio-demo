@@ -56,7 +56,7 @@ body:has(.sh-panel[open]) { overflow: hidden; }
   margin: 0; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--paper); border: 0;
 }
 .sh-panel::backdrop { background: #0a111a66; }
-.sh-panel.sh-item { width: min(1020px,94vw); height: fit-content; max-height: 92dvh; inset: 0; margin: auto; }
+.sh-panel.sh-item { width: 100%; height: 100dvh; max-height: 100dvh; inset: 0; margin: auto; }
 .sh-surface { min-height: 100%; }
 .sh-panel-head { position: sticky; top: 0; z-index: 5; gap: 14px; border-bottom: 1px solid var(--line); background: var(--paper); padding: 10px calc(var(--inset) - 9px) 10px var(--inset); }
 .sh-panel-head h2 { font: var(--weight) 21px/1.5 var(--display); outline: none; }
@@ -162,7 +162,7 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 .sh .sh-head { gap:10px; min-height:62px; padding-block:10px; }
 .sh .sh-head .sh-logo { font-size:23px; }
 .sh .sh-list { scroll-margin-top:76px; }
-.sh .sh-item { width:100%; height:100dvh; max-height:100dvh; }
+
 .sh-panel-head h2 { font-size:18px; }
 .sh .sh-lines li { gap:10px; font-size:14px; }
 .sh .sh-lines strong { font-size:13px; }
@@ -185,7 +185,7 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 @media(max-width:480px){.sh-panel-head{gap:5px}.sh-panel-head h2{font-size:16px}.sh-exit{font-size:11px}}
 
 /* 完整商品頁。訂單與購物袋仍沿用抽屜。 */
-:is(.sh-theme-shift,.sh-theme-grid) .sh-panel.sh-item { width:100%; height:100dvh; max-height:100dvh; background:white; }
+:is(.sh-theme-shift,.sh-theme-grid) .sh-panel.sh-item { background:white; }
 .sh-gallery { min-width:0; display:flex; flex-direction:column; gap:14px; }
 .sh-gallery .sh-photo { display:block; width:100%; position:relative; overflow:hidden; cursor:zoom-in; touch-action:pan-y pinch-zoom; text-decoration:none; }
 .sh-gallery .sh-photo img { width:100%; height:min(56dvh,640px); object-fit:contain; background:#eef0f4; transform-origin:var(--focus,center); }
@@ -193,8 +193,8 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 .sh-gallery .sh-photo[aria-pressed=true] img { transform:scale(1.8); }
 .sh-photo span { position:absolute; right:10px; bottom:10px; background:white; padding:6px 10px; font:600 12px var(--sans); color:#161616; }
 .sh-thumbs { display:flex; gap:12px; justify-content:center; }
-.sh-thumbs button { display:grid; gap:5px; font-size:12px; width:min(20%,80px); }
-.sh-thumbs img { aspect-ratio:1; width:100%; border:2px solid transparent; }
+.sh-thumbs button { display:grid; min-width:0; gap:5px; font-size:12px; width:min(20%,80px); }
+.sh-thumbs img { min-width:0; aspect-ratio:1; width:100%; border:2px solid transparent; }
 .sh-thumbs [aria-pressed=true] img { border-color:currentColor; }
 @media(prefers-reduced-motion:no-preference){
  .sh-photo img { transition:transform .32s; animation:shop-expose .45s ease-out; }
@@ -211,7 +211,19 @@ body:has(.sh-panel[open]) { overflow: hidden; }
 .sh-item .sh-match b{font-weight:680}
 .sh-return-buy{display:block;border-block:1px solid var(--line);background:var(--paper);width:100%;padding:20px;letter-spacing:.08em;font-weight:600}
 .sh-return-buy:hover{color:var(--accent)}
-.sh-item :is(.hy-notebook,.ec-book,.rv-pack,.sf-tips) p{line-height:2.05;text-wrap:pretty}
+
+.sh-item .sh-browse,.sh-item .sh-jump{font:500 13px var(--sans);padding-inline:14px;border-left:1px solid var(--line);height:26px}
+.sh-item article{scroll-margin-top:65px}
+.sh-item :where(article,section) p{text-wrap:pretty}
+.sh-item :where(article,section) :is(h3,h4){text-wrap:balance}
+@media(max-width:540px){
+ .sh-thumbs{gap:5px;padding-inline:6px}
+ .sh-item .sh-jump{display:none}
+ .sh-item .sh-browse{padding-inline:6px;font-size:12px}
+ .sh-item .sh-panel-head{padding-inline:4vw 1vw}
+}
+@media(max-width:355px){.sh-item .sh-panel-head h2{position:absolute;width:1px;height:1px;overflow:hidden}}
+
 @media(max-width:540px){
  .sh .sh-card-note{font-size:12px}
  .sh-item .sh-match:not(.gd-advice){padding:12px 14px;font-size:14px}
