@@ -119,7 +119,7 @@
   .portfolio-caption p { font-size: 12px; }
 }
 @media (max-width: 850px) {
-  .directory-main { grid-template-columns: 1fr; gap: 18px; padding-top: 25px; }
+  .directory-main { grid-template-columns: minmax(0,1fr); gap: 18px; padding-top: 25px; }
   .type-index { padding: 0; }
   /* 手機優先顯示網站類型：橫向可捲動的選項列，不再收進下拉按鈕 */
   .type-index > p, .type-index .type-trigger, .type-index nav p, .type-index .more-types { display: none; }

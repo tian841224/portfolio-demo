@@ -13,6 +13,13 @@ function TypeIndex({ active }: { active: WebsiteType }) {
   const [more, setMore] = useState(false)
   const upcoming = directory.filter(type => !type.entries.length)
   const primary = directory.slice(0, 6)
+  useEffect(() => {
+    const nav=document.getElementById('type-links')
+    const link=nav?.querySelector<HTMLElement>('a[aria-current]')
+    if (nav&&link&&nav.scrollWidth>nav.clientWidth) {
+      nav.scrollLeft += link.getBoundingClientRect().left + link.offsetWidth/2 - nav.clientWidth/2
+    }
+  },[active.id])
 
   function entry(type: WebsiteType) {
     const current = type.id === active.id
@@ -61,13 +68,13 @@ export function PortalPage() {
   const [params, setParams] = useSearchParams()
   const { state } = useLocation()
   const type = currentType(params)
-  const tabKey = type.id === 'shop' || type.id === 'pos' || type.id === 'ordering' ? 'industry' : 'category'
+  const tabKey = type.id === 'shop' || type.id === 'pos' || type.id === 'booking' ? 'industry' : 'category'
   const category = params.get(tabKey)
   const filterOptions = filtersFor(type.entries)
   const industries = type.id === 'pos'
-    ? ['餐飲', '零售', '美業']
-    : type.id === 'ordering'
-    ? ['咖啡廳', '自助結帳']
+    ? ['餐飲', '零售', '咖啡廳', '自助結帳']
+    : type.id === 'booking'
+    ? ['美業', '美髮', '沙龍']
     : [...new Set(type.entries.flatMap(demo => demo.industry))]
   const tabs = tabKey === 'industry'
     ? industries.map(name => [name, name])

@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ArrowRight, Banknote, Check, CheckCircle2, ChevronRight, CreditCard, History, PauseCircle } from 'lucide-react'
+import { ArrowRight, Banknote, Smartphone, Check, CheckCircle2, ChevronRight, CreditCard, History, PauseCircle } from 'lucide-react'
 import { barcode, cost, description, money, paymentError, totals, type Line, type Product, type Receipt } from '../../features/pos.ts'
 import { Modal, Photo, Stepper } from './Common.tsx'
+import { invoiceId, profile } from './admin/business.ts'
 import type { Register } from './useRegister.ts'
 
 function Options({ r, item, previous, preset }: { r: Register, item: Product, previous?: Line, preset?: number }) {
@@ -40,10 +41,18 @@ function Options({ r, item, previous, preset }: { r: Register, item: Product, pr
   </>
 }
 
-function Payment({ r }: { r: Register }) {
+function Payment({ r,rate }: { r: Register,rate?:number }) {
   const kiosk = r.kind === 'kiosk'
   const { total } = totals(r.order!)
-  const [method, setMethod] = useState<Receipt['method']>(kiosk ? '信用卡' : '現金')
+  const options: Receipt['method'][] = (['現金','信用卡','行動支付'] as const).filter(v => r.methods[v] &&
+    (v === '現金' || (v === '信用卡' ? r.devices.刷卡機 : r.devices.行動支付)))
+  const [method, setMethod] = useState<Receipt['method']>(kiosk && options.includes('信用卡') ? '信用卡' : options[0])
+  const [member, setMember] = useState(r.order?.member || '')
+  const [invoice, setInvoice] = useState('電子發票')
+  const [code, setCode] = useState('')
+  const needsCode = invoice === '手機載具' || invoice === '公司統編'
+  const invalid = invoice === '手機載具' ? !/^\/[0-9A-Z+.-]{7}$/.test(code) : !/^\d{8}$/.test(code)
+  const issue = r.devices.電子發票
   const [input, setInput] = useState('')
   const [validate, setValidate] = useState(false)
   const cash = method === '現金'
@@ -52,13 +61,14 @@ function Payment({ r }: { r: Register }) {
   return <form onSubmit={e => {
     e.preventDefault()
     if (error) setValidate(true)
-    else r.settle(method, cash ? Number(input) : total)
+    else if (options.length && !(issue && needsCode && invalid)) r.settle(method, cash ? Number(input) : total,
+      member || undefined, issue ? invoice + (needsCode ? ' ' + code : '') : undefined, rate)
   }}>
     <div className="pos-pay-amount">{kiosk ? '應付金額' : '應收金額'}<strong>NT{money(total)}</strong></div>
     <div className="pos-options">
-      {(['現金', '信用卡'] as const).map(value =>
+      {options.map(value =>
         <button key={value} type="button" aria-pressed={method === value} onClick={() => setMethod(value)}>
-          {value === '現金' ? <Banknote size={20} /> : <CreditCard size={20} />}{value}
+          {value === '現金' ? <Banknote size={20} /> : value === '信用卡' ? <CreditCard size={20} /> : <Smartphone size={20}/>}{value}
         </button>)}
     </div>
     {cash && <>
@@ -70,8 +80,24 @@ function Payment({ r }: { r: Register }) {
       {validate && error ? <p role="alert">{error}</p> :
         <div className="pos-change">找零<b>{error ? '—' : money(Number(input) - total)}</b></div>}
     </>}
+    <div className="checkout-extra">
+      {!options.length && <p role="alert">請至後台啟用收款方式與對應設備。</p>}
+      {method === '行動支付' && <p>行動支付 · 已讀取示範付款碼</p>}
+      {method === '信用卡' && <p>刷卡機 · 等待模擬感應</p>}
+      <label>會員集點<select value={member} onChange={e => setMember(e.target.value)}>
+        <option value="">一般顧客</option>
+        {r.members.map(m => <option key={m.id} value={m.id}>{m.name} · {profile(m,r.history).points} 點</option>)}
+      </select></label>
+      {member && <small>本筆可累積 {Math.floor(total / 100)} 點</small>}
+      {issue && <label>發票類型<select value={invoice} onChange={e => {setInvoice(e.target.value); setCode('')}}>
+        {['電子發票','手機載具','公司統編','捐贈發票'].map(s => <option key={s}>{s}</option>)}
+      </select></label>}
+      {issue && needsCode && <label>{invoice}號碼<input required className="pos-input" maxLength={8}
+        value={code} onChange={e => setCode(e.target.value.toUpperCase())} placeholder={invoice === '公司統編' ? '例如 12345678' : '例如 /ABC1234'}/></label>}
+      {issue && needsCode && invalid && <small>{invoice === '公司統編' ? '請輸入 8 位數字' : '請輸入 / 和 7 位載具碼'}</small>}
+    </div>
     <p className="pos-explain">僅模擬交易，不會實際扣款或開立發票。</p>
-    <button type="submit" className="pos-primary">{kiosk ? '確認付款' : '確認收款'} <ArrowRight size={18} /></button>
+    <button type="submit" disabled={!options.length || (issue && needsCode && invalid)} className="pos-primary">{kiosk ? '確認付款' : '確認收款'} <ArrowRight size={18} /></button>
   </form>
 }
 
@@ -93,6 +119,8 @@ function Slip({ brand, receipt }: { brand: string, receipt: Receipt }) {
     <div><strong>合計</strong><strong>NT{money(total)}</strong></div>
     <div>{method}實收<span>{money(paid)}</span></div>
     {method === '現金' && <div>找零<b>{money(paid - total)}</b></div>}
+    {receipt.member && <div>{receipt.member}<b>集點 +{Math.floor(total / 100)}</b></div>}
+    {receipt.invoice && <div>模擬發票 {invoiceId(ticket.number)}<span>{receipt.invoice}</span></div>}
     <p>展示版收據，無交易效力</p>
   </div>
 }
@@ -117,7 +145,7 @@ function Guests({ r, capacity, menu }: { r: Register, capacity: number, menu?: (
   </>
 }
 
-export function Dialogs({ r, reset, menu, capacity = 0 }: { r: Register, reset: () => void, menu?: () => void, capacity?: number }) {
+export function Dialogs({ r, reset, menu, capacity = 0,rate }: { r: Register, rate?:number, reset: () => void, menu?: () => void, capacity?: number }) {
   const { layer, order, show } = r
   const close = () => show(null)
   if (!layer) return <div role="status">{r.message && !(r.kind === 'kiosk' && r.basket) && <div className="pos-toast"><Check size={18} />{r.message}</div>}</div>
@@ -125,7 +153,7 @@ export function Dialogs({ r, reset, menu, capacity = 0 }: { r: Register, reset: 
     <Modal key={layer.name} title={title} close={close}>{content}</Modal>
   switch (layer.name) {
     case 'options': return modal(layer.item.name, <Options r={r} item={layer.item} previous={layer.previous} preset={layer.variant} />)
-    case 'payment': return modal(r.kind === 'kiosk' ? '模擬付款' : '模擬收款', <Payment r={r} />)
+    case 'payment': return modal(r.kind === 'kiosk' ? '模擬付款' : '模擬收款', <Payment r={r} rate={rate} />)
     case 'receipt': return modal(r.kind === 'kiosk' ? '付款完成' : '收款完成', <>
       {r.kind === 'kiosk' && <div className="bun-number">取餐號碼 <strong>{layer.receipt.ticket.number}</strong></div>}
       <Slip brand={r.brand} receipt={layer.receipt} />

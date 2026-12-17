@@ -28,7 +28,7 @@ function TicketContent({ r, menu, capacity }: Props) {
     <div className="ticket-head">
       <h2>{dining ? r.active + ' 桌' : kind === 'cafe' ? '本次訂單' : '銷售明細'}</h2>
       <span>#{order.number}</span>
-      <button className="pos-icon" aria-label={dining ? '取消開桌' : '清空訂單'} disabled={!dining && !count}
+      <button className="pos-icon" aria-label={dining ? '取消開桌' : '清空訂單'} disabled={!r.access.can('cancel') || (!dining && !count)}
         onClick={() => show({ name: 'clear' })}><Trash2 size={18} /></button>
     </div>
     {kind === 'cafe' && <div className="ticket-service">
@@ -42,7 +42,7 @@ function TicketContent({ r, menu, capacity }: Props) {
       {!count && <div className="pos-empty"><ShoppingBag size={34} />{dining ? '點選「加點餐點」開始點餐' : '選擇商品加入訂單'}</div>}
       {order.lines.map(entry => {
         const { item, variant, qty, extra } = entry
-        return <div className="ticket-line" key={[item.photo, variant, extra].join('-')}>
+        return <div className="ticket-line" key={[item.photo, item.price, variant, extra].join('-')}>
           <button className="ticket-detail" aria-label={'編輯' + item.name + ' ' + description(entry)}
             onClick={() => show({ name: 'options', item, previous: entry })}>
             <Photo item={item} /><span><b>{item.name}</b><small>{description(entry)}</small></span>
@@ -53,7 +53,7 @@ function TicketContent({ r, menu, capacity }: Props) {
       })}
     </div>
     <div className="ticket-actions">
-      <button disabled={!count} onClick={() => show({ name: 'discount' })} aria-pressed={!!saving}><Tags size={17} />折扣</button>
+      <button disabled={!count||!r.access.can('discount')} onClick={() => show({ name: 'discount' })} aria-pressed={!!saving}><Tags size={17} />折扣</button>
       <button disabled={!count} onClick={() => show({ name: 'note' })} aria-pressed={!!order.note}><PencilLine size={16} />備註</button>
       {!dining && <button disabled={!count} onClick={() => r.leaveCurrent(true)}><Pause size={16} />暫存</button>}
     </div>

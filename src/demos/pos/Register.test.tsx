@@ -25,13 +25,14 @@ const input = (el: HTMLElement, value: string) => fireEvent.change(el, { target:
 
 test('分類可篩選 POS、進入作品並保留原本搜尋條件', async () => {
   render(<MemoryRouter initialEntries={['/?type=pos']}><App /></MemoryRouter>)
-  expect(screen.getAllByRole('article')).toHaveLength(3)
+  expect(screen.getAllByRole('article')).toHaveLength(4)
   click('餐飲')
   input(screen.getByRole('searchbox'), '桌位 收據')
   const result = screen.getByRole('article')
   expect(result.querySelectorAll('img')).toHaveLength(2)
   fireEvent.click(within(result).getByRole('link', { name: '體驗 澄川 SUMI' }))
-  const back = await screen.findByRole('link', { name: '返回展示中心' })
+  // 等待目錄的動態匯入及 Suspense 完成換頁。
+  const back = await screen.findByRole('link', { name: '返回展示中心' }, { timeout: 3000 })
   expect(screen.getByRole('link', { name: '比較三種版面' }).getAttribute('href')).toMatch(/POS-Layouts\.html$/)
   fireEvent.click(back)
   expect(screen.getByRole('searchbox')).toHaveProperty('value', '桌位 收據')

@@ -47,7 +47,7 @@ function Retail({ reset }: { reset: () => void }) {
   }
   return <div className="pos pos-retail">
     <DemoBar register={r} admin={!!admin} toggleAdmin={() => setAdmin(!admin)} />
-    {admin !== null && <BackOffice kind="retail" receipts={r.history} visible={admin} />}
+    {admin !== null && <BackOffice kind="retail" r={r} visible={admin} close={() => setAdmin(false)} />}
     {!admin && <>
     <div className="out-shell">
       <nav aria-label="門市功能" className="out-rail">

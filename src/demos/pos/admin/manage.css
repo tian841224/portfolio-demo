@@ -1,0 +1,49 @@
+.pos-kiosk .adm { --color:#e6a90f; --accent:#814900; --secondary:#493a28; --canvas:#f8f7f4; }
+.pos-cafe .adm { --accent:#b34920; --color:#d76134; --secondary:#635449; --canvas:#f8f7f5; }
+.pos-kiosk .adm-mark, .pos-cafe .adm-mark { display:grid; place-items:center; aspect-ratio:1; }
+.pos-cafe .op-cover { background-image:linear-gradient(90deg,#17110ee6,#17110e2b),url('../cafe/photos/latte.webp'); }
+.pos-kiosk .op-cover { background-image:linear-gradient(90deg,#17110ee6,#17110e2b),url('../kiosk/photos/classic.webp'); }
+.adm .op-panel-head input[type=date] { width:auto; }
+.adm .ops-login { display:flex; align-items:center; gap:9px; }
+.adm .ops-login select { min-width:0; width:auto; }
+.ops-login svg { color:var(--accent); }
+.adm .ops-matrix :is(td,th):not(:first-child) { text-align:center; }
+.adm .ops-matrix td { padding-block:10px; }
+.ops-matrix input[type=checkbox] { width:18px;height:18px;accent-color:var(--accent);display:block;margin:auto;cursor:pointer; }
+.ops-matrix input:disabled { cursor:default; }
+.ops-matrix svg { color:var(--accent);margin:auto; }
+.ops-matrix .lucide-lock-keyhole { color:#8a8f96; }
+.ops-item label { width:99px; }
+.ops-item .op-flex { margin-right:10px; }
+.ops-calls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start; }
+.ops-numbers { display:flex;gap:18px;flex-wrap:wrap;font-size:28px;color:var(--accent); }
+.op .ops-leave { align-items:end; }
+.adm .op .ops-leave input[type=date] { width:100%; }
+.adm-nav .adm-links { flex:none; }
+@media(min-width:961px) {
+  .adm-nav { padding-block:14px 6px; }
+  .adm-nav .adm-location { margin-block:9px; }
+  .adm-nav .adm-links p,.adm-nav:has([title="訂單中心"]) .adm-links p { margin-block:9px 3px; }
+  .adm-nav .adm-links button, .adm-nav:has([title="訂單中心"]) .adm-links button { min-height:clamp(33px,3.7vh,40px); }
+  .adm-nav .adm-links { margin-bottom:5px; }
+}
+@media(max-width:1150px) {
+  .ops-calls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  .ops-calls { grid-template-columns:minmax(0,1fr); }
+  .adm .ops-item label { width:78px;font-size:12px; }
+  .adm .op .ops-item :is(input[type=number],select) { padding:5px; font-size:13px; }
+  .ops-item .op-flex { margin:0; }
+  .ops-item { gap:8px; }
+  .ops-item small { font-size:11px; }
+  .adm .ops-matrix :is(td,th) { padding:10px 4px; font-size:12px; }
+  .adm .op .op-panel-head .op-toolbar input { max-width:100%;min-width:0; }
+}
+
+.op .op-heading > .op-chip { display:inline-flex; }
+.adm .op-heading .op-chip { padding:6px 11px; background:#e4f6ed; color:#146d51; border-radius:7px; font-size:13px; }
+@media(max-width:700px){
+  .adm .ops-matrix tr td:first-child { white-space:normal; }
+  .op .op-split:has(.lune-designer) > .adm-card { grid-row:1; }
+}

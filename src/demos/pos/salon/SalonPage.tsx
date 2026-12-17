@@ -1,44 +1,14 @@
-import { useState } from 'react'
-import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, History, ListChecks, PencilLine, Plus, Scissors, Store, Tags, Trash2, UserRoundPlus } from 'lucide-react'
-import { cost, line, money, ticket, totals, type Product } from '../../../features/pos.ts'
+import { useEffect, useState } from 'react'
+import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, History, ChevronLeft, UsersRound, Calculator, CalendarPlus, ListChecks, PencilLine, Plus, Scissors, Store, Tags, Trash2, UserRoundPlus } from 'lucide-react'
+import { cost, line, money, totals } from '../../../features/pos.ts'
 import { Clock, DemoBar, Modal } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
+import { BookingEditor } from './BookingEditor.tsx'
 import './salon.css'
 
-const staff = ['Nina', 'Kai', 'Zoe']
-const hours = Array.from({ length: 9 }, (_, i) => 10 + i)
-const time = (hour: number) => Math.floor(hour) + (hour % 1 ? ':30' : ':00')
-const day = () => new Intl.DateTimeFormat('zh-TW', { month: 'long', day: 'numeric', weekday: 'short' }).format(new Date())
-const menu = [
-  ['設計剪髮', 900, 1, '剪髮'], ['質感染髮', 2400, 2, '染髮'], ['柔霧燙髮', 3200, 2, '燙髮'],
-  ['深層護髮', 1400, 1.5, '護理'], ['頭皮養護', 1200, 1, '護理'], ['洗髮造型', 650, 1, '造型'],
-] as const
-const services = [...menu, ['結構修護', 650, 0, '護理'], ['頭皮舒壓', 350, 0, '護理'], ['護色髮膜', 450, 0, '護理']] as const
-const products: Product[] = services.map(([name, price, , category], photo) => ({ name, price, photo, category, variants: [['單次', 0]] }))
-
-interface Booking { id: string, name: string, start: number, stylist: number, service: number }
-const sample: Booking[] = [
-  { id: 'L023', name: '陳佳穎', start: 10, stylist: 0, service: 1 },
-  { id: 'L024', name: '林予安', start: 10.5, stylist: 1, service: 0 },
-  { id: 'L025', name: '張舒涵', start: 10, stylist: 2, service: 3 },
-  { id: 'L026', name: '吳家豪', start: 12, stylist: 1, service: 2 },
-  { id: 'L027', name: '王詩雅', start: 12.5, stylist: 0, service: 0 },
-  { id: 'L028', name: '劉宛庭', start: 12, stylist: 2, service: 5 },
-  { id: 'L029', name: '宋佩珊', start: 14, stylist: 0, service: 3 },
-  { id: 'L030', name: '江哲宇', start: 14.5, stylist: 1, service: 0 },
-  { id: 'L031', name: '黃語彤', start: 13.5, stylist: 2, service: 1 },
-  { id: 'L032', name: '李文靜', start: 16, stylist: 1, service: 4 },
-  { id: 'L033', name: '蔡雨潔', start: 16.5, stylist: 0, service: 2 },
-  { id: 'L034', name: '何子晴', start: 17, stylist: 2, service: 0 },
-]
-const duration = (service: number) => menu[service][2]
-const period = (b: Booking) => time(b.start) + ' – ' + time(b.start + duration(b.service))
-const customer = (b: Booking) => b.name + ' · ' + staff[b.stylist]
-const orders = Object.fromEntries(sample.map(b => [b.id, ticket(b.id, customer(b), [
-  line(products[b.service]), ...(b.id === 'L023' ? [line(products[6])] : []),
-])]))
+import { hours, time, today, next, orders, period, lengthOf, useSalon, type Booking, type SalonModel } from './model.ts'
 
 function Mark() {
   return <svg viewBox="0 0 42 42" fill="currentColor" aria-hidden="true">
@@ -47,55 +17,31 @@ function Mark() {
   </svg>
 }
 
-function NewService({ bookings, create }: { bookings: Booking[], create: (info: Omit<Booking,'id'>) => void }) {
-  const [name, setName] = useState('')
-  const [stylist, choose] = useState(0)
-  const [service, select] = useState(0)
-  const [start, setStart] = useState(0)
-  const available = hours.flatMap(hour => [hour, hour + .5]).filter(hour => {
-    const end = hour + duration(service)
-    return end <= 19 && !bookings.some(b => b.stylist === stylist && b.start < end && hour < b.start + duration(b.service))
-  })
-  const selected = available.includes(start) ? start : available[0]
-  return <form className="lune-form" onSubmit={e => {
-    e.preventDefault()
-    if (selected) create({ name: name.trim() || '現場客', service, stylist, start: selected })
-  }}>
-    <label>顧客稱呼<input value={name} placeholder="現場客" maxLength={12} onChange={e => setName(e.target.value)} /></label>
-    <label>設計師<select value={stylist} onChange={e => choose(Number(e.target.value))}>
-      {staff.map((s,i) => <option key={s} value={i}>{s}</option>)}
-    </select></label>
-    <label>主要服務<select value={service} onChange={e => select(Number(e.target.value))}>
-      {menu.map(([title,price,hours],i) => <option key={title} value={i}>{title} · {hours * 60} 分 · {money(price)}</option>)}
-    </select></label>
-    <label>今日空檔<select value={selected ?? ''} disabled={!selected} onChange={e => setStart(Number(e.target.value))}>
-      {!selected && <option value="">沒有足夠空檔，請改選其他設計師</option>}
-      {available.map(h => <option key={h} value={h}>{time(h)} – {time(h + duration(service))}</option>)}
-    </select></label>
-    <button type="submit" disabled={!selected} className="pos-primary">建立服務單</button>
-  </form>
-}
-
-function Service({ r, booking, add, create }: { r: Register, booking?: Booking, add: () => void, create: () => void }) {
+function Service({ r, s, booking, add, create }: { r: Register, s: SalonModel, booking?: Booking, add: () => void, create: () => void }) {
   const { order } = r
-  if (!order || !booking) return <div className="pos-empty"><Check />所有服務單都已結帳<button onClick={create}>現場開單</button></div>
+  if (!order || !booking) return <div className="pos-empty"><Check />尚無待收款的服務單<button disabled={!r.access.can('booking')} onClick={create}>預約時段</button></div>
   const { subtotal, total, saving } = totals(order)
   return <>
     <div className="lune-order-head"><h2>服務單</h2><span>#{order.number}</span></div>
     <div className="lune-client">
       <span>{booking.name.slice(0, 1)}</span>
-      <div><strong>{booking.name}</strong><small><Clock3 size={14} />{period(booking)} · {staff[booking.stylist]}</small></div>
+      <div><strong>{booking.name}</strong><small><Clock3 size={14} />{period(booking)} · {s.team[booking.stylist].name}</small></div>
+    </div>
+    <div className="lune-edit">
+      <button disabled={!r.access.can('booking')} onClick={()=>s.open(booking)}>修改預約</button>
+      <button disabled={!r.access.can('cancel')} onClick={()=>s.ask(booking)}>取消預約</button>
+      <button disabled={!r.access.can('booking')||booking.status==='服務中'} onClick={()=>s.status(booking,booking.status==='已到店'?'服務中':'已到店')}>{booking.status==='已到店'?'開始服務':booking.status==='服務中'?'服務中':'顧客到店'}</button>
     </div>
     <div className="lune-lines">
       {order.lines.map((entry,i) => <div className="lune-row" key={entry.item.photo}>
-        <span data-service={entry.item.category}><b>{entry.item.name}</b><small>{i === 0 ? '預約時段 · ' + duration(booking.service) * 60 + ' 分鐘' : '加購服務'}</small></span>
+        <span data-service={entry.item.category}><b>{entry.item.name}</b><small>{i === 0 ? '預約時段 · ' + lengthOf(booking) * 60 + ' 分鐘' : '加購服務'}</small></span>
         <strong>{money(cost(entry))}</strong>
         {i > 0 && <button aria-label={'移除' + entry.item.name} onClick={() => r.change({ ...entry, qty: 0 }, entry)}><Trash2 size={16} /></button>}
       </div>)}
       <button className="lune-more" onClick={add}><Plus size={18} />加購服務</button>
     </div>
     <div className="ticket-actions">
-      <button onClick={() => r.show({ name: 'discount' })} aria-pressed={!!saving}><Tags size={17} />折扣</button>
+      <button disabled={!r.access.can('discount')} onClick={() => r.show({ name: 'discount' })} aria-pressed={!!saving}><Tags size={17} />折扣</button>
       <button onClick={() => r.show({ name: 'note' })} aria-pressed={!!order.note}><PencilLine size={16} />備註</button>
     </div>
     {order.note && <button className="ticket-note" onClick={() => r.show({ name: 'note' })}>{order.note}</button>}
@@ -110,69 +56,92 @@ function Service({ r, booking, add, create }: { r: Register, booking?: Booking, 
 function Salon({ reset }: { reset: () => void }) {
   const r = useRegister({ kind: 'salon', start: 'L023', sequence: 35, brand: 'LUNE 髮藝', orders })
   const [admin, setAdmin] = useOffice()
-  const [bookings, setBookings] = useState(sample)
-  const [list, setList] = useState(false)
-  const [panel, setPanel] = useState<'create' | 'add' | null>(null)
-  const active = bookings.find(b => b.id === r.active)
-  const pending = bookings.filter(b => r.orders[b.id]).sort((a,b) => a.start - b.start)
+  const s=useSalon(r)
+  const [list,setList]=useState(false)
+  const [add,setAdd]=useState(false)
+  const {active,customer,pending,visible:bookings}=s
+  const menu=s.services
+  const staff=s.team.map(p=>p.name)
+  const manage=(tab:'designers'|'settlement'|'calendar')=>{
+    r.openBasket(false);r.go(tab);setAdmin(true)
+  }
+  useEffect(()=>{
+    if (!pending.some(b=>b.id===r.active)) r.select(pending[0]?.id||'')
+  }, [r.active,pending,r.select])
   const select = (id: string) => {
     const receipt = r.history.find(entry => entry.ticket.number === id)
     if (receipt) return r.show({ name: 'receipt', receipt })
     r.select(id)
     if (window.matchMedia?.('(max-width: 900px)').matches) r.openBasket(true)
   }
-  const create = () => setPanel('create')
-  const service = <Service r={r} booking={active} add={() => setPanel('add')} create={create} />
+  const create = () => s.open('new')
+  const service = <Service r={r} s={s} booking={active} add={() => setAdd(true)} create={create} />
   return <div className="pos pos-salon">
     <DemoBar register={r} admin={!!admin} toggleAdmin={() => setAdmin(!admin)} />
-    {admin !== null && <BackOffice kind="salon" receipts={r.history} visible={admin} />}
+    {admin !== null && <BackOffice salon={s} kind="salon" r={r} visible={admin} close={() => setAdmin(false)} />}
     {!admin && <>
     <header className="lune-head">
       <div><Mark /><strong>LUNE</strong><span>髮藝</span></div>
       <span><Store size={16} />敦南店</span>
       <Clock />
-      <button onClick={create}><UserRoundPlus size={18} />現場開單</button>
+      <button className="lune-walk" disabled={!r.access.can('booking')} onClick={()=>s.open('walk')}><UserRoundPlus size={17}/>現場開單</button>
+      <button disabled={!r.access.can('booking')} onClick={create}><CalendarPlus size={17}/>新增預約</button>
     </header>
     <div className="lune-shell">
       <nav aria-label="櫃檯功能">
         <button aria-pressed={!list} onClick={() => setList(false)}><CalendarDays />日程表</button>
         <button aria-pressed={list} onClick={() => setList(true)}><ListChecks />待收款</button>
+        <button onClick={()=>manage('designers')}><UsersRound/>設計師</button>
+        <button onClick={()=>manage('settlement')}><Calculator/>結算</button>
         <button onClick={() => r.show({ name: 'history' })}><History />交易紀錄</button>
       </nav>
       <main className="pos-work">
         <section className="pos-main">
           <div className="lune-tools">
-            <h1>{list ? '待收款' : '今日預約'}<span>{list ? pending.length : bookings.length}</span></h1>
-            <span><CalendarDays size={17} />{day()}</span>
+            <h1>{list ? '待收款' : s.date===today()?'今日預約':'預約日程'}<span>{list ? pending.length : bookings.length}</span></h1>
+            <div className="lune-date">
+              <button disabled={s.date<=today()} onClick={()=>s.selectDay(next(s.date,-1))} aria-label="前一天"><ChevronLeft size={16}/></button>
+              <input type="date" aria-label="日程日期" min={today()} value={s.date} onChange={e=>s.selectDay(e.target.value)}/>
+              <button onClick={()=>s.selectDay(next(s.date,1))} aria-label="後一天"><ChevronRight size={16}/></button>
+              {s.date!==today()&&<button onClick={()=>s.selectDay(today())}>今天</button>}
+            </div>
           </div>
           {list ? <div className="lune-list">
             {pending.map(b => <button key={b.id} aria-pressed={r.active === b.id} onClick={() => select(b.id)}>
               <time>{time(b.start)}</time>
-              <span data-service={menu[b.service][3]}><b>{b.name}</b><small>{staff[b.stylist]} · {menu[b.service][0]}</small></span>
+              <span data-service={menu[b.service].category}><b>{b.name}</b><small>{staff[b.stylist]} · {menu[b.service].name}</small></span>
               <strong>{money(totals(r.orders[b.id]).total)}</strong><ChevronRight size={17} />
             </button>)}
             {!pending.length && <div className="pos-empty">今日服務單已全數結清</div>}
           </div> : <>
+            <div className="lune-board" style={{'--people':staff.length} as React.CSSProperties}>
             <div className="lune-people">
               <Clock3 size={17} />
-              {staff.map((name,i) => <div key={name}><span className={'lune-person stylist-' + i} />{name}</div>)}
+              {staff.map((name,i) => <div key={name}><span className={'lune-person stylist-' + i}>{i>2&&name[0]}</span>
+                <span>{name}{(!s.team[i].active||s.team[i].off.includes(s.date))&&<small>休假</small>}</span></div>)}
             </div>
             <div className="lune-scroll" aria-label="今日預約時段">
               <div className="lune-schedule">
+                {s.team.flatMap((p,i)=>{
+                  const dayOff=!p.active||p.off.includes(s.date)
+                  const gaps=dayOff?[[10,19]]:[[10,p.from],[p.to,19]]
+                  return gaps.filter(([start,end])=>end>start).map(([start,end])=><div key={i+'-'+start} className="lune-off" style={{gridColumn:i+2,gridRow:((start-10)*2+1)+' / span '+(end-start)*2}}>休息</div>)
+                })}
                 {hours.map((h,i) => <div className="lune-hour" key={h} style={{ gridRow: (i*2+1) + ' / span 2' }}><time>{time(h)}</time></div>)}
                 {bookings.map(b => {
                   const paid = !r.orders[b.id]
-                  return <button key={b.id} className="lune-slot" data-service={menu[b.service][3]} data-paid={paid}
-                    aria-pressed={r.active === b.id} aria-label={customer(b) + ' ' + period(b) + ' ' + menu[b.service][0] + (paid ? ' 已收款' : '')}
-                    style={{ gridColumn: b.stylist + 2, gridRow: ((b.start - 10) * 2 + 1) + ' / span ' + duration(b.service) * 2 }}
+                  return <button key={b.id} className="lune-slot" data-service={menu[b.service].category} data-paid={paid}
+                    aria-pressed={r.active === b.id} aria-label={customer(b) + ' ' + period(b) + ' ' + menu[b.service].name + (paid ? ' 已收款' : '')}
+                    style={{ gridColumn: b.stylist + 2, gridRow: ((b.start - 10) * 2 + 1) + ' / span ' + lengthOf(b) * 2 }}
                     onClick={() => select(b.id)}>
                     <small>{period(b)}</small>
                     <b>{b.name}</b>
-                    <span>{paid ? '已收款' : menu[b.service][0]}</span>
+                    <span>{paid ? '已收款' : menu[b.service].name}{!paid&&b.status&&b.status!=='已預約'&&' · '+b.status}</span>
                     {(paid || r.active === b.id) && <Check size={16} />}
                   </button>
                 })}
               </div>
+            </div>
             </div>
           </>}
         </section>
@@ -180,7 +149,7 @@ function Salon({ reset }: { reset: () => void }) {
         <div className="pos-dock">
           {r.order ? <button className="pos-primary" onClick={() => r.openBasket(true)}>
             <Scissors size={18} /><span>{active?.name} · 服務單</span> <b>NT{money(totals(r.order).total)}</b><ChevronRight size={17} /></button>
-            : <button className="pos-primary" onClick={create}>新增現場客</button>}
+            : <button className="pos-primary" disabled={!r.access.can('booking')} onClick={create}>新增預約</button>}
         </div>
         {r.basket && <Modal title="服務單" sheet close={() => r.openBasket(false)}>
           <button className="pos-close-sheet" onClick={() => r.openBasket(false)}><ChevronDown size={18} />收起服務單</button>
@@ -188,26 +157,20 @@ function Salon({ reset }: { reset: () => void }) {
         </Modal>}
       </main>
     </div>
-    {panel === 'create' && <Modal title="現場開單" close={() => setPanel(null)}>
-      <NewService bookings={bookings} create={info => {
-        const id = r.openService(info.name + ' · ' + staff[info.stylist], line(products[info.service]))
-        setBookings([...bookings, { ...info, id }])
-        setPanel(null)
-        select(id)
-      }} />
-    </Modal>}
-    {panel === 'add' && <Modal title="加購服務" close={() => setPanel(null)}>
+    {add && <Modal title="加購服務" close={() => setAdd(false)}>
       <div className="lune-addons">
-        {products.slice(6).map(item => {
-          const selected = r.order?.lines.some(entry => entry.item === item)
-          return <button key={item.photo} disabled={selected} onClick={() => { r.change(line(item)); setPanel(null) }}>
+        {!menu.some(item=>!item.length&&item.enabled)&&<p className="pos-explain">目前沒有可用的加購服務。</p>}
+        {menu.filter(item=>!item.length&&item.enabled).map(item => {
+          const selected = r.order?.lines.some(entry => entry.item.photo === item.photo)
+          return <button key={item.photo} disabled={selected} onClick={() => { r.change(line(item)); setAdd(false) }}>
             {item.name}<strong>{money(item.price)}</strong>{selected ? <Check size={18} /> : <Plus size={18} />}
           </button>
         })}
       </div>
     </Modal>}
     </>}
-    <Dialogs r={r} reset={reset} />
+    {(s.editor||s.cancel)&&<BookingEditor s={s} r={r} admin={!!admin}/>}
+    <Dialogs r={r} rate={active&&s.team[active.stylist].rate} reset={reset} />
   </div>
 }
 

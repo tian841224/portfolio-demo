@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { connected, ingredients, members as sampleMembers, formula, incoming, catalog, hasKitchen, type Section } from './admin/business.ts'
+import { useAccess } from './admin/access.ts'
 import { available, replaceLine, ticket, type Line, type Product, type Receipt, type Ticket } from '../../features/pos.ts'
 
 type Layer =
@@ -15,6 +17,15 @@ interface Setup {
 }
 
 export function useRegister(setup: Setup) {
+  const access = useAccess(setup.kind)
+  const [products,setProducts]=useState(()=>catalog(setup.kind))
+  const [hidden,hide]=useState<number[]>([])
+  const [section, go] = useState<Section>('overview')
+  const [members, setMembers] = useState(sampleMembers)
+  const [devices, setDevices] = useState(connected)
+  const [methods, setMethods] = useState({ 現金: true, 信用卡: true, 行動支付: true })
+  const [recipes, setRecipes] = useState(()=>formula(setup.kind))
+  const [online, setOnline] = useState(()=>incoming(setup.kind))
   const [orders, setOrders] = useState(setup.orders)
   const [active, select] = useState(setup.start)
   const [sequence, setSequence] = useState(setup.sequence)
@@ -50,9 +61,9 @@ export function useRegister(setup: Setup) {
     return prefix + String(sequence).padStart(3, '0')
   }
 
-  function openService(service: string, first: Line) {
+  function openService(service: string, first: Line, extra: Partial<Ticket> = {}) {
     const id = nextTicket()
-    setOrders({ ...orders, [id]: ticket(id, service, [first]) })
+    setOrders({ ...orders, [id]: { ...ticket(id, service, [first]), ...extra } })
     select(id)
     return id
   }
@@ -61,6 +72,12 @@ export function useRegister(setup: Setup) {
     if (order) update({ guests })
     else setOrders({ ...orders, [active]: ticket(nextTicket(), active, [], guests) })
     show(null)
+  }
+
+  function seat(id: string, guests: number, member?: string) {
+    if (orders[id]) return
+    setOrders({ ...orders, [id]: { ...ticket(nextTicket(), id, [], guests), member } })
+    select(id)
   }
 
   function leaveCurrent(hold = false) {
@@ -89,16 +106,23 @@ export function useRegister(setup: Setup) {
     setMessage(order?.lines.length ? '已對調目前訂單與暫存單' : '已取回 #' + id)
   }
 
-  function settle(method: Receipt['method'], paid: number) {
-    if (!order?.lines.length) return
+  function record(sale: Omit<Receipt, 'time'>) {
     const time = new Date().toLocaleString('zh-TW', { hour12: false })
-    const receipt = { ticket: order, paid, method, time }
-    setHistory([receipt, ...history])
+    const usage = hasKitchen(kind) ? ingredients(sale.ticket, recipes) : undefined
+    const receipt = { ...sale, time, usage, clerk: access.user }
+    setHistory(list => [receipt, ...list])
+    return receipt
+  }
+
+  function settle(method: Receipt['method'], paid: number, member?: string, invoice?: string, rate?:number) {
+    if (!order?.lines.length) return
+    const receipt = record({ ticket: {...order,rate}, paid, method, member, invoice })
     leaveCurrent()
     show({ name: 'receipt', receipt })
   }
 
-  return { kind, brand, orders, active, select, order, held, history, layer, show, basket, openBasket,
+  return { access, products, setProducts, hidden, hide, setOrders, section, go, members, setMembers, devices, setDevices, recipes, setRecipes, methods, setMethods,
+    online, setOnline, seat, record, kind, brand, orders, active, select, order, held, history, layer, show, basket, openBasket,
     message, left, update, change, openTable, openService, leaveCurrent, resume, settle }
 }
 

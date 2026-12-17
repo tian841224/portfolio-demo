@@ -11,6 +11,9 @@ export const directory = websiteTypes.map(type => ({
 }))
 
 export function currentType(params: URLSearchParams) {
+  // 舊點餐書籤仍可找到已併入 POS 的兩套作品。
+  if (params.get('type') === 'ordering' || params.get('category') === 'ordering')
+    return directory.find(type => type.id === 'pos')!
   return directory.find(type => type.categories.some(key => key === params.get('category')))
     ?? directory.find(type => type.id === params.get('type'))
     ?? directory[0]
@@ -21,7 +24,7 @@ export const filtersFor = (entries: Demo[]) => facets.map(([key, label]) => ({
 
 export function matches(demo: Demo, params: URLSearchParams) {
   const category = params.get('category')
-  if (category && category !== demo.category) return false
+  if (category && category !== 'ordering' && category !== demo.category) return false
   for (const [key] of facets) {
     const value = params.get(key)
     if (value && ![demo[key]].flat().includes(value)) return false

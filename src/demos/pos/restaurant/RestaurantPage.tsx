@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, BookOpen, Check, ChevronRight, History, LayoutDashboard, Plus, UsersRound, Utensils } from 'lucide-react'
-import { line, money, ticket, totals, type Option, type Product } from '../../../features/pos.ts'
+import { ArrowLeft, BookOpen, Inbox, CalendarDays, CookingPot, Check, ChevronRight, History, LayoutDashboard, Plus, UsersRound, Utensils } from 'lucide-react'
+import { money, totals } from '../../../features/pos.ts'
 import { Basket } from '../Basket.tsx'
 import { Clock, DemoBar, NoResults, Photo, SearchField } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
@@ -8,37 +8,7 @@ import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
 import './restaurant.css'
 
-const plate: Option[] = [['單份', 0], ['加量', 90]]
-const dishes: Product[] = [
-  { photo: 0, name: '蔥燒雞腿串', price: 180, category: '炭火', variants: [['醬燒', 0], ['鹽烤', 0]], extra: ['加一串', 60] },
-  { photo: 1, name: '厚切鮭魚刺身', price: 320, category: '前菜', variants: plate, extra: ['加山葵', 15] },
-  { photo: 2, name: '海老天婦羅', price: 280, category: '主餐', variants: plate, extra: ['加白飯', 30] },
-  { photo: 3, name: '明太子玉子燒', price: 160, category: '前菜', variants: plate, extra: ['加起司', 40] },
-  { photo: 4, name: '炭燒牛小排', price: 480, category: '炭火', variants: [['五分熟', 0], ['七分熟', 0], ['全熟', 0]], extra: ['加白飯', 30] },
-  { photo: 5, name: '鹽味毛豆', price: 90, category: '前菜', variants: [['薄鹽', 0], ['蒜香', 10]] },
-  { photo: 6, name: '蒲燒鰻魚飯', price: 420, category: '主餐', variants: [['正常飯', 0], ['少飯', 0]], extra: ['溫泉蛋', 30] },
-  { photo: 7, name: '焙火烏龍茶', price: 90, category: '甘味飲品', variants: [['正常冰', 0], ['去冰', 0]] },
-  { photo: 8, name: '抹茶冰淇淋', price: 130, category: '甘味飲品', variants: [['兩球', 0], ['三球', 50]], extra: ['加紅豆', 20] },
-]
-
-const initial = {
-  A01: ticket('A042', 'A01', [line(dishes[4]), line(dishes[7], 2)], 2),
-  A03: ticket('A046', 'A03', [line(dishes[1]), line(dishes[0], 2), line(dishes[2])], 3),
-  B01: ticket('A045', 'B01', [line(dishes[2]), line(dishes[6], 2), line(dishes[5])], 4),
-  C02: ticket('A043', 'C02', [line(dishes[4]), line(dishes[1])], 2),
-  C03: ticket('A044', 'C03', [line(dishes[3]), line(dishes[0])], 2),
-  D02: ticket('A041', 'D02', [line(dishes[6]), line(dishes[2])], 2),
-}
-const areas = [
-  ['A01', 'A02', 'A03', 'A04', 'B01', 'B02', 'C01', 'C02', 'C03', 'C04'],
-  ['D01', 'D02', 'D03', 'D04', 'E01', 'E02'],
-]
-
-function seats(id: string) {
-  if (id.startsWith('B') || id.startsWith('E')) return 6
-  if (['A01', 'A02', 'C03', 'C04'].includes(id)) return 2
-  return 4
-}
+import { initial, areas, seats } from './menu.ts'
 
 function Waves() {
   return <svg viewBox="0 0 48 40" fill="none" aria-hidden="true">
@@ -94,7 +64,7 @@ function Floor({ r }: { r: Register }) {
 
 function Menu({ r, back }: { r: Register, back: () => void }) {
   const [query, search] = useState('')
-  const visible = dishes.filter(item => (item.name + item.category).includes(query.trim()))
+  const visible = r.products.filter(item => !r.hidden.includes(item.photo) && (item.name + item.category).includes(query.trim()))
   return <>
     <div className="sumi-title"><button onClick={back}><ArrowLeft size={19} />桌位</button>
       <h1>{r.active} 桌 <ChevronRight size={16} />點餐</h1>
@@ -115,6 +85,11 @@ function Restaurant({ reset }: { reset: () => void }) {
   const [menu, setMenu] = useState(false)
   const ordering = menu && !!r.order
   useEffect(() => { if (!r.order) setMenu(false) }, [r.order])
+  function operations(id: 'orders' | 'bookings' | 'kitchen') {
+    r.go(id)
+    r.openBasket(false)
+    setAdmin(true)
+  }
   function orderFood() {
     r.openBasket(false)
     setMenu(true)
@@ -126,13 +101,16 @@ function Restaurant({ reset }: { reset: () => void }) {
         比較三種版面 <BookOpen size={13} />
       </a>
     </DemoBar>
-    {admin !== null && <BackOffice kind="restaurant" receipts={r.history} visible={admin} />}
+    {admin !== null && <BackOffice kind="restaurant" r={r} visible={admin} close={() => setAdmin(false)} />}
     {!admin && <>
     <header className="sumi-head">
       <div><Waves />澄川<small>SUMI</small></div>
       <nav aria-label="餐廳功能">
         <button aria-pressed={!ordering} onClick={() => setMenu(false)}><LayoutDashboard size={18} />桌位</button>
         <button aria-pressed={ordering} onClick={() => r.order ? orderFood() : r.show({ name: 'guests' })}><BookOpen size={18} />點餐</button>
+        <button onClick={() => operations('orders')}><Inbox size={18} />接單{r.online.some(o => o.stage === '待接單') && <b>{r.online.filter(o => o.stage === '待接單').length}</b>}</button>
+        <button onClick={() => operations('bookings')}><CalendarDays size={18} />訂位</button>
+        <button onClick={() => operations('kitchen')}><CookingPot size={18} />廚房</button>
         <button onClick={() => r.show({ name: 'history' })}><History size={18} />交易紀錄</button>
       </nav>
       <span><Utensils size={16} />信義店</span><Clock />

@@ -9,13 +9,12 @@ export function DemoBar({ register: r, children, admin, toggleAdmin }: {
   register: Register; children?: ReactNode; admin?: boolean; toggleAdmin?: () => void
 }) {
   const { state, pathname } = useLocation()
-  // 咖啡廳與自助點餐機歸在點餐系統，其餘為收銀 POS
-  const ordering = /\/demos\/pos\/(cafe|kiosk)$/.test(pathname)
+  const booking = pathname.endsWith('/salon')
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
   return <div className="pos-demo">
-    <Link to={'/' + (state?.portalSearch || '?type=' + (ordering ? 'ordering' : 'pos'))}><ArrowLeft size={14} />返回展示中心</Link>
+    <Link to={'/' + (state?.portalSearch || '?type=' + (booking ? 'booking' : 'pos'))}><ArrowLeft size={14} />返回展示中心</Link>
     <span className="pos-demo-mid">
-      {children ?? <span>{ordering ? '點餐系統展示版' : 'POS 系統展示版'}</span>}
+      {children ?? <span>{booking ? '預約系統展示版' : 'POS 系統展示版'}</span>}
       {toggleAdmin && <button className="pos-demo-admin" aria-pressed={!!admin} onClick={toggleAdmin}><Settings2 size={13} />{admin ? '返回收銀' : '後台管理'}</button>}
     </span>
     <button onClick={() => r.show({ name: 'reset' })}><RotateCcw size={13} />重設<span>展示</span></button>
@@ -33,7 +32,7 @@ export function Clock() {
 }
 
 export function Photo({ item }: { item: Product }) {
-  return <span aria-hidden="true" className="pos-photo" data-photo={item.photo} style={{ '--photo': item.photo } as React.CSSProperties} />
+  return <span aria-hidden="true" className="pos-photo" data-photo={item.image??item.photo} style={{ '--photo': item.photo } as React.CSSProperties} />
 }
 
 export function Stepper({ name, qty, min = 0, max, onChange }: {

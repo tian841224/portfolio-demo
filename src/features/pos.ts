@@ -1,6 +1,7 @@
 export type Option = [label: string, surcharge: number]
 export interface Product {
   photo: number
+  image?: number
   name: string
   price: number
   category: string
@@ -23,12 +24,20 @@ export interface Ticket {
   lines: Line[]
   discount: number
   note: string
+  stylist?: string
+  rate?: number
   guests?: number
+  member?: string
 }
 
 export interface Receipt {
   ticket: Ticket
-  method: '現金' | '信用卡'
+  method: '現金' | '信用卡' | '行動支付'
+  source?: string
+  member?: string
+  invoice?: string
+  usage?: Record<string, number>
+  clerk?: string
   paid: number
   time: string
 }
@@ -58,7 +67,7 @@ export function totals({ lines, discount }: Ticket) {
 
 // 修改規格後若與另一列相同，合併數量。修改前的訂單仍可作為收據快照。
 export function replaceLine(lines: Line[], next: Line, previous?: Line) {
-  const match = lines.find(entry => entry !== previous && entry.item === next.item
+  const match = lines.find(entry => entry !== previous && entry.item.photo === next.item.photo && entry.item.price === next.item.price
     && entry.variant === next.variant && entry.extra === next.extra)
   if (next.qty === 0) return lines.filter(entry => entry !== previous)
   if (!match && !previous) return [...lines, next]

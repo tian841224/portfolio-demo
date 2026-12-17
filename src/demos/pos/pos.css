@@ -260,3 +260,11 @@ textarea.pos-input { min-height: 114px; resize: vertical; }
   .pos .pos-work { min-height: 610px; }
   .pos-dock { position: sticky; bottom: 0; }
 }
+
+.checkout-extra { display: grid; gap: 10px; margin-top: 16px; padding: 14px 0 3px; border-top: 1px solid var(--line); font-size: 14px; }
+.checkout-extra label { display: grid; align-items: center; grid-template-columns: 95px minmax(0, 1fr); }
+.checkout-extra select, .checkout-extra .pos-input { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--paper); padding-inline: 10px; min-height: 40px; border-radius: 7px; margin: 0; appearance: auto; font-size: 14px; }
+.checkout-extra :is(p, small) { color: var(--accent); }
+.pos-dialog .pos-options:has(button:nth-child(3):last-child) { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.pos-dialog .pos-options:has(button:nth-child(3):last-child) button { padding-inline: 3px; gap: 4px; font-size: 14px; }
+@media(max-width: 395px) { .pos-dialog .pos-options:has(button:nth-child(3):last-child) button svg { display: none; } }

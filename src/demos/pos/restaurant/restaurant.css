@@ -180,3 +180,15 @@
 .pos-restaurant [data-photo="6"] { background-image: url("./photos/eel.webp"); background-position: 50% 65%; }
 .pos-restaurant [data-photo="7"] { background-image: url("./photos/oolong.webp"); background-position: 53% 65%; }
 .pos-restaurant [data-photo="8"] { background-image: url("./photos/icecream.webp"); background-position: 50% 52%; }
+
+.sumi-head nav { gap: 3px; }
+.sumi-head nav button { padding-inline: clamp(10px,1vw,18px); }
+.sumi-head nav b { padding: 1px 6px; background: #c64024; color: #fff; border-radius: 6px; font-size: 11px; }
+@media (min-width: 741px) and (max-width: 995px) {
+  .sumi-head .pos-clock, .sumi-head small { display: none; }
+  .sumi-head nav button { padding-inline: 7px; font-size: 14px; gap: 5px; }
+}
+@media (max-width: 740px) {
+  .sumi-head nav button { position: relative; padding: 0 2px; height: 58px; font-size: 12px; flex-direction: column; gap: 4px; min-width: 36px; }
+  .sumi-head nav b { position: absolute; top: 2px; right: -3px; font-size: 10px; padding: 0 4px; }
+}

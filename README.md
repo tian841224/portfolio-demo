@@ -4,15 +4,15 @@
 
 ## 目前進度
 
-目前提供 23 個形象網站、8 個購物網站與 3 套 POS 系統與 2 套點餐系統，共 36 個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
+目前提供 23 個形象網站、8 個購物網站、4 套 POS 系統與 1 套預約系統，共 36 個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
 
 | 入口 | 可體驗內容 |
 | --- | --- |
 | `#/`、`#/?type=identity` | 形象網站目錄，可按美業、產品、企業、餐飲、旅宿、運動、醫療、花藝、汽車、藝文、旅遊和生活服務篩選 |
 | `#/?type=shop` | [八款購物網站](docs/shop.md)，可選購、模擬結帳、查詢與取消訂單 |
 | `#/?type=shop&industry=女裝` | 晴日 MORI 雙色試穿、FRIDAY CLUB 快速選尺寸、序衣 SÉRIE 整套搭配 |
-| `#/?type=pos` | POS 系統目錄，可按餐飲、零售或美業篩選 |
-| `#/?type=ordering` | 點餐系統目錄，收錄咖啡廳照片點餐與自助點餐機 |
+| `#/?type=pos` | POS 系統目錄，收錄餐廳、選物店、咖啡廳與自助點餐機 |
+| `#/?type=booking` | 預約系統目錄，收錄 LUNE 髮藝 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
@@ -31,12 +31,12 @@
 
 目錄使用純白背景，作品保留品牌原色。原本的 `#/demos/brand` 連結會開啟同一份形象網站目錄。尚未開放的類型標示為「規劃中」，可查看預計流程與版面方向。
 
-- [產品與開發計畫](docs/roadmap.md)列出原訂 12 個主題、60 款設計與額外的形象網站。購物網站已擴充到八款，下一個規劃主題是線上點餐。
+- [產品與開發計畫](docs/roadmap.md)列出原訂 12 個主題、60 款設計與額外的形象網站。
 - [Demo 開發手冊](docs/demo-guide.md)說明如何加入新版本、共用功能、隔離示範資料，以及量產與驗收方式。
 
-## POS 試用方式與設計參考
+## POS 與預約系統試用方式
 
-從「網站類型」選「POS 系統」（澄川、OUTLINE、LUNE）或「點餐系統」（日隅咖啡、日日堡）。每套都有範例訂單，可直接試用。手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
+從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（LUNE）。每套都有範例訂單，可直接試用。手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
 
 - **日隅咖啡 hibi** 參考 [Square 咖啡店](https://squareup.com/us/en/restaurants/coffee-shop) 的快速點單與 [iCHEF](https://www.ichefpos.com/zh-tw) 的圖像化加購。暖色照片搭配品項數量標記，選拿鐵後可換燕麥奶。客人還在考慮時可先暫存，取單時會保留當前未結訂單。
 - **澄川 SUMI** 參考 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 的平面圖與桌位管理。配色參考 [TouchBistro](https://www.touchbistro.com/restaurant-pos/) 的淺底深色桌位圖與 [Toast POS](https://pos.toasttab.com/products/point-of-sale) 的暖色點餐選項。米白底圖上的白色、琥珀色、炭灰色桌面分別表示空桌、已開桌與用餐中。朱紅外框與勾號標出目前操作的桌位。選 A02 開桌、加點後切到 A03，再切回 A02 核對餐點。每桌可分別結帳。
@@ -44,14 +44,16 @@
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
 - **日日堡 BUN DAY** 參考 [Square Kiosk](https://squareup.com/us/en/hardware/kiosk) 的高對比操作畫面。可切換內用外帶、選套餐、加購、套用優惠並取得取餐號碼。
 
-### POS 後台
+### 門市後台
 
-在收銀畫面頂列選「後台管理」，也可從以下路徑直接進入營運總覽。三套後台沿用各店的配色，並依業態顯示不同指標。
+在收銀畫面頂列選「後台管理」，也可從以下路徑直接進入營運總覽。五套後台沿用各店的配色，並依業態顯示不同指標。
 
 | 門市 | 營運指標 | 直接進入後台 |
 | --- | --- | --- |
 | 澄川 SUMI | 來客數、熱銷餐點 | `#/demos/pos/restaurant?view=admin` |
 | OUTLINE 選物 | 售出件數、熱銷商品 | `#/demos/pos/retail?view=admin` |
+| 日隅咖啡 hibi | 飲品銷售、取餐叫號 | `#/demos/pos/cafe?view=admin` |
+| 日日堡 BUN DAY | 套餐銷售、取餐叫號 | `#/demos/pos/kiosk?view=admin` |
 | LUNE 髮藝 | 服務人次、熱門服務 | `#/demos/pos/salon?view=admin` |
 
 - **營運總覽** 顯示今日營業額、結帳筆數、平均客單價與人力成本占比。營業額走勢可切換「今日」與「近 7 日」，分別對照昨日與前 7 日。付款方式顯示金額與占比，排行榜可依銷量或銷售額排序。在收銀畫面完成的結帳會即時計入。
@@ -60,6 +62,20 @@
 - **店務設定**：稅別、服務費、收款方式、營業時間與人員角色權限。
 
 後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作，重新整理後還原。
+
+#### 門市營運與接單
+
+[功能對照與試用流程](docs/pos-operations.md) 依 [iCHEF 台灣方案頁](https://www.ichefpos.com/zh-tw/pricing#20261203-new) 整理。澄川收銀畫面可直接進入接單、訂位和廚房。手機版後台點「全部」可展開選單。
+
+可從 `#/demos/pos/restaurant?view=admin&tab=orders` 進入訂單中心。將 `orders` 改為 `menu`、`bookings`、`kitchen` 或 `bom` 即可查看線上菜單、訂位、廚房與配方。五套後台共用 `crm` 會員、`billing` 對帳、`staff` 打卡、`hq` 總部與 `devices` 設備串接。交易、推播與平台同步均僅在當前頁面模擬。
+
+#### 預約、商品與權限
+
+- 從 `#/demos/pos/salon?view=admin&tab=designers` 新增設計師、設定班別、排休與抽成。將 `designers` 改為 `calendar` 或 `services` 可查看預約清單或調整服務價格及時長。
+- 從 `#/demos/pos/cafe?view=admin&tab=products` 調整日隅咖啡品項，或在日日堡收款後到 `#/demos/pos/kiosk?view=admin&tab=pickup` 完成備餐與叫號。
+- 五套後台均提供 `settlement` 結算與 `access` 角色權限。可切換體驗身分，比較不同角色可操作的功能。正式服務須另接身分驗證與伺服器授權。
+
+舊目錄連結 `#/?type=ordering` 會顯示 POS 系統。LUNE 保留原本的 `#/demos/pos/salon` 網址，返回展示中心時進入預約系統。
 
 #### 後台設計參考
 

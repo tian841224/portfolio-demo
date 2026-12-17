@@ -128,3 +128,86 @@
   .pos-salon .pos-dock button { white-space: nowrap; }
 }
 .pos-salon .pos-dock span { overflow: hidden; text-overflow: ellipsis; }
+
+.lune-head > button.lune-walk { background:white; color:var(--ink); border:1px solid #d8d7df; }
+.lune-head .lune-walk:hover { color:var(--accent); background:var(--tint); }
+.lune-head { gap:14px; }
+.lune-shell > nav { overflow:auto; flex:none; gap:9px; }
+.lune-shell > nav button { flex:none; }
+.lune-board { overflow:auto; min-height:0; flex:1; }
+.lune-board .lune-scroll { overflow:visible; }
+.lune-people, .lune-schedule { grid-template-columns:var(--gutter) repeat(var(--people),minmax(0,1fr)); min-width:calc(var(--gutter) + var(--people) * 142px); }
+.lune-people { position:sticky;top:0;background:white; }
+.lune-people > div > span:last-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:68%; }
+.lune-people small { display:block;font-size:11px;color:var(--muted); }
+.lune-person { flex:none; display:grid; place-items:center; background-color:#e7e1fc;color:#6042cb;--halo:#d0c4f8; font-weight:700; }
+.lune-hour::before { background-size:calc(100% / var(--people)) 100%; }
+.lune-off { display:grid;place-items:center;font-size:12px;color:var(--muted);background:repeating-linear-gradient(135deg,#f9f9fa,#f9f9fa 7px,#eeeef3 7px,#eeeef3 8px); }
+.lune-date { display:flex; gap:6px; align-items:center; }
+.lune-date :is(button,input) { border:1px solid var(--line); border-radius:7px; height:35px; font-size:14px; padding-inline:9px; min-width:0; background:white; }
+.lune-date button:hover { background:var(--tint);color:var(--accent); }
+.lune-date input { width:145px; }
+.lune-edit { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; margin-top:12px; }
+.lune-edit button, .lune-absent { min-height:36px; border:1px solid var(--line);border-radius:8px;font-size:13px; }
+.lune-edit button:last-child { background:var(--tint);color:var(--accent);border-color:transparent; }
+.lune-edit button:first-child:hover { border-color:var(--accent); }
+.lune-edit button:nth-child(2):hover { color:#ac2934; background:#fff1f1; }
+.lune-absent { width:100%; margin-top:10px; }
+.lune-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.lune-form input,.lune-form select { min-width:0;appearance:auto; }
+.lune-form input[type=date] { padding-inline:7px; }
+.lune-form label { margin-bottom:13px; }
+.lune-form select { text-overflow:ellipsis; }
+.adm .lune-designer { display:flex; width:100%; border-top:1px solid var(--rule); padding:18px 12px; text-align:left; gap:17px; }
+.adm .lune-designer[aria-pressed=true] { background:var(--tint);border-radius:9px; border-color:transparent; }
+.adm .lune-designer:hover { color:var(--accent); }
+.lune-designer b { font-size:16px; }
+.lune-designer small { margin-top:3px; }
+.lune-shifts { display:grid;grid-template-columns:65px repeat(9,1fr);align-items:center;min-height:38px; }
+.lune-shifts b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:7px; }
+.lune-shifts > div { grid-column:2/-1; background:#edefef;position:relative;height:22px; border-radius:4px;overflow:hidden; }
+.lune-shifts i,.lune-shifts span { position:absolute;height:100%;background:#e7dffc; }
+.lune-shifts span { background:#876cda; border-right:2px solid white; }
+.lune-shifts:last-of-type { margin-bottom:10px; }
+.lune-appt { display:grid;grid-template-columns:1fr 1fr 1fr .8fr auto;gap:12px;align-items:center; }
+.lune-appt .op-actions { min-width:162px;justify-content:flex-end; }
+@media(max-width:1100px) {
+  .adm .lune-designer { gap:10px; padding-inline:9px; }
+  .lune-appt { grid-template-columns:1fr 1fr 1fr auto; }
+  .lune-appt .op-actions { grid-column:1/-1; }
+}
+@media(max-width:900px) {
+  .lune-shell > nav button { flex:1;white-space:nowrap;font-size:13px; }
+  .lune-shell > nav { gap:4px; }
+  .lune-head > span { display:none; }
+}
+@media(max-width:650px) {
+  .lune-head { gap:7px; padding-inline:10px; }
+  .lune-head .pos-clock, .lune-head > div span { display:none; }
+  .lune-head > button { font-size:13px;gap:4px;padding:8px 10px;margin:0; }
+  .lune-head .lune-walk { margin-left:auto; }
+  .lune-shell > nav button { font-size:12px;flex-direction:column;gap:4px;padding:6px 0; }
+  .lune-people,.lune-schedule { min-width:calc(var(--gutter) + var(--people)*92px); }
+  .lune-date { gap:3px; }
+  .lune-date :is(button,input) { padding-inline:5px; font-size:12px; height:31px; }
+  .lune-date input { width:119px; }
+  .lune-tools { padding-inline:10px; }
+  .lune-tools h1 { font-size:16px; }
+  .lune-tools h1 span { padding:3px 5px; }
+  .lune-fields input, .lune-fields select { font-size:14px; padding:10px 6px; }
+  .lune-appt { grid-template-columns:1fr 1fr auto; font-size:13px; gap:8px; }
+  .lune-appt .op-actions { grid-column:2/-1; min-width:0; }
+  .adm .lune-designer { gap:10px; font-size:12px; padding:14px 7px; }
+  .lune-designer .lune-person { width:30px; height:30px; }
+  .lune-designer b { font-size:14px; }
+  .lune-designer small { font-size:11px; }
+  .lune-shifts { grid-template-columns:50px repeat(9,1fr); font-size:12px; }
+  .lune-shifts small { font-size:11px; }
+}
+@media(max-width:390px) {
+  .lune-head button svg { display:none; }
+  .lune-head > div strong { font-size:18px; }
+  .lune-head > div svg { width:23px; }
+  .lune-tools h1 span { display:none; }
+  .adm .lune-designer .op-chip { padding-inline:4px; font-size:11px; }
+}

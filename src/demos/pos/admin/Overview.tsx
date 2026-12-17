@@ -14,7 +14,7 @@ function Metrics({ c }: { c: Ctx }) {
   const { change, seed, revenue, orders, guests, average, receipts } = c
   const yesterday = c.days.at(-2)![1]
   const labor = seed.labor.cost / revenue
-  const unit = c.kind === 'retail' ? ' 件' : c.kind === 'salon' ? ' 人次' : ' 人'
+  const unit = c.kind === 'retail' ? ' 件' : c.kind === 'salon' ? ' 人次' : c.kind === 'restaurant' ? ' 人' : ' 份'
   const metrics = [
     { title: '今日營業額', value: money(revenue), icon: CircleDollarSign, diff: change, caption: '較昨日同時段' },
     { title: '結帳筆數', value: orders, icon: ReceiptText, diff: orders / seed.prior.orders - 1,
@@ -38,14 +38,16 @@ function Metrics({ c }: { c: Ctx }) {
 function PaymentMix({ c }: { c: Ctx }) {
   const { revenue, cashShare } = c
   const cash = Math.round(revenue * cashShare)
-  const methods = [['信用卡', revenue - cash], ['現金', cash]] as const
+  const credit = revenue - cash - c.mobile
+  const methods: [string, number][] = [['信用卡', credit], ['現金', cash]]
+  if (c.mobile) methods.push(['行動支付', c.mobile])
   return <section className="adm-card bo-mix" aria-labelledby="mix-title">
     <header className="bo-card-head">
       <h2 id="mix-title">付款方式</h2>
       <button className="bo-more" onClick={() => c.report('detail')}>查看明細<ChevronRight size={15}/></button>
     </header>
-    <div role="img" className="bo-ring" aria-label={'現金 ' + percent(cashShare) + '，信用卡 ' + percent(1 - cashShare)}
-      style={{'--split': (1 - cashShare) * 360 + 'deg'} as CSSProperties}>
+    <div role="img" className="bo-ring" aria-label={'現金 ' + percent(cashShare) + '，信用卡 ' + percent(credit/revenue) + (c.mobile ? '，行動支付 ' + percent(c.mobile/revenue) : '')}
+      style={{'--split': credit/revenue * 360 + 'deg', '--cash-end': (credit+cash)/revenue * 360 + 'deg'} as CSSProperties}>
       <div>收款總額<strong>{money(revenue)}</strong></div>
     </div>
     <dl>{methods.map(([title, amount]) => <div key={title}>
@@ -76,7 +78,7 @@ function Ranking({ c }: { c: Ctx }) {
       </tr></thead>
       <tbody>{entries.slice(0, 5).map(([name,[qty,amount]], i) => {
         const Icon = serviceIcons[name] ?? Sparkles
-        const photo = seed.top.find(row => row[0] === name)?.[3] ??
+        const photo = c.r.products.find(d=>d.name===name)?.image ?? seed.top.find(row => row[0] === name)?.[3] ??
           c.receipts.flatMap(r => r.ticket.lines).find(line => line.item.name === name)?.item.photo
         return <tr key={name}><td>{String(i + 1).padStart(2,'0')}</td><td><div>
           {kind === 'salon' ? <span className="bo-service"><Icon size={17}/></span> :
@@ -113,9 +115,9 @@ function StockAlerts({c}: {c: Ctx}) {
 export function Overview({ c }: { c: Ctx }) {
   function daily() {
     const rows = [
-      ['門市','日期','營業額','結帳筆數','平均客單價',c.seed.guestLabel,'人力成本','現金','信用卡'],
+      ['門市','日期','營業額','結帳筆數','平均客單價',c.seed.guestLabel,'人力成本','現金','信用卡','行動支付'],
       [c.seed.store, c.today, c.revenue, c.orders, c.average, c.guests, c.seed.labor.cost,
-        Math.round(c.revenue*c.cashShare), Math.round(c.revenue*(1-c.cashShare))],
+        Math.round(c.revenue*c.cashShare), c.revenue - Math.round(c.revenue*c.cashShare) - c.mobile, c.mobile],
       [], ['時段', '營業額'], ...c.hours.map((value, i) => [c.slot(i), value]),
     ]
     const file = c.seed.store + '-營運日報-' + c.today.replaceAll('/', '') + '.csv'
@@ -126,14 +128,15 @@ export function Overview({ c }: { c: Ctx }) {
     <header className="adm-head bo-daily">
       <h1>營運總覽</h1>
       <time><CalendarDays size={16}/> {c.today} <span>週{'日一二三四五六'[new Date().getDay()]}</span></time>
-      <button onClick={daily}><Download size={16}/>下載日報</button>
+      <button disabled={!c.r.access.can('export')} onClick={daily}><Download size={16}/>下載日報</button>
     </header>
     <Metrics c={c}/>
     <div className="adm-grid">
       <RevenueChart c={c}/>
       <PaymentMix c={c}/>
       <Ranking c={c}/>
-      <StockAlerts c={c}/>
+      {c.r.access.can('stock') ? <StockAlerts c={c}/> :
+        <section className="adm-card"><h2>庫存提醒</h2><p className="op-help">此角色沒有庫存檢視權限。</p></section>}
     </div>
   </>
 }

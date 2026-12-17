@@ -1,27 +1,13 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronRight, CupSoda, History, LayoutGrid, Minus, Plus, ShoppingBag, Star, TicketPercent, Trash2, Utensils } from 'lucide-react'
-import { cost, description, line, money, ticket, totals, type Product, type Option } from '../../../features/pos.ts'
+import { cost, description, line, money, ticket, totals, type Product } from '../../../features/pos.ts'
 import { DemoBar, Photo, Stepper } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
 import './kiosk.css'
 
-const groups = ['全部餐點', '超值套餐', '手作漢堡', '酥炸點心', '沁涼飲品']
-const names = [
-  '經典起司牛肉堡', '香辣脆雞堡', '雙層重磅牛肉堡', '煙燻培根牛肉堡',
-  '海鹽薯條', '黃金洋蔥圈', '酥炸雞塊', '紐奧良雞翅',
-  '冰可樂', '檸檬紅茶', '巧克力奶昔', '草莓奶昔', '招牌脆雞堡套餐', '香酥魚排堡套餐',
-]
-const prices = [135, 125, 185, 175, 55, 65, 75, 95, 40, 50, 80, 85, 189, 199]
-const variations: Option[][] = [
-  [], [['薯條＋可樂', 0], ['薯條＋紅茶', 10]], [['單點', 0], ['薯條＋可樂', 70]],
-  [['中份', 0], ['大份', 30]], [['中杯', 0], ['大杯', 15]],
-]
-const extras: Option[] = [['', 0], ['加起司', 15], ['加起司', 15], ['蜂蜜芥末醬', 10], ['加購薯條', 45]]
-const items: Product[] = names.map((name, photo) => {
-  const group = photo >= 12 ? 1 : 2 + Math.floor(photo / 4)
-  return { name, photo, price: prices[photo], category: groups[group], variants: variations[group], extra: extras[group] }
-})
+import { groups, items } from './menu.ts'
+import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 const initial = { K037: ticket('K037', '內用', [line(items[0]), line(items[4])]) }
 
 function Burger() {
@@ -41,6 +27,7 @@ function Fries() {
 const icons = [LayoutGrid, Star, Burger, Fries, CupSoda]
 
 function Browse({ r }: { r: Register }) {
+  const items = r.products
   const [filter, setFilter] = useState(0)
   const order = r.order!
   const { count, total } = totals(order)
@@ -54,7 +41,7 @@ function Browse({ r }: { r: Register }) {
         })}
       </nav>
       <section className="bun-scroll" key={filter} aria-label="菜單">
-        {!filter && <button className="bun-special" onClick={() => open(items[12])}>
+        {!filter && !r.hidden.includes(12) && <button className="bun-special" onClick={() => open(items[12])}>
           <Photo item={items[12]} />
           <span><small><Star fill="currentColor" size={15} />本月主打</small>
             <strong>{items[12].name}</strong>
@@ -65,8 +52,8 @@ function Browse({ r }: { r: Register }) {
         {(filter ? [filter] : [2, 3, 4, 1]).map(group => <div className="bun-section" key={group}>
           <h2>{groups[group]} <span>{['', 'COMBOS', 'BURGERS', 'SIDES', 'DRINKS'][group]}</span></h2>
           <div className="bun-tiles">
-            {items.filter(item => item.category === groups[group]).map(item => {
-              const amount = order.lines.reduce((n,l) => n + (l.item === item ? l.qty : 0), 0)
+            {items.filter(item => !r.hidden.includes(item.photo) && item.category === groups[group]).map(item => {
+              const amount = order.lines.reduce((n,l) => n + (l.item.photo === item.photo ? l.qty : 0), 0)
               return <button key={item.name} onClick={() => open(item)}>
                 <Photo item={item} />
                 {!!amount && <span className="bun-count">× {amount}</span>}
@@ -96,7 +83,7 @@ function Review({ r }: { r: Register }) {
     <div>
       <button onClick={back}><ArrowLeft size={20} />繼續點餐</button>
       <h2>確認訂單 <span>{order.service} · 共 {count} 件</span></h2>
-      {order.lines.map(entry => <div className="bun-line" key={[entry.item.photo,entry.variant,entry.extra].join('-')}>
+      {order.lines.map(entry => <div className="bun-line" key={[entry.item.photo,entry.item.price,entry.variant,entry.extra].join('-')}>
         <button onClick={() => r.show({ name: 'options', item: entry.item, previous: entry })}>
           <Photo item={entry.item} /><span><b>{entry.item.name}</b><small>{description(entry)} <ChevronRight size={14} /></small></span>
         </button>
@@ -111,20 +98,23 @@ function Review({ r }: { r: Register }) {
     </div>
     <aside>
       <h3>{order.service} · 訂單摘要</h3>
-      <button onClick={() => r.show({ name: 'discount' })}><TicketPercent />{saving ? '更換優惠' : '套用優惠'}<ChevronRight /></button>
+      <button disabled={!r.access.can('discount')} onClick={() => r.show({ name: 'discount' })}><TicketPercent />{saving ? '更換優惠' : '套用優惠'}<ChevronRight /></button>
       <div>餐點小計<b>{money(subtotal)}</b></div>
       {!!saving && <div>折扣 {order.discount}%<b><Minus size={14} />{money(saving)}</b></div>}
       <div className="bun-total">合計<b>NT{money(total)}</b></div>
       <button className="bun-next" onClick={() => r.show({ name: 'payment' })}>前往付款 <ArrowRight /></button>
-      <button onClick={() => r.show({ name: 'clear' })}><Trash2 size={16} />清空訂單</button>
+      <button disabled={!r.access.can('cancel')} onClick={() => r.show({ name: 'clear' })}><Trash2 size={16} />清空訂單</button>
     </aside>
   </section>
 }
 
 function Kiosk({ reset }: { reset: () => void }) {
+  const [admin, setAdmin] = useOffice()
   const r = useRegister({ kind: 'kiosk', brand: '日日堡 BUN DAY', start: 'K037', orders: initial, sequence: 38 })
   return <div className="pos pos-kiosk">
-    <DemoBar register={r} />
+    <DemoBar register={r} admin={!!admin} toggleAdmin={()=>setAdmin(!admin)}/>
+    {admin !== null && <BackOffice kind="kiosk" r={r} visible={admin} close={()=>setAdmin(false)}/>}
+    {!admin && <>
     <header className="bun-head">
       <h1><Burger /><strong>BUN DAY</strong><span>日日堡</span></h1>
       <div>{['內用', '外帶'].map((service, i) => <button key={service} aria-pressed={r.order!.service === service}
@@ -132,6 +122,7 @@ function Kiosk({ reset }: { reset: () => void }) {
       <button aria-label="交易紀錄" onClick={() => r.show({ name: 'history' })}><History size={20} /><span>交易紀錄</span></button>
     </header>
     <main>{r.basket ? <Review r={r} /> : <Browse r={r} />}</main>
+    </>}
     <Dialogs r={r} reset={reset} />
   </div>
 }
