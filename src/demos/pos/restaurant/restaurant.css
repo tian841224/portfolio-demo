@@ -183,12 +183,29 @@
 
 .sumi-head nav { gap: 3px; }
 .sumi-head nav button { padding-inline: clamp(10px,1vw,18px); }
+.sumi-head nav .pos-open-admin {
+  --admin-fill: #ffdac3;
+  --admin-ink: #74240f;
+  height: 44px;
+  border-radius: 9px;
+  padding: 0 14px;
+  border: 0;
+  margin-left: 6px;
+}
 .sumi-head nav b { padding: 1px 6px; background: #c64024; color: #fff; border-radius: 6px; font-size: 11px; }
-@media (min-width: 741px) and (max-width: 995px) {
+@media (min-width: 741px) and (max-width: 1080px) {
   .sumi-head .pos-clock, .sumi-head small { display: none; }
-  .sumi-head nav button { padding-inline: 7px; font-size: 14px; gap: 5px; }
+  .sumi-head nav button { padding-inline: 6px; font-size: 14px; gap: 5px; }
+  .sumi-head nav .pos-open-admin { padding-inline: 10px; margin-left: 2px; }
 }
 @media (max-width: 740px) {
   .sumi-head nav button { position: relative; padding: 0 2px; height: 58px; font-size: 12px; flex-direction: column; gap: 4px; min-width: 36px; }
-  .sumi-head nav b { position: absolute; top: 2px; right: -3px; font-size: 10px; padding: 0 4px; }
+  .sumi-head nav .pos-open-admin { height: 52px; padding-inline: 8px; margin-left: 0; }
+  .sumi-head nav b { position: absolute; top: 2px; right: 0; font-size: 10px; padding: 0 4px; }
+}
+
+@media (max-width: 355px) {
+  .sumi-head { padding-inline: 8px; }
+  .sumi-head nav { gap: 1px; }
+  .sumi-head nav .pos-open-admin { padding-inline: 5px; }
 }

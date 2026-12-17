@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { CakeSlice, Coffee, CupSoda, Croissant, Grid2X2, History, LayoutGrid, PauseCircle, Plus, Store } from 'lucide-react'
+import { CakeSlice, Coffee, CupSoda, Croissant, Grid2X2, LayoutGrid, PauseCircle, Plus, Store } from 'lucide-react'
 import { line, money, ticket, type Product } from '../../../features/pos.ts'
 import { Basket } from '../Basket.tsx'
-import { Clock, DemoBar, NoResults, Photo, SearchField } from '../Common.tsx'
+import { Clock, DemoBar, RegisterActions, NoResults, Photo, SearchField } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { useRegister } from '../useRegister.ts'
 import './cafe.css'
@@ -26,7 +26,7 @@ function Cafe({ reset }: { reset: () => void }) {
   const all = () => { search(''); filter('全部') }
 
   return <div className="pos pos-cafe">
-    <DemoBar register={r} admin={!!admin} toggleAdmin={()=>setAdmin(!admin)}/>
+    <DemoBar register={r} onReturn={admin ? () => setAdmin(false) : undefined} />
     {admin !== null && <BackOffice kind="cafe" r={r} visible={admin} close={()=>setAdmin(false)}/>}
     {!admin && <>
     <header className="cafe-head">
@@ -41,7 +41,7 @@ function Cafe({ reset }: { reset: () => void }) {
       <nav aria-label="櫃台功能">
         <button aria-current="page" onClick={all}><LayoutGrid size={18} />點餐台</button>
         <button onClick={() => r.show({ name: 'held' })}><PauseCircle size={19} />暫存單{!!r.held.length && <b>{r.held.length}</b>}</button>
-        <button onClick={() => r.show({ name: 'history' })}><History size={19} />交易紀錄</button>
+        <RegisterActions register={r} openAdmin={() => setAdmin(true)} size={19} />
       </nav>
       <div className="cafe-user"><Clock /><span>{r.access.user[0]}</span><b>{r.access.user}</b></div>
     </header>

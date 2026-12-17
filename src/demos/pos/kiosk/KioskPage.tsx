@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronRight, CupSoda, History, LayoutGrid, Minus, Plus, ShoppingBag, Star, TicketPercent, Trash2, Utensils } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronRight, CupSoda, LayoutGrid, Minus, Plus, ShoppingBag, Star, TicketPercent, Trash2, Utensils } from 'lucide-react'
 import { cost, description, line, money, ticket, totals, type Product } from '../../../features/pos.ts'
-import { DemoBar, Photo, Stepper } from '../Common.tsx'
+import { DemoBar, RegisterActions, Photo, Stepper } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
 import './kiosk.css'
@@ -112,14 +112,16 @@ function Kiosk({ reset }: { reset: () => void }) {
   const [admin, setAdmin] = useOffice()
   const r = useRegister({ kind: 'kiosk', brand: '日日堡 BUN DAY', start: 'K037', orders: initial, sequence: 38 })
   return <div className="pos pos-kiosk">
-    <DemoBar register={r} admin={!!admin} toggleAdmin={()=>setAdmin(!admin)}/>
+    <DemoBar register={r} onReturn={admin ? () => setAdmin(false) : undefined} />
     {admin !== null && <BackOffice kind="kiosk" r={r} visible={admin} close={()=>setAdmin(false)}/>}
     {!admin && <>
     <header className="bun-head">
       <h1><Burger /><strong>BUN DAY</strong><span>日日堡</span></h1>
       <div>{['內用', '外帶'].map((service, i) => <button key={service} aria-pressed={r.order!.service === service}
         onClick={() => r.update({ service })}>{i ? <ShoppingBag size={20} /> : <Utensils size={20} />}{service}</button>)}</div>
-      <button aria-label="交易紀錄" onClick={() => r.show({ name: 'history' })}><History size={20} /><span>交易紀錄</span></button>
+      <nav aria-label="門市功能">
+        <RegisterActions register={r} openAdmin={() => setAdmin(true)} size={20} />
+      </nav>
     </header>
     <main>{r.basket ? <Review r={r} /> : <Browse r={r} />}</main>
     </>}

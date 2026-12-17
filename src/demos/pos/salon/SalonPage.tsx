@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, History, ChevronLeft, UsersRound, Calculator, CalendarPlus, ListChecks, PencilLine, Plus, Scissors, Store, Tags, Trash2, UserRoundPlus } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, ChevronLeft, UsersRound, Calculator, CalendarPlus, ListChecks, PencilLine, Plus, Scissors, Store, Tags, Trash2, UserRoundPlus } from 'lucide-react'
 import { cost, line, money, totals } from '../../../features/pos.ts'
-import { Clock, DemoBar, Modal } from '../Common.tsx'
+import { Clock, DemoBar, RegisterActions, Modal } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
@@ -77,7 +77,7 @@ function Salon({ reset }: { reset: () => void }) {
   const create = () => s.open('new')
   const service = <Service r={r} s={s} booking={active} add={() => setAdd(true)} create={create} />
   return <div className="pos pos-salon">
-    <DemoBar register={r} admin={!!admin} toggleAdmin={() => setAdmin(!admin)} />
+    <DemoBar register={r} onReturn={admin ? () => setAdmin(false) : undefined} />
     {admin !== null && <BackOffice salon={s} kind="salon" r={r} visible={admin} close={() => setAdmin(false)} />}
     {!admin && <>
     <header className="lune-head">
@@ -93,7 +93,7 @@ function Salon({ reset }: { reset: () => void }) {
         <button aria-pressed={list} onClick={() => setList(true)}><ListChecks />待收款</button>
         <button onClick={()=>manage('designers')}><UsersRound/>設計師</button>
         <button onClick={()=>manage('settlement')}><Calculator/>結算</button>
-        <button onClick={() => r.show({ name: 'history' })}><History />交易紀錄</button>
+        <RegisterActions register={r} openAdmin={() => setAdmin(true)} />
       </nav>
       <main className="pos-work">
         <section className="pos-main">

@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
-import { ArrowLeft, Clock3, Settings2, Minus, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react'
+import { ArrowLeft, Clock3, History, Minus, PanelsTopLeft, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react'
 import type { Product } from '../../features/pos.ts'
 import type { Register } from './useRegister.ts'
 import './pos.css'
 
-export function DemoBar({ register: r, children, admin, toggleAdmin }: {
-  register: Register; children?: ReactNode; admin?: boolean; toggleAdmin?: () => void
+export function DemoBar({ register: r, children, onReturn }: {
+  register: Register; children?: ReactNode; onReturn?: () => void
 }) {
   const { state, pathname } = useLocation()
   const booking = pathname.endsWith('/salon')
@@ -15,10 +15,19 @@ export function DemoBar({ register: r, children, admin, toggleAdmin }: {
     <Link to={'/' + (state?.portalSearch || '?type=' + (booking ? 'booking' : 'pos'))}><ArrowLeft size={14} />返回展示中心</Link>
     <span className="pos-demo-mid">
       {children ?? <span>{booking ? '預約系統展示版' : 'POS 系統展示版'}</span>}
-      {toggleAdmin && <button className="pos-demo-admin" aria-pressed={!!admin} onClick={toggleAdmin}><Settings2 size={13} />{admin ? '返回收銀' : '後台管理'}</button>}
+      {onReturn && <button className="pos-demo-return" onClick={onReturn}><ArrowLeft size={14} />返回收銀</button>}
     </span>
     <button onClick={() => r.show({ name: 'reset' })}><RotateCcw size={13} />重設<span>展示</span></button>
   </div>
+}
+
+export function RegisterActions({ register, openAdmin, size = 24 }: {
+  register: Register; openAdmin: () => void; size?: number
+}) {
+  return <>
+    <button onClick={() => register.show({ name: 'history' })}><History size={size} />交易紀錄</button>
+    <button className="pos-open-admin" onClick={openAdmin}><PanelsTopLeft size={size} />後台管理</button>
+  </>
 }
 
 export function Clock() {

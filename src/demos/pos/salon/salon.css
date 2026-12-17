@@ -24,6 +24,7 @@
 .lune-shell { display: flex; flex: 1; min-height: 0; }
 .lune-shell > nav { display: flex; flex-direction: column; align-items: stretch; gap: 16px; width: 86px; padding: 20px 8px; color: #d6d5df; background: #191920; }
 .lune-shell > nav button { border-radius: 12px; padding: 14px 0; font-size: 12px; flex-direction: column; }
+.lune-shell > nav .pos-open-admin { --admin-fill: #e1d9ff; --admin-ink: #40239c; }
 .lune-shell > nav button:hover { background: #303039; }
 .lune-shell > nav [aria-pressed=true] { background: #684ad8; color: #fff; }
 .lune-tools { justify-content: space-between; padding: 0 26px; min-height: 74px; border-bottom: 1px solid var(--line); }
@@ -210,4 +211,13 @@
   .lune-head > div svg { width:23px; }
   .lune-tools h1 span { display:none; }
   .adm .lune-designer .op-chip { padding-inline:4px; font-size:11px; }
+}
+
+@media (min-width: 901px) and (max-height: 665px) {
+  .lune-shell > nav { padding-block: 10px; gap: 5px; }
+  .lune-shell > nav button { padding-block: 7px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .lune-shell > nav { padding-inline: 5px; gap: 2px; }
+  .lune-shell > nav .pos-open-admin { padding-inline: 4px; }
 }

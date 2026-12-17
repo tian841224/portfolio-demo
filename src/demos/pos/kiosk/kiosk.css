@@ -17,15 +17,17 @@
 .bun-head h1 span { font-size: 17px; margin-left: 3px; letter-spacing: .12em; }
 .bun-head h1 svg { width: 46px; stroke-width: 3; }
 .bun-head > div { position: absolute; left: 50%; transform: translateX(-50%); background: #f3f1ed; border-radius: 50px; padding: 4px; }
-.bun-head > div button, .bun-head > button { border-radius: 36px; height: 44px; padding: 0 26px; font-size: 16px; font-weight: 700; }
+.bun-head button { border-radius: 36px; height: 44px; padding: 0 26px; font-size: 16px; font-weight: 700; }
 .bun-head [aria-pressed=true] { background: var(--ink); color: white; }
-.bun-head > button { border: 1px solid var(--line); padding-inline: 18px; font-size: 14px; }
+.bun-head nav { display: flex; gap: 10px; }
+.bun-head nav .pos-open-admin { --admin-fill: var(--gold); --admin-ink: var(--ink); border-color: var(--gold); }
+.bun-head nav button { border: 1px solid var(--line); padding-inline: 18px; font-size: 14px; }
 .pos-kiosk > main, .bun-body { display: flex; min-height: 0; flex: 1; }
 .pos-kiosk > main { flex-direction: column; }
 .bun-body > nav { display: flex; flex-direction: column; gap: 12px; background: white; border-right: 1px solid var(--line); padding: 24px 14px; width: clamp(140px,12vw,198px); flex: none; overflow-y: auto; }
 .bun-body nav button { flex-direction: column; border-radius: 18px; min-height: clamp(80px,11.5vh,126px); font-weight: 700; font-size: 16px; }
 .bun-body nav svg { width: 30px; height: 30px; }
-.bun-body nav button:hover, .bun-head > button:hover { background: var(--tint); }
+.bun-body nav button:hover, .bun-head nav button:hover { background: var(--tint); }
 .bun-body nav button[aria-pressed=true] { background: var(--gold); }
 .bun-scroll { flex: 1; padding: clamp(18px,2vw,36px) var(--space) 38px; overflow: auto; }
 .bun-scroll > *, .bun-scroll .bun-special { width: 100%; max-width: 1480px; margin-inline: auto; }
@@ -90,6 +92,7 @@
 }
 @media (max-width: 940px) {
   .bun-head { height: 74px; }
+  .bun-head nav button { padding-inline: 11px; gap: 5px; }
   .bun-head > div button { padding: 0 16px; }
   .bun-head h1 strong { font-size: 23px; }
   .bun-head h1 svg { width: 36px; }
@@ -109,10 +112,11 @@
   .bun-head h1 { gap: 5px; }
   .bun-head h1 svg { width: 30px; }
   .bun-head h1 strong { font-size: 18px; }
-  .bun-head > div { position: static; transform: none; padding: 3px; margin-left: auto; }
+  .bun-head > div { position: static; transform: none; padding: 3px; }
   .bun-head > div button { font-size: 14px; height: 34px; padding: 0 13px; }
-  .bun-head > div button svg, .bun-head > button span, .bun-mini { display: none; }
-  .bun-head > button { padding: 0; width: 38px; height: 40px; border: none; margin-left: 5px; }
+  .bun-head > div button svg, .bun-mini { display: none; }
+  .bun-head nav { gap: 5px; }
+  .bun-head nav button { padding-inline: 8px; font-size: 13px; height: 40px; }
   .bun-body { flex-direction: column; }
   .bun-body > nav { flex-direction: row; width: auto; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); padding: 8px 7px; gap: 2px; }
   .bun-body nav button { min-height: 62px; min-width: 58px; font-size: 12px; gap: 5px; flex: 1; border-radius: 12px; }
@@ -194,4 +198,15 @@
   .pos-kiosk .pos-slip > div { margin: 6px 0; font-size: 14px; }
   .pos-kiosk .pos-slip hr { margin-block: 12px; }
   .pos-kiosk .pos-slip p:last-child { margin: 12px auto; }
+}
+
+@media (max-width: 480px) {
+  .bun-head { padding-inline: 10px; }
+  .bun-head > div button { padding-inline: 9px; }
+  .bun-head nav button { height: 48px; flex-direction: column; font-size: 12px; gap: 2px; border-radius: 12px; padding-inline: 6px; }
+  .bun-head nav button:first-child { border: none; }
+}
+@media (max-width: 365px) {
+  .bun-head h1 svg { display: none; }
+  .bun-head h1 strong { font-size: 15px; line-height: 1.4; }
 }

@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest'
+import CafePage from '../cafe/CafePage.tsx'
+import KioskPage from '../kiosk/KioskPage.tsx'
 import RestaurantPage from '../restaurant/RestaurantPage.tsx'
 import RetailPage from '../retail/RetailPage.tsx'
 import SalonPage from '../salon/SalonPage.tsx'
@@ -20,9 +22,11 @@ const nav = (name: string) => fireEvent.click(within(screen.getByRole('navigatio
 const toast = () => document.querySelector('.adm .pos-toast')!.textContent!
 const kpi = (label: string) => screen.getByText(label).parentElement!.textContent!
 
-test('三套 POS 都有後台入口，並能回到收銀畫面保留原本的訂單', () => {
-  for (const Page of [RestaurantPage, RetailPage, SalonPage]) {
+test('五套展示的後台入口都緊鄰交易紀錄，並能返回收銀畫面', () => {
+  for (const Page of [RestaurantPage, RetailPage, SalonPage, CafePage, KioskPage]) {
     render(<MemoryRouter><Page /></MemoryRouter>)
+    const history = screen.getByRole('button', { name: '交易紀錄' })
+    expect(history.nextElementSibling).toBe(screen.getByRole('button', { name: '後台管理' }))
     click('後台管理')
     expect(screen.getByRole('heading', { name: '營運總覽' })).toBeTruthy()
     expect(screen.getByRole('navigation', { name: '後台功能' })).toBeTruthy()

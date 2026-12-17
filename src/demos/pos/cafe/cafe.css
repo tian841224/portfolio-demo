@@ -12,6 +12,7 @@
 .cafe-store { padding-left: 21px; border-left: 1px solid var(--line); gap: 9px; font-size: 14px; }
 .cafe-head nav { height: 100%; margin: auto; gap: clamp(16px, 2.9vw, 54px); }
 .cafe-head nav button { height: 100%; position: relative; color: var(--muted); padding: 0 4px; }
+.cafe-head nav .pos-open-admin { height: 42px; padding-inline: 16px; border-radius: 24px; --admin-fill: #b94417; }
 .cafe-head nav [aria-current], .cafe-head nav button:hover { color: var(--accent); font-weight: 700; }
 .cafe-head nav [aria-current]::after { position: absolute; content: ''; background: var(--action); bottom: 0; left: 0; right: 0; height: 3px; border-radius: 4px; }
 .cafe-head nav b { font-size: 12px; border-radius: 50%; min-width: 19px; line-height: 19px; color: var(--accent); background: var(--tint); }
@@ -63,10 +64,14 @@
   .cafe-store { font-size: 13px; padding-left: 14px; }
   .cafe-user b { display: none; }
 }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .cafe-head { height: 66px; }
   .cafe-store { display: none; }
-  .cafe-head nav { gap: 3vw; }
+  .cafe-head nav { gap: 1.8vw; }
+}
+@media (min-width: 641px) and (max-width: 800px) {
+  .cafe-user time { display: none; }
+  .cafe-head nav button { font-size: 14px; gap: 5px; }
 }
 @media (max-width: 640px) {
   .cafe-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -76,6 +81,7 @@
   .cafe-store { display: flex; margin-left: 15px; font-size: 12px; gap: 6px; }
   .cafe-head nav { order: 3; width: 100%; justify-content: space-between; height: 49px; gap: 3px; font-size: 13px; }
   .cafe-head nav button { gap: 5px; }
+  .cafe-head nav .pos-open-admin { height: 37px; padding-inline: 10px; }
   .cafe-user { margin-left: auto; }
   .cafe-user > span { font-size: 12px; width: 30px; line-height: 30px; }
   .cafe-tools { margin-top: 16px; }
@@ -107,3 +113,10 @@
 .pos-cafe [data-photo="9"] { background-image: url("./photos/espresso.webp"); }
 .pos-cafe [data-photo="10"] { background-image: url("./photos/lemon.webp"); background-position: 50% 51%; }
 .pos-cafe [data-photo="11"] { background-image: url("./photos/tiramisu.webp"); }
+
+@media (max-width: 400px) {
+  .cafe-head nav { height: 63px; }
+  .cafe-head nav button { flex-direction: column; flex: 1; font-size: 12px; gap: 3px; }
+  .cafe-head nav .pos-open-admin { height: 51px; border-radius: 12px; }
+  .cafe-head nav b { position: absolute; top: 4px; right: 3px; }
+}

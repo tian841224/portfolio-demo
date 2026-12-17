@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowRight, Check, Columns3, History, List, Monitor, PackageSearch, PauseCircle, Plus, ScanBarcode, ShoppingBag } from 'lucide-react'
+import { ArrowRight, Check, Columns3, List, Monitor, PackageSearch, PauseCircle, Plus, ScanBarcode, ShoppingBag } from 'lucide-react'
 import { barcode, line, money, ticket, type Product } from '../../../features/pos.ts'
 import { Basket } from '../Basket.tsx'
-import { Clock, DemoBar, NoResults, Photo, SearchField } from '../Common.tsx'
+import { Clock, DemoBar, RegisterActions, NoResults, Photo, SearchField } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 import { useRegister } from '../useRegister.ts'
@@ -46,7 +46,7 @@ function Retail({ reset }: { reset: () => void }) {
     search('')
   }
   return <div className="pos pos-retail">
-    <DemoBar register={r} admin={!!admin} toggleAdmin={() => setAdmin(!admin)} />
+    <DemoBar register={r} onReturn={admin ? () => setAdmin(false) : undefined} />
     {admin !== null && <BackOffice kind="retail" r={r} visible={admin} close={() => setAdmin(false)} />}
     {!admin && <>
     <div className="out-shell">
@@ -57,7 +57,7 @@ function Retail({ reset }: { reset: () => void }) {
         </svg>
         <button aria-current="page" onClick={() => { search(''); display(false) }}><ShoppingBag />銷售</button>
         <button onClick={() => r.show({ name: 'held' })}><PauseCircle />暫存單{!!r.held.length && <b>{r.held.length}</b>}</button>
-        <button onClick={() => r.show({ name: 'history' })}><History />交易紀錄</button>
+        <RegisterActions register={r} openAdmin={() => setAdmin(true)} />
         <span>YC</span>
       </nav>
       <header className="out-head">

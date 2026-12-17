@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, BookOpen, Inbox, CalendarDays, CookingPot, Check, ChevronRight, History, LayoutDashboard, Plus, UsersRound, Utensils } from 'lucide-react'
+import { ArrowLeft, BookOpen, Inbox, CalendarDays, CookingPot, Check, ChevronRight, LayoutDashboard, Plus, UsersRound, Utensils } from 'lucide-react'
 import { money, totals } from '../../../features/pos.ts'
 import { Basket } from '../Basket.tsx'
-import { Clock, DemoBar, NoResults, Photo, SearchField } from '../Common.tsx'
+import { Clock, DemoBar, RegisterActions, NoResults, Photo, SearchField } from '../Common.tsx'
 import { Dialogs } from '../Dialogs.tsx'
 import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
 import { useRegister, type Register } from '../useRegister.ts'
@@ -96,7 +96,7 @@ function Restaurant({ reset }: { reset: () => void }) {
   }
 
   return <div className="pos pos-restaurant">
-    <DemoBar register={r} admin={!!admin} toggleAdmin={() => setAdmin(!admin)}>
+    <DemoBar register={r} onReturn={admin ? () => setAdmin(false) : undefined}>
       <a href={import.meta.env.BASE_URL + 'POS-Layouts.html'} target="_blank" rel="noopener noreferrer">
         比較三種版面 <BookOpen size={13} />
       </a>
@@ -111,7 +111,7 @@ function Restaurant({ reset }: { reset: () => void }) {
         <button onClick={() => operations('orders')}><Inbox size={18} />接單{r.online.some(o => o.stage === '待接單') && <b>{r.online.filter(o => o.stage === '待接單').length}</b>}</button>
         <button onClick={() => operations('bookings')}><CalendarDays size={18} />訂位</button>
         <button onClick={() => operations('kitchen')}><CookingPot size={18} />廚房</button>
-        <button onClick={() => r.show({ name: 'history' })}><History size={18} />交易紀錄</button>
+        <RegisterActions register={r} openAdmin={() => setAdmin(true)} size={18} />
       </nav>
       <span><Utensils size={16} />信義店</span><Clock />
     </header>
