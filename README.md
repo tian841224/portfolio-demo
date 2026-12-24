@@ -16,7 +16,7 @@
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
 | `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、現場報工、品檢、庫存、維修和批號追溯 |
-| `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運單、車次試排、物流派車、異常重派與簽收 |
+| `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運開單、地圖派車、司機任務、異常重派與簽收憑單 |
 | `#/demos/dashboard/flux` | 電境 Flux 的家庭用電管理、設備開關、電動車充電時段與電費比較 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、入住退房與房務管理 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
@@ -54,7 +54,7 @@
 
 ## 後台管理試用方式
 
-**渡線 Dispatch** 模擬物流站的午後班。開啟「小島花所」託運單，按「指派司機」，比較陳奕辰和郭志遠的車次、預計到達時間和剩餘站數。確認派車後可試著回報「地址有誤」，重派給另一位司機，展開調度紀錄查看交接，再按「確認送達」記錄簽收。切換「司機車次」可看每人負責的站點。[操作與路線試排](src/demos/dashboard/dispatch/README.md)記錄了模擬時間、里程算法和介面設計。
+**渡線 Dispatch** 以河港轉運站的午後班為例。從[配送調度](https://portfolio.tian1224.com/#/demos/dashboard/dispatch?view=dispatch&id=1)將小島花所排給陳奕辰，查看繞行里程、載重和抵達時間。前往司機任務，第一站田野烘焙研究室抵達後先回報「無人應門」，接著再前往小島花所簽收。在交付紀錄下載憑單，搜尋異常單並重派。也可新開 120 公斤的託運單，試試可載貨的車已滿時如何調整。[操作與路線試排](src/demos/dashboard/dispatch/README.md)記錄了模擬時間與里程算法。
 
 地圖與任務清單的並列方式參考 [Fleetbase Fleet-Ops](https://github.com/fleetbase/fleetbase)，路線配色與站點標籤參考 [FleetOS](https://github.com/SumanKumar5/fleet-tracking-dashboard)。街道、河道與路線均為本專案原創 SVG（`src/demos/dashboard/dispatch/CityMap.tsx`），兩張目錄圖取自模擬畫面。所有地址及車輛位置都是示意資料，不使用定位服務。
 
