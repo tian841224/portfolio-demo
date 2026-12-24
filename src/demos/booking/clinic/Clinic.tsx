@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import {
   fresh,
+  family,
+  upcoming,
   load,
   personal,
   run,
@@ -18,7 +20,7 @@ import { Desk, Board } from './Queue'
 import './clinic.css'
 
 type View = 'calendar' | 'register' | 'visits' | 'pass' | 'board' | 'desk'
-type Target = { slot?: number; id?: number; doctor?: number; day?: number }
+type Target = { slot?: number; id?: number; doctor?: number; day?: number; person?: number }
 export type Props = {
   state: State
   go: (view: View, target?: Target, replace?: boolean) => void
@@ -87,12 +89,15 @@ export default function Clinic() {
   const scope = { state, go, apply }
   const activeKey = view === 'register' ? 'calendar' : view === 'pass' ? 'visits' : view
   const recent = personal(state)
+  const raw = params.has('person') ? Number(params.get('person')) : -1
+  const person = valid(raw, family.length) ? raw : undefined
+  const next = upcoming(state, person)
   const context =
     view === 'pass'
       ? personalVisit!.slot
       : view === 'desk' || view === 'board' || view === 'register'
         ? s.id
-        : (recent.find((v) => v.status !== 'cancelled' && v.status !== 'done')?.slot ?? 0)
+        : (personalVisit?.slot ?? next?.slot ?? 0)
   const navButton = (v: View, title: string) => (
     <button
       aria-current={activeKey === v ? 'page' : undefined}
@@ -107,7 +112,11 @@ export default function Clinic() {
   return (
     <div className="hq-clinic" data-view={view}>
       <header className="hq-head">
-        <button className="hq-brand" aria-label="禾晴門診 HEQING CLINIC 首頁" onClick={() => go('calendar')}>
+        <button
+          className="hq-brand"
+          aria-label="禾晴門診 HEQING CLINIC 首頁"
+          onClick={() => go('calendar')}
+        >
           <Mark />
           <span>
             禾晴門診<small>HEQING CLINIC</small>
@@ -127,12 +136,22 @@ export default function Clinic() {
           <Calendar
             {...scope}
             day={Number(params.get('day'))}
+            nextVisit={next}
+            person={person}
             doctor={params.has('doctor') ? Number(params.get('doctor')) : -1}
             prior={changing ? id : undefined}
           />
         )}
-        {view === 'register' && <Register key={loc.key} {...scope} s={s} prior={changing ? id : undefined} />}
-        {view === 'visits' && <Visits {...scope} />}
+        {view === 'register' && (
+          <Register
+            selected={person}
+            key={loc.key}
+            {...scope}
+            s={s}
+            prior={changing ? id : undefined}
+          />
+        )}
+        {view === 'visits' && <Visits {...scope} selected={person} />}
         {view === 'pass' && personalVisit && <Pass key={loc.key} {...scope} visit={personalVisit} />}
         {view === 'desk' && (
           <Desk

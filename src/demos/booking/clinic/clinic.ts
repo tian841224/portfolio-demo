@@ -78,7 +78,8 @@ export function initial(): State {
     const current = s.day === 0 && s.half === 0
     if (current) open.push(s.id)
     for (let num = 1; num <= seedCount(s); num++) {
-      const status: Status = current && num === 1 ? 'inside' : current && num === 2 ? 'waiting' : 'booked'
+      const status: Status =
+        current && num === 1 ? 'inside' : current && num === 2 ? 'waiting' : 'booked'
       const id = visits.length + 1
       visits.push({ id, person: null, kind: '複診', slot: s.id, num, rank: id, status, history: [] })
     }
@@ -187,7 +188,8 @@ export function run(state: State, a: Action): State {
   if (!v) return state
   if (a.type === 'cancel' && v.person !== null && v.status === 'booked') return update(v, 'cancelled')
   if (!state.open.includes(v.slot)) return state
-  if (a.type === 'checkin' && (v.status === 'booked' || v.status === 'passed')) return update(v, 'waiting')
+  if (a.type === 'checkin' && (v.status === 'booked' || v.status === 'passed'))
+    return update(v, 'waiting')
   if (a.type === 'pass' && v.status === 'called') return update(v, 'passed')
   if (a.type === 'enter' && v.status === 'called') return update(v, 'inside')
   if (a.type === 'finish' && v.status === 'inside') return update(v, 'done')
@@ -209,4 +211,53 @@ export function load(): Model {
   } catch {
     return fresh()
   }
+}
+
+const precedence: Record<Status, number> = {
+  called: 0,
+  inside: 1,
+  passed: 2,
+  waiting: 3,
+  booked: 4,
+  done: 5,
+  cancelled: 5,
+}
+export function orderedVisits(state: State, person?: number) {
+  return personal(state)
+    .filter((v) => person === undefined || v.person === person)
+    .sort((a, b) => {
+      const first = precedence[a.status] - precedence[b.status]
+      if (first || !active(a)) return first
+      const x = sessions[a.slot],
+        y = sessions[b.slot]
+      return x.day - y.day || x.half - y.half || a.id - b.id
+    })
+}
+export const upcoming = (state: State, person?: number) => orderedVisits(state, person).find(active)
+
+export function slotChoice(state: State, s: Session, selected?: number, prior?: Visit) {
+  const reason = attendance(state, s.id).reason
+  if (prior?.slot === s.id) return { reason: '原掛號' }
+  if (reason) return { reason }
+  const preferred = prior?.person ?? selected
+  const candidates = preferred === undefined ? family.map((_, i) => i) : [preferred]
+  const persons = candidates.filter((i) => eligible(s, i))
+  if (!persons.length) return { reason: '限兒童' }
+  const same = (i: number) =>
+    state.visits.some(
+      (v) => v.person === i && active(v) && v.id !== prior?.id && sessions[v.slot].doctor === s.doctor,
+    )
+  for (const person of persons) {
+    if (
+      !conflict(state, {
+        type: 'book',
+        kind: prior?.kind === '複診' ? '複診' : '初診',
+        person,
+        slot: s.id,
+        prior: prior?.id,
+      })
+    )
+      return { reason: '', person }
+  }
+  return { reason: persons.every(same) ? '已有掛號' : '時段重疊' }
 }

@@ -12,7 +12,7 @@
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問「誰可以比較早交？」點第二份報價的頁碼，標記「詢價待回覆」。到比較頁複核、勾選簽約檢查並匯出 CSV。切換專案能獨立查問印刷報價。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | AI 助理 | [湧器 YURA](https://portfolio.tian1224.com/#/demos/ai-chat/care) | 依序選「咖啡機不出水」、「橘燈一直閃」和「正常水位」，轉交客服。寫一則內部筆記再公開回覆，提出收件方案。切回顧客端改約、收回檢測，完成後可評分或重開原單。 | [設計與來源](../src/demos/ai-chat/care/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 選 1 名全票和 1 名兒童，查 08:30 的最後兩個散座。再試來回分程選位、列印車票、改搭區間車並在票夾核對補退差額。 | [設計與來源](../src/demos/booking/railpass/README.md) |
-| 預約系統 | [禾晴門診](https://portfolio.tian1224.com/#/demos/booking/clinic) | 用女兒禾禾的範例身分掛 9 月 15 日上午的兒科，再改到林佑珊醫師同一午別。櫃檯開診後報到、叫號，試試過號重排和公用候診看板。 | [設計與來源](../src/demos/booking/clinic/README.md) |
+| 預約系統 | [禾晴門診](https://portfolio.tian1224.com/#/demos/booking/clinic) | 先選本人，再選女兒，對照兒科能掛的時段。替家人掛不同日期的診次，回首頁切換家人，查看各自的掛號單與該診進度。櫃檯可報到、叫號或處理過號。 | [設計與來源](../src/demos/booking/clinic/README.md) |
 | 預約系統 | [泊岸旅宿 TIDE 直訂](https://portfolio.tian1224.com/#/demos/booking/stay) | 預訂兩晚海景雙床房，先選授權失敗，再改用正常授權。從確認頁進入櫃檯，核對 2,880 元訂金，安排 301 房清掃和入住。 | [設計與來源](../src/demos/booking/stay/README.md) |
 | 預約系統 | [LUNE 髮藝](https://portfolio.tian1224.com/#/demos/pos/salon) | 在「顧客預約」指定 Nina，明天 10 點染髮。回櫃檯查看兩小時的服務單，改期再取消。另試一筆今日剪髮，結帳後到「服務紀錄」約六週後回訪。 | [設計與來源](../src/demos/pos/salon/README.md) |
 | 預約系統 | [光序影院 FRAME](https://portfolio.tian1224.com/#/demos/booking/frame) | 選「零號碼頭」4 月 17 日 18:20 場，切換排數和座號試看。改一張優待票、加購餐點，試一次付款失敗後重試。退票後可重新選位。 | [設計與來源](../src/demos/booking/frame/README.md) |

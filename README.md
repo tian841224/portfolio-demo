@@ -46,7 +46,7 @@
 | `#/demos/pos/salon` | LUNE 髮藝的顧客預約、設計師日程、加購與服務紀錄、回訪及抽成結算 |
 | `#/demos/booking/railpass` | 米徑 Railpass 的站序與時刻表、來回配位、指定座位、改票及退票 |
 | `#/demos/booking/stay` | 泊岸旅宿 TIDE 直訂的日期與房型、授權與訂金、改退訂、個人明細和櫃檯交接 |
-| `#/demos/booking/clinic` | 禾晴門診的醫師排班、家庭代掛、改期查詢、到診報到、現場加號與公用候診看板 |
+| `#/demos/booking/clinic` | 禾晴門診的家庭掛號、分齡可約時段、最近看診提醒、櫃檯叫號與匿名候診看板 |
 | `#/demos/booking/frame` | 光序影院 FRAME 的三部放映作品、27 個場次、影廳試坐、餐點加購、電子票夾與退票 |
 | `#/demos/pos/kiosk` | 日日堡 BUN DAY 的套餐選配、自助付款、出餐站、取餐看板與退單 |
 | [澄川 POS 版面比較](POS-Layouts.html) | 在同一筆示範訂單上切換快捷點餐、訂單看板與分席結帳 |

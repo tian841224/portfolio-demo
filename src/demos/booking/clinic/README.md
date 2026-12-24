@@ -21,3 +21,7 @@
 參考[新肌診所的室內圖片](https://github.com/Ying-Kai-Liao/hsinji-official/blob/HEAD/public/bg_home.jpeg)的間接照明、木作櫃檯與走道深度，並實看[成功美美診所的醫師照片](https://github.com/kenkao0127-droid/chenggong-meimei-clinic/tree/HEAD/assets/images)，觀察真實診間桌面、螢幕、白袍布料與姿勢。網路圖片只用於觀察。開場的 `consultation.webp` 與三張 `doctor-*.webp` 皆以文字描述，由 OpenAI 圖像工具為本專案原創生成，再分切壓為 WebP。四位出鏡者均為虛構人物，未使用真實醫師照片當作底圖。院徽為自繪 SVG，目錄縮圖取自本作品的實際畫面。
 
 執行 `npm test -- src/demos/booking/clinic` 驗證改期、衝突、獨立進度、現場加號、過號、公用看板及重整回查。
+
+## 回訪與就診人
+
+首頁有有效預約時，可直接從「下一次看診」查看掛號單或該診進度。已報到、叫號與過號的診次會優先顯示。尚未報到的掛號按日期、午別排列。門診表的就診人可在不限、本人、女兒及父親之間切換；選定後依該成員的有效掛號檢查時段，查找同一位醫師或切換日期時保留選擇。選「不限」會回到全家一起查詢。公用看板只接收診次，不帶就診人資料。

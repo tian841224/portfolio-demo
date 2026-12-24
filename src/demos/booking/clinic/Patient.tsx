@@ -13,7 +13,8 @@ import {
   family,
   halves,
   number,
-  personal,
+  orderedVisits,
+  slotChoice,
   sessions,
   statusNames,
   ticket,
@@ -50,28 +51,64 @@ function Blocked({ go }: { go: Props['go'] }) {
     </section>
   )
 }
+function Upcoming({ state, go, v }: { state: Props['state']; go: Props['go']; v: Visit }) {
+  const s = sessions[v.slot],
+    count = ahead(state, v)
+  const person = family[v.person!]
+  const live = v.status !== 'booked'
+  return (
+    <div className="hq-upcoming">
+      <div>
+        <span>網路掛號　／　{live ? '看診進度' : '下一次看診'}</span>
+        <h1>
+          {person.role}　{date(s.day)} {s.time.name}
+        </h1>
+        <p>
+          {s.doc.name}醫師　·　{s.doc.dept}　·　{s.doc.room} 診
+        </p>
+        <strong>
+          {number(v.num)} 號　{statusNames[v.status]}
+          {count !== null ? '　前方 ' + count + ' 人' : ''}
+        </strong>
+      </div>
+      <div>
+        <button className="hq-main" onClick={() => go('pass', { id: v.id })}>
+          查看掛號單 <ChevronRight size={17} />
+        </button>
+        <button className="hq-link" onClick={() => go('board', { slot: s.id })}>
+          該診進度 <ChevronRight size={17} />
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function Calendar({
   state,
   go,
   day,
   doctor,
   prior,
-}: Props & { day: number; doctor: number; prior?: number }) {
+  person,
+  nextVisit,
+}: Props & { day: number; doctor: number; prior?: number; person?: number; nextVisit?: Visit }) {
   const original = prior !== undefined ? ticket(state, prior) : undefined
   if (prior !== undefined && (!original || original.status !== 'booked' || original.person === null))
     return <Blocked go={go} />
   const doctorMode = valid(doctor, doctors.length)
   const selectedDay = valid(day, days.length) ? day : 0
-  const choose = (d: number, doc?: number) => go('calendar', { day: d, doctor: doc, id: prior }, true)
+  const choose = (d: number, doc?: number) =>
+    go('calendar', { day: d, doctor: doc, id: prior, person }, true)
   const doc = doctors[doctorMode ? doctor : 0]
-  const available = (s: Session) =>
-    s.id !== original?.slot && !attendance(state, s.id).reason && (!original || eligible(s, original.person!))
+  const available = (s: Session) => !slotChoice(state, s, person, original).reason
   const first = sessions.find((s) => s.doc === doc && available(s))
   const rows = doctorMode ? days.map((_, i) => i) : doctors.map((_, i) => i)
   const next = sessions.find((s) => s.day > selectedDay && available(s))
   return (
     <>
-      {!original ? (
+      {!original && nextVisit ? (
+        <Upcoming state={state} go={go} v={nextVisit} />
+      ) : !original ? (
         <div className="hq-banner">
           <div>
             <span>HEQING　／　家庭照護</span>
@@ -103,13 +140,40 @@ export function Calendar({
           <button aria-pressed={!doctorMode} onClick={() => choose(selectedDay)}>
             依日期
           </button>
-          <button aria-pressed={doctorMode} onClick={() => choose(selectedDay, doctorMode ? doctor : 0)}>
+          <button
+            aria-pressed={doctorMode}
+            onClick={() => choose(selectedDay, doctorMode ? doctor : 0)}
+          >
             找醫師
           </button>
           <span>
             2026 年 9 月<small>模擬時程</small>
           </span>
         </div>
+        {!original && (
+          <div className="hq-for" role="group" aria-label="選擇就診人">
+            <span>就診人</span>
+            {['不限', '本人', '女兒（兒童）', '父親'].map((name, i) => (
+              <button
+                key={name}
+                aria-pressed={(person ?? -1) === i - 1}
+                onClick={() =>
+                  go(
+                    'calendar',
+                    {
+                      doctor: doctorMode ? doctor : undefined,
+                      day: selectedDay,
+                      person: i === 0 ? undefined : i - 1,
+                    },
+                    true,
+                  )
+                }
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
         {!doctorMode ? (
           <div className="hq-dates">
             {days.map((label, i) => (
@@ -134,7 +198,9 @@ export function Calendar({
               ))}
             </div>
             <p>
-              {first ? '最近可約　' + date(first.day) + ' ' + first.time.name : '本週沒有此身分可約的時段'}
+              {first
+                ? '最近可約　' + date(first.day) + ' ' + first.time.name
+                : '本週沒有此身分可約的時段'}
             </p>
           </>
         )}
@@ -160,12 +226,10 @@ export function Calendar({
                 </button>
               )}
               {halves.map((time, k) => {
-                const s = sessions[(doctorMode ? i : selectedDay) * 6 + (doctorMode ? doctor : i) * 2 + k]
+                const s =
+                  sessions[(doctorMode ? i : selectedDay) * 6 + (doctorMode ? doctor : i) * 2 + k]
                 const q = attendance(state, s.id)
-                const reason =
-                  s.id === original?.slot
-                    ? '原掛號'
-                    : q.reason || (original && !eligible(s, original.person!) ? '限兒童' : '')
+                const { reason } = slotChoice(state, s, person, original)
                 return (
                   <button
                     key={k}
@@ -182,7 +246,7 @@ export function Calendar({
                       (reason || '剩 ' + q.remaining + ' 名 掛號')
                     }
                     disabled={!!reason}
-                    onClick={() => go('register', { slot: s.id, id: prior })}
+                    onClick={() => go('register', { slot: s.id, id: prior, person })}
                   >
                     <span>
                       {time.name}
@@ -219,9 +283,18 @@ export function Calendar({
     </>
   )
 }
-export function Register({ state, go, apply, s, prior }: Props & { s: Session; prior?: number }) {
+export function Register({
+  state,
+  go,
+  apply,
+  s,
+  prior,
+  selected,
+}: Props & { s: Session; prior?: number; selected?: number }) {
   const original = prior !== undefined ? ticket(state, prior) : undefined
-  const [person, setPerson] = useState(original?.person ?? (s.doctor === 1 ? 1 : 0))
+  const [person, setPerson] = useState(
+    original?.person ?? selected ?? slotChoice(state, s).person ?? (s.doctor === 1 ? 1 : 0),
+  )
   const [kind, setKind] = useState<'初診' | '複診'>(original?.kind === '複診' ? '複診' : '初診')
   if (prior !== undefined && (!original || original.status !== 'booked' || original.person === null))
     return <Blocked go={go} />
@@ -233,7 +306,10 @@ export function Register({ state, go, apply, s, prior }: Props & { s: Session; p
   }
   return (
     <section className="hq-body">
-      <button className="hq-back" onClick={() => go('calendar', { day: s.day, id: prior })}>
+      <button
+        className="hq-back"
+        onClick={() => go('calendar', { day: s.day, id: prior, person: selected })}
+      >
         <ArrowLeft size={16} />
         換個時段
       </button>
@@ -260,7 +336,12 @@ export function Register({ state, go, apply, s, prior }: Props & { s: Session; p
           <h2>就診類型</h2>
           <div className="hq-types">
             {(['初診', '複診'] as const).map((k) => (
-              <button key={k} aria-pressed={kind === k} disabled={!!original} onClick={() => setKind(k)}>
+              <button
+                key={k}
+                aria-pressed={kind === k}
+                disabled={!!original}
+                onClick={() => setKind(k)}
+              >
                 {k}
                 {kind === k && <Check size={16} />}
               </button>
@@ -301,18 +382,18 @@ export function Register({ state, go, apply, s, prior }: Props & { s: Session; p
   )
 }
 
-export function Visits({ state, go }: Props) {
-  const [person, filter] = useState(-1)
-  const all = personal(state)
-  const items = all
-    .filter((v) => person === -1 || v.person === person)
-    .sort((a, b) => Number(active(b)) - Number(active(a)))
+export function Visits({ state, go, selected }: Props & { selected?: number }) {
+  const items = orderedVisits(state, selected)
   return (
     <section className="hq-body">
       <h1>我的掛號</h1>
       <div className="hq-filter">
         {['全家', ...family.map((f) => f.name)].map((p, i) => (
-          <button key={i} aria-pressed={person === i - 1} onClick={() => filter(i - 1)}>
+          <button
+            key={i}
+            aria-pressed={(selected ?? -1) === i - 1}
+            onClick={() => go('visits', { person: i ? i - 1 : undefined }, true)}
+          >
             {p}
           </button>
         ))}
@@ -352,9 +433,12 @@ export function Pass({ state, go, visit: v, apply }: Props & { visit: Visit }) {
   const s = sessions[v.slot],
     q = attendance(state, v.slot)
   const aheadCount = ahead(state, v)
-  const title = v.status === 'booked' ? (v.history.length ? '改期成功' : '掛號成功') : statusNames[v.status]
+  const title =
+    v.status === 'booked' ? (v.history.length ? '改期成功' : '掛號成功') : statusNames[v.status]
   const notes = {
-    booked: q.open ? '此診已開診，請持掛號單至櫃檯報到。' : '開診後到櫃檯報到。可在櫃檯模擬此診次開診。',
+    booked: q.open
+      ? '此診已開診，請持掛號單至櫃檯報到。'
+      : '開診後到櫃檯報到。可在櫃檯模擬此診次開診。',
     waiting: '前面還有 ' + aheadCount + ' 人，請留意診間叫號。',
     called: '已叫到你的號碼，請到 ' + s.doc.room + ' 診。',
     inside: '已進入診間，本次掛號無法再變更。',
