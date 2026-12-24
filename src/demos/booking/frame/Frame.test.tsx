@@ -53,3 +53,41 @@ test('切換場次清除選位與優惠，推薦連座不跨走道', () => {
   fireEvent.change(screen.getByLabelText('放映日期'), { target: { value: '0' } })
   expect(screen.getByText('尚未選位')).toBeTruthy()
 })
+
+const fromSeat = (id: string) => {
+  const camera = screen.getByLabelText('放大 ' + id[0] + ' 排 ' + id.slice(1) + ' 號 視角')
+  expect(camera.querySelector('[role=img]')?.getAttribute('aria-label')).toContain(id + ' 座位')
+  expect(document.querySelector('[data-preview=true]')?.getAttribute('data-seat')).toBe(id)
+}
+
+test('滑過空位可暫看視角，離開回復；方向鍵移動視角，不會誤訂座位', () => {
+  render(<Frame />)
+  fromSeat('E5')
+  const front = screen.getByLabelText('A 排 1 號')
+  fireEvent.pointerEnter(front, { pointerType: 'mouse' })
+  fromSeat('A1')
+  fireEvent.pointerLeave(front)
+  fromSeat('E5')
+  fireEvent.keyDown(screen.getByLabelText('E 排 6 號'), { key: 'ArrowRight' })
+  fromSeat('E9')
+  expect(screen.getByText('NT$ 680')).toBeTruthy()
+  expect(screen.queryByLabelText('移除 E9')).toBeNull()
+})
+
+test('已選座位可分別試看，移除目前位置會切回其餘座位，換場次後不會殘留比較項目', () => {
+  render(<Frame />)
+  click('A 排 1 號')
+  fromSeat('A1')
+  click('預覽 E6')
+  fromSeat('E6')
+  expect(screen.getByText('NT$ 1,020')).toBeTruthy()
+  click('移除 E6')
+  fromSeat('A1')
+  expect(screen.queryByLabelText('預覽 E6')).toBeNull()
+  press('21:30')
+  expect(screen.queryByLabelText('預覽 A1')).toBeNull()
+  const current = document.querySelector('[data-preview=true]')
+  expect(current).toHaveProperty('disabled',false)
+  press('推薦雙人座')
+  fromSeat(screen.getAllByLabelText(/^移除 /)[0].textContent!)
+})
