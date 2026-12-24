@@ -35,10 +35,10 @@
 .lune-people { min-height: 74px; border-bottom: 1px solid var(--line); box-shadow: 0 3px 8px #21153806; z-index: 1; }
 .lune-people > svg { align-self: center; justify-self: center; color: var(--muted); }
 .lune-people > div { gap: 12px; justify-content: center; font-size: 17px; font-weight: 800; border-left: 1px solid var(--line); }
-.lune-person { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px #fff,0 0 0 3px var(--halo); }
-.stylist-0 { --halo: #f9c288; background: url('./photos/nina.webp') 59% 28% / 255% auto; }
-.stylist-1 { --halo: #93bef7; background: url('./photos/kai.webp') 51% 42% / 150% auto; }
-.stylist-2 { --halo: #86d6c6; background: url('./photos/zoe.webp') 50% 7% / 310% auto; }
+.lune-person { width: 40px; height: 40px; background-position: center; background-size: cover; border-radius: 50%; box-shadow: 0 0 0 1px #fff,0 0 0 3px var(--halo); }
+.stylist-0 { --halo: #f9c288; background-image: url('./photos/nina.webp'); }
+.stylist-1 { --halo: #93bef7; background-image: url('./photos/kai.webp'); }
+.stylist-2 { --halo: #86d6c6; background-image: url('./photos/zoe.webp'); }
 .lune-scroll,.lune-list { overflow-y: auto; }
 .lune-schedule { grid-template-rows: repeat(18,var(--unit)); }
 .lune-hour { grid-column: 1/-1; border-bottom: 1px solid var(--line); position: relative; pointer-events: none; }

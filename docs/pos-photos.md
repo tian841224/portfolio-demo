@@ -60,8 +60,10 @@
 
 ## LUNE 髮藝
 
-|用途|攝影者與原圖|來源|
-|---|---|---|
-|Nina|[Vitaly Gariev](https://unsplash.com/photos/smiling-woman-with-long-dark-hair-against-colorful-wall-ZoSb5J3jU28)|Unsplash|
-|Kai|[Hà Nguyễn](https://unsplash.com/photos/smiling-man-in-white-shirt-OFSQ6bHjFjs)|Unsplash|
-|Zoe|[Dynamic Wang](https://unsplash.com/photos/a-woman-in-a-pink-shirt-posing-for-a-picture-_JAAQZ2wt5I)|Unsplash|
+人物姿勢與鏡台的側光參考 [Luxor 工作照](https://github.com/yoshiyamaki/luxor/blob/main/luxor/img/purofile.jpg)與 [SL Salon 的現場合照](https://github.com/shuckleblock/sl-salon/blob/main/images/clients/song-with-clients.jpg)。Nina、Kai、Zoe 的肖像為新生成的虛構人物，分別取景於三個工作位置，保留現場理髮器材與自然神情。
+
+| 設計師 | 圖檔 | 來源 |
+| --- | --- | --- |
+| Nina | `salon/photos/nina.webp` | 原創生成 |
+| Kai | `salon/photos/kai.webp` | 原創生成 |
+| Zoe | `salon/photos/zoe.webp` | 原創生成 |
