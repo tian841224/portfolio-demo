@@ -16,7 +16,8 @@
 | 預約系統 | [LUNE 髮藝](https://portfolio.tian1224.com/#/demos/pos/salon) | 在「顧客預約」指定 Nina，明天 10 點染髮。回櫃檯查看兩小時的服務單，改期再取消。另試一筆今日剪髮，結帳後到「服務紀錄」約六週後回訪。 | [設計與來源](../src/demos/pos/salon/README.md) |
 | 預約系統 | [光序影院 FRAME](https://portfolio.tian1224.com/#/demos/booking/frame) | 選「零號碼頭」4 月 17 日 18:20 場，切換排數和座號試看。改一張優待票、加購餐點，試一次付款失敗後重試。退票後可重新選位。 | [設計與來源](../src/demos/booking/frame/README.md) |
 | 個人作品集 | [林沐 LIN MU](https://portfolio.tian1224.com/#/demos/portfolio/linmu) | 從接觸印樣挑選「騰空」，在照片上標記要保留的細節並定稿。將精修改為 4 張，核對預算後下載委託摘要。 | [設計與來源](../src/demos/portfolio/linmu/README.md) |
-| 金融理財 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 核對遭拒的海外刷卡、暫停用卡，再試一筆刷卡。回到帳戶新增預約轉帳，推進至付款日，查看明細及列印憑證。 | [設計與來源](../src/demos/finance/yun/README.md) |
+| 金融與帳務 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 核對遭拒的海外刷卡、暫停用卡，再試一筆刷卡。回到帳戶新增預約轉帳，推進至付款日，查看明細及列印憑證。 | [設計與來源](../src/demos/finance/yun/README.md) |
+| 金融與帳務 | [核帳所](https://portfolio.tian1224.com/#/demos/finance/books) | 在銀行對帳中選長濱書屋的 84,000 元，依到期日分配。從沖抵憑據開啟 A-107，登記折讓 1,000 元，核對逾期提醒只剩 20,000 元。 | [設計與來源](../src/demos/finance/books/README.md) |
 | 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 到「充電計畫」選今晚回家、明早出發，將電量從 42% 提高到 71%。以 6 kW 從 23 點起充，看看跨午夜的費用和每小時的供電來源。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
 | 後台管理 | [格尺 Ledger](https://portfolio.tian1224.com/#/demos/dashboard/ledger) | 在「春茶禮盒改版」修訂報價，移除第 4 列攝影費後比較兩版差額。送交客戶並切換到簽回頁，回到工作室檢查新訂單與營收預測。 | [設計與來源](../src/demos/dashboard/ledger/README.md) |
 | 後台管理 | [泊岸旅宿 TIDE](https://portfolio.tian1224.com/#/demos/dashboard/tide) | 從 201 房新旅客回看待退房訂單，為前房客加購兩份早餐，分兩次收清。辦理退房、指派清掃與驗收後，再讓新客人入住。 | [設計與來源](../src/demos/dashboard/tide/README.md) |
