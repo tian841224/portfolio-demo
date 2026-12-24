@@ -1,19 +1,27 @@
 # 電境 Flux
 
-模擬配備屋頂光電、儲能與車位充電器的住宅。住戶能直接在建築模型點選設備，或從讀值列表選取。調整模式會重新試算整天的用電、購售電與電費。按「全日比較」可以和原設定比較，按「重設」回到正午與原始設定。所有操作僅在本頁模擬，不會控制真實設備。
+入口 `/#/demos/dashboard/flux`。模擬配有屋頂太陽能、儲能電池和車位充電器的住宅。所有操作只影響這個畫面，並不控制真實設備。費率是示範假設，並非台電報價。
 
-拖曳曲線、點按時間前後鍵，或讓曲線取得鍵盤焦點後使用方向鍵，可檢查不同小時的供電來源。模型在 06 至 07 時及 17 至 18 時使用晨昏光照，08 至 16 時使用日光，其他時段使用夜景。減少動態偏好會停止電流動畫。
+## 體驗方式
+
+1. 先看正午。電動車占全屋用電 62%。點選住宅上的中文標記或設備清單，可以調整用電方式。開關可直接啟停充電排程、冷氣或讓室內家電待機。
+2. 點「夜間」會切換到凌晨一點，看見電池和市電一起供電。按「比較電費」查看全天電量、買電支出、賣電收入和差額。回到「設備控制」可指定開始時刻，或直接採用同一組設定下電費最低的連續四小時。
+3. 拖曳用電曲線、點按時間前後鍵或以鍵盤左右鍵檢視每小時讀值。陰影顯示正在排程的充電時段。按「重設」回到原始正午設定。
 
 ## 模擬假設
 
-- `energy.ts` 採虛構晴天的逐時發電與用電曲線，每個樣本代表該整點起一小時的平均功率。內部以瓦與瓦時試算，介面顯示換算成 kW 與度，四捨五入到小數點後兩位。
-- 全屋負載為熱泵、家電與電動車之和。熱泵和家電節能時分別減少 30% 和 25%。日間與夜間充電皆以 3 kW 充四小時，合計 12 度。
-- 儲能容量 15 度，起始電量 40%，保留 10%，每小時可充放最多 2 度。自用優先和尖峰放電皆以剩餘光電充電，前者可隨時補足用電，後者只在 16 時起至 22 時前放電。電量為該時段結束時的存量。簡化模型忽略轉換損耗，不補償期末剩餘電量價差。
-- 市電淨需求為全屋負載加儲能充電，減去太陽能發電及儲能放電。正值購電，負值售電。時間電價每度尖峰 NT$ 6、其他 NT$ 2.4，單一費率每度 NT$ 3.6。每度售電 NT$ 1.8，淨支出為購電費扣除售電收入。
-- 初始正午發電 7.58 kW，全屋用電 4.86 kW，電池充電 2 kW，剩餘 0.72 kW 售回，該時段收入約 NT$ 1.30。
+- 每筆資料代表整點起一小時的平均功率，內部使用瓦與瓦時，介面換算為 kW 和度。全屋用電為冷氣、家電、車位充電之和，畫面占比以整數顯示。冷氣與家電的節能模式分別減少 30% 和 25%，家電待機仍保留 0.16 kW。
+- 設定變更會試算整天。車位每小時充 3 度，連續四小時充 12 度。可選日間 11–15 時、夜間 01–05 時、暫停，或在 00 至 20 時任選開始時間。建議時段逐一比較 21 種起充時間的全天淨支出，包含其後的電池存量與售電變化。
+- 電池容量 15 度，由 40% 開始，保留 10%，每小時充放電上限 2 度。自用優先與尖峰放電都使用剩餘太陽能充電。後者只在 16 至 22 時前放電。電量取該時段結束時的存量。忽略轉換損耗，不補償期末剩餘電量價差。
+- 正值市電淨需求代表買電，負值代表賣電。時間電價每度尖峰 NT$ 6、其他 NT$ 2.4，單一費率每度 NT$ 3.6，賣電每度 NT$ 1.8。以全精度加總再顯示兩位小數。
+- 初始正午發電 7.58 kW，全屋用電 4.86 kW，電池充電 2 kW，賣回 0.72 kW。初始全日電費 NT$ 2.13，改成夜間充電為 NT$ 9.33，改為 13–17 時則有 NT$ 1.09 淨收入。
+- 模型在 06、07、17、18 時使用晨昏光照，08 至 16 時使用日光，其他時段使用夜景。減少動態偏好會停止電流動畫。
 
-## 互動參考與原創圖像
+## 設計研究和素材
 
-- [Home Assistant Energy cards](https://www.home-assistant.io/dashboards/energy/) 的資料時段切換和用電比較。此處在同一條 24 小時曲線上操控模型時刻，改用前後兩種設定比較。
-- [Lumina Energy Card](https://github.com/Giorgio866/lumina-energy-card) 的住宅模型、裝置控制與電流方向概念。此處以原創等角住宅的三組光照渲染搭配 SVG 電流和原生按鈕，未使用對方的程式、模型或圖像。
-- `day.webp`、`dusk.webp`、`night.webp` 皆由本專案透過 OpenAI 圖像工具生成相同虛構住宅的三種光照狀態。品牌圖形與曲線由本專案繪製，設備圖示使用專案既有的 Lucide。兩張索引縮圖均來自本頁實際操作截圖。
+- [Home Assistant Energy cards](https://github.com/home-assistant/home-assistant.io/blob/current/source/_dashboards/energy.markdown) 的用電比較、[各設備用量](https://github.com/home-assistant/home-assistant.io/blob/current/source/images/energy/individual_devices.png)及[能源分布](https://github.com/home-assistant/home-assistant.io/blob/current/source/images/energy/distribution.png)用於設計家電占比和電力去向。
+- [evcc 充電計畫](https://github.com/evcc-io/docs/blob/main/src/content/docs/en/features/plans.mdx)、[動態電價](https://github.com/evcc-io/docs/blob/main/src/content/docs/en/features/dynamic-prices.mdx)、[家庭電池](https://github.com/evcc-io/docs/blob/main/src/content/docs/en/features/battery.mdx)以及[充電分布截圖](https://github.com/evcc-io/docs/blob/main/src/assets/features/screenshots/dynamicprice-plan-en-light-1x.webp)，提供排程與成本試算的操作參考。
+- [Lumina Energy Card](https://github.com/Giorgio866/lumina-energy-card) 的住宅模型與設備標記提供互動參考。住宅與設備讀值由本頁獨立設計，未引用他方程式、模型或圖像。
+- `day.webp`、`dusk.webp`、`night.webp` 為本專案用 OpenAI 圖像工具生成的原創住宅，沿用同一組三種光照狀態。品牌圖形、曲線、電流為自繪 SVG，設備圖示使用 Lucide。索引預覽取自實際畫面。
+
+執行 `npm test -- --maxWorkers=1 src/demos/dashboard/flux` 可驗證電量守恆、計價、排程比較、設備切換、直接開關與重設。

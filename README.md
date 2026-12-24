@@ -16,6 +16,7 @@
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
 | `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運單、車次試排、物流派車、異常重派與簽收 |
+| `#/demos/dashboard/flux` | 電境 Flux 的家庭用電管理、設備開關、電動車充電時段與電費比較 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、入住退房與房務管理 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
@@ -48,6 +49,8 @@
 **渡線 Dispatch** 模擬物流站的午後班。開啟「小島花所」託運單，按「指派司機」，比較陳奕辰和郭志遠的車次、預計到達時間和剩餘站數。確認派車後可試著回報「地址有誤」，重派給另一位司機，展開調度紀錄查看交接，再按「確認送達」記錄簽收。切換「司機車次」可看每人負責的站點。[操作與路線試排](src/demos/dashboard/dispatch/README.md)記錄了模擬時間、里程算法和介面設計。
 
 地圖與任務清單的並列方式參考 [Fleetbase Fleet-Ops](https://github.com/fleetbase/fleetbase)，路線配色與站點標籤參考 [FleetOS](https://github.com/SumanKumar5/fleet-tracking-dashboard)。街道、河道與路線均為本專案原創 SVG（`src/demos/dashboard/dispatch/CityMap.tsx`），兩張目錄圖取自模擬畫面。所有地址及車輛位置都是示意資料，不使用定位服務。
+
+**電境 Flux** 模擬有太陽能、儲能電池及車位充電器的家庭。先從正午住宅上的標示找出最耗電的設備，試試夜間充電，再選擇建議的省錢時段，從「比較電費」查看一日差額。按住宅上的標示或設備名稱可切換各項設定。[設備、試算與參考資料](src/demos/dashboard/flux/README.md)說明逐時發電、儲能及分時電價假設。
 
 **泊岸旅宿 TIDE** 以 10 月 7 日為示範營業日。點選 301 房當天空格，將退房日設為 10 月 10 日會看見訂房衝突，改成 10 月 9 日即可預訂。接著按「完成清掃」及「辦理入住」。如要體驗同日交房，請選 201 房的楊書妤，先替前一組旅客辦理退房，再回到「今日櫃檯」處理入住。
 

@@ -9,7 +9,7 @@
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 用沿線站序規劃來回行程，選兒童半票和靠窗座位，再試改票、退票。 | [設計與來源](../src/demos/booking/railpass/README.md) |
 | 個人作品集 | [林沐 LIN MU](https://portfolio.tian1224.com/#/demos/portfolio/linmu) | 在攝影展開頁與接觸印樣間切換，收集喜歡的照片，再預覽委託內容。 | [設計與來源](../src/demos/portfolio/linmu/README.md) |
 | 金融理財 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 翻開山海金融卡、調整用卡限額，試算授權結果，向範例收款人轉帳並查帳。 | [設計與來源](../src/demos/finance/yun/README.md) |
-| 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 在住宅模型切換用電設備，沿時間軸查看光電和儲能流向，比較不同充電時段的電費。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
+| 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 找出最耗電的家電，查看一天的太陽能發電與買賣電量。切換充電時段試算電費，套用最省方案。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
 | 活動報名 | [DAYBREAK 海岸路跑](https://portfolio.tian1224.com/#/demos/events/daybreak) | 查看不同組別的海拔與補給點，選紀念衣和接駁車，完成報名後下載個人號碼布。 | [設計與來源](../src/demos/events/daybreak/README.md) |
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
 | 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |

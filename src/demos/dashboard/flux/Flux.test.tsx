@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 import Flux from './Flux'
-import { capacity, day, initial, sell, totals } from './energy'
+import { capacity, day, initial, schedule, schedules, sell, totals } from './energy'
 
 afterEach(cleanup)
 
@@ -38,20 +38,53 @@ test('費率及充電排程影響每日電費，日夜兩種排程充入等量�
 
 test('以住宅模型選取設備、調整策略、查看全日變化並重設', () => {
   const { container } = render(<Flux />)
-  const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  const click = (name: string|RegExp) => fireEvent.click(screen.getByRole('button', { name }))
   const slider = screen.getByRole('slider')
   fireEvent.change(slider, { target: { value: '17' } })
   expect(container.querySelector('.flux')?.getAttribute('data-phase')).toBe('dusk')
   fireEvent.change(slider, { target: { value: '2' } })
   expect(container.querySelector('.flux')?.getAttribute('data-phase')).toBe('night')
-  click('夜間')
-  click('調整太陽能')
-  click('關閉')
-  click('全日比較')
+  click(/夜間/)
+  click(/^太陽能.*kW/)
+  click(/^關閉/)
+  click('比較電費')
   expect(screen.getByText('一天增加')).toBeTruthy()
   click('重設')
   expect(slider.getAttribute('aria-valuetext')).toBe('12:00')
-  expect(screen.getByRole('button', { name: '日間' }).getAttribute('aria-pressed')).toBe('true')
-  click('全日比較')
+  expect(screen.getByRole('button', { name: /日間/ }).getAttribute('aria-pressed')).toBe('true')
+  click('比較電費')
   expect(screen.getByText('與原設定相同')).toBeTruthy()
+})
+
+test('所有自訂起始時刻均充四小時，最省時段計入電池、買電與售電收入', () => {
+  const report=schedules(initial)
+  expect(report.plans).toHaveLength(21)
+  for(const {start,cost} of report.plans){
+    const hours=day(schedule(initial,start))
+    expect(hours.filter(h=>h.ev>0).map(h=>h.hour)).toEqual([start,start+1,start+2,start+3])
+    const total=totals(hours)
+    expect(cost).toBeCloseTo(total.purchases-total.income)
+    expect(total.load).toBe(totals(day(initial)).load)
+  }
+  expect(report.best.start).toBe(13)
+  expect(report.best.cost).toBeCloseTo(Math.min(...report.plans.map(p=>p.cost)))
+  expect(totals(day(initial)).cost-report.best.cost).toBeCloseTo(3.216)
+})
+
+test('一鍵改充電排程、設定最後可用時段，停用後再啟用可恢復原時間', () => {
+  render(<Flux/>)
+  fireEvent.click(screen.getByRole('button',{name:/一天省 3.22 元/}))
+  const hour=screen.getByRole('slider')
+  expect(hour.getAttribute('aria-valuetext')).toBe('13:00')
+  expect(screen.getByText(/預估全日淨收入/)).toBeTruthy()
+  fireEvent.change(screen.getByRole('combobox'),{target:{value:'20'}})
+  expect(hour.getAttribute('aria-valuetext')).toBe('20:00')
+  const toggle=screen.getByRole('switch',{name:'啟用電動車充電排程'})
+  fireEvent.click(toggle)
+  expect(toggle.getAttribute('aria-checked')).toBe('false')
+  expect(screen.getByText(/本日暫停充電/)).toBeTruthy()
+  fireEvent.click(toggle)
+  expect(screen.getByRole('combobox')).toHaveProperty('value','20')
+  fireEvent.click(screen.getByRole('switch',{name:'啟用冷氣'}))
+  expect(screen.getByRole('button',{name:/^關閉.*使用中/}).getAttribute('aria-pressed')).toBe('true')
 })
