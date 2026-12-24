@@ -43,7 +43,7 @@ export type Cleaning = {
 export type Segment = Pick<Visit, 'room' | 'from' | 'to'>
 export type Booking = Omit<Visit, 'state' | 'id'>
 type Charge = { day: number; label: string; amount: number; method?: string; reversal?: number }
-export type Stay = Visit & { prior: Segment[]; entries: Charge[] }
+export type Stay = Visit & { direct?: boolean; prior: Segment[]; entries: Charge[] }
 type Log = { room: number; day: number; stay?: number; detail: string }
 export type Hotel = {
   day: number
@@ -53,7 +53,7 @@ export type Hotel = {
   log: Log[]
 }
 export type Command =
-  | { type: 'reserve'; data: Booking; id?: number }
+  | { type: 'reserve'; data: Booking; id?: number; direct?: boolean }
   | { type: 'move'; id: number; room: number }
   | { type: 'checkin' | 'checkout' | 'cancel'; id: number }
   | { type: 'extra'; id: number; product: number; qty: number }
@@ -216,7 +216,8 @@ export function change(before: Hotel, c: Command) {
   const target = s.visits.find((t) => t.id === c.id)
   if (c.type === 'reserve') {
     valid(c.id === undefined || target?.state === 'booked', '僅可修改預訂中的訂房')
-    const data = c.data
+    const { room, from, to, guests: count, note, name } = c.data
+    const data = { room, from, to, guests: count, name, note }
     const issue = bookingIssue(s, data, target)
     valid(!issue, issue)
     valid(
@@ -226,6 +227,7 @@ export function change(before: Hotel, c: Command) {
     )
     const t = target ?? {
       ...data,
+      ...(c.direct ? { direct: true } : {}),
       state: 'booked' as const,
       id: 3101 + s.visits.length,
       entries: [],
@@ -235,7 +237,8 @@ export function change(before: Hotel, c: Command) {
     Object.assign(t, data)
     if (!target) s.visits.push(t)
     return done(
-      t.name +
+      (c.direct ? '官網直訂・' : '') +
+        t.name +
         '・' +
         (target ? '修改訂房 ' + currency(rent(t) - old) : '訂房成立') +
         '　' +

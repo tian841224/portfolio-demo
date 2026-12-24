@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { Plus, RotateCcw, X } from 'lucide-react'
 import { Emblem } from './Coast'
 import { currency, lastNight, nights, price, roomByNo, rooms, shortDate, weekday } from './desk'
 import {
-  change,
-  openHotel,
   summary,
   sections,
   arrivals,
@@ -25,23 +23,9 @@ import { Calendar, Front, Service } from './Reception'
 import { Folio } from './Folio'
 import './tide.css'
 
-export const sessionKey = 'tide.shift.log.2'
-function init() {
-  try {
-    const log: Command[] = JSON.parse(sessionStorage.getItem(sessionKey) ?? '[]')
-    return { state: log.reduce((s, c) => change(s, c).state, openHotel()), log }
-  } catch {
-    return { state: openHotel(), log: [] as Command[] }
-  }
-}
-function persist(log: Command[]) {
-  try {
-    sessionStorage.setItem(sessionKey, JSON.stringify(log))
-    return true
-  } catch {
-    return false
-  }
-}
+import { init, persist } from './session'
+export { sessionKey } from './session'
+
 function BookingForm({ state, stay, apply, panel }: Workspace & { panel: Panel }) {
   const fresh = panel.type === 'new'
   const [b, set] = useState<Booking>(
@@ -337,7 +321,7 @@ function Sheet({
         {panel.type === 'advance' && <ShiftReport {...props} />}
         {panel.type === 'reset' && (
           <>
-            <p>清除本分頁的修改，還原 10 月 7 日的訂房、客帳與清潔進度。</p>
+            <p>同時清除本分頁的旅客直訂與櫃檯操作，還原 10 月 7 日的訂房、客帳與清潔進度。</p>
             <button className="td-primary" onClick={reset}>
               確認重設
             </button>
@@ -407,28 +391,40 @@ export default function Tide() {
     const id = setTimeout(() => say(''), 2600)
     return () => clearTimeout(id)
   }, [message])
+  function save(commands: Command[] | 'reset') {
+    const result = persist(last.current, commands)
+    last.current = result.next
+    setData(result.next)
+    close()
+    if (result.changed) {
+      warn('櫃檯或旅客已更新訂房，已載入最新資料，請重新確認。')
+      return
+    }
+    return result
+  }
   function apply(c: Command) {
     try {
-      const result = change(last.current.state, c)
-      const next = { state: result.state, log: [...last.current.log, c] }
-      last.current = next
-      setData(next)
-      close()
-      if (c.type === 'reserve' || c.type === 'move') go('front', result.stay)
-      if (c.type === 'advance') go('front', (departures(next.state)[0] ?? arrivals(next.state)[0])?.id)
-      const saved = persist(next.log)
-      say(c.type === 'tick' && saved ? '' : result.detail + (saved ? '' : '，本分頁無法儲存變更'))
+      const result = save([c])
+      if (!result) return
+      const { state } = result.next
+      const entry = state.log.at(-1)!
+      if (c.type === 'reserve' || c.type === 'move') go('front', entry.stay)
+      if (c.type === 'advance') go('front', (departures(state)[0] ?? arrivals(state)[0])?.id)
+      say(
+        c.type === 'tick' && result.saved
+          ? ''
+          : entry.detail + (result.saved ? '' : '，本分頁無法儲存變更'),
+      )
     } catch (e) {
       warn(e instanceof Error ? e.message : '操作未完成')
     }
   }
   function reset() {
-    const next = { state: openHotel(), log: [] }
-    last.current = next
-    setData(next)
+    const result = save('reset')
+    if (!result) return
     go('calendar', 3102)
     bump((n) => n + 1)
-    say(persist([]) ? '已還原示範資料' : '已重設，但瀏覽器無法儲存變更')
+    say(result.saved ? '已還原示範資料' : '已重設，但瀏覽器無法儲存變更')
   }
   const work = { state, stay, view, room, go, apply, open }
   const first = rooms.find(
@@ -440,10 +436,17 @@ export default function Tide() {
   return (
     <div className="tide">
       <header className="td-bar">
-        <div className="td-logo">
+        <Link
+          className="td-logo"
+          state={location.state}
+          to={'/demos/booking/stay' + (stay.direct ? '?view=trip&id=' + stay.id : '')}
+        >
           <Emblem />
-          <b>TIDE</b> 泊岸旅宿
-        </div>
+          <b>TIDE</b>
+          <span>
+            泊岸旅宿<small>旅客直訂 ↗</small>
+          </span>
+        </Link>
         <div className="td-date">
           櫃檯營業日　<b>{shortDate(state.day)}</b>　週{weekday(state.day)}
         </div>

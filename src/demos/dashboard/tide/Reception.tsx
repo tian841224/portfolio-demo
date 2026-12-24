@@ -316,7 +316,7 @@ function Guest(props: Workspace) {
   return (
     <section className="td-guest">
       <header>
-        <span>住宿單　#{t.id}</span>
+        <span>住宿單　#{t.id}{t.direct && ' · 官網直訂'}</span>
         <span className={'td-tag td-' + stage}>{labels[stage]}</span>
       </header>
       <h2>

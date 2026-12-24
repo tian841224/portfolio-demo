@@ -1151,3 +1151,17 @@
   color: var(--forest);
   font-size: 14px;
 }
+
+.tide a.td-logo {
+  text-decoration: none;
+  min-height: 42px;
+}
+.tide .td-logo small {
+  display: block;
+  font: 500 12px/1.5 system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #75582c;
+}
+.tide a.td-logo:hover small {
+  text-decoration: underline;
+}
