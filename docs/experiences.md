@@ -14,3 +14,4 @@
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
 | 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |
 | 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 在觀景窗選擇風車或遠方屋瓦對焦，調整曝光完成三道任務，再比較不同快門拍出的照片。 | [設計與來源](../src/demos/course/iris/README.md) |
+| 產品客製 | [合間 MODU](https://portfolio.tian1224.com/#/demos/configurator/modu) | 旋轉櫃體，點格位改裝抽屜、換木紋或開門查看，再比對兩種配置的價差並下載估價單。 | [設計與來源](../src/demos/configurator/modu/README.md) |

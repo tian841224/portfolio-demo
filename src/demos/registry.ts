@@ -30,6 +30,7 @@ export const categories = {
   events: ['活動報名', '運動賽事、展演、會議、個人議程'],
   services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
+  configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
 } as const
 
 export type Category = keyof typeof categories
@@ -415,6 +416,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('iris'),
     Page: lazy(() => import('./course/iris/Iris.tsx')),
   },
+  {
+    id: 'configurator-modu',
+    category: 'configurator',
+    name: '合間 MODU',
+    path: '/demos/configurator/modu',
+    industry: ['家具', '室內設計', '製造'],
+    style: ['工業設計', '立體模型'],
+    color: ['暖灰', '原木', '海灣藍'],
+    layout: '立體櫃體與個別配置',
+    features: ['3D 旋轉', '格位客製', '尺寸組配', '材質選擇', '即時報價', '方案比較', '下載估價單'],
+    Preview: systemPreview('modu'),
+    Page: lazy(() => import('./configurator/modu/Modu.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -439,4 +453,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'events', label: '活動報名', categories: ['events'], flow: ['選活動或場次', '查看參加資訊', '模擬報名', '取得憑證'] },
   { id: 'services', label: '公共服務', categories: ['services'], flow: ['選擇需求', '查看對應服務', '確認預約或申請', '管理結果'] },
   { id: 'media', label: '數位出版', categories: ['media'], flow: ['探索專題', '閱讀圖文', '檢視細節', '整理收藏'] },
+  { id: 'configurator', label: '產品客製', categories: ['configurator'], flow: ['挑選尺寸', '模擬外觀', '調整配件', '下載估價單'] },
 ]
