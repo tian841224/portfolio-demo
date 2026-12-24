@@ -1,0 +1,2422 @@
+.rota {
+  --coal: #292523;
+  --muted: #706964;
+  --ink: #322922;
+  --pin: #bd480f;
+  --warm: #ffe9d9;
+  --line: #dfdcd6;
+  --bg: #f7f6f2;
+  --paper: #fff;
+  --trim: clamp(18px, 4vw, 76px);
+  --width: 1520px;
+  --dial-outer: #ee661e;
+  --dial-inner: #ee661e;
+  --dial-pin: #ffead3;
+  min-height: calc(100svh - var(--demo-bar, 0px));
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    500 14px/1.5 'Manrope Variable',
+    'Noto Sans TC',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+.rota :where(button, select) {
+  cursor: pointer;
+}
+.rota :where(button, select, input) {
+  font: inherit;
+  color: inherit;
+}
+.rota :where(button) {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
+}
+.rota :where(button, input, select):focus-visible {
+  outline: 3px solid #0d6668;
+  outline-offset: 2px;
+  position: relative;
+  z-index: 3;
+}
+.rota button:disabled,
+.rota input:disabled {
+  cursor: default;
+}
+.rota button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.rota h1 {
+  font-size: clamp(24px, 2.1vw, 32px);
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+}
+.rota h2 {
+  font-size: 18px;
+  font-weight: 730;
+  line-height: 1.45;
+}
+.rota h3 {
+  font-size: 15px;
+  font-weight: 730;
+}
+.rota small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rota b,
+.rota strong {
+  font-weight: 740;
+}
+.rota :where(svg) {
+  flex: none;
+}
+.rota :where(button, select, input) {
+  -webkit-tap-highlight-color: transparent;
+}
+.rota [data-job='0'],
+.rota-kind[data-kind='特休'] {
+  --job: #ba581f;
+  --tint: #fde5d4;
+  --letter: #78330b;
+}
+.rota [data-job='1'],
+.rota-kind[data-kind='代班'] {
+  --job: #32786c;
+  --tint: #d9ede7;
+  --letter: #1c584e;
+}
+.rota [data-job='2'],
+.rota-kind[data-kind='補登'] {
+  --job: #b98510;
+  --tint: #faefc5;
+  --letter: #694907;
+}
+.rota-top,
+.rota-nav {
+  background: var(--paper);
+}
+.rota-top > div,
+.rota-nav > div,
+.rota-body {
+  width: min(100% - 2 * var(--trim), var(--width));
+  margin: auto;
+}
+.rota-top > div {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  height: 72px;
+}
+.rota-brand,
+.rota-misc,
+.rota-when,
+.rota-nav button,
+.rota-person,
+.rota-heading,
+.rota-heading > div,
+.rota-btn,
+.rota-jump,
+.rota-switch,
+.rota-tools,
+.rota-plan-info,
+.rota-plan-info > div,
+.rota-role,
+.rota-quick,
+.rota-ticket,
+.rota-actions,
+.rota-overview,
+.rota-clock-card button,
+.rota-fit,
+.rota-alert,
+.rota-test-clock {
+  display: flex;
+  align-items: center;
+}
+.rota-brand {
+  gap: 10px;
+  color: var(--coal);
+  white-space: nowrap;
+}
+.rota-dial {
+  display: block;
+  width: 38px;
+  aspect-ratio: 1;
+}
+.rota-hand {
+  transform-origin: 100px 100px;
+  transition: transform 0.35s ease-out;
+}
+.rota-brand .rota-dial {
+  color: #fff;
+}
+.rota-brand .rota-dial path:not(.rota-hand) {
+  stroke-width: 3;
+}
+.rota-brand strong {
+  font-size: 21px;
+  letter-spacing: -0.065em;
+  font-weight: 860;
+}
+.rota-brand b {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  font-weight: 850;
+  margin-left: -4px;
+}
+.rota-brand span {
+  border-left: 1px solid var(--line);
+  margin-left: 10px;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.rota-switch {
+  background: #efede8;
+  border-radius: 9px;
+  padding: 3px;
+}
+.rota-switch button {
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 7px;
+  height: 34px;
+  min-width: 78px;
+  color: #695f58;
+}
+.rota-switch button[aria-pressed='true'] {
+  background: var(--coal);
+  color: white;
+  box-shadow: 0 1px 3px #2e1b112b;
+}
+.rota-misc {
+  justify-self: end;
+  gap: 2px;
+  white-space: nowrap;
+}
+.rota-misc > button {
+  min-width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 8px;
+  color: #625852;
+}
+.rota-misc > button:not(.rota-when) {
+  display: grid;
+  place-items: center;
+}
+.rota-misc > button:hover,
+.rota-week-pick button:hover:enabled,
+.rota-modal header > button:hover {
+  background: #efece6;
+}
+.rota-when {
+  gap: 9px;
+  padding-inline: 10px;
+  font-size: 13px;
+}
+.rota-when b {
+  color: var(--ink);
+  font-size: 16px;
+}
+.rota-person {
+  position: relative;
+  gap: 6px;
+}
+.rota-person select,
+.rota-select select {
+  appearance: none;
+}
+.rota-person select {
+  font-weight: 700;
+  padding-right: 26px;
+  height: 42px;
+}
+.rota-person svg,
+.rota-select svg {
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+}
+.rota-person > .rota-face {
+  width: 32px;
+  height: 32px;
+}
+.rota-nav {
+  box-shadow: 0 1px var(--line);
+}
+.rota-nav > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(25px, 2.75vw, 50px);
+}
+.rota-nav button {
+  height: 46px;
+  gap: 7px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 650;
+  padding: 0 3px;
+  position: relative;
+  white-space: nowrap;
+}
+.rota-nav button[aria-current],
+.rota-nav button:hover {
+  color: var(--coal);
+}
+.rota-nav button[aria-current] {
+  border-color: #df5817;
+}
+.rota-nav button > span,
+.rota-list-screen h2 small {
+  border-radius: 20px;
+  background: #fbe8d8;
+  color: #9d390c;
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  font:
+    800 12px/1 'Manrope Variable',
+    sans-serif;
+}
+.rota-body {
+  padding-block: clamp(23px, 2.75vw, 40px) 64px;
+}
+.rota-body > div:not(.rota-heading, .rota-plan-info, .rota-schedule) {
+  animation: rota-arrive 0.27s ease-out;
+}
+.rota-heading {
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  min-height: 42px;
+  margin-bottom: 20px;
+}
+.rota-heading > div {
+  gap: 22px;
+}
+.rota-heading > .rota-tools,
+.rota-quick {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rota-btn,
+.rota-jump {
+  min-height: 41px;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  padding: 0 15px;
+  border: 1px solid #d0ccc6;
+  background: #fff;
+  border-radius: 8px;
+  line-height: 1.2;
+}
+.rota-btn:not(:disabled):hover {
+  background: #f4f2eb;
+  border-color: #bfb8af;
+}
+.rota-btn:disabled {
+  color: #867f77;
+  background: #efede9;
+  border-color: #e1ded8;
+}
+.rota .rota-primary {
+  color: #fff;
+  background: var(--coal);
+  border-color: var(--coal);
+}
+.rota .rota-primary:hover:not(:disabled) {
+  background: #4a403a;
+  border-color: #4a403a;
+}
+.rota .rota-primary:disabled {
+  background: #e3e0da;
+  border-color: #e3e0da;
+  color: #797269;
+}
+.rota-jump {
+  background: transparent;
+  border: 0;
+  color: #994010;
+  justify-content: flex-start;
+  padding-inline: 0;
+}
+.rota-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rota-week-pick {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dad6ce;
+  background: #fff;
+  padding: 3px;
+  border-radius: 9px;
+}
+.rota-week-pick button {
+  height: 33px;
+  width: 33px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.rota-week-pick button:disabled {
+  color: #b0aaa2;
+}
+.rota-week-pick > span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 760;
+}
+.rota-week-pick small {
+  font-weight: 530;
+}
+.rota-face {
+  display: inline-grid;
+  align-items: center;
+  place-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 730;
+  color: #633a2c;
+  background: #f3e2d8;
+  letter-spacing: -0.04em;
+  flex: none;
+}
+.rota-face[data-tone='1'] {
+  background: #eee4c9;
+  color: #655222;
+}
+.rota-face[data-tone='2'] {
+  background: #dce8e7;
+  color: #23444b;
+}
+.rota-face[data-tone='3'] {
+  background: #e0e9d4;
+  color: #445338;
+}
+.rota-face[data-tone='4'] {
+  background: #f1e0e0;
+  color: #773d43;
+}
+.rota-worker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.rota-worker b,
+.rota-worker small {
+  display: block;
+}
+.rota-worker small {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.rota-role {
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.rota-role i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--job);
+  border-radius: 2px;
+}
+
+/* Week view */
+.rota-plan-info {
+  min-height: 44px;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 9px;
+  font-size: 13px;
+  color: #665e58;
+}
+.rota-plan-info > div {
+  gap: 23px;
+}
+.rota-alert,
+.rota-fit {
+  gap: 10px;
+  min-height: 38px;
+  color: #81350f;
+  font-weight: 640;
+  text-align: left;
+}
+.rota-alert > span {
+  background: var(--warm);
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: #913307;
+}
+.rota-alert > svg {
+  margin-left: -4px;
+}
+.rota-alert:hover span {
+  background: #ffd6bb;
+}
+.rota-fit {
+  color: #1c584e;
+}
+.rota-schedule {
+  background: white;
+  border: 1px solid #d7d3ca;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px #30201504;
+  isolation: isolate;
+}
+.rota-schedule table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.rota-schedule th,
+.rota-schedule td {
+  vertical-align: middle;
+}
+.rota-schedule th {
+  text-align: center;
+}
+.rota-schedule th:first-child {
+  width: clamp(146px, 13vw, 190px);
+  text-align: left;
+  padding-left: clamp(12px, 1.35vw, 24px);
+}
+.rota-schedule :is(td, th):last-child {
+  width: clamp(84px, 7.5vw, 115px);
+}
+.rota-schedule thead th {
+  background: #fff;
+  color: #716861;
+  height: 60px;
+  font-weight: 590;
+  font-size: 13px;
+  position: sticky;
+  top: var(--demo-bar, 0px);
+  z-index: 2;
+  box-shadow: 0 1px var(--line);
+}
+.rota-schedule thead th:first-child {
+  border-top-left-radius: 14px;
+}
+.rota-schedule thead th:last-child {
+  border-top-right-radius: 14px;
+}
+.rota-schedule thead th b {
+  font-size: 16px;
+  margin-left: 8px;
+  color: var(--ink);
+}
+.rota-schedule thead [data-off='true'] b {
+  color: var(--pin);
+}
+.rota-schedule [data-today='true'] {
+  background: #fff8ed;
+}
+.rota-schedule thead [data-today='true'] {
+  color: #933e12;
+  box-shadow:
+    inset 0 3px #ed6f28,
+    0 1px var(--line);
+}
+.rota-schedule tbody tr:not(:last-child) > * {
+  border-bottom: 1px solid #e9e6e0;
+}
+.rota-schedule tbody tr:hover {
+  background: #faf9f6;
+}
+.rota-schedule td {
+  height: clamp(68px, 5vw, 78px);
+  padding: 4px clamp(4px, 0.5vw, 9px);
+  border-left: 1px solid #e9e6e0;
+}
+.rota-schedule td:last-child {
+  font-size: 14px;
+  color: var(--ink);
+}
+.rota-schedule td:last-child span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rota-meter {
+  display: block;
+  overflow: hidden;
+  width: 76%;
+  margin: 6px auto 0;
+  height: 4px;
+  border-radius: 3px;
+  background: #eae7e2;
+}
+.rota-meter > i {
+  display: block;
+  background: #85796c;
+  border-radius: 3px;
+  height: 100%;
+  transition: width 0.22s;
+}
+.rota-rest {
+  font-size: 12px;
+  font-weight: 450;
+  color: #7a706a;
+}
+.rota-away {
+  display: block;
+  padding-block: 3px;
+  color: #62564b;
+  font-weight: 610;
+}
+.rota-shift {
+  width: 100%;
+  height: clamp(26px, 2vw, 31px);
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--job);
+  color: var(--letter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.65vw, 13px);
+  border-radius: 5px;
+  position: relative;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.1;
+}
+.rota-shift + * {
+  margin-top: 4px;
+}
+.rota-shift[draggable='true'] {
+  cursor: grab;
+}
+.rota-shift > span {
+  font-size: 12px;
+  font-weight: 490;
+}
+.rota-shift svg {
+  flex: none;
+}
+.rota-shift:hover {
+  box-shadow:
+    inset 3px 0 var(--job),
+    inset 0 0 0 1px var(--job);
+  transform: translateY(-1px);
+}
+.rota-changed {
+  outline: 1.5px solid var(--pin);
+  animation: rota-imprint 0.26s ease-out;
+}
+.rota-changed i {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  border-radius: 50%;
+  background: var(--pin);
+  width: 5px;
+  height: 5px;
+}
+.rota-schedule .rota-gaps > * {
+  height: 48px;
+  background: #fffcf4;
+  color: #8e390d;
+  font-size: 13px;
+}
+.rota-schedule .rota-gaps > th {
+  font-weight: 670;
+}
+.rota-gap {
+  background: white;
+  border: 1px dashed var(--job);
+  box-shadow: none;
+  color: #883b10;
+  font-size: 12px;
+  font-weight: 685;
+  height: 32px;
+  gap: 2px;
+}
+.rota-gap:hover {
+  background: var(--warm);
+}
+.rota-schedule [data-drop='valid'] {
+  background: #edf8f4;
+}
+.rota-schedule [data-drop='invalid'] {
+  background: #fff5ef;
+}
+.rota-schedule [data-drop='target'] {
+  background: #d6f1e8;
+  outline: 2px solid #32786c;
+  outline-offset: -2px;
+}
+.rota-schedule td[data-drop] {
+  position: relative;
+}
+.rota-schedule td[data-drop] > * {
+  pointer-events: none;
+}
+.rota-schedule td:has(.rota-drop) > :not(.rota-drop) {
+  opacity: 0;
+}
+.rota-drop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-size: 12px;
+  color: #9e3a0e;
+}
+[data-drop='target'] .rota-drop {
+  color: #1c584e;
+}
+.rota-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  background: white;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.rota-strip button {
+  position: relative;
+  min-height: 62px;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 730;
+  border-radius: 8px;
+}
+.rota-strip button:hover {
+  background: var(--bg);
+}
+.rota-strip button[aria-pressed='true'] {
+  color: white;
+  background: var(--coal);
+}
+.rota-strip button[aria-pressed='true'] small {
+  color: #fff;
+}
+.rota-strip small {
+  font-weight: 550;
+}
+.rota-strip button > span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.1;
+  color: #9f3c0c;
+  font-weight: 670;
+}
+.rota-strip button[aria-pressed='true'] > span {
+  color: #ffd6b9;
+}
+.rota-daily {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-block: 20px;
+}
+.rota-daily section {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.rota-daily h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  color: var(--muted);
+}
+.rota-daily h3 span {
+  font-size: 14px;
+}
+.rota-daily button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px 16px;
+  border-top: 1px solid #ece9e3;
+}
+.rota-daily button > span {
+  background: var(--tint);
+  color: var(--letter);
+  font-size: 13px;
+  font-weight: 650;
+  padding: 5px 13px;
+  border-radius: 5px;
+}
+.rota-daily button > b {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 15px;
+}
+.rota-daily button[data-gap='true'] b {
+  color: var(--pin);
+}
+.rota-daily button small {
+  margin-left: auto;
+}
+.rota-daily button:hover {
+  background: #faf9f6;
+}
+/* Time clock */
+.rota-today {
+  display: grid;
+  gap: clamp(48px, 6vw, 100px);
+  grid-template-columns: minmax(400px, 1.35fr) minmax(290px, 1fr);
+  align-items: start;
+  margin: clamp(10px, 3vw, 50px) auto 0;
+  max-width: 1150px;
+}
+.rota-clock-card {
+  background: var(--coal);
+  border-radius: 23px;
+  box-shadow: 0 12px 40px #34291e0b;
+  color: white;
+  padding: clamp(25px, 3.5vw, 50px);
+  position: relative;
+  isolation: isolate;
+}
+.rota-clock-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.rota-clock-card h1 {
+  letter-spacing: 0;
+  font-size: 22px;
+}
+.rota-clock-card h1 span {
+  display: block;
+  color: #cec3b8;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.rota-clock-card header button {
+  gap: 6px;
+  min-height: 38px;
+  font-size: 13px;
+  color: #fcdfc3;
+  font-weight: 600;
+}
+.rota-clock-card header button:hover {
+  color: white;
+}
+.rota-clock-body,
+.rota-clock-body p,
+.rota-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rota-clock-body {
+  gap: clamp(17px, 2.7vw, 42px);
+  margin: clamp(24px, 3.5vw, 54px) 0 clamp(29px, 3vw, 50px);
+}
+.rota-clock-body .rota-dial {
+  width: 31%;
+  max-width: 175px;
+  --dial-outer: #4b4037;
+  --dial-inner: #302a26;
+  --dial-pin: #ff762d;
+  filter: drop-shadow(1px 5px 8px #110b075e);
+  color: #fff8ea;
+}
+.rota-clock-body > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
+}
+.rota-clock-body p {
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 630;
+  color: #fff3e9;
+}
+.rota-clock-body small {
+  font-size: 13px;
+  font-weight: 540;
+  color: #ffb682;
+}
+.rota-clock-body b {
+  font:
+    760 clamp(64px, 6.8vw, 106px)/1.02 'Manrope Variable',
+    'Noto Sans TC',
+    sans-serif;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  animation: rota-imprint 0.24s ease-out;
+}
+.rota-timeline {
+  position: relative;
+  padding-bottom: 22px;
+}
+.rota-timeline > div {
+  position: relative;
+  height: 16px;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, #998a784d 0px, #998a784d 1px, transparent 1px, transparent calc(100% / 48)),
+    #453d36;
+}
+.rota-timeline > div > * {
+  position: absolute;
+  height: 100%;
+  background: #ffb878;
+}
+.rota-timeline > div > span {
+  border-radius: 3px;
+}
+.rota-timeline > div > .rota-break {
+  background: repeating-linear-gradient(-45deg, transparent 0px, transparent 4px, #211812 4px, #211812 6px);
+}
+.rota-timeline > div > b {
+  height: 28px;
+  top: -6px;
+  width: 3px;
+  background: white;
+  box-shadow: 1px 0 3px #54341c60;
+}
+.rota-timeline > div > b:before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: inherit;
+}
+.rota-timeline > span {
+  position: absolute;
+  top: 23px;
+  font-size: 12px;
+  transform: translateX(-50%);
+  color: #e2d8ce;
+}
+.rota-planned {
+  font-size: 13px;
+  color: #f5e6d5;
+  margin-top: 17px;
+  text-align: center;
+}
+.rota-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 25px 0 28px;
+  padding-top: 20px;
+  border-top: 1px dashed #796a5a;
+  gap: 10px;
+}
+.rota-stamps > div {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+}
+.rota-stamps span {
+  font-size: 13px;
+  color: #d9d0c6;
+}
+.rota-stamps b {
+  font-size: 21px;
+}
+.rota-stamps b[data-set='true'] {
+  animation: rota-imprint 0.3s ease-out;
+  color: #ffbc86;
+}
+.rota-time-btn,
+.rota-done {
+  width: 100%;
+  min-height: 56px;
+  justify-content: center;
+  background: #ff9457;
+  border-radius: 12px;
+  color: #2b180e;
+  font-size: 17px;
+  font-weight: 780;
+  gap: 10px;
+}
+.rota-time-btn:hover {
+  background: #ffad7b;
+}
+.rota-done {
+  background: #454339;
+  color: #fcecd7;
+}
+.rota-today-list {
+  padding-top: 16px;
+}
+.rota-today-list h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.rota-today-list > button:not(.rota-jump) {
+  width: 100%;
+  min-height: 91px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.rota-today-list > button:not(.rota-jump):hover {
+  color: var(--pin);
+}
+.rota-today-list > button > span:nth-of-type(2) {
+  display: grid;
+  gap: 4px;
+  font-size: 16px;
+}
+.rota-today-list small {
+  font-size: 13px;
+  font-weight: 550;
+}
+.rota-today-list button:not(.rota-jump) > svg {
+  margin-left: auto;
+}
+.rota-tile,
+.rota-bell,
+.rota-today-list .rota-face {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.rota-tile,
+.rota-bell {
+  font-size: 17px;
+  color: #933a0c;
+  background: var(--warm);
+  font-weight: 770;
+}
+.rota-tile {
+  background: #e9e5dc;
+  color: var(--ink);
+}
+.rota-today-list .rota-jump {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  border-radius: 0;
+  margin-top: 4px;
+  padding-block: 16px;
+}
+.rota-overview {
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  font-size: 14px;
+  color: #61574f;
+}
+.rota-overview b {
+  color: var(--ink);
+  font-size: 15px;
+  padding-inline: 2px;
+}
+.rota-personal {
+  max-width: 940px;
+  margin: auto;
+}
+.rota-personal .rota-heading {
+  margin-bottom: 0;
+}
+.rota-person-day {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  padding: 10px 25px;
+  min-height: 80px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.rota-person-day:first-of-type {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+.rota-person-day:last-of-type {
+  border-radius: 0 0 12px 12px;
+  border: 0;
+}
+.rota-person-day[data-today='true'] {
+  background: #fff3e5;
+  box-shadow: inset 3px 0 #df5817;
+}
+.rota-person-day h2 {
+  font-size: 16px;
+}
+.rota-person-day h2 small {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #9f4109;
+}
+.rota-my-shift,
+.rota-my-note,
+.rota-my-shift > span,
+.rota-my-shift > div,
+.rota-person-day button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.rota-my-shift,
+.rota-my-note {
+  min-height: 40px;
+  justify-content: space-between;
+}
+.rota-my-shift > span {
+  gap: 22px;
+  font-size: 15px;
+}
+.rota-my-shift + .rota-my-shift {
+  padding-top: 5px;
+}
+.rota-my-shift > div {
+  gap: 6px;
+}
+.rota-quiet,
+.rota-my-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.rota-my-note {
+  border-top: 1px dashed var(--line);
+  margin-top: 4px;
+  padding-top: 5px;
+}
+.rota-person-day button {
+  font-size: 13px;
+  min-height: 34px;
+  gap: 4px;
+  justify-content: center;
+  padding-inline: 13px;
+  font-weight: 635;
+  background: #f1efe9;
+  border-radius: 7px;
+  color: #483f38;
+}
+.rota-my-note button,
+.rota-person-day button:hover {
+  background: var(--warm);
+  color: #873006;
+}
+
+/* Handoffs and reports */
+.rota-list-screen {
+  max-width: 1180px;
+  margin: auto;
+}
+.rota-list-screen section {
+  margin-bottom: 30px;
+}
+.rota-list-screen h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  margin: 18px 0 12px;
+}
+.rota-list-screen h2 small {
+  color: #65584f;
+  background: #e9e5dd;
+}
+.rota-empty {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 68px;
+  padding: 16px 20px;
+  background: #f0eee9;
+  font-size: 14px;
+  color: #685f56;
+  border-radius: 11px;
+}
+.rota-requests,
+.rota-lines,
+.rota-report-lines {
+  background: #fff;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+}
+.rota-requests > button,
+.rota-lines section,
+.rota-report-lines button {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+  min-height: 84px;
+  padding: 12px clamp(14px, 1.7vw, 28px);
+  width: 100%;
+  text-align: left;
+}
+.rota-requests > button {
+  grid-template-columns: 55px 65px 1.25fr 1.6fr 1fr auto 20px;
+}
+.rota-requests > button + button,
+.rota-lines section + section,
+.rota-report-lines button + button {
+  border-top: 1px solid #e8e5e0;
+}
+.rota-requests > button:hover,
+.rota-report-lines button:hover {
+  background: #fcf9f2;
+}
+.rota-requests .rota-requester,
+.rota-requests .rota-requester > b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rota-kind {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--tint);
+  color: var(--letter);
+  min-height: 31px;
+  width: 55px;
+  font-size: 13px;
+  border-radius: 6px;
+  font-weight: 630;
+}
+.rota-paper-id {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rota-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #5d574d;
+  font-size: 13px;
+  font-weight: 655;
+}
+.rota-status[data-priority='true'] {
+  color: #a63c0a;
+}
+.rota-status[data-priority='true']:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #df5817;
+  border-radius: 50%;
+}
+.rota-lines section {
+  grid-template-columns: 1.05fr 1fr 1fr 1fr 1.1fr 134px;
+}
+.rota-lines :where(b, small) {
+  display: block;
+}
+.rota-lines,
+.rota-report-lines,
+.rota-requests {
+  font-size: 14px;
+}
+.rota-report-lines button {
+  grid-template-columns: 1.4fr 1fr 1.3fr repeat(4, 1fr) auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rota-report-lines button b {
+  color: var(--ink);
+  display: block;
+  font-size: 15px;
+}
+.rota-rollup {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  background: var(--coal);
+  padding: 28px;
+  border-radius: 14px;
+}
+.rota-rollup small {
+  color: #e6d8cb;
+  font-size: 13px;
+}
+.rota-rollup b {
+  color: #fff;
+  display: block;
+  font-size: clamp(19px, 2.1vw, 32px);
+  margin-top: 3px;
+  letter-spacing: -0.025em;
+}
+.rota-rollup > div:nth-child(2) b {
+  color: #ffac74;
+}
+/* Sheets */
+html:has(.rota-modal[open]) {
+  overflow: hidden;
+}
+.rota-modal {
+  margin: auto;
+  width: min(500px, 100% - 28px);
+  max-width: none;
+  max-height: min(890px, 100dvh - 2 * var(--demo-bar, 38px) - 20px);
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 25px 75px #221d1650;
+}
+.rota-modal[open] {
+  animation: rota-arrive 0.22s ease-out;
+}
+.rota-modal::backdrop {
+  background: #211b175e;
+  backdrop-filter: blur(3px);
+}
+.rota-modal > div {
+  padding: 0 25px 20px;
+}
+.rota-modal header,
+.rota-modal header > button,
+.rota-pair,
+.rota-candidates button,
+.rota-changes li,
+.rota-changes b,
+.rota-checks label,
+.rota-records h3,
+.rota-toast {
+  display: flex;
+  align-items: center;
+}
+.rota-modal header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 5;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  margin-bottom: 3px;
+}
+.rota-modal header > button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  justify-content: center;
+  background: var(--bg);
+}
+.rota-modal header span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.rota-modal header h2 {
+  font-size: 21px;
+  outline: 0;
+  letter-spacing: -0.025em;
+}
+.rota-modal h3 {
+  margin-block: 20px 10px;
+}
+.rota-hint,
+.rota-rules p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #6b615a;
+  margin-block: 14px;
+}
+.rota-test-clock {
+  justify-content: center;
+  gap: 25px;
+  min-height: 135px;
+  border-radius: 12px;
+  background: var(--coal);
+  color: white;
+  padding: 15px;
+}
+.rota-test-clock .rota-dial {
+  width: 96px;
+  --dial-outer: #4b4037;
+  --dial-inner: #302a26;
+  --dial-pin: #ff762d;
+}
+.rota-test-clock b {
+  font-size: 42px;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  display: block;
+}
+.rota-test-clock small {
+  color: #e5d5c5;
+}
+.rota-quick .rota-btn {
+  padding-inline: 12px;
+}
+.rota-quick .rota-btn[aria-pressed='true'] {
+  background: var(--warm);
+  border-color: #b35f36;
+  color: #833610;
+}
+.rota-ticket {
+  gap: 15px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f4f2ed;
+  font-size: 14px;
+}
+.rota-ticket > b:last-child:not(:nth-child(2)),
+.rota-ticket > span:last-child:not(:first-child),
+.rota-ticket .rota-worker + b {
+  margin-left: auto;
+}
+.rota-ticket > span:last-child:not(:first-child) {
+  font-weight: 675;
+}
+.rota-actions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 5px;
+  flex-wrap: wrap;
+}
+.rota-actions .rota-btn {
+  min-height: 44px;
+}
+.rota-changes li {
+  gap: 10px;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.rota-changes b {
+  gap: 6px;
+  flex: none;
+  font-size: 14px;
+}
+.rota-candidates {
+  border-top: 1px solid var(--line);
+}
+.rota-candidates button {
+  width: 100%;
+  gap: 7px;
+  min-height: 58px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid #ece9e4;
+}
+.rota-candidates .rota-worker {
+  margin-right: auto;
+}
+.rota-candidates button:enabled:hover {
+  background: #fbf5e9;
+}
+.rota-candidates button:disabled {
+  color: #72675e;
+}
+.rota-candidates button:disabled > .rota-worker {
+  font-weight: 550;
+}
+.rota-candidates button:disabled > .rota-worker .rota-face {
+  filter: grayscale(1);
+}
+.rota-candidates button:enabled > span:last-of-type {
+  font-weight: 700;
+  color: #295f54;
+}
+.rota-checks label {
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rota-checks label span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.rota-checks input {
+  accent-color: var(--pin);
+  width: 18px;
+  height: 18px;
+}
+.rota-offer {
+  margin-block: 10px;
+}
+.rota-select,
+.rota-input,
+.rota-pair label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 630;
+  margin: 16px 0;
+}
+.rota-select > span:last-child {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+.rota-select svg {
+  right: 14px;
+}
+.rota-select select,
+.rota-input input,
+.rota-pair input {
+  min-height: 46px;
+  padding: 7px 14px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bbb5ab;
+  background: #fff;
+  display: block;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 525;
+}
+.rota-select select {
+  padding-right: 35px;
+  text-overflow: ellipsis;
+}
+.rota-pair {
+  gap: 12px;
+}
+.rota-pair label {
+  flex: 1;
+  min-width: 0;
+  margin: 4px 0;
+}
+.rota-pair input:disabled {
+  color: #746c63;
+  background: #f4f1eb;
+}
+.rota-error {
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: #97300c;
+  background: #ffebe0;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.rota-records section {
+  padding-block: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.rota-records h3 {
+  justify-content: space-between;
+  margin: 0 0 5px;
+}
+.rota-records h3 span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rota-records p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #655b54;
+}
+.rota-toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 34px);
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: #292523;
+  color: white;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 6px 18px #231a1130;
+  pointer-events: none;
+  animation: rota-notice 0.26s ease-out;
+}
+.rota-toast svg {
+  color: #ffb582;
+}
+.rota-toast[data-error='true'] {
+  background: #993716;
+}
+
+@keyframes rota-imprint {
+  from {
+    transform: scale(1.08) rotate(-2deg);
+    opacity: 0.65;
+  }
+  65% {
+    transform: scale(0.975);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes rota-arrive {
+  from {
+    transform: translateY(5px);
+    opacity: 0.68;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes rota-notice {
+  from {
+    transform: translate(-50%, 8px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1190px) {
+  .rota {
+    --trim: 24px;
+  }
+  .rota-schedule th:first-child {
+    width: 139px;
+    padding-left: 10px;
+  }
+  .rota-schedule .rota-worker {
+    gap: 7px;
+  }
+  .rota-schedule .rota-worker small {
+    font-size: 10.5px;
+  }
+  .rota-schedule .rota-face {
+    width: 31px;
+    height: 31px;
+  }
+  .rota-schedule td {
+    padding-inline: 4px;
+  }
+  .rota-schedule thead th b {
+    font-size: 15px;
+    margin-left: 5px;
+  }
+  .rota-shift {
+    gap: 5px;
+  }
+  .rota-shift svg {
+    width: 11px;
+    height: 11px;
+  }
+  .rota-shift > span {
+    font-size: 11px;
+  }
+  .rota-gap {
+    gap: 2px;
+  }
+  .rota-requests > button {
+    grid-template-columns: 42px 55px 1.25fr 1.5fr 0.85fr auto 17px;
+  }
+  .rota-lines section,
+  .rota-report-lines button {
+    gap: 10px;
+  }
+}
+@media (max-width: 1020px) {
+  .rota {
+    --trim: 19px;
+  }
+  .rota-schedule th:first-child {
+    width: 128px;
+  }
+  .rota-schedule :is(th, td):last-child {
+    width: 75px;
+  }
+  .rota-schedule thead th {
+    font-size: 12px;
+  }
+  .rota-schedule thead th b {
+    font-size: 14px;
+  }
+  .rota-schedule .rota-worker small {
+    font-size: 10px;
+  }
+  .rota-brand span {
+    margin-left: 3px;
+    padding-left: 12px;
+  }
+  .rota-today {
+    gap: 32px;
+  }
+  .rota-lines,
+  .rota-report-lines,
+  .rota-requests {
+    font-size: 13px;
+  }
+  .rota-requests > button {
+    grid-template-columns: 43px 55px 1.3fr 1.4fr auto 16px;
+    gap: 11px;
+  }
+  .rota-requests > button > small {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .rota-brand span {
+    display: none;
+  }
+  .rota-nav button {
+    font-size: 15px;
+  }
+  .rota-tools .rota-btn {
+    height: 42px;
+  }
+  .rota-lines section {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .rota-lines .rota-btn {
+    justify-self: start;
+  }
+  .rota-report-lines button {
+    grid-template-columns: 1.15fr 1fr 1.2fr 1fr 20px;
+  }
+  .rota-report-lines .rota-worker {
+    grid-row: 1/3;
+  }
+  .rota-report-lines button > svg {
+    grid-column: 5;
+    grid-row: 1/3;
+  }
+  .rota-report-lines button > span:not(.rota-worker) {
+    display: grid;
+    gap: 1px;
+  }
+  .rota-today {
+    grid-template-columns: minmax(390px, 1.35fr) minmax(270px, 1fr);
+    gap: 20px;
+  }
+  .rota-clock-card {
+    padding: 24px;
+  }
+  .rota-clock-body {
+    gap: 19px;
+  }
+  .rota-clock-body b {
+    font-size: 64px;
+  }
+  .rota-today-list > button:not(.rota-jump) {
+    gap: 10px;
+  }
+  .rota-today-list > button > span:nth-of-type(2) {
+    font-size: 14px;
+  }
+  .rota-person-day {
+    grid-template-columns: 155px 1fr;
+    padding: 10px 17px;
+  }
+}
+@media (max-width: 760px) {
+  .rota {
+    --trim: 16px;
+  }
+  .rota-top > div {
+    gap: 9px;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .rota-switch button {
+    min-width: 56px;
+  }
+  .rota-misc .rota-when span {
+    display: none;
+  }
+  .rota-brand {
+    gap: 6px;
+  }
+  .rota-brand strong {
+    font-size: 20px;
+  }
+  .rota-brand b {
+    font-size: 15px;
+    margin-left: 0;
+  }
+  .rota-nav > div {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rota-tools .rota-btn {
+    padding-inline: 12px;
+  }
+  .rota-today {
+    display: block;
+    max-width: 510px;
+    margin: 0 auto;
+  }
+  .rota-today-list {
+    padding-top: 24px;
+  }
+  .rota-today-list h2 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .rota-today-list > button:not(.rota-jump) {
+    min-height: 74px;
+    gap: 14px;
+  }
+  .rota-today-list > button > span:nth-of-type(2) {
+    font-size: 15px;
+  }
+  .rota-person-day {
+    grid-template-columns: 112px 1fr;
+  }
+  .rota-person-day h2 small {
+    display: block;
+    margin: 5px 0;
+  }
+  .rota-requests > button {
+    grid-template-columns: 55px 1fr auto 18px;
+    gap: 8px 13px;
+    min-height: 100px;
+  }
+  .rota-requests .rota-paper-id {
+    grid-row: 2;
+    grid-column: 1;
+    text-align: center;
+    font-size: 12px;
+  }
+  .rota-requests .rota-detail {
+    grid-area: 2 / 2 / 3 / 4;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .rota-requests button > svg {
+    grid-area: 1 / 4 / 3 / 5;
+  }
+  .rota-requests > button > small {
+    display: block;
+    grid-area: 3 / 2 / 4 / 4;
+  }
+  .rota-requests .rota-requester .rota-face {
+    display: none;
+  }
+  .rota-requests .rota-requester b {
+    font-size: 14px;
+  }
+  .rota-overview {
+    gap: 8px 18px;
+  }
+  .rota-daily {
+    gap: 13px;
+  }
+  .rota-daily button {
+    padding-inline: 12px;
+    gap: 9px;
+  }
+}
+@media (max-width: 620px) {
+  .rota-top > div {
+    height: 62px;
+  }
+  .rota-brand b,
+  .rota-misc .rota-when > span,
+  .rota-person > .rota-face {
+    display: none;
+  }
+  .rota-brand strong {
+    font-size: 19px;
+  }
+  .rota-misc > button {
+    min-width: 40px;
+  }
+  .rota-misc .rota-when {
+    gap: 2px;
+    padding-inline: 0;
+  }
+  .rota-misc .rota-when b,
+  .rota-person select {
+    font-size: 13px;
+  }
+  .rota-person select {
+    padding-right: 19px;
+  }
+  .rota-person svg {
+    width: 14px;
+    right: 1px;
+  }
+  .rota-brand .rota-dial {
+    width: 32px;
+  }
+  .rota-switch button {
+    min-width: 48px;
+    font-size: 13px;
+    height: 39px;
+  }
+  .rota-nav button {
+    font-size: 14px;
+    gap: 4px;
+    height: 45px;
+  }
+  .rota-heading {
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+  .rota-heading > div {
+    gap: 12px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .rota-week-pick > span {
+    font-size: 14px;
+  }
+  .rota-heading > .rota-tools {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .rota-tools .rota-primary {
+    margin-left: auto;
+  }
+  .rota-plan-info {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rota-plan-info small {
+    margin-left: auto;
+  }
+  .rota-strip {
+    padding: 4px;
+    gap: 1px;
+  }
+  .rota-daily {
+    display: block;
+    margin: 13px 0;
+  }
+  .rota-daily section {
+    margin-bottom: 12px;
+  }
+  .rota-daily button {
+    min-height: 50px;
+    padding-inline: 14px;
+    gap: 15px;
+  }
+  .rota-daily h3 {
+    font-size: 14px;
+    padding-block: 10px;
+  }
+  .rota-daily h3 span {
+    font-size: 13px;
+  }
+  .rota-clock-card {
+    border-radius: 17px;
+    padding: 20px;
+  }
+  .rota-clock-body .rota-dial {
+    width: 32%;
+  }
+  .rota-clock-body {
+    gap: 19px;
+  }
+  .rota-clock-body b {
+    font-size: clamp(51px, 15.5vw, 72px);
+  }
+  .rota-clock-card h1 {
+    font-size: 19px;
+  }
+  .rota-clock-body > div {
+    gap: 6px;
+  }
+  .rota-clock-body p {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .rota-clock-body p small {
+    font-size: 12px;
+  }
+  .rota-stamps {
+    padding-top: 16px;
+    margin: 15px 0 18px;
+  }
+  .rota-stamps b {
+    font-size: 18px;
+  }
+  .rota-planned {
+    font-size: 12px;
+  }
+  .rota-time-btn,
+  .rota-done {
+    min-height: 51px;
+    font-size: 16px;
+  }
+  .rota-person-day {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 13px 14px;
+    min-height: auto;
+  }
+  .rota-person-day h2 {
+    font-size: 14px;
+  }
+  .rota-person-day h2 small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .rota-my-shift > span {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .rota-my-shift > div {
+    gap: 5px;
+  }
+  .rota-person-day button {
+    min-height: 39px;
+    padding-inline: 11px;
+  }
+  .rota-person-day .rota-role {
+    gap: 5px;
+  }
+  .rota-overview {
+    font-size: 13px;
+    padding-block: 8px 15px;
+  }
+  .rota-log .rota-overview {
+    padding-block: 18px;
+    gap: 7px 12px;
+  }
+  .rota-personal .rota-heading {
+    margin-bottom: 10px;
+  }
+  .rota-lines section {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px 6px;
+    padding: 14px;
+  }
+  .rota-lines section > .rota-worker {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .rota-lines section .rota-status {
+    grid-area: 1 / 3 / 2 / 4;
+    text-align: right;
+    justify-self: end;
+  }
+  .rota-lines section > span:not(.rota-worker, .rota-status) b {
+    font-size: 12px;
+  }
+  .rota-lines .rota-btn {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    min-height: 38px;
+  }
+  .rota-rollup {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    padding: 19px;
+  }
+  .rota-report-lines button {
+    position: relative;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 10px;
+    padding: 15px;
+  }
+  .rota-report-lines button > svg {
+    position: absolute;
+    right: 15px;
+    top: 23px;
+    grid-area: auto;
+  }
+  .rota-report-lines button > .rota-worker {
+    grid-area: 1 / 1 / 2 / 4;
+  }
+  .rota-report-lines button b {
+    font-size: 14px;
+  }
+  .rota-report-lines button > .rota-worker small {
+    font-size: 11px;
+  }
+  .rota-requests > button {
+    padding-inline: 12px;
+    gap: 7px;
+    grid-template-columns: 46px 1fr auto 14px;
+  }
+  .rota-kind {
+    width: 46px;
+    font-size: 12px;
+  }
+  .rota-requests .rota-status {
+    font-size: 12px;
+  }
+  .rota-requests .rota-requester b {
+    font-size: 13px;
+  }
+  .rota-modal {
+    width: calc(100% - 22px);
+    border-radius: 15px;
+  }
+  .rota-modal > div {
+    padding-inline: 16px;
+  }
+  .rota-modal header {
+    padding-block: 11px;
+  }
+  .rota-modal header h2 {
+    font-size: 19px;
+  }
+  .rota-checks label {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .rota-modal .rota-btn {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .rota-changes li {
+    gap: 6px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .rota-changes b {
+    font-size: 13px;
+  }
+  .rota-ticket {
+    padding: 13px;
+    gap: 10px;
+  }
+  .rota-candidates button {
+    min-height: 59px;
+  }
+  .rota-toast {
+    font-size: 13px;
+    bottom: 16px;
+  }
+}
+@media (max-width: 410px) {
+  .rota {
+    --trim: 13px;
+  }
+  .rota-top > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .rota-misc {
+    gap: 0;
+  }
+  .rota-brand .rota-dial {
+    width: 29px;
+  }
+  .rota-brand strong {
+    font-size: 17px;
+  }
+  .rota-switch button {
+    min-width: 43px;
+  }
+  .rota-clock-card {
+    padding: 17px;
+  }
+  .rota-clock-body {
+    gap: 14px;
+  }
+  .rota-week-pick > span {
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .rota-plan-info {
+    font-size: 12px;
+  }
+  .rota-alert {
+    gap: 5px;
+  }
+  .rota-alert > span {
+    padding-inline: 6px;
+  }
+  .rota-heading > .rota-tools .rota-btn {
+    font-size: 13px;
+    padding-inline: 11px;
+  }
+  .rota-heading .rota-btn {
+    font-size: 13px;
+  }
+  .rota-heading h1 {
+    font-size: 22px;
+  }
+  .rota-person-day {
+    padding-inline: 10px;
+  }
+  .rota-person-day button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .rota-modal .rota-worker {
+    gap: 7px;
+  }
+  .rota-modal .rota-worker small {
+    font-size: 10.5px;
+  }
+  .rota-candidates button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 354px) {
+  .rota {
+    --trim: 10px;
+  }
+  .rota-brand {
+    gap: 4px;
+  }
+  .rota-brand .rota-dial {
+    width: 26px;
+  }
+  .rota-switch button {
+    min-width: 40px;
+  }
+  .rota-nav button {
+    font-size: 13px;
+  }
+  .rota-week-pick small {
+    display: none;
+  }
+  .rota-plan-info small {
+    display: none;
+  }
+  .rota-heading > .rota-tools .rota-btn {
+    padding-inline: 9px;
+  }
+  .rota-requests > button {
+    gap: 5px;
+    grid-template-columns: 43px 1fr auto 13px;
+    padding-inline: 8px;
+  }
+  .rota-requests .rota-requester b {
+    font-size: 12px;
+  }
+  .rota-modal .rota-face {
+    display: none;
+  }
+  .rota-modal .rota-hint,
+  .rota-modal .rota-ticket {
+    font-size: 13px;
+  }
+  .rota-modal .rota-btn {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .rota-status[data-priority='true']:before {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .rota-top > div {
+    height: 54px;
+  }
+  .rota-nav button {
+    height: 37px;
+  }
+  .rota-body {
+    padding-top: 13px;
+  }
+  .rota-modal {
+    max-height: calc(100dvh - 22px);
+  }
+  .rota-modal header {
+    padding-block: 8px;
+  }
+  .rota-clock-body {
+    margin: 5px 0 14px;
+  }
+  .rota-clock-body .rota-dial {
+    width: 24%;
+  }
+  .rota-clock-body b {
+    font-size: 45px;
+  }
+  .rota-heading {
+    margin-bottom: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rota *,
+  .rota *:before,
+  .rota *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 735px) and (max-width: 950px) {
+  .rota {
+    --trim: 15px;
+  }
+  .rota-schedule th:first-child {
+    width: 92px;
+    padding-left: 9px;
+  }
+  .rota-schedule :is(td, th):last-child {
+    width: 60px;
+  }
+  .rota-schedule thead th {
+    height: 51px;
+    font-size: 12px;
+  }
+  .rota-schedule thead th b {
+    margin-left: 4px;
+    font-size: 13px;
+  }
+  .rota-schedule .rota-face {
+    display: none;
+  }
+  .rota-schedule .rota-worker small {
+    white-space: normal;
+    max-width: 70px;
+  }
+  .rota-schedule td {
+    padding: 4px 3px;
+    height: 70px;
+  }
+  .rota-shift {
+    height: 28px;
+    font-size: 12px;
+    gap: 3px;
+    box-shadow: inset 2px 0 var(--job);
+  }
+  .rota-gap {
+    box-shadow: none;
+    font-size: 11px;
+  }
+  .rota-shift svg {
+    width: 10px;
+  }
+  .rota-schedule .rota-meter {
+    width: 86%;
+  }
+  .rota-plan-info {
+    font-size: 12px;
+  }
+  .rota-plan-info > div {
+    gap: 11px;
+  }
+  .rota-tools .rota-btn {
+    padding-inline: 11px;
+  }
+}
+@media (max-height: 480px) and (min-width: 600px) and (max-width: 960px) {
+  .rota-body {
+    padding-top: 10px;
+  }
+  .rota-today {
+    display: block;
+    max-width: none;
+  }
+  .rota-clock-card {
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    gap: 5px 22px;
+    padding: 17px 24px;
+    min-height: 205px;
+    align-items: center;
+    border-radius: 15px;
+  }
+  .rota-clock-card header {
+    grid-area: 1 / 1;
+  }
+  .rota-clock-card h1 {
+    font-size: 15px;
+  }
+  .rota-clock-card header button {
+    font-size: 12px;
+    min-height: 33px;
+  }
+  .rota-clock-card h1 span {
+    display: none;
+  }
+  .rota-clock-body {
+    grid-area: 2 / 1 / 5 / 2;
+    margin: 0;
+    gap: 13px;
+  }
+  .rota-clock-body .rota-dial {
+    width: 34%;
+  }
+  .rota-clock-body p,
+  .rota-clock-body p small {
+    font-size: 12px;
+  }
+  .rota-clock-body b {
+    font-size: clamp(39px, 5.5vw, 51px);
+  }
+  .rota-stamps {
+    grid-area: 3 / 2;
+    padding-top: 4px;
+    margin: 1px 0 6px;
+  }
+  .rota-stamps > div {
+    gap: 0;
+  }
+  .rota-stamps b {
+    font-size: 15px;
+  }
+  .rota-stamps span,
+  .rota-planned {
+    font-size: 12px;
+  }
+  .rota-timeline {
+    grid-area: 1 / 2;
+  }
+  .rota-planned {
+    grid-area: 2 / 2;
+    margin: 0;
+  }
+  .rota-time-btn,
+  .rota-done {
+    grid-area: 4 / 2;
+    min-height: 44px;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+  .rota-heading {
+    margin-bottom: 5px;
+  }
+  .rota-plan-info {
+    min-height: 32px;
+    margin: 0 0 5px;
+  }
+  .rota-strip button {
+    min-height: 42px;
+    grid-auto-flow: column;
+    place-items: center;
+    gap: 6px;
+  }
+  .rota-daily {
+    margin-top: 7px;
+  }
+  .rota-daily h3 {
+    padding-block: 6px;
+  }
+  .rota-daily button {
+    min-height: 42px;
+  }
+  .rota-today-list {
+    padding-top: 15px;
+  }
+}

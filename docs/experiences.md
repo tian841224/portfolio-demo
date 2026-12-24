@@ -24,6 +24,7 @@
 | 金融與帳務 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 核對遭拒的海外刷卡、暫停用卡，再試一筆刷卡。回到帳戶新增預約轉帳，推進至付款日，查看明細及列印憑證。 | [設計與來源](../src/demos/finance/yun/README.md) |
 | 金融與帳務 | [核帳所](https://portfolio.tian1224.com/#/demos/finance/books) | 在銀行對帳中選長濱書屋的 84,000 元，依到期日分配。從沖抵憑據開啟 A-107，登記折讓 1,000 元，核對逾期提醒只剩 20,000 元。 | [設計與來源](../src/demos/finance/books/README.md) |
 | 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 到「充電計畫」選今晚回家、明早出發，將電量從 42% 提高到 71%。以 6 kW 從 23 點起充，看看跨午夜的費用和每小時的供電來源。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
+| 後台管理 | [班刻 ROTA](https://portfolio.tian1224.com/#/demos/dashboard/roster) | 手機先選店長，從「1 段待補」為週六下午補人並發布。切換員工打卡、回覆代班邀請，再回店長簽核。下載工時報表，核對午休、遲到和補登。 | [設計與來源](../src/demos/dashboard/roster/README.md) |
 | 後台管理 | [疊紙 PILE](https://portfolio.tian1224.com/#/demos/dashboard/orders) | 進入 P-1086，先把現貨分批寄出。切換到顧客追蹤頁模擬到店、取件與退貨，再回店家驗收、刷退。搜尋 P-1085 可改門市重寄未取的包裹。 | [設計與來源](../src/demos/dashboard/orders/README.md) |
 | 後台管理 | [合席設計家具](https://portfolio.tian1224.com/#/demos/dashboard/hire) | 替林緯真選一個可約時段。送出後切換應徵者提出改期，再回招募週曆重新邀請。完成面談後並排查看作品，等兩位面試官各自提交意見再預覽聘書。 | [設計與來源](../src/demos/dashboard/hire/README.md) |
 | 後台管理 | [格尺 Ledger](https://portfolio.tian1224.com/#/demos/dashboard/ledger) | 在「春茶禮盒改版」修訂報價，移除第 4 列攝影費後比較兩版差額。送交客戶並切換到簽回頁，回到工作室檢查新訂單與營收預測。 | [設計與來源](../src/demos/dashboard/ledger/README.md) |
