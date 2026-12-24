@@ -171,7 +171,7 @@
 .atelier-visit:hover,.atelier-circle:hover { color:var(--ivory); background:var(--espresso); }
 .atelier-window { position:relative; grid-column:2; grid-row:2/4; height:76svh; min-height:510px; margin:2.4vw 0 0; overflow:hidden; border-radius:50% 50% 0 0 / 34% 34% 0 0; }
 .atelier-backdrop { position:absolute; inset:0; opacity:0; object-fit:cover; width:100%; height:100%; }
-.atelier-backdrop[data-art="muse"] { object-position: 53% 36%; }
+.atelier-backdrop[data-art="muse"] { object-position: 79% 40%; }
 .atelier-backdrop[data-art="space"] { object-position: 49% 56%; }
 .atelier-backdrop[data-art="oil"] { object-position: 92% 48%; }
 .atelier-backdrop.is-visible { opacity:1; }
