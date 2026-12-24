@@ -27,6 +27,7 @@
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
 | `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
+| `#/demos/booking/railpass` | 米徑 Railpass 的站序與時刻表、來回配位、指定座位、改票及退票 |
 | `#/demos/booking/frame` | 光序影院 FRAME 的三部放映作品、27 個場次、影廳試坐、餐點加購、電子票夾與退票 |
 | `#/demos/pos/kiosk` | 日日堡 BUN DAY 的自助點餐、套餐、優惠及取餐號碼 |
 | [澄川 POS 版面比較](POS-Layouts.html) | 在同一筆示範訂單上切換快捷點餐、訂單看板與分席結帳 |

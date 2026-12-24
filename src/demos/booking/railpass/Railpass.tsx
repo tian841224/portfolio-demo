@@ -1,260 +1,333 @@
-import { useRef, useState, type ReactNode } from 'react'
-import { ArrowDownUp, ArrowLeft, ArrowRight, ChevronRight, Ticket as TicketIcon, TrainFront } from 'lucide-react'
-import { QRCodeSVG } from 'qrcode.react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
+import { ChevronRight, RotateCcw, Ticket as TicketIcon, X } from 'lucide-react'
 import '@fontsource-variable/manrope'
-import coast from './coast.svg'
-import { at, cost, initialSearch, money, monthDay, plusDay, preferences, reserve, stops, timetable, type Search, type Ticket, type Train } from './timetable'
+import {
+  allocated,
+  automatic,
+  cancel,
+  current,
+  editing,
+  issue,
+  journeys,
+  loadBook,
+  newBook,
+  newDraft,
+  resolve,
+  storageKey,
+  type Draft,
+  type Event,
+  type Ledger,
+  type Pick,
+} from './booking'
+import {
+  cost,
+  departed,
+  initialSearch,
+  money,
+  monthDay,
+  stops,
+  validSearch,
+  type Search,
+  type Train,
+} from './timetable'
+import SearchPage, { LineDetail } from './Search'
+import { Review, SeatChoice } from './Travel'
+import { TripRecord, Wallet } from './Tickets'
 import './railpass.css'
 
-function Route({ query, change }: { query: Search; change: (query: Search) => void }) {
-  const { from, to } = query
+type View = 'outbound' | 'return' | 'seats' | 'review' | 'tickets' | 'pass' | 'refund'
+type Modal = 'reset' | Train
+
+function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const el = dialog.current!
+    if (el.showModal) el.showModal()
+    else el.open = true
+    return () => el.close?.()
+  }, [])
   return (
-    <div className="rp-route" role="group" aria-label="山海線站序，點選車站設定到站">
-      {stops.map((station, i) => {
-        const between = i >= Math.min(from, to) && i < Math.max(from, to)
-        return (
-          <button key={station} className={between ? 'rp-track' : ''} aria-label={'到站設為' + station}
-            title={'到站設為' + station} aria-pressed={i === to} disabled={i === from}
-            onClick={() => change({ ...query, to: i })}>
-            <span>{from === i ? '起' : to === i ? '迄' : ''}</span>
-            {station}
+    <dialog
+      ref={dialog}
+      aria-label={title}
+      className="rp-modal"
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close()
+      }}
+    >
+      <section>
+        <header>
+          <h2>{title}</h2>
+          <button aria-label="關閉" onClick={close}>
+            <X size={19} />
           </button>
-        )
-      })}
-    </div>
+        </header>
+        {children}
+      </section>
+    </dialog>
   )
-}
-
-function Journey({ query: q, change }: { query: Search; change: (next: Search) => void }) {
-  const first = initialSearch().day
-  const last = plusDay(first, 29)
-  function stop(name: 'from' | 'to') {
-    const opposite = name === 'from' ? 'to' : 'from'
-    return (
-      <label>{name === 'from' ? '出發站' : '抵達站'}
-        <select value={q[name]} onChange={e => change({ ...q, [name]: Number(e.target.value) })}>
-          {stops.map((station, index) => <option key={station} value={index} disabled={q[opposite] === index}>{station}</option>)}
-        </select>
-      </label>
-    )
-  }
-  return (
-    <section className="rp-inputs" aria-label="行程條件">
-      <div className="rp-switch">
-        <button aria-pressed={!q.round} onClick={() => change({ ...q, round: false })}>單程</button>
-        <button aria-pressed={q.round} onClick={() => change({ ...q, round: true })}>來回</button>
-      </div>
-      <div className="rp-stops">
-        {stop('from')}
-        <button aria-label="對調起迄站" onClick={() => change({ ...q, from: q.to, to: q.from })}><ArrowDownUp size={18} /></button>
-        {stop('to')}
-      </div>
-      <div className="rp-dates">
-        <label>去程日期<input type="date" min={first} max={last} value={q.day} onChange={e => {
-          const day = e.target.value
-          if (day >= first && day <= last) change({ ...q, day, back: day > q.back ? day : q.back })
-        }} /></label>
-        {q.round && <label>回程日期<input type="date" min={q.day} max={last} value={q.back} onChange={e => {
-          const back = e.target.value
-          if (back >= q.day && back <= last) change({ ...q, back })
-        }} /></label>}
-      </div>
-      <div className="rp-count">
-        <label>全票<select value={q.adults} onChange={e => change({ ...q, adults: Number(e.target.value) })}>
-          {[1, 2, 3, 4].map(x => <option key={x} value={x} disabled={x + q.children > 4}>{x} 人</option>)}
-        </select></label>
-        <label>兒童半票<select value={q.children} onChange={e => change({ ...q, children: Number(e.target.value) })}>
-          {[0, 1, 2, 3].map(x => <option key={x} value={x} disabled={x + q.adults > 4}>{x} 人</option>)}
-        </select></label>
-      </div>
-      <small>每筆最多 4 人，至少 1 張全票。</small>
-    </section>
-  )
-}
-
-function Pass({ leg, ticket, index }: { leg: Train; ticket: Ticket; index: number }) {
-  return (
-    <div className="rp-pass">
-      <header><b>米徑 RAILPASS</b><span>{index ? '回程' : '去程'}　{leg.day.replaceAll('-', '/')}</span></header>
-      <div className="rp-journey">
-        <div>{stops[leg.from]}<strong>{at(leg.departure)}</strong></div>
-        <div><ArrowRight size={20} />{leg.kind} {leg.code}</div>
-        <div>{stops[leg.to]}<strong>{at(leg.arrival)}</strong></div>
-      </div>
-      <footer>
-        <div>
-          <strong>03 車　{leg.seats.join('、')}</strong>
-          <p>全票 {ticket.search.adults} 張　兒童 {ticket.search.children} 張</p>
-          <p>{money(leg.total)}　·　示範票，無法乘車</p>
-        </div>
-        <QRCodeSVG title="展示用車票碼" value={`RAILPASS-DEMO/${ticket.id}/${leg.day}/${leg.code}/${leg.seats.join('-')}`} size={76} />
-      </footer>
-    </div>
-  )
-}
-
-function Action({ onClick, children }: { onClick: () => void; children: ReactNode }) {
-  return <button className="rp-action" onClick={onClick}>{children}<ArrowRight size={19} /></button>
 }
 
 export default function Railpass() {
-  const [query, setQuery] = useState(initialSearch)
-  const [legs, setLegs] = useState<Train[]>([])
-  const [preference, setPreference] = useState(preferences[1])
-  const [tickets, setTickets] = useState<Ticket[]>([])
-  const [editing, setEditing] = useState<Ticket>()
-  const [refund, setRefund] = useState<number>()
-  const [notice, setNotice] = useState('')
-  const [wallet, setWallet] = useState(false)
-  const serial = useRef(3186)
-  const table = useRef<HTMLElement>(null)
-  const complete = legs.length === (query.round ? 2 : 1)
-  const outward = legs[0]
-  const runs = timetable(query, tickets.filter(item => item.id !== editing?.id), outward)
-  const count = query.adults + query.children
-  const allocated = reserve(legs, count, preference)
-  const diff = cost(legs) - (editing ? cost(editing.legs) : 0)
-
-  function change(q: Search) {
-    setQuery(q)
-    setLegs([])
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const [book, setBook] = useState(loadBook)
+  const snapshot = useRef(book)
+  const priorPage = useRef<string>('')
+  const [notice, warn] = useState('')
+  const [modal, popup] = useState<Modal>()
+  const [now, clock] = useState(Date.now)
+  const [temporary, setTemporary] = useState(false)
+  const { draft, history } = book
+  const { query: q } = draft
+  const changeFrom = editing(history, draft)
+  const trains = resolve(book, now)
+  const legs = allocated(book, now)
+  const enough = trains.length === (q.round ? 2 : 1)
+  const wanted = params.get('view')
+  const event = current(history, Number(params.get('order')))
+  const wallet = wanted === 'tickets' || wanted === 'pass' || wanted === 'refund'
+  const pending = q.round && trains.length > 0
+  const step: View = !trains.length ? 'outbound' : !enough ? 'return' : 'seats'
+  const page: View = wallet
+    ? wanted === 'tickets' || !event
+      ? 'tickets'
+      : wanted === 'refund'
+        ? 'refund'
+        : 'pass'
+    : wanted === 'review' && legs
+      ? 'review'
+      : wanted === 'review' || wanted === 'seats'
+        ? step
+        : wanted === 'return' && pending
+          ? 'return'
+          : 'outbound'
+  const index = trains.length === 2 && params.get('leg') === '2' ? 1 : 0
+  const expired = !validSearch(q, now) || trains.length < draft.legs.length
+  const upcoming = journeys(history).filter(
+    (e) => e.kind !== '退票' && !departed(e.ticket.legs[0], now),
+  ).length
+  useEffect(() => {
+    const update = () => clock(Date.now())
+    const id = setInterval(update, 15000)
+    window.addEventListener('focus', update)
+    return () => {
+      clearInterval(id)
+      window.removeEventListener('focus', update)
+    }
+  }, [])
+  useLayoutEffect(() => {
+    popup(undefined)
+    warn('')
+    const board =
+      page === 'return' || (page === 'outbound' && ['return', 'seats'].includes(priorPage.current))
+    const section = document.getElementById('rp-board')
+    priorPage.current = page
+    if (board && window.innerWidth <= 900) {
+      section?.scrollIntoView?.({ block: 'start' })
+    } else document.documentElement.scrollTop = 0
+    if (board) section?.focus({ preventScroll: true })
+  }, [page, index, event?.revision, event?.ticket.id])
+  function save(next: Ledger) {
+    snapshot.current = next
+    setBook(next)
+    warn('')
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(next))
+    } catch {
+      setTemporary(true)
+    }
   }
-  function switchPage(toWallet: boolean) {
-    setWallet(toWallet)
-    setEditing(undefined)
-    setLegs([])
-    setNotice('')
-    setRefund(undefined)
-    document.documentElement.scrollTop = 0
+  function go(view: View, id?: number, replace = false) {
+    const search: Record<string, string> = {}
+    if (view !== 'outbound') search.view = view
+    if (id) search[view === 'seats' ? 'leg' : 'order'] = String(id)
+    warn('')
+    popup(undefined)
+    setParams(search, { state: location.state, replace })
   }
-  function choose(run: Train) {
-    setLegs([...legs, run])
-    requestAnimationFrame(() => {
-      if (table.current && table.current.getBoundingClientRect().top < 60) table.current.scrollIntoView?.({ block: 'start' })
-    })
+  function update(next: Draft) {
+    save({ ...book, draft: next })
   }
-  function confirm() {
-    const ticket = { id: editing?.id ?? ++serial.current, search: query, preference, legs: allocated }
-    setTickets([ticket, ...tickets.filter(item => item.id !== editing?.id)])
-    switchPage(true)
-    setNotice(editing ? '改票完成，原車票已更新。' : '訂票完成，請查收電子車票。')
+  function restart(query = initialSearch()) {
+    update(newDraft(validSearch(query, Date.now()) ? query : initialSearch()))
+    go('outbound')
   }
-
+  function change(query: Search) {
+    const sameOutgoing =
+      page === 'return' &&
+      q.from === query.from &&
+      q.to === query.to &&
+      q.adults === query.adults &&
+      q.children === query.children &&
+      q.day === query.day &&
+      query.round
+    update({ ...draft, query, legs: sameOutgoing ? draft.legs.slice(0, 1) : [] })
+    if (page === 'return' && !sameOutgoing) go('outbound')
+  }
+  function choose(train: Train) {
+    const next = automatic(train, q)
+    const back = page === 'return'
+    update({ ...draft, legs: back ? [draft.legs[0], next] : [next] })
+    go(q.round && !back ? 'return' : 'seats')
+  }
+  function assign(next: Pick) {
+    update({ ...draft, legs: draft.legs.map((p, i) => (i === index ? next : p)) })
+  }
+  function modify(e: Event) {
+    update({ query: e.ticket.search, legs: [], change: { id: e.ticket.id, revision: e.revision } })
+    go('outbound')
+  }
+  function commit(kind: 'issue' | 'refund', payment = '') {
+    const time = Date.now()
+    clock(time)
+    try {
+      const next =
+        kind === 'issue'
+          ? issue(snapshot.current, time, payment)
+          : cancel(snapshot.current, event!.ticket.id, event!.revision, time)
+      save(next)
+      go('pass', next.history[0].ticket.id, true)
+    } catch (error) {
+      warn(error instanceof Error ? error.message : '交易未完成，請重新查詢。')
+      document.documentElement.scrollTop = 0
+    }
+  }
+  const close = () => popup(undefined)
   return (
-    <div className="railpass">
+    <div className="railpass" data-view={page}>
       <header className="rp-header">
-        <button className="rp-brand" onClick={() => switchPage(false)} aria-label="米徑鐵道首頁">
+        <button className="rp-brand" onClick={() => go('outbound')}>
           <svg viewBox="0 0 51 40" fill="currentColor" aria-hidden="true">
             <path d="M1 4h32q14 0 14 10 0 9-14 9H19l-5 7H2l10-14h18q4 0 4-3 0-2-4-2H1zM0 33h15v5H0zm22-7h15l13 12H33z" />
           </svg>
           米徑 <b>Railpass</b>
         </button>
-        <span>展示版</span>
         <nav aria-label="鐵道服務">
-          <button aria-current={!wallet ? 'page' : undefined} onClick={() => switchPage(false)}>查詢訂票</button>
-          <button aria-current={wallet ? 'page' : undefined} onClick={() => switchPage(true)}>
-            <TicketIcon size={17} />我的車票{tickets.length > 0 && ' ' + tickets.length}
+          <button aria-current={!wallet ? 'page' : undefined} onClick={() => go('outbound')}>
+            查詢訂票
+          </button>
+          <button aria-current={wallet ? 'page' : undefined} onClick={() => go('tickets')}>
+            <TicketIcon size={18} />
+            我的車票{upcoming > 0 && <b>{upcoming}</b>}
           </button>
         </nav>
+        <button onClick={() => popup('reset')} title="重設示範" aria-label="重設示範">
+          <RotateCcw size={17} />
+        </button>
       </header>
-      <div className="rp-banner">
-        <img src={coast} alt="紅色列車駛過山海線高架橋與稻田" />
-        <h1>{wallet ? '我的車票' : '山海線'}<small>{wallet ? 'MY TICKETS' : 'SANHAI LINE'}</small></h1>
-      </div>
-      {wallet ? (
-        <main className="rp-wallet">
-          {notice && <p role="status">{notice}</p>}
-          {!tickets.length && <><h2>目前沒有車票</h2><Action onClick={() => switchPage(false)}>選擇行程</Action></>}
-          {tickets.map(ticket => (
-            <article key={ticket.id}>
-              <header><h2>訂位編號 MR{ticket.id}</h2><strong>{money(cost(ticket.legs))}</strong></header>
-              <div className="rp-passes">{ticket.legs.map((leg, i) => <Pass key={leg.code} index={i} leg={leg} ticket={ticket} />)}</div>
-              <footer>
-                {refund === ticket.id ? (
-                  <>
-                    <span>退回整筆 {money(cost(ticket.legs))}？</span>
-                    <button onClick={() => setRefund(undefined)}>保留車票</button>
-                    <button onClick={() => {
-                      setTickets(tickets.filter(item => item.id !== ticket.id))
-                      setRefund(undefined)
-                      setNotice('已退票，模擬退回 ' + money(cost(ticket.legs)) + '。')
-                    }}>確認退票</button>
-                  </>
-                ) : (
-                  <>
-                    <button onClick={() => {
-                      switchPage(false)
-                      setEditing(ticket)
-                      setPreference(ticket.preference)
-                      setQuery(ticket.search)
-                    }}>改票</button>
-                    <button onClick={() => setRefund(ticket.id)}>退票</button>
-                  </>
-                )}
-              </footer>
-            </article>
-          ))}
-        </main>
-      ) : (
-        <>
-          <Route query={query} change={change} />
-          <main className="rp-main">
-            <Journey query={query} change={change} />
-            <section ref={table} className="rp-board">
-              {editing && <div className="rp-changing">改票 MR{editing.id}　原票 {money(cost(editing.legs))}
-                <button onClick={() => switchPage(true)}>取消改票</button></div>}
-              {complete ? (
-                <>
-                  <h2>確認行程</h2>
-                  {allocated.map((run, i) => (
-                    <div className="rp-review" key={run.code}>
-                      <b>{i ? '回程' : '去程'}　{monthDay(run.day)}　{run.kind} {run.code}</b>
-                      <strong>{stops[run.from]} {at(run.departure)}　→　{stops[run.to]} {at(run.arrival)}</strong>
-                      <span>03 車　{run.seats.join('、')}</span><span>{money(run.total)}</span>
-                    </div>
-                  ))}
-                  <div className="rp-preference">
-                    <div>座位偏好</div>
-                    {preferences.map(item => <button key={item} aria-pressed={preference === item} onClick={() => setPreference(item)}>{item}</button>)}
-                  </div>
-                  <p>依餘位優先安排，實際座號如上。此為示範，不會扣款。</p>
-                  <div className="rp-total">全票 {query.adults} 張　兒童 {query.children} 張<strong>{money(cost(legs))}</strong></div>
-                  {editing && <p>{diff > 0 ? '需補 ' : diff < 0 ? '退回 ' : '無票價差額'}{diff !== 0 && money(Math.abs(diff))}</p>}
-                  <div className="rp-checkout">
-                    <button onClick={() => setLegs(legs.slice(0, -1))}><ArrowLeft size={16} />重選班次</button>
-                    <Action onClick={confirm}>{editing ? '確認改票' : '模擬購票'}</Action>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {outward && <div className="rp-changing">去程 {outward.kind} {outward.code}　{at(outward.arrival)} 抵達
-                    <button onClick={() => setLegs([])}>重選去程</button></div>}
-                  <header>
-                    <h2>{outward ? '回程' : '去程'}班次</h2>
-                    <span>{monthDay(runs[0].day)}　{stops[runs[0].from]} → {stops[runs[0].to]}</span>
-                  </header>
-                  <div className="rp-labels"><span>車次</span><span>出發</span><span>車程</span><span>抵達</span><span>{count} 人票價</span><span>餘位</span></div>
-                  {runs.map(run => {
-                    const late = outward && run.day === outward.day && run.departure <= outward.arrival
-                    const blocked = late ? '已發車' : !run.seats.length ? '已滿' : run.seats.length < count ? '不足' : null
-                    return (
-                      <button key={run.code} disabled={!!blocked} onClick={() => choose(run)} className="rp-row">
-                        <b className={run.kind === '山海快' ? 'rp-express' : ''}><TrainFront size={16} />{run.kind} {run.code}</b>
-                        <strong>{at(run.departure)}</strong>
-                        <span className="rp-duration">{run.arrival - run.departure} 分</span>
-                        <strong>{at(run.arrival)}</strong>
-                        <span>{money(run.total)}</span>
-                        <span>{blocked ?? run.seats.length + ' 席'} {!blocked && <ChevronRight size={17} />}</span>
-                      </button>
-                    )
-                  })}
-                  {!runs.some(run => (!outward || run.day !== outward.day || run.departure > outward.arrival) && run.seats.length >= count) &&
-                    <p role="alert">當天沒有合適班次，請改選日期或調整行程。</p>}
-                </>
-              )}
-            </section>
-          </main>
-        </>
+      {temporary && <p className="rp-alert">無法使用分頁儲存，重新整理將清除車票。</p>}
+      {notice && (
+        <p role="alert" className="rp-alert">
+          {notice}
+        </p>
+      )}
+      {expired && !wallet && (
+        <div role="alert" className="rp-alert">
+          原車次已發車或行程失效，請重新查詢。
+          <button onClick={() => restart()}>重新查詢</button>
+        </div>
+      )}
+      {!!changeFrom && !wallet && (
+        <div className="rp-change">
+          改票中　MR{changeFrom.ticket.id}　原票 {money(cost(changeFrom.ticket.legs))}
+          <button
+            onClick={() => {
+              update(newDraft(q))
+              go('pass', changeFrom.ticket.id)
+            }}
+          >
+            取消改票
+          </button>
+        </div>
+      )}
+      {page === 'tickets' && (draft.legs.length > 0 || changeFrom) && !expired && (
+        <div className="rp-change">
+          {monthDay(q.day)}　{stops[q.from]} → {stops[q.to]}
+          <button onClick={() => go(step)}>
+            {changeFrom ? '繼續改票' : '繼續訂票'}
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      )}
+      {(page === 'outbound' || page === 'return') && (
+        <SearchPage
+          book={book}
+          now={now}
+          first={page === 'return' ? trains[0] : undefined}
+          change={change}
+          select={choose}
+          back={() => go('outbound')}
+          details={popup}
+        />
+      )}
+      {page === 'seats' && (
+        <SeatChoice
+          key={index}
+          query={q}
+          trains={trains}
+          index={index}
+          picks={draft.legs}
+          set={assign}
+          step={(n) => go('seats', n + 1)}
+          back={() => go(q.round ? 'return' : 'outbound')}
+          next={() => go('review')}
+        />
+      )}
+      {page === 'review' && legs && (
+        <Review
+          query={q}
+          legs={legs}
+          original={changeFrom}
+          back={(n) => go('seats', n + 1)}
+          confirm={(payment) => commit('issue', payment)}
+        />
+      )}
+      {page === 'tickets' && (
+        <Wallet history={history} now={now} open={(e) => go('pass', e.ticket.id)} buy={() => restart()} />
+      )}
+      {(page === 'pass' || page === 'refund') && event && (
+        <TripRecord
+          event={event}
+          history={history}
+          now={now}
+          returning={page === 'refund'}
+          back={() => go('tickets')}
+          change={() => modify(event)}
+          refund={() => go('refund', event.ticket.id)}
+          keep={() => go('pass', event.ticket.id)}
+          accept={() => commit('refund')}
+          buy={() => restart(event.ticket.search)}
+          details={popup}
+        />
+      )}
+      <footer className="rp-footer">
+        <span>米徑鐵道　山海線</span>
+        <span>展示版　虛構車次與票價</span>
+      </footer>
+      {modal === 'reset' && (
+        <Dialog title="重設示範" close={close}>
+          <p>將清除本分頁的查詢、車票及改退票紀錄並回到明日班表。</p>
+          <div className="rp-tools">
+            <button onClick={close}>保留紀錄</button>
+            <button
+              onClick={() => {
+                save(newBook())
+                clock(Date.now())
+                go('outbound', undefined, true)
+              }}
+            >
+              確認重設
+            </button>
+          </div>
+        </Dialog>
+      )}
+      {modal && modal !== 'reset' && (
+        <Dialog title={modal.kind + ' ' + modal.code + ' 停靠資訊'} close={close}>
+          <LineDetail train={modal} />
+        </Dialog>
       )}
     </div>
   )
