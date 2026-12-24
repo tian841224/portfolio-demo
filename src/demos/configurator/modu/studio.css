@@ -84,15 +84,15 @@
   outline-color: white;
   box-shadow: inset 0 0 0 6px #21211e;
 }
-.mo-tools {
+.modu-tools {
   gap: clamp(6px, 1vw, 20px);
 }
-.mo-tools button {
+.modu-tools button {
   white-space: nowrap;
   font-size: 13px;
   padding-inline: 3px;
 }
-.mo-tools button[aria-pressed='true'] {
+.modu-tools button[aria-pressed='true'] {
   color: var(--deep);
   border-bottom: 2px solid;
   font-weight: 650;
@@ -112,7 +112,7 @@
 .modu > .mo-error {
   text-align: center;
 }
-.mo-notice:not(:empty) {
+.modu-notice:not(:empty) {
   position: fixed;
   z-index: 5;
   bottom: 16px;
@@ -406,13 +406,13 @@
   margin: 0;
 }
 @media (min-width: 851px) and (max-width: 1180px) {
-  .mo-tools {
+  .modu-tools {
     justify-content: center;
   }
-  .mo-tools span {
+  .modu-tools span {
     display: none;
   }
-  .mo-tools button {
+  .modu-tools button {
     font-size: 13px;
   }
   .modu nav button span {
@@ -451,13 +451,13 @@
   .mo-inspector {
     display: block;
   }
-  .mo-tools {
+  .modu-tools {
     justify-content: center;
   }
-  .mo-tools span {
+  .modu-tools span {
     display: none;
   }
-  .mo-tools button {
+  .modu-tools button {
     margin-inline: 6px;
   }
   .mo-values {
@@ -544,13 +544,13 @@
   .modu nav button span {
     display: none;
   }
-  .mo-tools {
+  .modu-tools {
     gap: 0;
     left: 2%;
     right: 2%;
     justify-content: space-evenly;
   }
-  .mo-tools button {
+  .modu-tools button {
     margin: 0;
     padding-inline: 2px;
     font-size: 12px;
@@ -603,14 +603,14 @@
     }
   }
   .mo-part,
-  .mo-notice:not(:empty),
+  .modu-notice:not(:empty),
   .mo-drawing {
     animation: mo-sheet-in 190ms ease-out;
   }
   .mo-swatches button,
   .mo-presets button,
   .mo-kinds button,
-  .mo-tools button {
+  .modu-tools button {
     transition:
       color 150ms,
       border-color 150ms,
@@ -664,16 +664,16 @@
   background: linear-gradient(to bottom, #fbfaf6cc, transparent 19%, transparent 79%, #fbfaf6cc);
 }
 .mo-show[data-room='true'] .mo-ruler span,
-.mo-show[data-room='true'] .mo-tools span {
+.mo-show[data-room='true'] .modu-tools span {
   color: #3a3b36;
 }
-.mo-show[data-room='true'] .mo-tools {
+.mo-show[data-room='true'] .modu-tools {
   bottom: 3%;
 }
-.mo-show[data-room='true'] .mo-tools span {
+.mo-show[data-room='true'] .modu-tools span {
   padding-inline: 6px;
 }
-.mo-show[data-room='true'] .mo-tools button[aria-pressed='true'] {
+.mo-show[data-room='true'] .modu-tools button[aria-pressed='true'] {
   color: #143a89;
 }
 @media (max-width: 850px) {
@@ -684,7 +684,7 @@
     top: 4%;
     right: 5%;
   }
-  .mo-show[data-room='true'] .mo-tools {
+  .mo-show[data-room='true'] .modu-tools {
     bottom: 0;
   }
 }

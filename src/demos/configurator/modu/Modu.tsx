@@ -214,7 +214,7 @@ export default function Modu() {
           </aside>
         </main>
       )}
-      <div className="mo-notice" role="status">
+      <div className="modu-notice" role="status">
         {notice}
       </div>
     </div>

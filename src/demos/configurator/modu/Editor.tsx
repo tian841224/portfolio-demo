@@ -204,7 +204,7 @@ export function Stage({
           </Suspense>
         )}
       </div>
-      <div className="mo-tools">
+      <div className="modu-tools">
         <span>{drawing ? '尺寸示意・cm' : flat ? '點選格位編輯' : '拖曳旋轉，點選格位編輯'}</span>
         {visual && <button onClick={reset}>回正</button>}
         {!failed && (
