@@ -68,7 +68,7 @@ export function PortalPage() {
   const [params, setParams] = useSearchParams()
   const { state } = useLocation()
   const type = currentType(params)
-  const tabKey = ['shop', 'pos', 'booking', 'dashboard', 'course'].includes(type.id) ? 'industry' : 'category'
+  const tabKey = type.categories.length > 1 ? 'category' : 'industry'
   const category = params.get(tabKey)
   const filterOptions = filtersFor(type.entries)
   const industries = type.id === 'pos'

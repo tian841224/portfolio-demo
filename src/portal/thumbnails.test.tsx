@@ -26,27 +26,42 @@ test('每個主題只屬於一個類型，形象網站收錄 23 件、購物網�
     .toEqual(['salon-01', 'product-01', 'studio-01', 'brasa-01', 'luma-01', 'aoba-01', 'hanahi-01'])
 })
 
-test('目錄的七個主要入口與兩個延伸類型均可瀏覽，收起時保留目前類型', () => {
+test('作品類型依目錄順序顯示件數，切換類型後標記目前頁面', () => {
   open()
   const navigation = within(screen.getByRole('navigation', { name: '網站類型' }))
-  const names = () => navigation.getAllByRole('link').map(link => link.textContent)
-  expect(names()).toEqual(['形象網站', '購物網站8', 'POS 系統4', '預約系統2', '後台管理2', '線上課程1', 'AI 助理'])
-  fireEvent.click(navigation.getByRole('button', { name: '更多類型' }))
-  expect(names().slice(7)).toEqual(['房地產', '個人作品集'])
+  const available = directory.filter(type => type.entries.length)
+  expect(navigation.getAllByRole('link').slice(0, available.length).map(link => link.textContent))
+    .toEqual(available.map(type => type.label + (type.id === 'identity' ? '' : type.entries.length)))
+  const more = navigation.queryByRole('button', { name: '更多類型' })
+  if (more) fireEvent.click(more)
+  expect(navigation.getAllByRole('link')).toHaveLength(directory.length)
   fireEvent.click(navigation.getByRole('link', { name: '房地產' }))
-  fireEvent.click(navigation.getByRole('button', { name: '收起類型' }))
+  if (more) fireEvent.click(navigation.getByRole('button', { name: '收起類型' }))
   expect(navigation.getByRole('link', { name: '房地產' }).getAttribute('aria-current')).toBe('page')
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('房地產')
 })
 
-test('尚未上線的類型只顯示流程、版型與規劃狀態，不提供空的體驗連結', () => {
-  open('/?type=ai-chat')
-  expect(screen.getByText('規劃中，尚未開放操作')).toBeTruthy()
-  expect(screen.getByText('提出問題')).toBeTruthy()
-  expect(screen.getByText(/浮動客服/)).toBeTruthy()
-  expect(screen.queryByRole('article')).toBeNull()
-  fireEvent.click(screen.getByRole('link', { name: '形象網站' }))
-  expect(screen.getAllByRole('article')).toHaveLength(23)
+test.each(directory.filter(type => type.id !== 'identity' && type.id !== 'shop'))('從 $label 目錄直接開啟作品，規劃中的類型只顯示流程', type => {
+  open('/?type=' + type.id)
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(type.label)
+  if (!type.entries.length) {
+    expect(screen.getByText('規劃中，尚未開放操作')).toBeTruthy()
+    for (const step of type.flow) expect(screen.getByText(step)).toBeTruthy()
+    expect(screen.queryByRole('article')).toBeNull()
+    return
+  }
+  expect(screen.queryByText('規劃中，尚未開放操作')).toBeNull()
+  expect(screen.getAllByRole('article')).toHaveLength(type.entries.length)
+  const tabs = within(screen.getByRole('group', { name: '細分類型' })).getAllByRole('button').map(button => button.textContent)
+  for (const demo of type.entries) {
+    const link = screen.getByRole('link', { name: '體驗 ' + demo.name })
+    expect(link.getAttribute('href')).toBe(demo.path)
+    const images = [...link.querySelectorAll('img')]
+    expect(images).toHaveLength(2)
+    expect(images[0].src).not.toBe(images[1].src)
+    expect(images[1].getAttribute('loading')).toBe('lazy')
+    expect(demo.industry.some(industry => tabs.includes(industry))).toBe(true)
+  }
 })
 
 test('從產品細分類回到全部可直接開啟所有品牌，封面使用主圖和情境照', () => {

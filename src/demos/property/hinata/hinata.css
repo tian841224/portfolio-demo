@@ -1,0 +1,168 @@
+.hinata {
+  --paper: #faf9f5;
+  --ink: #35372e;
+  --faded: #726f63;
+  --ember: #994920;
+  --rule: #d9d6ca;
+  --serif: 'Noto Serif TC', 'Noto Serif CJK TC', serif;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: calc(100svh - var(--demo-bar, 0px));
+  font: 400 15px/1.7 'Noto Sans TC', sans-serif;
+  padding: 0 max(4.5%, (100% - 1440px) / 2) 40px;
+}
+.hinata button, .hinata select, .hinata input { cursor: pointer; touch-action: manipulation; }
+.hinata button:disabled { cursor: default; color: var(--faded); }
+.hinata button:focus-visible, .hinata select:focus-visible, .hinata input:focus-visible {
+  outline: 2px solid var(--ember); outline-offset: 3px;
+}
+.hi-head, .hi-head nav, .hi-head button, .hi-logo, .hi-gallery figcaption, .hi-gallery figcaption > div, .hi-gallery button,
+.hi-title, .hi-title button, .hi-info footer, .hi-info footer > div, .hinata .hi-action,
+.hi-panel header, .hi-filters, .hi-filters label, .hi-location, .hi-actions {
+  display: flex; align-items: center;
+}
+.hi-head { height: clamp(90px, 12vh, 130px); gap: 30px; }
+.hi-logo { gap: 12px; font: 500 22px/1.4 var(--serif); letter-spacing: .17em; }
+.hi-logo svg { color: var(--ember); }
+.hi-logo small { display: block; font: 500 10px/1.5 Georgia, serif; letter-spacing: .75em; padding-left: 2px; }
+.hi-head > span { font-size: 12px; color: var(--faded); letter-spacing: .1em; }
+.hi-head nav { margin-left: auto; gap: 32px; }
+.hi-head button { min-height: 44px; gap: 10px; font-size: 14px; letter-spacing: .06em; }
+.hi-head button:hover, .hi-title button:hover, .hi-gallery figcaption button:hover, .hi-panel header button:hover { color: var(--ember); }
+.hi-main { display: grid; grid-template-columns: minmax(0, 1.78fr) minmax(365px, 1fr); gap: 5%; }
+.hi-gallery { display: flex; flex-direction: column; min-width: 0; }
+.hi-photo { position: relative; isolation: isolate; overflow: hidden; background: #e6dfd2; touch-action: pan-y; }
+.hi-main .hi-photo { flex: 1; min-height: clamp(410px, 62svh, 720px); }
+.hi-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.hi-photo button {
+  position: absolute; top: 22px; right: 22px; width: 42px; height: 42px;
+  justify-content: center; background: #20170666; color: white; border-radius: 50%;
+}
+.hi-photo button:hover { background: #201706aa; }
+.hi-gallery figcaption { justify-content: space-between; gap: 12px; padding-top: 20px; }
+.hi-gallery figcaption > div:first-child { gap: 18px; }
+.hi-gallery figcaption strong { white-space: nowrap; font: 500 20px/1.5 var(--serif); letter-spacing: .09em; }
+.hi-gallery figcaption span { color: var(--faded); font-size: 14px; }
+.hi-gallery figcaption > div:last-child { flex-shrink: 0; gap: 5px; }
+.hi-gallery figcaption > div:last-child span { letter-spacing: .07em; font: 400 14px/1.4 Georgia, serif; }
+.hi-gallery figcaption button { justify-content: center; width: 42px; height: 42px; }
+
+.hi-info { display: flex; flex-direction: column; }
+.hi-types { display: flex; border-bottom: 1px solid var(--rule); gap: 32px; }
+.hi-types button { color: var(--faded); padding: 8px 2px 16px; border-bottom: 2px solid transparent; margin-bottom: -1px; letter-spacing: .06em; }
+.hi-types button[aria-pressed=true], .hi-types button:hover { color: var(--ember); border-color: currentColor; }
+.hi-title { justify-content: space-between; margin-block: clamp(20px, 3.7svh, 48px) 10px; }
+.hi-title h1 { font: 500 clamp(40px, 3.6vw, 58px)/1.3 var(--serif); letter-spacing: .15em; }
+.hi-title button { gap: 10px; min-height: 40px; font-size: 16px; letter-spacing: .08em; border-bottom: 1px solid var(--rule); }
+.hi-area { font-size: 14px; color: var(--faded); }
+.hi-plan { width: 100%; position: relative; margin-block: auto; }
+.hi-plan svg { width: 100%; }
+.hi-plan button {
+  position: absolute; transform: translate(-50%, -50%); padding: 12px; background: transparent;
+  isolation: isolate; white-space: nowrap; font-size: 13px; color: #413c35; font-weight: 500;
+}
+.hi-plan button::before {
+  content: ''; position: absolute; inset: 8px 1px; z-index: -1;
+  background: #fffef9f7; box-shadow: 0 2px 9px #4c361926; border: 1px solid #dfd9ca;
+}
+.hi-plan button:hover, .hi-plan button[aria-pressed=true] { color: white; }
+.hi-plan button:hover::before, .hi-plan button[aria-pressed=true]::before { background: var(--ember); border-color: var(--ember); }
+.hi-info footer { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 23px; justify-content: space-between; }
+.hi-info footer > div { gap: 8px; align-items: baseline; }
+.hi-info footer span { color: var(--faded); font-size: 13px; }
+.hi-info footer strong { font: 400 clamp(26px, 2.3vw, 38px)/1.25 Georgia,serif; }
+.hinata .hi-action { min-height: 53px; justify-content: center; gap: 18px; padding: 12px 24px; background: #363e32; color: white; letter-spacing: .09em; }
+.hinata .hi-action:enabled:hover { background: #545f47; }
+.hinata .hi-action:disabled { background: #e9e7df; color: #736f62; }
+
+body:has(.hi-panel[open]) { overflow: hidden; }
+.hi-panel { border: none; background: var(--paper); color: var(--ink); margin: auto; width: min(520px, 94vw); max-height: 88dvh; }
+.hi-panel::backdrop { background: #17150f9c; }
+.hi-panel > div { padding: clamp(22px, 3.2vw, 40px); }
+.hi-panel header { justify-content: space-between; margin-bottom: 22px; }
+.hi-panel h2 { font: 500 clamp(21px, 2vw, 27px)/1.5 var(--serif); letter-spacing: .1em; }
+.hi-panel header button { padding: 10px; margin-right: -10px; }
+.hi-panel select { padding: 7px 4px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.hi-panel input { accent-color: var(--ember); width: 17px; height: 17px; }
+.hi-filters { justify-content: space-between; font-size: 14px; margin-bottom: 20px; }
+.hi-filters label { gap: 9px; }
+.hi-rows button { width: 100%; display: grid; grid-template-columns: 50px auto 1fr auto; align-items: center; gap: 16px; padding-block: 16px; border-top: 1px solid var(--rule); text-align: left; }
+.hi-rows button:hover { color: var(--ember); }
+.hi-rows strong { font: 400 23px/1.25 Georgia,serif; }
+.hi-rows span:last-of-type { text-align: right; }
+.hi-panel small { display: block; font-size: 12px; color: var(--faded); }
+.hi-empty { padding-block: 40px; text-align: center; }
+.hi-link { color: var(--ember); text-decoration: underline; text-underline-offset: .35em; min-height: 40px; }
+.hi-table { width: 100%; font-size: 14px; }
+.hi-table th { color: var(--faded); font-weight: 400; }
+.hi-table td, .hi-table th { padding: 10px 2px; text-align: center; }
+.hi-table th:first-child { text-align: left; }
+.hi-table tbody tr { border-top: 1px solid var(--rule); }
+.hi-difference { text-align: center; font: 500 18px/1.5 var(--serif); padding-top: 14px; }
+.hi-panel fieldset { display: flex; gap: 7px; padding-bottom: 22px; }
+.hi-panel legend { font-size: 14px; margin-bottom: 9px; }
+.hi-panel fieldset button { flex: 1; font-size: 14px; border: 1px solid var(--rule); padding: 12px 2px; }
+.hi-panel fieldset button[aria-pressed=true], .hi-panel fieldset button:enabled:hover { background: #f7ecdf; color: var(--ember); border-color: var(--ember); }
+.hi-panel fieldset button:disabled { background: #eeeae3; }
+.hi-panel p:not(.hi-location, .hi-difference) { color: var(--faded); font-size: 14px; }
+.hi-location { gap: 8px; margin-bottom: 24px; color: var(--ember); }
+.hi-time { font: 500 24px/1.5 var(--serif); margin-block: 20px 8px; }
+.hi-panel .hi-action { margin-top: 26px; width: 100%; }
+.hi-actions { margin-top: 26px; justify-content: space-between; }
+.hi-actions .hi-action { width: auto; margin: 0; }
+.hi-zoom { width: min(115svh, 94vw); max-height: 96svh; }
+.hi-zoom > div { padding: 16px; }
+.hi-zoom header { margin: 0 0 12px; }
+.hi-zoom h2 { font: 500 15px/1.6 var(--serif); }
+.hi-zoom .hi-photo { aspect-ratio: 1.5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hi-photo img { animation: hinata-photo .45s ease; }
+  @keyframes hinata-photo { from { opacity: .45; } }
+  .hinata button { transition: color .18s, background-color .18s, border-color .18s; }
+}
+@media (max-width: 1050px) {
+  .hi-main { gap: 3%; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); }
+  .hi-gallery figcaption > div:first-child { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .hi-gallery figcaption span { font-size: 13px; }
+  .hi-gallery figcaption > div:last-child { gap: 0; }
+  .hi-area { font-size: 13px; }
+  .hi-plan { margin-block: auto; }
+  .hi-main .hi-photo { min-height: clamp(360px, 49svh, 540px); }
+  .hi-info footer .hi-action { padding-inline: 16px; gap: 8px; }
+}
+@media (max-width: 760px) {
+  .hinata { padding-bottom: 26px; }
+  .hi-head { height: 74px; gap: 10px; }
+  .hi-head > span { font-size: 11px; letter-spacing: 0; }
+  .hi-head > span > span { display: none; }
+  .hi-logo { font-size: 17px; gap: 6px; }
+  .hi-logo svg { width: 34px; }
+  .hi-logo small { font-size: 8px; }
+  .hi-head nav { gap: 16px; }
+  .hi-head nav button { font-size: 13px; gap: 5px; letter-spacing: 0; }
+  .hi-main { display: flex; flex-direction: column; gap: 18px; }
+  .hi-main .hi-photo { min-height: unset; flex: none; aspect-ratio: 1.38; }
+  .hi-photo button { top: 10px; right: 10px; }
+  .hi-gallery figcaption { padding-top: 10px; }
+  .hi-gallery figcaption span { font-size: 12px; }
+  .hi-gallery figcaption button { width: 36px; }
+  .hi-gallery figcaption strong { font-size: 17px; }
+  .hi-gallery figcaption > div:first-child span { display: none; }
+  .hi-types { justify-content: space-around; gap: 0; }
+  .hi-types button { flex: 1; font-size: 14px; padding-bottom: 10px; }
+  .hi-title { margin-block: 16px 4px; }
+  .hi-title h1 { font-size: 32px; }
+  .hi-title button { font-size: 14px; }
+  .hi-plan { max-width: 400px; margin: 12px auto; }
+  .hi-info footer { margin-top: 0; padding-top: 14px; }
+  .hi-info footer .hi-action { font-size: 14px; }
+  .hi-rows button { grid-template-columns: 34px auto 1fr auto; gap: 10px; font-size: 14px; }
+  .hi-panel fieldset button { font-size: 12.5px; padding: 9px 5px; }
+  .hi-table { font-size: 13px; }
+  .hi-filters label { gap: 5px; }
+}
+@media (max-width: 420px) {
+  .hi-head nav button svg { display: none; }
+  .hi-info footer .hi-action { letter-spacing: .02em; }
+}

@@ -280,6 +280,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('hue'),
     Page: lazy(() => import('./course/hue/Hue.tsx')),
   },
+  {
+    id: 'property-hinata',
+    category: 'property',
+    name: '日向小宅 HINATA',
+    path: '/demos/property/hinata',
+    industry: ['建案', '住宅', '房地產'],
+    style: ['日式', '建築攝影'],
+    color: ['暖白', '木色'],
+    layout: '選戶平面圖',
+    features: ['戶別比較', '預算篩選', '可售查詢', '格局導覽', '預約看屋', '改期取消'],
+    Preview: systemPreview('hinata'),
+    Page: lazy(() => import('./property/hinata/Hinata.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
