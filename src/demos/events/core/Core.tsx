@@ -31,7 +31,7 @@ function Session({talk,selected,details,toggle,grid}:{
 }) {
   return <article className={'cr-session'+(selected?' cr-selected':'')}
     data-period={talk.start<720?'am':'pm'} style={grid?{gridColumn:2+talk.room,gridRow:(1+(talk.start-570)/15)+' / span '+(talk.end-talk.start)/15}:undefined}>
-    <button className="cr-open" onClick={details} aria-label={talk.title}>
+    <button className="cr-open" onClick={details}>
       <span className="cr-timing"><time>{when(talk)}</time><Room room={talk.room}/></span>
       <span className="cr-desc">
         <strong>{talk.title}</strong>
