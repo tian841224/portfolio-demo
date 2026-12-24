@@ -443,6 +443,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('forge'),
     Page: lazy(() => import('./operations/forge/Forge.tsx')),
   },
+  {
+    id: 'events-core',
+    category: 'events',
+    name: '核聚 CORE ’27',
+    path: '/demos/events/core',
+    industry: ['技術研討會', '設計', '軟體開發'],
+    style: ['動態線框', '實驗字體'],
+    color: ['靛藍', '白色', '硃紅'],
+    layout: '雙日三軌會議議程',
+    features: ['講者搜尋', '議題篩選', '個人議程', '衝突比較', '匯出行事曆', '會前提醒'],
+    Preview: systemPreview('core'),
+    Page: lazy(() => import('./events/core/Core.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
