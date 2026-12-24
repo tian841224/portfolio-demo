@@ -358,19 +358,20 @@
   border-left: 1px solid var(--line);
 }
 .fl-write {
+  --inset: 15px;
+  --entry-height: 62px;
+  position: relative;
   border-radius: 12px;
-  border: 1px solid #cecdc7;
-  padding: 12px 14px;
-  box-shadow: 0 3px 9px #37352709;
+  box-shadow: inset 0 0 0 1px #cecdc7, 0 3px 9px #37352709;
 }
 .fl-write:focus-within {
-  border-color: #8b6e5e;
-  box-shadow: 0 0 0 3px #ae38260e;
+  box-shadow: inset 0 0 0 1px #8b6e5e, 0 0 0 3px #ae38260e;
 }
 .fl-write input {
   width: 100%;
-  display: block;
-  padding: 4px 0;
+  min-width: 0;
+  min-height: var(--entry-height);
+  padding-inline: var(--inset) calc(var(--inset) + 44px);
 }
 .fl-write input:focus-visible {
   outline: 0;
@@ -384,14 +385,17 @@
   color: var(--gray);
 }
 .fl-write button {
-  background: var(--red);
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  right: calc(var(--inset) - 4px);
+  border: 4px solid transparent;
+  background: var(--red) padding-box;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   color: white;
 }
 .fl-write button:enabled:hover {
-  background: #862818;
+  background-color: #862818;
   color: white;
 }
 .fl-composer > small {
@@ -1108,7 +1112,8 @@
     padding-inline: 8px;
   }
   .fl-write {
-    padding: 8px 12px;
+    --inset: 13px;
+    --entry-height: 54px;
   }
   .fl-composer {
     padding-block: 6px 12px;
