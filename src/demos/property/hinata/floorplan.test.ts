@@ -1,4 +1,5 @@
 import {
+  casing,
   centre,
   chairFoot,
   dining,
@@ -10,6 +11,7 @@ import {
   jamb,
   ping,
   units,
+  walls,
   windows,
   type Rect,
 } from './dimensions'
@@ -75,6 +77,39 @@ for (const layout of ['east', 'west'] as const) {
         expect(pieces.filter((rect) => overlaps(rect, opening))).toEqual([])
       }
       expect(f.media[3]).toBeLessThan(hall[1])
+    })
+
+    test('直徑 75 公分可沿玄關與走道連續抵達十五個日常使用位置', () => {
+      // Each route starts at the entrance or a point on the shared spine.
+      // The shortest distance from an axis-aligned segment to a box checks
+      // the entire swept disc, including bends, without sampling a grid.
+      type Point = readonly [x: number, z: number]
+      const spine: Point[] = [[155,217],[155,213],[155,201],[155,169],[155,140],[201,140],[328,140]]
+      const routes: Record<string, Point[]> = {
+        玄關餐區走道: spine,
+        開放廚房與檯前: [[155,201],[120,201],[83,201],[83,198]],
+        客廳與茶几: [[155,140],[153,140],[153,88],[153,92],[139,92]],
+        主臥床尾與拉門衣櫃: [[258,140],[258,84],[258,75],[261,75],[250,75],[250,69]],
+        衛浴與淋浴: [[234,140],[234,181],[237,181],[237,224],[235,224]],
+        書房或次臥與書桌: [[281,140],[281,184],[277,184],[286,184],[286,190]],
+      }
+      const obstacles = [...walls, ...casing, ...furniture(layout)]
+      for (const [label, path] of Object.entries(routes)) {
+        for (let i = 1; i < path.length; i++) {
+          const [x, z] = path[i - 1]
+          const [xx, zz] = path[i]
+          expect(x === xx || z === zz).toBe(true)
+          const left = Math.min(x, xx), right = Math.max(x, xx)
+          const top = Math.min(z, zz), bottom = Math.max(z, zz)
+          let clearance = Math.min(left - 47, 352 - right, top - 30, 238 - bottom)
+          for (const [a, b, c, e] of obstacles) {
+            const dx = Math.max(a - right, left - c, 0)
+            const dz = Math.max(b - bottom, top - e, 0)
+            clearance = Math.min(clearance, Math.hypot(dx, dz))
+          }
+          expect((2 * clearance) / u, label + ' 第 ' + i + ' 段').toBeGreaterThanOrEqual(0.75)
+        }
+      }
     })
 
     test('餐椅後方與冰箱、爐台、茶几間保留至少 75 公分', () => {

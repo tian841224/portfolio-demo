@@ -29,6 +29,7 @@
 - [永和住宅](https://github.com/twd040517-a11y/nagi-design/blob/HEAD/Images/yonghe-residence-serene-light-1.jpg)與[淡水住宅](https://github.com/twd040517-a11y/nagi-design/blob/HEAD/Images/tamsui-hongfengqing-arch-curves-3.jpg)的窗紗、採光與天花收邊，作為雙層窗簾、遮簾盒與牆角明暗的參考。
 - [木柵](https://github.com/yulife1289-dev/chihchiehlai-portfolio/blob/HEAD/assets/projects/muzha-yuanli/10.jpg)、[南京](https://github.com/yulife1289-dev/chihchiehlai-portfolio/blob/HEAD/assets/projects/nanjing-xie/01.jpg)及[國泰](https://github.com/WayneWang-design/waynewang-design.github.io/blob/HEAD/uploads/guotai/02.jpg)的室內實拍，用於比較木作接縫、櫃體尺度、走道寬度和局部照明。模型以參數化幾何自行搭建，沒有載入案例照片。
 - 三維空間與平面圖共用 400 × 262 座標。依室內坪數與牆心線校準，A 戶約每公尺 35.4 單位，B 戶約每公尺 31.8 單位並左右鏡射。行走碰撞使用牆和家具的簡化包圍盒，室內配置及採光皆為示意。
+- 模型走道淨寬約為 A 戶 96 公分、B 戶 107 公分，主臥床尾到衣櫃約為 119、163 公分。測試將直徑 75 公分的圓沿玄關、餐廚、客廳、走道與房門的固定折線移動，檢查沿途與牆面、門框、家具的最小間距，涵蓋衣櫃前、淋浴處及書桌旁等十五個位置。這些數字取自虛構模型，不能用於判定無障礙法規或實際通行條件。
 - 兩戶分別預先計算窗外日光、室內燈具、接觸陰影與五次漫反射。瀏覽器讀取 2048 × 2048 的 `light-east.webp`、`light-west.webp`，再隨相機即時繪製紋理、表面光澤及衛浴鏡面。光照圖不含相機視角，每個位置均可自由轉向。
 
 ### 更新光照圖
