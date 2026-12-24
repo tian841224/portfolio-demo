@@ -1,18 +1,31 @@
-import { Suspense } from 'react'
+import { Suspense, useLayoutEffect } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { ErrorBoundary } from './demos/ErrorBoundary.tsx'
 import { PortalPage } from './portal/PortalPage.tsx'
-import { demos } from './demos/registry.ts'
+import { DemoOrigin, usePortalReturn } from './portal/usePortalReturn.ts'
+import { demos, websiteTypes, type Demo } from './demos/registry.ts'
 
-function DemoReturn({ id }: { id?: string }) {
-  const { state } = useLocation()
-  const search = state?.portalSearch
+function DemoReturn() {
+  const link = usePortalReturn()
   return (
     <div className="demo-return">
-      <Link to={{ pathname: '/', search }} state={id && search !== undefined ? { focusDemo: id } : null}>
-        ← 返回展示中心
-      </Link>
+      <Link {...link}>← 返回展示中心</Link>
     </div>
+  )
+}
+
+function DemoPage({ demo }: { demo: Demo }) {
+  const type = websiteTypes.find(entry => entry.categories.includes(demo.category))!
+  useLayoutEffect(() => {
+    const original = document.title
+    document.title = demo.name + ' ｜ ' + type.label
+    return () => { document.title = original }
+  }, [demo, type])
+  return (
+    <DemoOrigin.Provider value={{ id: demo.id, type: type.id }}>
+      {!demo.path.startsWith('/demos/pos/') && <DemoReturn />}
+      <demo.Page />
+    </DemoOrigin.Provider>
   )
 }
 
@@ -34,17 +47,8 @@ export function App() {
               </>
             }
           />
-          {demos.map(({ id, path, Page }) => (
-            <Route
-              key={id}
-              path={path}
-              element={
-                <>
-                  {!path.startsWith('/demos/pos/') && <DemoReturn id={id} />}
-                  <Page />
-                </>
-              }
-            />
+          {demos.map(demo => (
+            <Route key={demo.id} path={demo.path} element={<DemoPage demo={demo} />} />
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

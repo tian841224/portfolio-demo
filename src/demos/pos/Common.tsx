@@ -1,18 +1,20 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ArrowLeft, Clock3, History, Minus, PanelsTopLeft, Plus, RotateCcw, Search, Trash2, X } from 'lucide-react'
+import { usePortalReturn } from '../../portal/usePortalReturn.ts'
 import type { Product } from '../../features/pos.ts'
 import type { Register } from './useRegister.ts'
 import './pos.css'
 
 export function DemoBar({ register: r, children, onReturn }: {
-  register: Register; children?: ReactNode; onReturn?: () => void
+  register: Pick<Register, 'show'>; children?: ReactNode; onReturn?: () => void
 }) {
-  const { state, pathname } = useLocation()
+  const { pathname } = useLocation()
   const booking = pathname.endsWith('/salon')
+  const link = usePortalReturn(booking ? 'booking' : 'pos')
   useEffect(() => { document.documentElement.scrollTop = 0 }, [])
   return <div className="pos-demo">
-    <Link to={'/' + (state?.portalSearch || '?type=' + (booking ? 'booking' : 'pos'))}><ArrowLeft size={14} />返回展示中心</Link>
+    <Link {...link}><ArrowLeft size={14} />返回展示中心</Link>
     <span className="pos-demo-mid">
       {children ?? <span>{booking ? '預約系統展示版' : 'POS 系統展示版'}</span>}
       {onReturn && <button className="pos-demo-return" onClick={onReturn}><ArrowLeft size={14} />返回收銀</button>}
