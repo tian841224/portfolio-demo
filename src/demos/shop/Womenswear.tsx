@@ -196,7 +196,7 @@ export function Friday({ s }: ShopProps) {
       </header>
       <section className="fc-feature">
         <div>
-          <img src={imagePath('friday', 'cover')} alt="台北滑板場，雙線紅球衣和綠色立領外套" />
+          <img src={imagePath('friday', 'cover')} alt="穿雙線紅球衣和寬版牛仔褲的女子躍起上籃" />
           <span>TAIPEI　/　DROP 01</span>
           <h1>
             OFF THE
