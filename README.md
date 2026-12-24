@@ -23,7 +23,7 @@
 | `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、現場報工、品檢、庫存、維修和批號追溯 |
 | `#/demos/configurator/modu` | 合間 MODU 的空間丈量、立體模組櫃、開門及走道檢查、版本比較與估價單 |
 | `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運開單、地圖派車、司機任務、異常重派與簽收憑單 |
-| `#/demos/dashboard/flux` | 電境 Flux 的家庭用電管理、設備開關、電動車充電時段與電費比較 |
+| `#/demos/dashboard/flux` | 電境 Flux 的全屋用電、跨夜充電計畫、儲能與電價設定、費用比較及充電紀錄 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、今日櫃檯、訂房紀錄、住宿帳務與房務管理 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的點餐收銀、咖啡吧和烘焙台、取餐看板、交易與店務管理 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、訂位入座、分道出單、轉桌、廚房與依席分帳 |
@@ -66,7 +66,7 @@
 
 地圖與任務清單的並列方式參考 [Fleetbase Fleet-Ops](https://github.com/fleetbase/fleetbase)，路線配色與站點標籤參考 [FleetOS](https://github.com/SumanKumar5/fleet-tracking-dashboard)。街道、河道與路線均為本專案原創 SVG（`src/demos/dashboard/dispatch/CityMap.tsx`），兩張目錄圖取自模擬畫面。所有地址及車輛位置都是示意資料，不使用定位服務。
 
-**電境 Flux** 模擬有太陽能、儲能電池及車位充電器的家庭。先從正午住宅上的標示找出最耗電的設備，試試夜間充電，再選擇建議的省錢時段，從「比較電費」查看一日差額。按住宅上的標示或設備名稱可切換各項設定。[設備、試算與參考資料](src/demos/dashboard/flux/README.md)說明逐時發電、儲能及分時電價假設。
+**電境 Flux** 在「全屋」查看哪台設備用電最多。到[充電計畫](https://portfolio.tian1224.com/#/demos/dashboard/flux?view=plan)設定今晚到家和明早出發時間，試著提早拔槍或換一個啟動時段。用「比較電費」看整戶的支出，回到充電紀錄查看車輛額外花費和每小時的供電來源。設定分時費率及保留備援後，先前的紀錄仍依當時條件計算。[設備、費率與試算方式](src/demos/dashboard/flux/README.md)列出範例假設。
 
 **泊岸旅宿 TIDE** 從 10 月 7 日的[排房日曆](https://portfolio.tian1224.com/#/demos/dashboard/tide)選 201 房的楊書妤，依提示替前一組旅客加購早餐、結清客帳及退房。房務通過驗收後，再為楊書妤辦理入住。每天「交班」前都能查核按付款方式分列的收支與未處理訂單。
 
