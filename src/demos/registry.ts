@@ -31,7 +31,7 @@ export const categories = {
   services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
   configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
-  operations: ['生產管理', '訂單、工單排程、現場報工、品質管理、倉庫領用、機台維修與批號追溯'],
+  operations: ['生產與維運', '生產管理、工單排程、現場報工、倉儲收發、盤點、品質管理與機台維修'],
   takeout: ['線上點餐', '手搖飲、團單、自取、外帶'],
 } as const
 
@@ -477,6 +477,7 @@ export const demos: Demo[] = [
     id: 'operations-forge',
     category: 'operations',
     name: '工序 FORGE',
+    caption: '生產管理',
     path: '/demos/operations/forge',
     industry: ['精密加工', '製造業', '工廠管理'],
     style: ['工業設計', '工程圖學'],
@@ -485,6 +486,20 @@ export const demos: Demo[] = [
     features: ['製造執行 MES', '訂單轉工單', '物料清單 BOM', '甘特圖', '拖曳改派', '延遲模擬', '保養避讓', '最早空檔', '前後比較', '撤銷變更', '批號領退料', '庫存補貨', '現場報工', '機台維修', '品質管理', '首件與終檢', '隔離複驗', '報廢補製', '成品入庫', '出貨結案', '批號追溯', '匯出 CSV'],
     Preview: systemPreview('forge'),
     Page: lazy(() => import('./operations/forge/Forge.tsx')),
+  },
+  {
+    id: 'operations-depot',
+    category: 'operations',
+    name: '倉廊 LANE',
+    caption: '倉儲收發與盤點',
+    path: '/demos/operations/depot',
+    industry: ['倉儲', '物流', '電商出貨'],
+    style: ['等角透視', '工業設計'],
+    color: ['鈷藍', '鋼灰', '琥珀黃'],
+    layout: '立體貨架、揀貨路線與條碼工作台',
+    features: ['倉儲管理 WMS', '入貨單', '儲位上架', '批次揀貨', '條碼掃描', '分箱出貨', '拆封重裝', '盤點複核', '庫存履歷'],
+    Preview: systemPreview('depot'),
+    Page: lazy(() => import('./operations/depot/Depot.tsx')),
   },
   {
     id: 'events-core',
@@ -563,6 +578,6 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'services', label: '公共服務', categories: ['services'], flow: ['選擇需求', '查看對應服務', '確認預約或申請', '管理結果'] },
   { id: 'media', label: '數位出版', categories: ['media'], flow: ['探索專題', '閱讀圖文', '檢視細節', '整理收藏'] },
   { id: 'configurator', label: '產品客製', categories: ['configurator'], flow: ['挑選尺寸', '模擬外觀', '調整配件', '下載估價單'] },
-  { id: 'operations', label: '生產管理', categories: ['operations'], flow: ['接單與排程', '備料及開工', '檢驗與報工', '入庫與出貨', '批號追溯'] },
+  { id: 'operations', label: '生產與維運', categories: ['operations'], flow: ['接單與排程', '備料與揀貨', '檢驗與複核', '入庫與出貨', '作業追溯'] },
   { id: 'takeout', label: '線上點餐', categories: ['takeout'], flow: ['挑選品項', '客製化', '整理團單', '確認取餐'] },
 ]
