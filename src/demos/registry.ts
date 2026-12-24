@@ -26,6 +26,7 @@ export const categories = {
   property: ['房地產', '豪宅展示、地圖搜尋、建案介紹、租屋平台、房仲個人'],
   course: ['線上課程', '互動教室、課程商城、學習平台、講師品牌、影音教學、會員訂閱'],
   portfolio: ['個人作品集', '瀑布流、雜誌編排、全螢幕、極簡網格、創意互動'],
+  finance: ['金融理財', '個人網銀、金融卡與帳務、收支試算'],
 } as const
 
 export type Category = keyof typeof categories
@@ -332,6 +333,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('linmu'),
     Page: lazy(() => import('./portfolio/linmu/Linmu.tsx')),
   },
+  {
+    id: 'finance-yun',
+    category: 'finance',
+    name: '沄行 YUN Bank',
+    path: '/demos/finance/yun',
+    industry: ['銀行', '個人金融', '支付'],
+    style: ['雕刻版畫', '金融科技'],
+    color: ['墨綠', '黃銅金'],
+    layout: '金融卡與收支明細',
+    features: ['模擬轉帳', '額度控制', '卡片鎖定', '消費驗證', '交易明細', '授權試算'],
+    Preview: systemPreview('yun'),
+    Page: lazy(() => import('./finance/yun/Yun.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -352,4 +366,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'property', label: '房地產', categories: ['property'], flow: ['篩選物件', '比較格局與價格', '模擬預約看屋'] },
   { id: 'course', label: '線上課程', categories: ['course'], flow: ['選課試看', '加入課程', '追蹤進度', '查看測驗結果'] },
   { id: 'portfolio', label: '個人作品集', categories: ['portfolio'], flow: ['篩選作品', '查看案例', '預覽洽詢內容'] },
+  { id: 'finance', label: '金融理財', categories: ['finance'], flow: ['查看收支', '調整額度', '檢查授權結果', '模擬轉帳'] },
 ]

@@ -1,0 +1,103 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, expect, test } from 'vitest'
+import Yun from './Yun.tsx'
+import { authorize, balance, defaults, entries, validate } from './ledger.ts'
+
+afterEach(cleanup)
+const press = (name:string) => fireEvent.click(screen.getByText(name))
+const click = (name:string) => fireEvent.click(screen.getByLabelText(name))
+const change = (name:string,value:string) => fireEvent.change(screen.getByLabelText(name),{target:{value}})
+
+test('用卡授權依據情境、單筆限額與餘額決定，海外實體刷卡需同時啟用實體與海外交易', () => {
+  expect(authorize(defaults,'web',30000,30000)).toBe('')
+  expect(authorize(defaults,'store',30001,50000)).toContain('刷卡上限')
+  expect(authorize(defaults,'atm',10001,50000)).toContain('提款上限')
+  expect(authorize(defaults,'web',20000,10000)).toContain('餘額不足')
+  expect(authorize(defaults,'abroad',1000,10000)).toContain('已關閉')
+  const card={...defaults,allowed:{...defaults.allowed,store:false,abroad:true}}
+  expect(authorize(card,'abroad',1000,10000)).toContain('需要開啟實體刷卡')
+  expect(authorize({...defaults,frozen:true},'web',500,10000)).toContain('暫停')
+})
+
+test('翻面並暫停用卡，恢復原先的情境設定，重設展示恢復預設值', () => {
+  render(<Yun/>)
+  press('翻至背面')
+  expect(screen.getByLabelText(/末四碼 1786，翻回正面/)).toBeTruthy()
+  const online = screen.getByText('網路刷卡')
+  fireEvent.click(online)
+  expect(online.getAttribute('aria-checked')).toBe('false')
+  press('暫停用卡')
+  click('關閉')
+  expect(online).toHaveProperty('disabled',false)
+  press('暫停用卡')
+  press('確認暫停')
+  expect(online).toHaveProperty('disabled',true)
+  press('恢復用卡')
+  press('確認恢復')
+  expect(online.getAttribute('aria-checked')).toBe('false')
+  click('重設展示')
+  expect(online.getAttribute('aria-checked')).toBe('true')
+  expect(screen.getByText('翻至背面')).toBeTruthy()
+})
+
+test('調整上限後，可當場試算通過和被拒絕的交易', () => {
+  render(<Yun/>)
+  press('調整限額')
+  change('單筆刷卡上限','1000')
+  press('儲存限額')
+  press('試算授權')
+  expect(screen.getByText(/拒絕授權/).textContent).toContain('1,000')
+  change('試算金額','1000')
+  expect(screen.getByText(/可通過授權/)).toBeTruthy()
+  expect(screen.getByLabelText('可用餘額').textContent).toContain('111,339')
+})
+
+test('查看其他月份、篩選收支、搜尋空結果與交易詳情', () => {
+  render(<Yun/>)
+  click('上個月')
+  press('支出')
+  expect(screen.queryByText('白露設計')).toBeNull()
+  click('搜尋明細')
+  change('搜尋交易','里山')
+  press('里山蔬食')
+  expect(screen.getByText('2027/03/20')).toBeTruthy()
+  press('完成')
+  click('下個月')
+  expect(screen.getByText('清除篩選')).toBeTruthy()
+  press('清除篩選')
+  expect(screen.getByText('白露設計')).toBeTruthy()
+})
+
+test('整數、可用餘額及轉帳限額均須驗證', () => {
+  expect(balance(entries)).toBe(111339)
+  for(const input of ['-40','1.5','0','','1e4']) expect(validate(input,500)).toContain('整數')
+  expect(validate('900',850)).toContain('餘額不足')
+  expect(validate('50001',100000)).toContain('單筆')
+  expect(validate('50000',50000)).toBe('')
+})
+
+test('模擬轉帳可回上步、不重複扣款，餘額與交易明細同步更新', () => {
+  render(<Yun/>)
+  press('轉帳')
+  const dialog=within(screen.getByLabelText('新臺幣轉帳'))
+  fireEvent.click(dialog.getByText('小夏'))
+  change('轉帳金額','999999')
+  press('下一步，核對內容')
+  expect(dialog.getByText(/可用餘額不足/)).toBeTruthy()
+  change('轉帳金額','1339')
+  press('下一步，核對內容')
+  click('上一步')
+  expect(screen.getByLabelText('轉帳金額')).toHaveProperty('value','1339')
+  press('下一步，核對內容')
+  const send=screen.getByText('確認模擬轉帳')
+  fireEvent.click(send)
+  fireEvent.click(send)
+  expect(screen.getByText('模擬轉帳完成')).toBeTruthy()
+  expect(screen.getByLabelText('可用餘額').textContent).toContain('110,000')
+  press('查看最新明細')
+  const first=screen.getByLabelText('帳戶收支明細').querySelector('li button')!
+  expect(first.textContent).toContain('小夏')
+  expect(first.textContent).toContain('1,339')
+  fireEvent.click(first)
+  expect(screen.getByText('YUN-DEMO-001')).toBeTruthy()
+})

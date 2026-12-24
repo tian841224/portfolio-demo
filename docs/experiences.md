@@ -8,3 +8,4 @@
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問兩家報價的含稅差額或保固月份，點引用核對原文，再匯出比較表。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 用沿線站序規劃來回行程，選兒童半票和靠窗座位，再試改票、退票。 | [設計與來源](../src/demos/booking/railpass/README.md) |
 | 個人作品集 | [林沐 LIN MU](https://portfolio.tian1224.com/#/demos/portfolio/linmu) | 在攝影展開頁與接觸印樣間切換，收集喜歡的照片，再預覽委託內容。 | [設計與來源](../src/demos/portfolio/linmu/README.md) |
+| 金融理財 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 翻開山海金融卡、調整用卡限額，試算授權結果，向範例收款人轉帳並查帳。 | [設計與來源](../src/demos/finance/yun/README.md) |
