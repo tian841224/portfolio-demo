@@ -30,7 +30,7 @@
 | `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
 | `#/demos/booking/railpass` | 米徑 Railpass 的站序與時刻表、來回配位、指定座位、改票及退票 |
 | `#/demos/booking/frame` | 光序影院 FRAME 的三部放映作品、27 個場次、影廳試坐、餐點加購、電子票夾與退票 |
-| `#/demos/pos/kiosk` | 日日堡 BUN DAY 的自助點餐、套餐、優惠及取餐號碼 |
+| `#/demos/pos/kiosk` | 日日堡 BUN DAY 的套餐選配、自助付款、出餐站、取餐看板與退單 |
 | [澄川 POS 版面比較](POS-Layouts.html) | 在同一筆示範訂單上切換快捷點餐、訂單看板與分席結帳 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的護理項目、團隊、文章與店址 |
 | `#/demos/brand/product` | 聆 One 的五張亮點圖、部件特寫、音景、規格與三款配色 |
@@ -79,7 +79,7 @@
 - **澄川 SUMI** 從 [A03 桌](https://portfolio.tian1224.com/#/demos/pos/restaurant?view=bill&table=A03) 送出前菜，轉到 D04 後從廚房回看同一份桌帳。依席次或數量分帳，可接續加點並查閱前一筆收據。另見[桌邊服務流程及設計參考](src/demos/pos/restaurant/README.md)。
 - **OUTLINE 選物** 參考 [Shopify POS 服飾門市](https://www.shopify.com/pos/clothing-shoes-store) 的款式、尺寸與條碼庫存。藍色側欄旁並排顯示銷售明細和商品清單。輸入模擬條碼 `470032` 並按 Enter 可加入 M 號工裝褲，`470013` 示範缺貨。庫存依尺寸扣除已售、暫存與目前訂單數量，未結帳的商品移除後會釋回。無須實體掃描器。
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
-- **日日堡 BUN DAY** 參考 [Square Kiosk](https://squareup.com/us/en/hardware/kiosk) 的高對比操作畫面。可切換內用外帶、選套餐、加購、套用優惠並取得取餐號碼。
+- **日日堡 BUN DAY** 從[套餐自助機](https://portfolio.tian1224.com/#/demos/pos/kiosk)替換配餐和飲料，收款後切換到[出餐站](https://portfolio.tian1224.com/#/demos/pos/kiosk?view=station)。可以模擬午餐尖峰，按單或按工作站製作，再到看板叫號。
 
 **光序影院 FRAME** 可從[暮星之際的選位頁](https://portfolio.tian1224.com/#/demos/booking/frame?view=seats&movie=orbit&day=1&time=1)直接試坐。前後排和走道兩側都有相應視角，預覽不改張數。4 月 18 日「零號碼頭」13:10 只剩三個單座，可測試沒有連座的場次。詳見[訂票、保留、付款與退票](src/demos/booking/frame/README.md)與[同業操作研究](src/demos/booking/frame/workflow.md)。
 
@@ -100,7 +100,7 @@
 - **進出貨**：庫存清單與安全量，登錄進貨、出貨、報廢，檢查數量不得超過現有庫存，低庫存可一鍵帶入建議補貨量。
 - **店務設定**：稅別、服務費、收款方式、營業時間與人員角色權限。
 
-後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作。日隅咖啡和澄川支援同分頁重整後接續操作。
+後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作。日隅咖啡、澄川和日日堡支援同分頁重整後接續操作。
 
 #### 門市營運與接單
 

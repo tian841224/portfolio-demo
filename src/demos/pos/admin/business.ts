@@ -1,6 +1,6 @@
 import { line, ticket, totals, type Receipt, type Ticket } from '../../../features/pos.ts'
 import { items as drinks } from '../cafe/menu.ts'
-import { items as burgers } from '../kiosk/menu.ts'
+import { items as burgers, burgerUsage } from '../kiosk/menu.ts'
 import type { Kind } from './data.ts'
 import { dishes } from '../restaurant/menu.ts'
 
@@ -29,17 +29,14 @@ export const recipes: Recipes = {
 
 export function ingredients(order: Ticket, bom: Recipes) {
   const used: Record<string, number> = {}
-  for (const { item, qty, extra, variant } of order.lines) {
-    const formula = { ...bom[item.photo] }
+  for (const entry of order.lines) {
+    const { item, qty, extra } = entry
+    const formula = ['手作漢堡','超值套餐','酥炸點心','沁涼飲品'].includes(item.category)
+      ? burgerUsage(entry, bom) : { ...bom[item.photo] }
     if (extra && item.extra?.[0]==='換燕麥奶' && formula.C02) {
       formula.C03 = (formula.C03||0) + formula.C02
       delete formula.C02
     }
-    if (item.variants[variant][1] && item.category==='手作漢堡') {
-      formula.B04 = .12
-      formula.B06 = 1
-    }
-    if (extra && item.extra?.[0]==='加購薯條') formula.B04 = .12
     for (const [key, amount] of Object.entries(formula)) {
       used[key] = (used[key] ?? 0) + qty * amount
     }
