@@ -14,7 +14,7 @@
 | `#/?type=pos` | POS 系統目錄，收錄餐廳、選物店、咖啡廳與自助點餐機 |
 | `#/?type=booking` | 預約系統目錄，可按髮藝、影院或鐵路等產業搜尋 |
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
-| `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
+| `#/demos/course/hue` | 調色研究室 HUE 的三幅海報、色環練習、票券與導覽排版、文字對比、收藏與 CSS 下載 |
 | `#/demos/ai-chat/folio` | 逐頁 Folio 的兩個採購案、文件問答、引用原文、比價查核及 CSV 匯出 |
 | `#/demos/finance/yun` | 沄行 YUN Bank 的個人帳戶、轉帳、到期扣款、交易憑證、金融卡授權與異常核對 |
 | `#/demos/property/roam` | 近居 ROAM 的通勤地圖、八戶租屋成本比較、看屋筆記、約看衝突與房源下架 |
@@ -52,7 +52,7 @@
 
 ## 線上課程試用方式
 
-在「線上課程」開啟**調色研究室 HUE**，點選兩排色票即可改變海報。按「檢查配色」檢驗結果，答對應用題後會記錄這次瀏覽的學習進度。課程參考 [Color Theory](https://github.com/leozhvng23/Color-Theory) 的互動教學與小測驗、[ColorMatchAI](https://github.com/Anjali-Ajesh/ColorMatchAI) 的即時配色預覽。三幅海報為本專案原創 SVG 構圖（`src/demos/course/hue/Print.tsx`），目錄縮圖截自課程畫面。
+**調色研究室 HUE** 的三張原創海報分別練習互補色、類似色與明度。完成概念測驗後，將色票套到展覽票券或導覽內頁，測試文字是否容易閱讀。切換灰階找出難讀的字，採用建議或手動調整文字明度，從色票簿下載 CSS。[課程設計與色彩計算](src/demos/course/hue/README.md)說明色相、相對亮度及對比。
 
 ## 生產管理試用方式
 

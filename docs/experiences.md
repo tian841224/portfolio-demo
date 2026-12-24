@@ -22,6 +22,7 @@
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
 | 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |
 | 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 在觀景窗選擇風車或遠方屋瓦對焦，調整曝光完成三道任務，再比較不同快門拍出的照片。 | [設計與來源](../src/demos/course/iris/README.md) |
+| 線上課程 | [調色研究室 HUE](https://portfolio.tian1224.com/#/demos/course/hue) | 到「類似色」把主色設成 345°、輔色設成 15°，完成小測驗。到導覽內頁切灰階，把背景及文字都調到 46%，試用明度建議，再收藏並下載 CSS。 | [設計與來源](../src/demos/course/hue/README.md) |
 | 產品客製 | [合間 MODU](https://portfolio.tian1224.com/#/demos/configurator/modu) | 將牆面到前方障礙改為 134 公分，試開掀門並查看通道還差多少。套用建議或把空間調回 135 公分，替 B1 換胡桃木，暫存比較後下載估價單。 | [設計與來源](../src/demos/configurator/modu/README.md) |
 | 生產管理 | [工序 FORGE](https://portfolio.tian1224.com/#/demos/operations/forge) | 將 F-248 改派至 V-02，選批領料後開工。試做首件、報廢補製及終檢，入庫出貨後用成品批號回查全程。 | [設計與來源](../src/demos/operations/forge/README.md) |
 | 活動報名 | [核聚 CORE ’27](https://portfolio.tian1224.com/#/demos/events/core) | 在兩天三廳的議程中搜尋講者。挑選場次、比對撞期的演講，下載附會前提醒的行事曆。 | [設計與來源](../src/demos/events/core/README.md) |

@@ -1,0 +1,441 @@
+.hue-top [aria-current] {
+  color: var(--blue);
+  font-weight: 750;
+}
+.hue-top button {
+  min-width: 40px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.hue-top button:first-of-type {
+  margin-left: clamp(0px, 2vw, 44px);
+}
+.hue-gallery {
+  width: 90%;
+  max-width: 1390px;
+  margin: auto;
+  padding: clamp(30px, 5vh, 70px) 0 55px;
+}
+.hue-intro,
+.hue-editions button > div,
+.hue-row-tools,
+.hue-row-tools button,
+.hue-empty button,
+.hue-reset div,
+.hue-options,
+.hue-chips,
+.hue-chips span,
+.hue-range span,
+.hue-switch,
+.hue-meter,
+.hue-restore {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.hue-intro {
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(25px, 4.2vh, 55px);
+}
+.hue-intro h1 {
+  font-size: clamp(47px, 6.1vw, 90px);
+  letter-spacing: -0.065em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.hue-intro p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #51514e;
+}
+.hue-editions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.6%;
+}
+.hue-editions button {
+  text-align: left;
+}
+.hue-editions button > div {
+  border-top: 1px solid var(--ink);
+  padding-top: 13px;
+  margin-top: 20px;
+}
+.hue-editions .hue-print,
+.hue-row .hue-print {
+  width: 100%;
+  display: block;
+  box-shadow: none;
+}
+.hue-editions b {
+  font-size: clamp(37px, 4.4vw, 65px);
+  letter-spacing: -0.065em;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.hue-editions span {
+  display: grid;
+  font-size: 20px;
+  font-weight: 700;
+}
+.hue-editions small {
+  font-size: 13px;
+  color: var(--secondary);
+  font-weight: 550;
+}
+.hue-editions svg:not(.hue-print) {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+}
+.hue-editions button:hover {
+  color: var(--blue);
+}
+.hue-editions button:hover > div {
+  border-color: var(--blue);
+}
+.hue-wall .hue-paper {
+  width: min(100%, max(420px, calc(77svh - 235px)));
+  box-shadow:
+    0 3px 4px #18171614,
+    7px 14px 35px #18161628;
+}
+.hue-read header,
+.hue-meter,
+.hue-options,
+.hue-reset div {
+  justify-content: space-between;
+}
+.hue-read .hue-gray {
+  color: var(--secondary);
+  font-size: 14px;
+  gap: 6px;
+  min-height: 38px;
+}
+.hue-read .hue-gray[aria-pressed='true'] {
+  color: var(--blue);
+}
+.hue-switch button {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  flex: 1;
+  justify-content: center;
+}
+.hue-switch [aria-pressed='true'] {
+  border-color: var(--ink);
+  font-weight: 750;
+}
+.hue-meter {
+  margin: 18px 0 8px;
+  align-items: baseline;
+}
+.hue-meter strong {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.hue-meter small {
+  font-size: 24px;
+}
+.hue-meter span {
+  font-size: 16px;
+  font-weight: 670;
+}
+.hue-read p {
+  font-size: 14px;
+}
+.hue-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: 14px;
+}
+.hue-range input {
+  grid-column: 1/-1;
+  min-height: 32px;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: ew-resize;
+}
+.hue-chips span,
+.hue-range span {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.hue-chips span i,
+.hue-range i {
+  display: block;
+  width: 30px;
+  height: 30px;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.hue-tip {
+  color: var(--blue);
+  min-height: 42px;
+  gap: 6px;
+  font-size: 14px;
+}
+.hue-save {
+  padding: 9px 0;
+  color: var(--blue);
+  margin-top: 21px;
+  gap: 9px;
+  font-weight: 700;
+}
+.hue-save:hover,
+.hue-tip:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hue-result .hue-chips {
+  margin-top: 14px;
+}
+.hue-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 7%;
+  border-top: 1px solid var(--ink);
+  padding: 28px 0 36px;
+  align-items: center;
+}
+.hue-row > div:first-child {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 15px;
+}
+.hue-row h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+.hue-row p {
+  margin: 18px 0 5px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+.hue-row-tools {
+  margin-top: 22px;
+  gap: 20px;
+}
+.hue-row-tools button {
+  gap: 5px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.hue-row-tools button:first-child {
+  color: var(--blue);
+  font-weight: 700;
+}
+.hue-row-tools button:last-child {
+  min-width: 40px;
+  justify-content: center;
+}
+.hue-restore {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  color: white;
+  background: var(--ink);
+  padding: 6px 18px;
+  font-size: 14px;
+  white-space: nowrap;
+  gap: 25px;
+}
+.hue-restore button {
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hue-empty {
+  display: grid;
+  justify-items: center;
+  margin: auto;
+  padding-block: 8%;
+  gap: 15px;
+}
+.hue-empty .hue-cta {
+  max-width: 285px;
+}
+.hue-reset {
+  border: 0;
+  background: white;
+  color: var(--ink);
+  width: min(90%, 430px);
+  padding: 30px;
+  margin: auto;
+}
+.hue-reset::backdrop {
+  background: #1119;
+}
+.hue-reset h2 {
+  font-size: 23px;
+  font-weight: 700;
+}
+.hue-reset p {
+  margin: 16px 0 22px;
+}
+.hue-reset button {
+  min-height: 42px;
+}
+.hue-reset button:last-child {
+  color: white;
+  background: var(--ink);
+  padding: 0 14px;
+}
+@media (max-width: 980px) {
+  .hue-top {
+    gap: 14px;
+  }
+  .hue-gallery {
+    width: 93%;
+  }
+  .hue-intro p {
+    font-size: 14px;
+  }
+  .hue-editions button > div {
+    gap: 10px;
+  }
+  .hue-editions span {
+    font-size: 17px;
+  }
+  .hue-editions small {
+    font-size: 12px;
+  }
+  .hue-editions svg:not(.hue-print) {
+    width: 22px;
+  }
+  .hue-row {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4%;
+  }
+  .hue-row > div:first-child {
+    gap: 9px;
+  }
+}
+@media (max-width: 730px) {
+  .hue-top {
+    gap: 11px;
+  }
+  .hue-top button {
+    width: auto;
+    min-width: 32px;
+    font-size: 13px;
+  }
+  .hue-top button:first-of-type {
+    margin-left: auto;
+  }
+  .hue-progress {
+    margin-left: 0;
+  }
+  .hue-progress progress {
+    display: none;
+  }
+  .hue-gallery {
+    width: 90%;
+    max-width: 500px;
+  }
+  .hue-intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hue-intro h1 {
+    font-size: 40px;
+  }
+  .hue-intro p {
+    font-size: 14px;
+  }
+  .hue-editions {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hue-editions button {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    gap: 6%;
+    border-top: 1px solid var(--ink);
+    padding-top: 14px;
+  }
+  .hue-editions button > div {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    align-items: start;
+    border: 0;
+  }
+  .hue-editions button b {
+    font-size: 43px;
+  }
+  .hue-editions button span {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .hue-editions small {
+    font-size: 13px;
+  }
+  .hue-wall .hue-paper {
+    width: min(74%, 27svh);
+  }
+  .hue-meter strong {
+    font-size: 33px;
+  }
+  .hue-meter span {
+    font-size: 14px;
+  }
+  .hue-read .hue-gray {
+    font-size: 13px;
+  }
+  .hue-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .hue-row h2 {
+    font-size: 22px;
+  }
+  .hue-row-tools {
+    margin-top: 12px;
+    gap: 14px;
+  }
+  .hue-row p {
+    margin-top: 12px;
+  }
+  .hue-reset {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hue-enter {
+    from {
+      opacity: 0.5;
+      translate: 0 6px;
+    }
+  }
+  .hue-wall .hue-print,
+  .hue-paper,
+  .hue-lesson,
+  .hue-restore {
+    animation: hue-enter 0.2s ease-out;
+  }
+  .hue-editions .hue-print {
+    transition:
+      translate 0.23s,
+      box-shadow 0.23s;
+  }
+  .hue-editions button:hover .hue-print {
+    translate: 0 -6px;
+    box-shadow: 0 9px 15px #0002;
+  }
+  .hue-print path,
+  .hue-print circle,
+  .hue-print text {
+    transition:
+      fill 0.16s,
+      stroke 0.16s;
+  }
+}
