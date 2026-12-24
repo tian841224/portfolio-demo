@@ -1,3 +1,4 @@
+import { openDemoLink } from '../../portal/testNavigation.ts'
 import { testViewport } from '../testViewport.ts'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
@@ -59,7 +60,7 @@ test.each(collection)('$name 主圖與細節照使用本地路徑，專文、指
 
 test('從展示中心以新主題搜尋，導覽可直接跳到對應段落', async () => {
   render(<MemoryRouter initialEntries={['/?q=今夜酒單']}><App /></MemoryRouter>)
-  fireEvent.click(screen.getByRole('link', { name: '體驗 紅幕酒吧 Rouge' }))
+  await openDemoLink('體驗 紅幕酒吧 Rouge')
   const guide = await screen.findByRole('region', { name: '今夜酒單' })
   guide.scrollIntoView = vi.fn()
   click('翻開酒單 ↓')
@@ -69,7 +70,7 @@ test('從展示中心以新主題搜尋，導覽可直接跳到對應段落', as
 
 test('搜尋與分類保留，回到剛才瀏覽的作品', async () => {
   render(<MemoryRouter initialEntries={['/?category=culture&q=爵士']}><App /></MemoryRouter>)
-  fireEvent.click(screen.getByRole('link', { name: '體驗 藍調現場 Blue Hour' }))
+  await openDemoLink('體驗 藍調現場 Blue Hour')
   fireEvent.click(await screen.findByRole('link', { name: '← 返回展示中心' }))
   expect(screen.getByRole('searchbox')).toHaveProperty('value', '爵士')
   expect(screen.getByRole('button', { name: '藝文形象' }).getAttribute('aria-pressed')).toBe('true')

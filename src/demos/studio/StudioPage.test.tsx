@@ -1,3 +1,4 @@
+import { openDemoLink } from '../../portal/testNavigation.ts'
 import { testViewport } from '../testViewport.ts'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
@@ -17,7 +18,7 @@ const click = (name: string) => fireEvent.click(screen.getByRole('button', { nam
 
 test('從企業形象開啟汐序，返回保留篩選', async () => {
   render(<MemoryRouter initialEntries={['/?category=company']}><App /></MemoryRouter>)
-  fireEvent.click(screen.getByRole('link', { name: '體驗 汐序建築 SEVRA' }))
+  await openDemoLink('體驗 汐序建築 SEVRA')
   await screen.findByRole('heading', { name: 'SEVRA' })
   fireEvent.click(screen.getByRole('link', { name: '← 返回展示中心' }))
   expect(screen.getAllByRole('article')).toHaveLength(3)

@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { openDemoLink } from './portal/testNavigation.ts'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from './App.tsx'
@@ -19,11 +20,7 @@ test('原形象網站選單仍可進入美業頁面', async () => {
   open('/demos/brand')
 
   expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(brands.map(demo => demo.name))
-  const link = screen.getByRole('link', { name: '體驗 霧白 ATELIER' })
-  fireEvent.click(link)
-
-  // 首次載入時 Suspense 會保留整份目錄。先等待舊連結卸載，避免在載入過程反覆計算所有作品的可及名稱。
-  await waitFor(() => expect(link.isConnected).toBe(false), { timeout: 3500 })
+  await openDemoLink('體驗 霧白 ATELIER')
   expect(screen.getByRole('heading', { level: 1, name: '留一點白，給自己。' })).toBeTruthy()
 })
 

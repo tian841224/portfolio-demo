@@ -1,3 +1,4 @@
+import { openDemoLink } from '../../portal/testNavigation.ts'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -19,9 +20,9 @@ const open = (path = '/demos/brand/product') =>
 test('形象網站選單的產品卡片可以點進產品頁', async () => {
   open('/demos/brand')
 
-  fireEvent.click(screen.getByRole('link', { name: '體驗 聆 One' }))
+  await openDemoLink('體驗 聆 One')
 
-  expect(await screen.findByRole('heading', { level: 1, name: '聆聽，重新打磨。' }, { timeout: 3500 })).toBeTruthy()
+  expect(screen.getByRole('heading', { level: 1, name: '聆聽，重新打磨。' })).toBeTruthy()
 })
 
 test('產品頁照版型依序呈現各段落', async () => {
