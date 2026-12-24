@@ -125,3 +125,13 @@
   .forge .fs-machine{padding-bottom:5px}
   .forge :is(.fs-report,.fs-start,.fs-next,.fs-inspect){gap:14px;padding-block:13px}
 }
+
+.forge .fs-handoff{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 4px;padding-top:16px;border-top:1px dashed var(--ruler)}
+.forge .fs-handoff p{color:var(--cold);font-size:14px}
+.forge .fs-handoff button{flex-shrink:0}
+.forge .fs-handoff+.fs-log{margin-top:24px}
+@media(max-width:680px){
+  .forge .fs-handoff button.f-primary{width:100%}
+  .forge .fs-handoff dialog footer{flex-wrap:wrap}
+  .forge .fs-handoff dialog footer button.f-primary{width:auto}
+}

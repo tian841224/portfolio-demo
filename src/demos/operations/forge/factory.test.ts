@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { expect, test } from 'vitest'
-import { customers, earliestReport, execute, inspectors, operators, recipe, seed, validSnapshot } from './factory'
+import { customers, earliestReport, needsHandover, execute, inspectors, operators, recipe, seed, validSnapshot } from './factory'
 import { available, bom, issued, planned, type Action, type Factory, type Sale } from './model'
-import { earliest } from './plan'
+import { earliest, finish } from './plan'
+import { handoverSheet, movementSheet, timeline } from './stockLogic'
 
 function shift(){
   let s=seed()
@@ -154,4 +155,101 @@ test('各機台獨立報工，保養區間暫停計工，故障與排除事件�
   delayed.clock=820
   const paused=execute(delayed,{type:'pause',id,reason:'保養'}).state
   expect(execute(paused,{type:'resume',id}).state.clock).toBe(900)
+})
+
+test('F-257 任意分批報工合計皆為 165 分鐘，包含機台保養時段不重算',()=>{
+  const id='F-257'
+  for(const split of [[1,29],[17,13],Array(30).fill(1),[30]]){
+    const f=shift()
+    f.issue(id)
+    f.start(id)
+    f.pass(id)
+    expect(f.s.clock).toBe(17*60+15)
+    for(const good of split)f.run({type:'report',id,good,scrap:0,reason:''})
+    expect(f.s.jobs[id]).toMatchObject({status:'待終檢',good:30,finished:1200})
+    expect(f.s.clock).toBe(1200)
+  }
+  const d=shift()
+  const first='F-241'
+  d.run({type:'maintain',machine:0,start:13,stop:15,note:'換油'})
+  expect(earliestReport(d.s,d.order(first),8)).toBe(675)
+  d.run({type:'report',id:first,good:1,scrap:0,reason:'',at:650})
+  expect(earliestReport(d.s,d.order(first),7)).toBe(736)
+})
+
+test('F-257 班末報廢可交班、補料與再製後出貨，前一日交班表不因隔日動作變動',()=>{
+  const f=shift()
+  const id='F-257'
+  f.issue(id)
+  f.start(id)
+  f.pass(id)
+  f.rejected({type:'handover',id},/本班完成/)
+  f.run({type:'report',id,good:29,scrap:1,reason:'撞傷'})
+  expect(needsHandover(f.s,f.order(id))).toBe(true)
+  f.run({type:'handover',id})
+  expect(f.s.clock).toBe(480)
+  expect(f.s.jobs[id].status).toBe('待補製')
+  expect(f.order(id)).toMatchObject({duration:1,day:1,start:0,cycleMinutes:165})
+  const log=handoverSheet(f.s.handovers![0],0)
+  expect(log).toContain('"2027/04/12","F-257","V-02","17:15","20:00","待補製","顏心儀",30,29,1,0,1')
+  f.rejected({type:'handover',id},/本班完成/)
+  f.run({type:'startMakeup',id})
+  f.issue(id)
+  f.start(id)
+  f.pass(id)
+  f.run({type:'report',id,good:1,scrap:0,reason:''})
+  expect(f.s.clock).toBe(486)
+  f.pass(id)
+  f.run({type:'store',id,lot:'DONE-257',qty:30})
+  f.run({type:'ship',id})
+  expect(issued(f.s,id,'S45C')).toBe(31)
+  expect(issued(f.s,id,'CF-02')).toBe(310)
+  expect(f.s.jobs[id]).toMatchObject({status:'已結案',good:30,scrap:1,stored:30})
+  expect(f.s.jobs[id].reports.map(x=>x.at)).toEqual([1200,1440+486])
+  expect(handoverSheet(f.s.handovers![0],0)).toBe(log)
+  expect(movementSheet(f.s.moves)).toContain('"04/13 08:06","出貨","F-257"')
+  expect(timeline(f.s,id).at(-1)?.at).toBe(1440+486)
+})
+
+test('跨班保留未排除故障、原班保養、暫停原因和品質隔離，復工需核對機台及人員',()=>{
+  const f=shift()
+  const id='F-257'
+  f.run({type:'breakdown',machine:0,note:'油壓異常'})
+  f.run({type:'pause',id:'F-245',reason:'更換刀具'})
+  f.run({type:'report',id:'F-243',good:15,scrap:0,reason:''})
+  f.run({type:'inspect',id:'F-243',inspector:inspectors[1],value:56.1,reason:'內徑超差'})
+  f.issue(id)
+  f.start(id)
+  f.pass(id)
+  f.run({type:'report',id,good:12,scrap:0,reason:'',at:1195})
+  f.run({type:'handover',id})
+  expect(f.s.jobs[id]).toMatchObject({good:12,carried:true,status:'暫停'})
+  expect(f.s.jobs['F-245'].paused).toBe('更換刀具')
+  expect(f.s.jobs['F-243'].status).toBe('隔離中')
+  expect(planned(f.s).map(o=>o.id)).not.toContain('F-243')
+  expect(f.s.handovers![0].maintenance).toHaveLength(4)
+  expect(f.s.handovers![0].faults).toEqual({0:'油壓異常'})
+  expect(f.s.maintenance).toEqual([])
+  f.rejected({type:'resume',id:'F-241'},/停機/)
+  f.rejected({type:'resume',id,worker:operators[0]},/F-241/)
+  f.rejected({type:'maintain',machine:0,start:44,stop:46,note:'換油'},/停機/)
+  f.run({type:'repair',machine:0,note:'修復'})
+  expect(f.s.handovers![0].faults).toEqual({0:'油壓異常'})
+  f.run({type:'resume',id:'F-241'})
+  f.run({type:'resume',id,worker:operators[6]})
+  f.run({type:'report',id,good:18,scrap:0,reason:''})
+  expect(f.s.jobs[id].reports.map(r=>r.worker)).toEqual([operators[1],operators[6]])
+  f.run({type:'maintain',machine:0,start:44,stop:46,note:'換油'})
+  expect(f.s.maintenance[0].id).toBe('PM-005')
+  f.run({type:'resolve',id:'F-243',reason:'校正'})
+  f.pass('F-243')
+  expect(f.s.jobs['F-243'].status).toBe('待入庫')
+  const work=planned(f.s)
+  for(const job of work){
+    expect(finish(job)).toBeLessThanOrEqual(48)
+    expect(work.some(t=>t!==job&&t.machine===job.machine&&finish(t)>job.start&&t.start<finish(job))).toBe(false)
+  }
+  const damaged=structuredClone(f.s)
+  damaged.handovers![0].baseline[0].part='invalid' as never
+  expect(validSnapshot(damaged)).toBe(false)
 })

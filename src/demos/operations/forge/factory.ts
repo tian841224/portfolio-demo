@@ -1,7 +1,7 @@
-import { check, finish, machines, maintenance, now, original, time, type Order } from './plan'
+import { calendar, check, finish, machines, maintenance, now, original, time, type Order } from './plan'
 import {
-  bom, issued, locked, materials, planned, products, ready, shiftStart,
-  type Action, type Factory, type Job, type Move, type Sale, type View,
+  bom, dated, dayOf, issued, locked, materials, planned, products, ready, shiftStart,
+  type Action, type Factory, type Job, type Move, type Sale, type Shift, type ShiftRow, type View,
 } from './model'
 
 export const operators=['洪柏凱','顏心儀','傅偉銘','曾俊彥','施玉佩','簡嘉哲','吳浩宇','李曉筠']
@@ -19,11 +19,16 @@ export function nextStart(s:Factory,o:Order){
   for(const m of plannedStops(s,o))if(m.from<=at&&m.until>at)at=m.until
   return at
 }
-export function machineMinutes(o:Order,qty:number){
-  return Math.max(1,Math.ceil((o.duration+o.extra)*15*qty/o.quantity))
+// Round cumulative time, not individual batches. Splitting production must
+// never make the final piece miss an otherwise achievable shift deadline.
+export function machineMinutes(o:Order,qty:number,completed=0){
+  const cycle=o.cycleMinutes??(o.duration+o.extra)*15
+  const total=(n:number)=>Math.ceil(cycle*n/o.quantity)
+  return total(completed+qty)-total(completed)
 }
 export function earliestReport(s:Factory,o:Order,qty:number,from=runFrom(s,o)){
-  let at=from+machineMinutes(o,qty)
+  const j=s.jobs[o.id]
+  let at=from+machineMinutes(o,qty,j.good+j.scrap)
   for(const m of plannedStops(s,o)){
     if(m.from<at&&m.until>from)at+=m.until-Math.max(from,m.from)
   }
@@ -33,6 +38,81 @@ export const inspectionPass=(o:Order,value:number)=>Math.abs(value-recipe(o).nom
 export const canEdit=(s:Factory,o:Order)=>!locked(s,o)&&bom(s,o).every(m=>!m.issued)
 export const held=(s:Factory,o:Order)=>['待首件','加工中','暫停'].includes(s.jobs[o.id].status)||
   (s.jobs[o.id].status==='隔離中'&&s.jobs[o.id].checks.at(-1)?.phase==='首件')
+export const needsMachine = (j:Job) =>
+  ['待排程','已排程','加工中','暫停','待補製','待首件'].includes(j.status) ||
+  (j.status==='隔離中'&&j.checks.at(-1)?.phase==='首件')
+
+export function needsHandover(s:Factory,o:Order){
+  const j=s.jobs[o.id]
+  if(!needsMachine(j))return false
+  const start=j.status==='加工中'?runFrom(s,o):nextStart(s,o)
+  return earliestReport(s,o,o.quantity-j.good,start)>1200
+}
+export function shiftRows(s:Factory):ShiftRow[]{
+  const from=dated(s,0)
+  return s.work.filter(o=>(o.day??0)===dayOf(s)||
+    !['已結案','已撤銷'].includes(s.jobs[o.id].status)||
+    s.events.some(e=>e.orderId===o.id&&e.at>=from)).map(o=>{
+    const j=s.jobs[o.id]
+    return {
+      order:{...o},status:j.status,worker:j.worker,good:j.good,scrap:j.scrap,stored:j.stored,
+      reported:j.reports.filter(r=>r.at>=from).reduce((sum,r)=>sum+r.good+r.scrap,0),
+      remaining:needsMachine(j)?o.quantity-j.good:0,
+      reason:j.paused??(j.status==='隔離中'?j.checks.at(-1)?.reason:'')??'',
+    }
+  })
+}
+
+// The next production day starts at 08:00. Carry only outstanding work and
+// keep its original cycle time. A held machine is never allocated twice.
+function closeShift(s:Factory){
+  const rows=shiftRows(s)
+  const shift:Shift={rows,maintenance:s.maintenance,faults:{...s.faults},baseline:[]}
+  const next=dayOf(s)+1
+  const pending=s.work.filter(o=>needsMachine(s.jobs[o.id])).sort((a,b)=>
+    Number(held(s,b))-Number(held(s,a))||
+    Number(locked(s,b))-Number(locked(s,a))||a.start-b.start)
+  const free=machines.map(()=>0)
+  for(const o of pending){
+    const j=s.jobs[o.id]
+    const due=o.quantity-j.good
+    o.day=next
+    if(j.status==='加工中'){
+      j.status='暫停'
+      j.paused='前班交接，待復工'
+    }
+    if(held(s,o))j.carried=true
+    if(j.started!==undefined){
+      o.cycleMinutes??=(o.duration+o.extra)*15
+      o.duration=Math.ceil(machineMinutes(o,due)/15)
+      o.extra=0
+    }
+    if(j.status==='已排程'&&j.started===undefined&&s.faults[o.machine])j.status='待排程'
+    if(j.status==='待排程'){
+      o.start=0
+    }else{
+      o.start=free[o.machine]
+      if(finish(o)>48)throw new Error(machines[o.machine]+' 續作工時超出次班')
+      free[o.machine]=finish(o)
+    }
+  }
+  for(const row of rows){
+    if(['已結案','已撤銷'].includes(row.status))continue
+    const id=row.order.id
+    const o=s.work.find(t=>t.id===id)!
+    const destination=row.remaining && s.jobs[id].status!=='待排程'
+      ?'，'+machines[o.machine]+' '+time(o.start)+' 續作'+(s.faults[o.machine]?'（停機待修）':'')
+      :row.remaining?'，次班待排程':''
+    s.events.push({at:dated(s,1200),orderId:id,actor:'生管',action:'交班',
+      detail:row.status+' · 良品 '+row.good+' 件 · 尚欠 '+row.remaining+' 件'+destination})
+  }
+  s.handovers=[...(s.handovers??[]),shift]
+  s.maintenance=[]
+  s.history=[]
+  s.clock=480
+  shift.baseline=planned(s).map(o=>({...o}))
+}
+
 export const blockedBy=(s:Factory,o:Order,worker:string)=>{
   const other=s.work.find(t=>t.id!==o.id&&held(s,t)&&t.machine===o.machine)
   if(other)return machines[o.machine]+' 仍由 '+other.id+' 使用'
@@ -113,9 +193,9 @@ export function seed():Factory {
   return s
 }
 
-export function orderFrom(id:string,data:Sale):Order{
+export function orderFrom(id:string,data:Sale,day=0):Order{
   const p=products.find(row=>row.part===data.part)!
-  return {id,part:p.part,name:p.name,material:p.material,machine:p.machine,quantity:data.quantity,
+  return {id,day,dueDay:day,part:p.part,name:p.name,material:p.material,machine:p.machine,quantity:data.quantity,
     start:now,duration:Math.max(2,Math.ceil(p.minutes*data.quantity/15)),extra:0,due:data.due}
 }
 
@@ -131,12 +211,12 @@ const numberId=(s:Factory)=>1+Math.max(...s.work.map(o=>Number(o.id.slice(2))))
 function commit(s:Factory,a:Action) {
   let id='id' in a&&a.id?.startsWith('F-')?a.id:''
   const log=(actor:string,action:string,detail:string,at=s.clock)=>{
-    s.events.push({at,orderId:id,actor,action,detail})
+    s.events.push({at:dated(s,at),orderId:id,actor,action,detail})
     return {state:s,message:action+' · '+detail,id}
   }
   const movement=(kind:Move['kind'],code:string,lot:string,qty:number)=>{
     const actor=kind==='出貨'?'業務':'倉管'
-    s.moves.push({at:s.clock,orderId:id,actor,kind,code,lot,qty})
+    s.moves.push({at:dated(s),orderId:id,actor,kind,code,lot,qty})
     return log(actor,kind,lot+' × '+qty)
   }
   const minimum=Math.ceil((s.clock-480)/15)
@@ -149,7 +229,7 @@ function commit(s:Factory,a:Action) {
     const existing=s.work.find(o=>o.id===a.id)
     if(a.id)ensure(existing&&canEdit(s,existing),'工單已開工、已領料或已撤銷，無法編輯')
     id=existing?.id??'F-'+numberId(s)
-    const o=orderFrom(id,data)
+    const o=orderFrom(id,data,dayOf(s))
     ensure(o.duration<=48-minimum,'工時超出本班，請降低數量')
     if(existing)s.work=s.work.map(row=>row===existing?o:row)
     else s.work.push(o)
@@ -168,10 +248,12 @@ function commit(s:Factory,a:Action) {
     const machine=a.machine
     ensure(machines[machine]&&a.note.trim(),'請指定機台和原因')
     if(a.type==='maintain'){
+      ensure(!s.faults[machine],'停機中，請先修復機台')
       ensure(Number.isInteger(a.start)&&Number.isInteger(a.stop)&&a.start>=minimum&&a.start<a.stop&&a.stop<=48,'請檢查保養開始與結束時間')
       ensure(!planned(s).some(o=>o.machine===machine&&o.start<a.stop&&finish(o)>a.start),'保養與工單時段衝突')
       ensure(!activeMaint.some(m=>m.machine===machine&&m.start<a.stop&&m.stop>a.start),'保養時段重疊')
-      s.maintenance.push({...a,id:'PM-'+String(s.maintenance.length+1).padStart(3,'0'),cancelled:false})
+      const prior=(s.handovers??[]).reduce((n,h)=>n+h.maintenance.length,0)
+      s.maintenance.push({...a,id:'PM-'+String(prior+s.maintenance.length+1).padStart(3,'0'),cancelled:false})
       return log('設備','新增保養',machines[machine]+' '+time(a.start)+'–'+time(a.stop)+' '+a.note.trim())
     }
     if(a.type==='breakdown'){
@@ -220,6 +302,11 @@ function commit(s:Factory,a:Action) {
   const o=s.work.find(row=>row.id===id)
   ensure(o,'找不到指定工單')
   const j=s.jobs[id]
+  if(a.type==='handover'){
+    ensure(s.clock>1170||needsHandover(s,o),'目前工單仍可在本班完成')
+    closeShift(s)
+    return {state:s,message:calendar(dayOf(s))+' 08:00 已接班',id}
+  }
   if(a.type==='cancel'){
     ensure(canEdit(s,o),'已投產、已領料或已撤銷的工單不可撤銷')
     j.status='已撤銷'
@@ -253,14 +340,15 @@ function commit(s:Factory,a:Action) {
     const start=a.type==='start'
     ensure(j.status===(start?'已排程':'暫停'),start?'工單尚未排程或已開工':'只能復工暫停中的工單')
     ensure(ready(s,o),'請先領足本單物料')
-    const worker=start?a.worker:j.worker
+    const worker=start?a.worker:j.carried?a.worker??j.worker:j.worker
     ensure(operators.includes(worker),'請選擇作業員')
     const reason=blockedBy(s,o,worker)
     ensure(!reason,reason)
     s.clock=nextStart(s,o)
     j.lastRun=s.clock
     j.worker=worker
-    j.started??=s.clock
+    j.started??=dated(s)
+    j.carried=false
     j.paused=undefined
     j.status=start?'待首件':'加工中'
     s.history=s.history.filter(h=>h.order.id!==id)
@@ -283,9 +371,9 @@ function commit(s:Factory,a:Action) {
     s.clock=Math.max(at,s.clock)
     j.lastRun=at
     j.good+=a.good;j.scrap+=a.scrap
-    j.reports.push({at,worker:j.worker,good:a.good,scrap:a.scrap,reason:a.scrap?a.reason.trim():''})
+    j.reports.push({at:dated(s,at),worker:j.worker,good:a.good,scrap:a.scrap,reason:a.scrap?a.reason.trim():''})
     if(remaining(o,j)===0){
-      if(j.good===o.quantity){j.status='待終檢';j.finished=at}
+      if(j.good===o.quantity){j.status='待終檢';j.finished=dated(s,at)}
       else j.status='待補製'
     }
     return log(j.worker,'已報工','良品 '+a.good+' 件・報廢 '+a.scrap+' 件',at)
@@ -298,8 +386,8 @@ function commit(s:Factory,a:Action) {
     const pass=inspectionPass(o,a.value)
     ensure(pass||a.reason.trim(),'超出公差，請填寫隔離原因')
     const phase=j.status==='待首件'?'首件':'終檢'
-    if(phase==='首件'&&pass)j.lastRun=s.clock
-    j.checks.push({phase,at:s.clock,inspector:a.inspector,value:a.value,pass,reason:pass?'':a.reason.trim()})
+    if(phase==='首件'&&pass){j.lastRun=s.clock;j.carried=false}
+    j.checks.push({phase,at:dated(s),inspector:a.inspector,value:a.value,pass,reason:pass?'':a.reason.trim()})
     j.status=pass?(phase==='首件'?'加工中':'待入庫'):'隔離中'
     return log(a.inspector,phase+(pass?'合格':'隔離'),a.value+' mm '+(pass?'':a.reason.trim()))
   }
@@ -330,7 +418,8 @@ export function execute(state:Factory,action:Action){
 // collections or unmatched records fall back to the original shift on reopen.
 export function validSnapshot(s:Factory){
   if(!s||![s.work,s.lots,s.moves,s.events,s.maintenance,s.history].every(Array.isArray)||
-    !s.jobs||!s.faults||!Number.isInteger(s.clock)||s.clock<shiftStart||s.clock>1200)return false
+    !s.jobs||!s.faults||(s.handovers!==undefined&&!Array.isArray(s.handovers))||
+    !Number.isInteger(s.clock)||s.clock<(dayOf(s)?480:shiftStart)||s.clock>1200)return false
   const ids=new Set(s.work.map(o=>o.id))
   if(!ids.has('F-248')||ids.size!==s.work.length||ids.size!==Object.keys(s.jobs).length)return false
   const text=(v:unknown)=>typeof v==='string'
@@ -339,9 +428,16 @@ export function validSnapshot(s:Factory){
   const validOrder=(o:Order)=>ids.has(o.id)&&/^F-\d+$/.test(o.id)&&machines[o.machine]&&
     products.some(p=>p.part===o.part&&p.material===o.material&&p.name===o.name)&&
     [o.start,o.duration,o.extra,o.due,o.quantity].every(num)&&o.quantity>0&&o.duration>0
-  return s.work.every(o=>{
+  const validMachineStop=(m:Factory['maintenance'][number])=>machines[m.machine]&&text(m.id)&&text(m.note)&&num(m.start)&&num(m.stop)&&m.start<m.stop&&m.stop<=48
+  const shifts=(s.handovers??[]).every(h=>Array.isArray(h.rows)&&h.rows.every(r=>
+    validOrder(r.order)&&statuses.includes(r.status)&&text(r.worker)&&text(r.reason)&&
+    [r.good,r.scrap,r.stored,r.reported,r.remaining].every(num))&&
+    Array.isArray(h.baseline)&&h.baseline.every(validOrder)&&h.faults&&Object.values(h.faults).every(text)&&
+    Array.isArray(h.maintenance)&&h.maintenance.every(validMachineStop))
+  return shifts&&s.work.every(o=>{
     const j=s.jobs[o.id]
-    return validOrder(o)&&j&&statuses.includes(j.status)&&customers.includes(j.customer)&&
+    return validOrder(o)&&num(o.day??0)&&(o.day??0)<=dayOf(s)&&num(o.dueDay??0)&&
+      (o.cycleMinutes===undefined||whole(o.cycleMinutes,720))&&j&&statuses.includes(j.status)&&customers.includes(j.customer)&&
       [j.sales,j.worker,j.batch].every(text)&&[j.good,j.scrap,j.extra,j.stored].every(num)&&
       j.good<=o.quantity&&remaining(o,j)>=0&&(!j.started||(num(j.started)&&num(j.lastRun)))&&
       (!j.paused||text(j.paused))&&Array.isArray(j.reports)&&Array.isArray(j.checks)&&
@@ -349,7 +445,7 @@ export function validSnapshot(s:Factory){
       j.checks.every(c=>num(c.at)&&text(c.phase)&&text(c.inspector)&&Number.isFinite(c.value)&&
         typeof c.pass==='boolean'&&text(c.reason)&&(!c.resolution||text(c.resolution)))
   })&&s.events.every(e=>(!e.orderId||ids.has(e.orderId))&&[e.action,e.detail,e.actor,e.orderId].every(text)&&num(e.at))&&
-    s.maintenance.every(m=>machines[m.machine]&&text(m.id)&&text(m.note)&&num(m.start)&&num(m.stop)&&m.start<m.stop)&&
+    s.maintenance.every(validMachineStop)&&
     Object.values(s.faults).every(text)&&s.history.every(h=>validOrder(h.order)&&statuses.includes(h.status))&&
     materials.every(m=>s.lots.some(l=>l.code===m.code))&&
     s.lots.every(l=>text(l.id)&&num(l.quantity)&&materials.some(m=>m.code===l.code))&&

@@ -127,3 +127,34 @@
   .forge .f-message{top:calc(var(--demo-bar,38px) + 3px);bottom:auto;padding:8px 10px;min-height:40px;font-size:13px;max-width:calc(100vw - 22px)}
   .forge .f-message:not(.f-error) button{display:none}
 }
+
+.forge .f-changeover{margin-block:20px;font-size:14px}
+.forge .f-changeover>div{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:10px 0;line-height:1.65;border-bottom:1px dashed var(--ruler)}
+.forge .f-changeover>div>b{font-family:var(--mono)}
+.forge .f-changeover :is(span,strong){display:block;overflow-wrap:anywhere}
+.forge .f-changeover>strong{padding-bottom:8px;border-bottom:1px solid var(--ruler);color:var(--pin)}
+.forge .f-shift b em{display:none}
+@media(max-width:1050px){
+  .forge .f-shift b em{display:block;font:12px var(--mono);color:var(--cold)}
+}
+.forge :is(.fm-previous,.fgs-shifts) summary{cursor:pointer;color:var(--pin);padding:12px 0;min-height:44px}
+.forge .fm-previous section{margin-bottom:14px;color:var(--cold);line-height:1.8;overflow-wrap:anywhere}
+.forge .fgs-shifts{margin-bottom:18px;border-block:1px solid var(--ruler)}
+@media(min-width:681px) and (max-width:800px){
+  .forge .f-shift:has(em){display:block;font-size:0;margin-right:0}
+}
+.forge .f-dialog>div:has(.f-transfer-body){
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  max-height:calc(100dvh - 44px);padding-block:15px 12px
+}
+.forge .f-dialog:has(.f-transfer-body) header{margin-bottom:12px}
+.forge .f-transfer-body{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px}
+.forge .f-transfer-body .f-changeover i{display:inline-block;font-style:normal;white-space:nowrap;margin-right:10px}
+.forge .f-dialog footer.f-transfer-actions{margin-top:10px;padding-top:12px;border-top:1px solid var(--ruler)}
+.forge .f-transfer-actions small{font-size:12px;white-space:nowrap;color:var(--cold);margin-right:auto}
+.forge .f-dialog .f-transfer-actions button{font-size:15px;min-height:44px;padding:8px 10px}
+@media(max-width:375px){
+ .forge .f-dialog>div:has(.f-transfer-body){padding-inline:14px}
+ .forge .f-dialog footer.f-transfer-actions{gap:6px}
+ .forge .f-dialog .f-transfer-actions button{min-width:80px}
+}

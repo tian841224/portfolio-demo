@@ -1,5 +1,5 @@
-import { available, bom, materials, stamp, type Factory, type Move } from './model'
-import { machines, type Order } from './plan'
+import { available, bom, materials, stamp, type Factory, type Move, type Shift } from './model'
+import { calendar, finish, machines, time, type Order } from './plan'
 
 export const unit = (code:string) => materials.find(m=>m.code===code)?.unit ?? '件'
 export const signed = (move:Move) => move.qty * (move.kind==='領料'||move.kind==='出貨' ? -1 : 1)
@@ -94,9 +94,10 @@ export function productionSheet(s:Factory,orders:Order[]){
 }
 
 export function movementSheet(moves:Move[]){
+  const dated=moves.some(m=>m.at>=1440)
   return sheet([
     ['時間','異動','工單','品項','批號','庫存增減','單位','人員'],
-    ...moves.map(m=>[stamp(m.at),m.kind,m.orderId,m.code,m.lot,signed(m),unit(m.code),m.actor]),
+    ...moves.map(m=>[stamp(m.at,dated),m.kind,m.orderId,m.code,m.lot,signed(m),unit(m.code),m.actor]),
   ])
 }
 
@@ -128,4 +129,18 @@ export function timeline(s:Factory,id:string){
     else collected.push({orderId:id,actor:r.worker,action:'已報工',at:r.at,detail})
   }
   return collected.sort((a,b)=>a.at-b.at)
+}
+
+export function handoverSheet(shift:Shift, day:number) {
+  return sheet([
+    ['班次日期','工單','機台','原排開工','原排完工','交班狀態','作業員','本日報工','累計良品','累計報廢','累計入庫','待製數','隔離或暫停','未排除故障','次班開工'],
+    ...shift.rows.map(r=>{
+      const o=r.order
+      const assigned=r.status!=='待排程'&&r.status!=='已撤銷'&&(o.day??0)===day
+      const next=shift.baseline.find(t=>t.id===o.id)
+      return [calendar(day),o.id,assigned?machines[o.machine]:'',assigned?time(o.start):'',assigned?time(finish(o)):'',
+        r.status,r.worker,r.reported,r.good,r.scrap,r.stored,r.remaining,r.reason,
+        assigned?shift.faults[o.machine]??'':'',next?calendar(day+1)+' '+time(next.start):'']
+    }),
+  ])
 }

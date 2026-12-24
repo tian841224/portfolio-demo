@@ -405,3 +405,8 @@
   .fm-ticket{padding:15px}
   .fm-title{gap:8px}
 }
+
+/* After handoff a leftover part can require only one 15-minute slot. */
+.fg-rail .fg-job[data-compact=true]{display:flex;padding:0;align-items:center;justify-content:center}
+.fg-rail .fg-job[data-compact=true] b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;line-height:1;white-space:nowrap}
+.fg-rail .fg-job[data-compact=true] :is(span,svg){display:none}

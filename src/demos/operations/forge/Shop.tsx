@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { ArrowRight, Check, Minus, Pause, Play, Plus, Wrench } from 'lucide-react'
-import { blockedBy, earliestReport, held, machineMinutes, nextStart, operators, remaining, runFrom } from './factory'
-import { bom, ready, stamp, type ForgeProps } from './model'
+import { Handover } from './Handover'
+import { blockedBy, earliestReport, held, machineMinutes, needsHandover, nextStart, operators, remaining, runFrom } from './factory'
+import { bom, dayOf, ready, stamp, type ForgeProps } from './model'
 import { machines } from './plan'
 import { Prompt } from './Prompt'
 import { Next, Station } from './Station'
@@ -10,15 +11,17 @@ function Start(props:ForgeProps){
   const {order,state,go,apply}=props
   const job=state.jobs[order.id]
   const first=operators.find(name=>!state.work.some(o=>held(state,o)&&state.jobs[o.id].worker===name))
-  const [worker,setWorker]=useState(first??operators[0])
+  const [worker,setWorker]=useState(job.carried?job.worker:first??operators[0])
   const resume=job.status==='暫停'
-  const reason=blockedBy(state,order,resume?job.worker:worker)
+  const fixed=resume&&!job.carried
+  const reason=blockedBy(state,order,fixed?job.worker:worker)
   const start=nextStart(state,order)
   const end=earliestReport(state,order,remaining(order,job),start)
   return <div className="fs-start">
     <h3>{resume?'恢復加工':job.extra?'開工補製':'準備開工'}</h3>
-    {resume?<p>暫停原因　{job.paused}</p>:
-      <label className="f-field">作業員
+    {resume&&<p>暫停原因　{job.paused}</p>}
+    {!fixed&&
+      <label className="f-field">{resume?'接班作業員':'作業員'}
         <select value={worker} onChange={e=>setWorker(e.target.value)}>{operators.map(name=>{
           const task=state.work.find(o=>o.id!==order.id&&held(state,o)&&state.jobs[o.id].worker===name)
           return <option key={name} value={name} disabled={!!task}>{name}{task?' ・ '+task.id+' 作業中':''}</option>
@@ -26,12 +29,12 @@ function Start(props:ForgeProps){
       </label>}
     <div className="fs-summary">
       {bom(state,order).map(m=><div key={m.code}><span>{m.code}</span><b><Check size={16}/> 已領 {m.issued} {m.unit}</b></div>)}
-      <div><span>本次加工 {remaining(order,job)} 件</span><b>{stamp(start)} – {stamp(end)}</b></div>
+      <div><span>本次加工 {remaining(order,job)} 件</span><b>{end>1200?'超出本班時段':stamp(start)+' – '+stamp(end)}</b></div>
     </div>
     {reason?<div className="fs-blocked"><p className="f-warn">{reason}</p>
-      <button className="f-btn" onClick={()=>go('machines')}><Wrench size={16}/>查看機台</button></div>:<>
+      {!reason.startsWith('本班工時不足')&&<button className="f-btn" onClick={()=>go('machines')}><Wrench size={16}/>查看機台</button>}</div>:<>
       {start>state.clock&&<p>確認後將模擬時鐘推進至 {stamp(start)}，已避開保養時段。</p>}
-      <button className="f-primary" onClick={()=>apply(resume?{type:'resume',id:order.id}:{type:'start',id:order.id,worker})}>
+      <button className="f-primary" onClick={()=>apply(resume?{type:'resume',id:order.id,worker}:{type:'start',id:order.id,worker})}>
         <Play size={20}/>{resume?'復工':'確認開工'}
       </button>
     </>}
@@ -60,10 +63,13 @@ function Report({state,order,apply}:ForgeProps){
   const qty=Number(good)+Number(scrap)
   const predicted=earliestReport(state,order,qty)
   const at=manual?Number(manual.slice(0,2))*60+Number(manual.slice(3)):predicted
-  const rest=predicted-runFrom(state,order)-machineMinutes(order,qty)
+  const minutes=machineMinutes(order,qty,j.good+j.scrap)
+  const rest=predicted-runFrom(state,order)-minutes
+  let limit=left
+  while(limit>0&&earliestReport(state,order,limit)>1200)limit--
   const error=(!good||!scrap||![+good,+scrap].every(n=>Number.isInteger(n)&&n>=0)||qty<1||qty>left)?'合計需為 1 至 '+left+' 件的整數':
     Number(scrap)&&!reason.trim()?'請填寫報廢原因':
-    predicted>1200?'此批工時超過 20:00，請縮小批量':
+    predicted>1200?(limit?'本班最多再報 '+limit+' 件，其餘請交班續作':'本班無法再報工，請交班續作'):
     at<predicted||at>1200?'報工需在 '+stamp(predicted)+' 至 20:00 之間':
     state.maintenance.some(m=>!m.cancelled&&m.machine===order.machine&&480+m.start*15<at&&480+m.stop*15>at)?'該時段保養中，請改至結束後':''
   return <>
@@ -84,13 +90,15 @@ function Report({state,order,apply}:ForgeProps){
       {Number(scrap)>0&&<label className="f-field">報廢原因
         <input required value={reason} placeholder="例如夾持偏移、尺寸不符" onChange={e=>setReason(e.target.value)}/>
       </label>}
-      <div className="fs-when">
+      {predicted>1200?limit>0&&<button type="button" className="f-btn" onClick={()=>{
+        setGood(String(limit));setScrap('0');setManual('')
+      }}>改報 {limit} 件良品</button>:<div className="fs-when">
         <label>報工時間
           <input type="time" required min={stamp(predicted)} max="20:00" value={manual||stamp(predicted)} onChange={e=>setManual(e.target.value)}/>
         </label>
         <button type="button" onClick={()=>setManual('')}>預估 {stamp(predicted)}</button>
-      </div>
-      {error?<p className="f-warn">{error}</p>:<p>{machines[order.machine]} 自 {stamp(runFrom(state,order))} 加工 {machineMinutes(order,qty)} 分鐘{rest>0?'，另含保養 '+rest+' 分鐘':''}</p>}
+      </div>}
+      {error?<p className="f-warn">{error}</p>:<p>{machines[order.machine]} 自 {stamp(runFrom(state,order))} 加工 {minutes} 分鐘{rest>0?'，另含保養 '+rest+' 分鐘':''}</p>}
       <div className="fs-buttons">
         <button type="button" className="f-btn" onClick={()=>setPause(true)}><Pause size={18}/>暫停</button>
         <button type="submit" className="f-primary" disabled={!!error}>確認報工 <Check size={19}/></button>
@@ -119,7 +127,7 @@ function Controls(props:ForgeProps){
     case '待補製':return <div className="fs-next">
       <h3>缺 {order.quantity-j.good} 件</h3>
       <p>累計良品 {j.good} 件，報廢 {j.scrap} 件。追加補製後，須補領相應的毛胚與切削液，重新進行首件檢驗。</p>
-      <button className="f-primary" onClick={()=>apply({type:'startMakeup',id:order.id})}>追加補製 <ArrowRight size={18}/></button>
+      {!needsHandover(state,order)&&<button className="f-primary" onClick={()=>apply({type:'startMakeup',id:order.id})}>追加補製 <ArrowRight size={18}/></button>}
     </div>
     case '待終檢':return <Next {...props} description={'良品 '+j.good+' 件，準備送驗。'}/>
     case '隔離中':return <Next {...props} description={'檢驗未通過，'+j.checks.at(-1)?.reason+'。請先完成異常處置。'}/>
@@ -132,12 +140,17 @@ function Controls(props:ForgeProps){
 export default function Shop(props:ForgeProps){
   const {state,order}=props
   const j=state.jobs[order.id]
+  const carry=needsHandover(state,order)
   return <Station {...props}>
     <Controls {...props} key={order.id+j.status+j.reports.length}/>
+    {carry&&<div className="fs-handoff">
+      <p>本班到 20:00，剩餘 {order.quantity-j.good} 件無法全數完成。{j.status==='待補製'?'請在接班後追加補製。':''}</p>
+      <Handover {...props}/>
+    </div>}
     {!!j.reports.length&&<div className="fs-log">
       <h3>報工紀錄</h3>
       {j.reports.slice().reverse().map((r,i)=><div key={i}>
-        <span>{stamp(r.at)}　{r.worker}</span><b>良品 {r.good}　報廢 {r.scrap}</b>
+        <span>{stamp(r.at,dayOf(state)>0)}　{r.worker}</span><b>良品 {r.good}　報廢 {r.scrap}</b>
         {r.reason&&<p>{r.reason}</p>}
       </div>)}
     </div>}

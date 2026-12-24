@@ -1,7 +1,9 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test } from 'vitest'
 import Forge, {sessionKey} from './Forge'
 import {MemoryRouter} from 'react-router'
+import { execute, inspectors, operators, seed } from './factory'
+import { type Action } from './model'
 import { changed, check, earliest, finish, frozen, late, original, sheet, state, summarize, update } from './plan'
 
 afterEach(()=>{cleanup();sessionStorage.removeItem(sessionKey)})
@@ -40,19 +42,24 @@ test('跨機台空檔優先、加時及無空檔條件',()=>{
 
 test('編輯中預覽衝突且不能匯出，移往建議時段，顯示比較後可復原',()=>{
   renderPlanning()
-  click('延長 15 分鐘')
-  click('延長 15 分鐘')
-  expect(screen.getByRole('alert').textContent).toMatch(/保養時段/)
-  expect(screen.getByRole('button',{name:'套用排程'})).toHaveProperty('disabled',true)
-  expect(screen.getByRole('button',{name:'匯出派工表'})).toHaveProperty('disabled',true)
-  click('取消')
-  click(/最早空檔/)
-  click('套用排程')
-  expect(screen.getByText('全數準時')).toBeTruthy()
-  click('比較')
+  const paper=within(document.querySelector<HTMLElement>('.fg-edit')!)
+  const tools=within(document.querySelector<HTMLElement>('.fg-tools')!)
+  const control=(name:string|RegExp)=>paper.getByText(name,{selector:'button'})
+  const extend=paper.getByLabelText('延長 15 分鐘',{selector:'button'})
+  fireEvent.click(extend)
+  fireEvent.click(extend)
+  expect(paper.getByText(/保養時段/,{selector:'[role=alert]'}).textContent).toMatch(/保養時段/)
+  const apply=()=>control('套用排程')
+  expect(apply()).toHaveProperty('disabled',true)
+  expect(screen.getByLabelText('匯出派工表',{selector:'button'})).toHaveProperty('disabled',true)
+  fireEvent.click(control('取消'))
+  fireEvent.click(control(/最早空檔/))
+  fireEvent.click(apply())
+  expect(screen.getByText('全數準時',{selector:'.fg-good'})).toBeTruthy()
+  fireEvent.click(tools.getByText('比較',{selector:'button'}))
   expect(screen.getByText('原 F-248')).toBeTruthy()
-  click('復原上一步')
-  expect(screen.getByText('逾期 45 分鐘')).toBeTruthy()
+  fireEvent.click(tools.getByLabelText('復原上一步',{selector:'button'}))
+  expect(paper.getByText('逾期 45 分鐘')).toBeTruthy()
   expect(screen.queryByText('原 F-248')).toBeNull()
 })
 
@@ -111,4 +118,39 @@ test('現場工作台可暫停及復工，報工至終檢異常、處置與複�
   click('139.99 mm')
   click('終檢放行')
   expect(screen.getByRole('button',{name:'成品入庫'})).toBeTruthy()
+})
+
+test('末班只在工時不足時顯示交接，取消、確認和重新載入保留待補製量',()=>{
+  const id='F-257'
+  const actions:Action[]=[
+    {type:'issue',id,code:'S45C',lot:'RM-0412-02',qty:30},
+    {type:'issue',id,code:'CF-02',lot:'RM-0412-07',qty:300},
+    {type:'start',id,worker:operators[1]},
+    {type:'inspect',id,inspector:inspectors[0],value:32,reason:''},
+  ]
+  const active=actions.reduce((s,a)=>execute(s,a).state,seed())
+  sessionStorage.setItem(sessionKey,JSON.stringify(active))
+  const open=()=>render(<MemoryRouter initialEntries={['/?view=shop&order=F-257']}><Forge/></MemoryRouter>)
+  const screen1=open()
+  const tap=(name:string)=>fireEvent.click(screen.getByText(name,{selector:'button'}))
+  expect(screen.queryByText('交班續作')).toBeNull()
+  fireEvent.change(screen.getByLabelText('良品'),{target:{value:'1'}})
+  expect(screen.getByLabelText('報工時間')).toHaveProperty('value','17:21')
+  tap('確認報工')
+  expect(screen.getByLabelText('報工時間')).toHaveProperty('value','20:00')
+  fireEvent.click(screen.getByLabelText('增加報廢'))
+  fireEvent.change(screen.getByLabelText('報廢原因'),{target:{value:'表面凹痕'}})
+  tap('確認報工')
+  tap('交班續作')
+  tap('留在本班')
+  expect(screen.queryByRole('dialog')).toBeNull()
+  tap('交班續作')
+  tap('確認交班')
+  expect(screen.queryByText('交班續作')).toBeNull()
+  screen1.unmount()
+  open()
+  expect(screen.getByText('缺 1 件')).toBeTruthy()
+  expect(screen.getByText(/^04\/12 20:00/)).toBeTruthy()
+  tap('追加補製')
+  expect(screen.getByRole('button',{name:'領取物料'})).toBeTruthy()
 })

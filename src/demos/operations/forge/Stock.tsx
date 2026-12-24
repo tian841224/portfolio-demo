@@ -11,10 +11,11 @@ const tabs=['備料領退','庫存補貨','成品入庫','異動紀錄']
 const orderStage = (props:ForgeProps) => props.state.jobs[props.order.id].status
 
 function Movement({moves,open}:{moves:Move[],open?:(id:string)=>void}) {
-  return <div className="fgs-ledger">
+  const dated=moves.some(m=>m.at>=1440)
+  return <div className="fgs-ledger" data-dated={dated}>
     {moves.length===0&&<p className="fgs-note">尚無符合的異動紀錄。</p>}
     {moves.map((m,i)=><div className="fgs-entry" key={i}>
-      <span>{stamp(m.at)}<small>{m.actor}</small></span>
+      <span>{stamp(m.at,dated)}<small>{m.actor}</small></span>
       <div><strong>{m.kind}　{m.lot}</strong><small>{m.code}</small></div>
       <b data-positive={signed(m)>0}>{signed(m)>0?'+':''}{qty(signed(m))} {unit(m.code)}</b>
       {open&&(m.orderId?<button type="button" onClick={()=>open(m.orderId)}>{m.orderId}<ChevronRight size={14}/></button>:<span>原料倉</span>)}

@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpDown, Check, ChevronRight, Pencil, Plus, Search, TriangleAlert } from 'lucide-react'
 import { Drawing } from './Drawing'
+import { Handover } from './Handover'
 import { Prompt } from './Prompt'
 import { canEdit, customers, nextStep, orderFrom } from './factory'
-import { available, bom, materials, planned, products, stamp, type Factory, type ForgeProps, type Sale } from './model'
-import { earliest, finish, late, line, machines, operations, time, type Order } from './plan'
+import { available, bom, dayOf, locked, materials, planned, products, stamp, type Factory, type ForgeProps, type Sale } from './model'
+import { dueText, earliest, finish, late, line, machines, operations, time, type Order } from './plan'
 import './work.css'
 
 function SaleForm({state,order,apply,close,edit}:{close:()=>void,edit:boolean}&ForgeProps){
@@ -16,7 +17,7 @@ function SaleForm({state,order,apply,close,edit}:{close:()=>void,edit:boolean}&F
   const [due,setDue]=useState(Math.max(edit?order.due:36,first+1))
   const quantity=Number(amount)
   const sale={customer,part,quantity,due}
-  const sample=orderFrom(edit?order.id:'preview',sale)
+  const sample=orderFrom(edit?order.id:'preview',sale,dayOf(state))
   const badQty=!Number.isInteger(quantity)||quantity<1||quantity>60
   const error=badQty?'請輸入 1 到 60 的整數':first+sample.duration>48?'本班剩餘的工時不足，請調低數量':''
   const slot=!error&&earliest([...planned(state).filter(o=>o.id!==sample.id),sample],sample,
@@ -83,7 +84,7 @@ function priority(state:Factory,o:Order){
 function Ticket({state,order,go,open}:ForgeProps&{open:(mode:'edit'|'ship'|'cancel')=>void}){
   const job=state.jobs[order.id]
   const step=nextStep(state,order)
-  const revise=job.status==='已排程'&&late(order)>0
+  const revise=job.status==='已排程'&&!locked(state,order)&&late(order)>0
   const active=job.status!=='已撤銷'&&job.status!=='待排程'
   const editable=canEdit(state,order)
   const bill=bom(state,order)
@@ -99,8 +100,8 @@ function Ticket({state,order,go,open}:ForgeProps&{open:(mode:'edit'|'ship'|'canc
       <dl>
         <div><dt>{job.customer}</dt><dd>{job.sales}</dd></div>
         {active&&<div><dt>{job.started!==undefined?'開工':'預排'}・{machines[order.machine]}</dt>
-          <dd>{job.started!==undefined?stamp(job.started):time(order.start)} – {job.finished?stamp(job.finished):job.started!==undefined?'作業中':time(finish(order))}</dd></div>}
-        <div><dt>客戶交期</dt><dd>{revise&&<strong>預估逾期 {late(order)} 分</strong>} {time(order.due)}</dd></div>
+          <dd>{job.started!==undefined?stamp(job.started,dayOf(state)>0):time(order.start)} – {job.finished?stamp(job.finished,dayOf(state)>0):job.started!==undefined?'作業中':time(finish(order))}</dd></div>}
+        <div><dt>客戶交期</dt><dd>{revise&&<strong>預估逾期 {late(order)} 分</strong>} {dueText(order)}</dd></div>
         {detail!==job.customer&&<div><dt>{job.batch?'成品批號':'作業員'}</dt><dd>{detail}</dd></div>}
       </dl>
       {job.status!=='已撤銷'&&<button className="fw-material" onClick={()=>go('stock')}>
@@ -142,7 +143,7 @@ export default function Orders(props:ForgeProps){
       const diff=priority(state,a)-priority(state,b)
       if(diff)return diff
     }
-    return a.due-b.due
+    return (a.dueDay??0)-(b.dueDay??0)||a.due-b.due
   })
   function show(id:string){
     go('orders',id)
@@ -152,7 +153,7 @@ export default function Orders(props:ForgeProps){
     <div className="fw-list">
       <div className="fw-heading">
         <h1 className="f-title">訂單與工單</h1>
-        <button className="f-primary" onClick={()=>setMode('new')}><Plus size={17}/>新增訂單</button>
+        {state.clock>1170?<Handover {...props}/>:<button className="f-primary" onClick={()=>setMode('new')}><Plus size={17}/>新增訂單</button>}
       </div>
       <div className="fw-filters">
         <label><Search size={16}/><input aria-label="搜尋工單" type="search" value={q} placeholder="單號、客戶、品項或料號" onChange={e=>query(e.target.value)}/></label>
@@ -180,7 +181,7 @@ export default function Orders(props:ForgeProps){
             <span>{o.name}<small>{j.customer}</small></span>
             <span>{noMachine?'—':machines[o.machine]}</span>
             <span>{j.good} <small>/ {o.quantity}</small><i><i style={{width:j.good/o.quantity*100+'%'}}/></i></span>
-            <span className={delay?'f-warn':''}>{time(o.due)}{delay&&<small>+{late(o)} 分</small>}</span>
+            <span className={delay?'f-warn':''}>{dueText(o)}{delay&&<small>+{late(o)} 分</small>}</span>
             <span data-tone={delay||priority(state,o)===1?'warn':running?'active':undefined}>
               {delay?<TriangleAlert size={14}/>:j.status==='已結案'?<Check size={15}/>:<i/>}{j.status}
             </span>

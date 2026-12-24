@@ -32,6 +32,7 @@ export default function Chart({factory,invalid,unscheduled,work,selected,draft,c
   const drag=useRef<Drag|null>(null)
   const [moving,setMoving]=useState(false)
   const [arrows,setArrows]=useState({left:false,right:false})
+  const baseline=factory.handovers?.at(-1)?.baseline??original
   const now=Math.min(end,(factory.clock-480)/15)
   const hours = Array.from({length:end/4}, (_,i)=>i*4).filter(t=>Math.abs(t-now)>2.5)
   const frozen=(o:Order)=>locked(factory,o)
@@ -128,7 +129,7 @@ export default function Chart({factory,invalid,unscheduled,work,selected,draft,c
         <div className="fg-label">機台</div>
         <div className="fg-scale">
           {hours.map(t=><span key={t} style={{left:percent(t)}}>{time(t)}</span>)}
-          <strong style={{left:'min('+percent(now)+', 100% - 30px)'}}>{time(now)}</strong>
+          <strong style={{left:'clamp(27px,'+percent(now)+', 100% - 30px)'}}>{time(now)}</strong>
         </div>
       </div>
       <div className="fg-body">
@@ -148,10 +149,10 @@ export default function Chart({factory,invalid,unscheduled,work,selected,draft,c
             const job=factory.jobs[o.id]
             const active=selected.id===o.id, status=job.status==='暫停'?'暫停':job.finished!==undefined?'已完工':job.started!==undefined?'加工中':'待加工'
             const progress=Math.min(100,(job.good+job.scrap)/(o.quantity+job.extra)*100)
-            const old = original.find(b=>b.id===o.id)
+            const old = baseline.find(b=>b.id===o.id)
             const text=o.id+' '+o.name+'，'+machines[o.machine]+'，'+time(o.start)+' 至 '+time(finish(o))+'，'+job.status+(late(o)?'，逾期 '+late(o)+' 分鐘':'')
             return <button key={o.id} className="fg-job" aria-pressed={active} data-status={status} data-late={!!late(o)}
-              data-preview={active&&preview} data-diff={compare&&(!old||changed(o,old))} data-machine={o.machine}
+              data-compact={o.duration+o.extra<4} data-preview={active&&preview} data-diff={compare&&(!old||changed(o,old))} data-machine={o.machine}
               style={{...span(o.start,finish(o)),'--fg-top':o.machine} as CSSProperties}
               aria-label={text} title={text+(frozen(o)?'':'。方向鍵調整，Enter 套用')}
               onPointerDown={event=>{skip.current=false;grab(event,o)}} onPointerMove={move} onPointerUp={()=>release(false)}
@@ -166,12 +167,12 @@ export default function Chart({factory,invalid,unscheduled,work,selected,draft,c
               {(status==='加工中'||status==='暫停')&&<i style={{width:progress+'%'}}/>}
             </button>
           })}
-          {compare&&original.map(o=>work.some(n=>n.id===o.id&&changed(n,o))?<div key={o.id} className="fg-was" style={{...span(o.start,finish(o)),'--fg-top':o.machine} as CSSProperties}>
+          {compare&&baseline.map(o=>work.some(n=>n.id===o.id&&changed(n,o))?<div key={o.id} className="fg-was" style={{...span(o.start,finish(o)),'--fg-top':o.machine} as CSSProperties}>
             <span>原 {o.id}</span></div>:null)}
           {preview&&<div className="fg-ghost" data-fail={invalid} style={{...span(draft.start,Math.min(end,finish(draft))),'--fg-top':draft.machine} as CSSProperties}>
             <b>{draft.id}</b><span>{time(draft.start)} – {time(finish(draft))}</span>
           </div>}
-          {!frozen(selected)&&<div style={{'--fg-top':draft.machine,left:percent(draft.due)} as CSSProperties} className="fg-deadline"><i/></div>}
+          {!frozen(selected)&&draft.day===draft.dueDay&&<div style={{'--fg-top':draft.machine,left:percent(draft.due)} as CSSProperties} className="fg-deadline"><i/></div>}
         </div>
       </div>
     </div>

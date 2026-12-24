@@ -1,4 +1,4 @@
-import { type Order, type Part, now } from './plan'
+import { calendar, type Order, type Part, now } from './plan'
 
 export const views = ['orders','plan','shop','quality','stock','machines','reports'] as const
 export type View=typeof views[number]
@@ -8,7 +8,7 @@ export type Report={at:number,worker:string,good:number,scrap:number,reason:stri
 export type Inspection={at:number,phase:Checkpoint,inspector:string,value:number,pass:boolean,reason:string,resolution?:string}
 export type Job={
   sales:string,customer:string,status:Stage,
-  worker:string,started?:number,lastRun?:number,paused?:string,finished?:number,
+  worker:string,carried?:boolean,started?:number,lastRun?:number,paused?:string,finished?:number,
   reports:Report[],checks:Inspection[],good:number,scrap:number,extra:number,
   stored:number,batch:string,
 }
@@ -16,7 +16,16 @@ export type Maintenance={id:string,machine:number,start:number,stop:number,note:
 export type Lot={id:string,code:string,quantity:number}
 export type Move={at:number,kind:'收料'|'領料'|'退料'|'入庫'|'出貨',orderId:string,code:string,lot:string,qty:number,actor:string}
 export type Event={at:number,orderId:string,actor:string,action:string,detail:string}
+export type ShiftRow={
+  order:Order,status:Stage,worker:string,good:number,scrap:number,stored:number,
+  reported:number,remaining:number,reason:string,
+}
+export type Shift={
+  rows:ShiftRow[],maintenance:Maintenance[],faults:Record<number,string>,baseline:Order[],
+}
 export type Factory={
+  handovers?:Shift[]
+
   work:Order[],jobs:Record<string,Job>,maintenance:Maintenance[],faults:Record<number,string>,
   lots:Lot[],moves:Move[],events:Event[],history:{order:Order,status:Stage}[],
   clock:number,
@@ -24,7 +33,8 @@ export type Factory={
 export type Sale={customer:string,part:Part,quantity:number,due:number}
 export type Action=
   | {type:'sale',data:Sale,id?:string}
-  | {type:'cancel'|'startMakeup'|'resume'|'ship',id:string}
+  | {type:'cancel'|'startMakeup'|'ship'|'handover',id:string}
+  | {type:'resume',id:string,worker?:string}
   | {type:'start',id:string,worker:string}
   | {type:'pause'|'resolve',id:string,reason:string}
   | {type:'report',id:string,good:number,scrap:number,reason:string,at?:number}
@@ -54,8 +64,10 @@ export const materials=[
   ...products.map(p=>({code:p.material,name:p.name+'毛胚',unit:'件',per:1})),
   {code:'CF-02',name:'水溶性切削液',unit:'mL',per:10},
 ]
+export const dayOf=(s:Factory)=>s.handovers?.length??0
+export const dated=(s:Factory,at=s.clock)=>dayOf(s)*1440+at
 export function planned(s:Factory) {
-  return s.work.filter(o=>!['待排程','已撤銷'].includes(s.jobs[o.id].status))
+  return s.work.filter(o=>(o.day??0)===dayOf(s)&&!['待排程','已撤銷'].includes(s.jobs[o.id].status))
 }
 export const issued=(s:Factory,id:string,code:string,lot?:string)=>s.moves.reduce((sum,m)=>
   m.orderId===id&&m.code===code&&(!lot||m.lot===lot)?sum+(m.kind==='領料'?m.qty:m.kind==='退料'?-m.qty:0):sum,0)
@@ -69,5 +81,7 @@ export function bom(s:Factory,o:Order){
 }
 export function ready(s:Factory,o:Order){return bom(s,o).every(m=>m.issued===m.required)}
 export function locked(s:Factory,o:Order){return s.jobs[o.id].started!==undefined||s.jobs[o.id].status==='已撤銷'}
-export const stamp=(minute:number)=>String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')
+export const stamp=(minute:number,withDate=false)=>
+  (minute>=1440||withDate?calendar(Math.floor(minute/1440)).slice(5)+' ':'')+
+  String(Math.floor(minute%1440/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')
 export const shiftStart=480+15*now

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Check, TriangleAlert } from 'lucide-react'
 import { inspectionPass, inspectors, recipe } from './factory'
-import { stamp, type ForgeProps } from './model'
+import { dayOf, stamp, type ForgeProps } from './model'
 import { Next, Station } from './Station'
 
 function Inspection({state,order,apply}:ForgeProps){
@@ -64,7 +64,7 @@ function Correct({state,order,apply}:ForgeProps){
     if(action.trim())apply({type:'resolve',id:order.id,reason:action})
   }}>
     <h3>{record.phase}異常處置</h3>
-    <p>{stamp(record.at)}　{record.inspector}　{record.value} mm</p>
+    <p>{stamp(record.at,dayOf(state)>0)}　{record.inspector}　{record.value} mm</p>
     <b className="f-warn">{record.reason}</b>
     <label className="f-field">處置紀錄
       <textarea rows={2} required value={action} onChange={e=>setAction(e.target.value)} placeholder="如已校正量具，重新取樣"/>
@@ -101,7 +101,7 @@ export default function Quality(props:ForgeProps){
     {!!j.checks.length&&<div className="fs-log">
       <h3>檢驗紀錄</h3>
       {j.checks.slice().reverse().map((c,i)=><div key={i}>
-        <span>{stamp(c.at)}　{c.inspector}</span>
+        <span>{stamp(c.at,dayOf(state)>0)}　{c.inspector}</span>
         <b className={c.pass?'':'f-warn'}>{c.value} mm　{c.phase}{c.pass?'合格':'隔離'}</b>
         {c.reason&&<p>原因　{c.reason}</p>}
         {c.resolution&&<p>處置　{c.resolution}</p>}

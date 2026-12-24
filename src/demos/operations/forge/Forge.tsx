@@ -4,7 +4,8 @@ import { ChevronDown, RotateCcw, X } from 'lucide-react'
 import { Prompt } from './Prompt'
 import { Mark } from './Drawing'
 import { execute, seed, validSnapshot } from './factory'
-import { stamp, views, type Action, type Factory, type ForgeProps, type View } from './model'
+import { dayOf, stamp, views, type Action, type Factory, type ForgeProps, type View } from './model'
+import { calendar } from './plan'
 import Orders from './Orders'
 import Planning from './Planning'
 import Shop from './Shop'
@@ -42,6 +43,7 @@ export default function Forge(){
   const view=views.find(key=>key===params.get('view'))??'orders'
   const order=state.work.find(o=>o.id===params.get('order'))??state.work.find(o=>o.id==='F-248')??state.work[0]
   const [title,Page]=pages[view]
+  const day=dayOf(state)
   useEffect(()=>{
     document.documentElement.scrollTop=0
     setMessage(undefined)
@@ -86,7 +88,7 @@ export default function Forge(){
   return <div className="forge">
     <header className="f-mast">
       <div className="f-name"><Mark/>FORGE <b>工序</b></div>
-      <div className="f-shift">龍井精密廠<span> 生產管理　2027/04/12</span>　早班 <b>{stamp(state.clock)}</b></div>
+      <div className="f-shift">龍井精密廠<span> 生產管理　{calendar(day)}</span>　早班 <b>{day>0&&<em>{calendar(day).slice(5)}</em>}{stamp(state.clock)}</b></div>
       <label className="f-order-switch"><span>當前工單</span>
         <select value={order.id} onChange={e=>go(view,e.target.value)}>
           {state.work.map(o=><option value={o.id} key={o.id}>{o.id}　{o.name}・{state.jobs[o.id].status}</option>)}
@@ -103,12 +105,12 @@ export default function Forge(){
         </select><ChevronDown size={15}/>
       </label>
     </nav>
-    <div className="f-area" aria-label={title} role="region" key={reset+'-'+traceOrder}><Page {...props}/></div>
+    <div className="f-area" aria-label={title} role="region" key={reset+'-'+day+'-'+traceOrder}><Page {...props}/></div>
     {message&&<div className={'f-message'+(message.error?' f-error':'')} role={message.error?'alert':'status'}>
       {message.text}<button aria-label="關閉訊息" onClick={()=>setMessage(undefined)}><X size={16}/></button>
     </div>}
     {confirm&&<Prompt title="還原展示資料" close={()=>setConfirm(false)}>
-      <p>這會清除本分頁的訂單、排程、領料、報工、檢驗及維修紀錄，並恢復早班範例。</p>
+      <p>這會清除本分頁的訂單、排程、領料、報工、檢驗、交班及維修紀錄，並恢復早班範例。</p>
       <footer><button className="f-btn" onClick={()=>setConfirm(false)}>取消</button>
         <button className="f-primary" onClick={resetAll}>確認還原</button></footer>
     </Prompt>}

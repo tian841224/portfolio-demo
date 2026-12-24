@@ -24,6 +24,10 @@ export type Order = {
   part: Part
   material: string
   quantity: number
+  // The original order and its promised date survive a shift handoff.
+  day?: number
+  dueDay?: number
+  cycleMinutes?: number
 }
 
 const stock = [
@@ -49,7 +53,10 @@ export const original = [
 export const pad = (n:number) => String(n).padStart(2,'0')
 export const time = (n:number) => pad(8+Math.floor(n/4))+':'+pad(Math.round((n%4)*15))
 export const finish = (o:Order) => o.start+o.duration+o.extra
-export const late = (o:Order) => Math.max(0,finish(o)-o.due)*15
+export const calendar = (day:number, separator='/') =>
+  new Date(Date.UTC(2027,3,12+day)).toISOString().slice(0,10).replaceAll('-',separator)
+export const dueText = (o:Order) => ((o.day??0)>(o.dueDay??0)?calendar(o.dueDay??0).slice(5)+' ':'')+time(o.due)
+export const late = (o:Order) => Math.max(0,(finish(o)-o.due)*15+((o.day??0)-(o.dueDay??0))*1440)
 export const state = (o:Order) => finish(o)<=now ? '已完工' : o.start<now ? '加工中' : '待加工'
 export const frozen = (o:Order) => o.start<now
 export const changed = (a:Order,b:Order) => a.machine!==b.machine || a.start!==b.start || a.extra!==b.extra
@@ -86,9 +93,9 @@ export function earliest(work:Order[], draft:Order,blocks=maintenance,faults:Rec
   }
 }
 
-export function summarize(work:Order[],blocks=maintenance) {
+export function summarize(work:Order[],blocks=maintenance,baseline=original) {
   const shifts = work.filter(o=>{
-    const prior=original.find(item=>item.id===o.id)
+    const prior=baseline.find(item=>item.id===o.id)
     return !prior||changed(o,prior)
   }).length
   const delayed = work.filter(o=>late(o)>0).sort((a,b)=>late(b)-late(a))
@@ -100,6 +107,6 @@ export function summarize(work:Order[],blocks=maintenance) {
 
 export function sheet(work:Order[],status:(o:Order)=>string=state) {
   const ordered = [...work].sort((a,b)=>a.machine-b.machine || a.start-b.start)
-  const lines = ordered.map(o=>[machines[o.machine],o.id,o.name,o.material,o.quantity,time(o.start),time(finish(o)),time(o.due),late(o),o.extra*15,status(o)].join(','))
+  const lines = ordered.map(o=>[machines[o.machine],o.id,o.name,o.material,o.quantity,time(o.start),time(finish(o)),dueText(o),late(o),o.extra*15,status(o)].join(','))
   return ['\ufeff機台,工單,品項,材質,件數,開工,完工,交期,逾期分鐘,延長分鐘,狀態', ...lines].join('\r\n')
 }

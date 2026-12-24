@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, Columns2, Download, LockKeyhole, Minus, MousePointer2, Plus, TriangleAlert, Undo2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { nextStep } from './factory'
 import { Drawing } from './Drawing'
-import { locked, planned, type ForgeProps } from './model'
-import { type Order, check, changed, earliest, finish, late, line, machines, end, original, sheet, summarize, time, update } from './plan'
+import { dayOf, locked, planned, type ForgeProps } from './model'
+import { type Order, calendar, check, changed, dueText, earliest, finish, late, line, machines, end, original, sheet, summarize, time, update } from './plan'
 import Chart from './Chart'
 import './planning.css'
 
-const date='2027-04-12'
 export default function Planning({state:factory,order,go,apply}:ForgeProps) {
+  const date=calendar(dayOf(factory),'-')
+  const base=factory.handovers?.at(-1)?.baseline??original
   const work=planned(factory)
   const waiting=factory.work.filter(o=>factory.jobs[o.id].status==='待排程')
   const focus=factory.jobs[order.id].status==='已撤銷'?(waiting[0]??work[0]??order):order
@@ -41,9 +42,9 @@ export default function Planning({state:factory,order,go,apply}:ForgeProps) {
   const candidates=unscheduled?[...work,current]:work
   const error=frozenJob?'':check(candidates,draft,blocks,factory.faults,now,frozenJob)
   const next=earliest(candidates,draft,blocks,factory.faults,now,frozenJob)
-  const summary=summarize(work,blocks)
-  const forecast=(edited||unscheduled)&&!error?summarize(update(candidates,draft),blocks):summary
-  const diff=forecast.minutes-summarize(original).minutes
+  const summary=summarize(work,blocks,base)
+  const forecast=(edited||unscheduled)&&!error?summarize(update(candidates,draft),blocks,base):summary
+  const diff=forecast.minutes-summarize(base).minutes
   const slot=next&&changed(next,draft)&&(next.start<draft.start||error)
   const savedMinutes=next?(draft.start-next.start)*15:0
   const after=time(finish(draft))
@@ -120,6 +121,12 @@ export default function Planning({state:factory,order,go,apply}:ForgeProps) {
     }
   },[open])
 
+  if((order.day??0)!==dayOf(factory))return <section className="f-page fs-next">
+    <h1 className="f-title">{order.id}　{factory.jobs[order.id].status}</h1>
+    <p>此工單未排入 {date} 的機台時段。可從履歷回查原始派工及檢驗。</p>
+    <button className="f-btn" onClick={()=>go('reports',order.id)}>工單履歷</button>
+    {work[0]&&<button className="f-primary" onClick={()=>go('plan',work[0].id)}>查看本班排程</button>}
+  </section>
   return <div className="fg-planning">
     <div className="fg-grid">
       <section className="fg-board" aria-label="工單時序">
@@ -168,7 +175,7 @@ export default function Planning({state:factory,order,go,apply}:ForgeProps) {
           </div>
           <h2>{draft.name}<span>{draft.quantity} 件</span></h2>
           <Drawing shape={draft.part}/>
-          <div className="fg-spec"><span>{draft.material}</span><span>交期 <b>{time(draft.due)}</b></span></div>
+          <div className="fg-spec"><span>{draft.material}</span><span>交期 <b>{dueText(draft)}</b></span></div>
         </div>
         <div className="fg-edit">
           <div className="fg-params">
@@ -191,7 +198,7 @@ export default function Planning({state:factory,order,go,apply}:ForgeProps) {
             </div>
           </div>
           <div className="fg-finish" aria-live="polite">
-            <div>完工 <b>{after}</b></div>
+            <div>預排完工 <b>{after}</b></div>
             {!error&&<strong data-late={!!lateness}>{lateness?<><TriangleAlert size={15}/>逾期 {lateness} 分鐘</>:<><CircleCheck size={15}/>準時</>}</strong>}
           </div>
           <div className="fg-decision">

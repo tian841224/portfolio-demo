@@ -3,7 +3,7 @@ import { ArrowUpRight, CalendarPlus, CircleStop, Wrench } from 'lucide-react'
 import { Machine } from './Drawing'
 import { held } from './factory'
 import { planned, type Factory, type ForgeProps, type Maintenance } from './model'
-import { end, finish, line, machines, operations, time } from './plan'
+import { calendar, end, finish, line, machines, operations, time } from './plan'
 import { Prompt } from './Prompt'
 import './planning.css'
 
@@ -25,6 +25,7 @@ function overview(state:Factory, machine:number) {
     ...service,
   ]
   function conflict(start:number,duration:number) {
+    if(fault)return '停機中，請先修復機台'
     if(start+duration>end)return '超出本班時段'
     if(start<Math.ceil(tick(state)))return '開始時間已過'
     const other = slots.find(o=>o.start<start+duration&&o.stop>start)
@@ -85,6 +86,15 @@ function Station({state,order,go,apply}:ForgeProps){
             <span>{m.cancelled?'已取消':m.stop<=tick(state)?'已結束':m.start<=tick(state)?'保養中':
               <button onClick={()=>setCancel(m)} aria-label={'取消保養 '+m.id}>取消保養</button>}</span>
           </div>)}
+          {!!state.handovers?.length&&<details className="fm-previous">
+            <summary>歷班保養與停機</summary>
+            {state.handovers.map((h,i)=><section key={i}>
+              <h3>{calendar(i).slice(5)}　{h.faults[selected]?'停機交班 · '+h.faults[selected]:'無待修故障'}</h3>
+              {h.maintenance.filter(m=>m.machine===selected).map(m=><p key={m.id}>
+                {m.id}　{time(m.start)} – {time(m.stop)}　{m.note}　{m.cancelled?'已取消':'已結束'}
+              </p>)}
+            </section>)}
+          </details>}
         </section>
       </div>
       <aside className="fm-ticket f-sheet">
@@ -130,7 +140,7 @@ function Station({state,order,go,apply}:ForgeProps){
 }
 
 function Service({current,apply}:{current:ReturnType<typeof overview>,apply:ForgeProps['apply']}) {
-  const {machine,first,starts,conflict}=current
+  const {machine,first,starts,conflict,fault}=current
   const [duration,setDuration]=useState(()=>first(2)===undefined?1:2)
   const [start,setStart]=useState(()=>first(duration)??starts[0]??end)
   const [note,setNote]=useState('')
@@ -141,7 +151,7 @@ function Service({current,apply}:{current:ReturnType<typeof overview>,apply:Forg
     if(!problem&&note.trim())apply({type:'maintain',machine,start,stop:start+duration,note:note.trim()})
   }}>
     <h3><CalendarPlus size={17}/>安排保養</h3>
-    {first(1)===undefined?<p>本班已無可用時段，請先調整工單。</p>:<>
+    {fault?<p>停機中，請先排除故障。</p>:first(1)===undefined?<p>本班已無可用時段，請先調整工單。</p>:<>
       <div className="fm-params">
         <label>開始時間<select value={start} onChange={e=>setStart(Number(e.target.value))}>
           {starts.map(t=><option key={t} value={t}>{time(t)}</option>)}

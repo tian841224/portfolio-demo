@@ -31,7 +31,7 @@
 | `#/demos/property/roam` | 近居 ROAM 的通勤地圖、八戶租屋成本比較、看屋筆記、約看衝突與房源下架 |
 | `#/demos/property/hinata` | 日向小宅的兩種格局、照片和 3D 室內導覽、戶別比較、房貸試算與預約看屋 |
 | `#/demos/takeout/sip` | 三時茶務的門市自取、個人和團體點餐、逐人分帳、逐杯製作與叫號取餐 |
-| `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、現場報工、品檢、庫存、維修和批號追溯 |
+| `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、分批報工、交接班、品檢、庫存、維修和批號追溯 |
 | `#/demos/operations/depot` | 倉廊 LANE 的物流收貨、立體儲位、批次揀貨、分箱出貨、盤點及庫存履歷 |
 | `#/demos/operations/garage` | 路安車坊的車況標記、車主逐項授權、備料與追加估價、施工複核、分次收款及交車紀錄 |
 | `#/demos/operations/inspect` | 築點驗收的裝修平面圖、缺失照片圈註、工班改派、前後比對、複驗退回及分區交屋報告 |
@@ -84,6 +84,8 @@
 ## 生產管理試用方式
 
 **工序 FORGE** 以龍井精密廠的加工班為場景。先開啟 [F-248 的排程](https://portfolio.tian1224.com/#/demos/operations/forge?view=plan&order=F-248)，把預計晚 45 分鐘的軸承座工單移到 V-02 的最早空檔。接著按批號領齊毛胚和切削液。開工後先做首件檢驗，再分批報工，透過終檢、入庫及出貨完成訂單。也可以新增一張 12 件定位底板的訂單，試試缺料時怎麼補貨。
+
+若要試跨日交接，從 [F-257 領料](https://portfolio.tian1224.com/#/demos/operations/forge?view=stock&order=F-257)，開工並放行首件。先報 1 件良品，再報 28 件良品、1 件報廢，填妥原因。到 20:00 可查看交接內容。隔日接班後追加補製、補領物料，將缺的 1 件做完。再查「累計實績」的交班表，對照前一班的數量與時間。
 
 [操作與測試案例](src/demos/operations/forge/README.md)列出公差、保養限制、補製及交付步驟。工序會在目前瀏覽器分頁保留工作進度，按「重設」可還原整個早班。
 

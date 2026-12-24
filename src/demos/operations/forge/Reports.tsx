@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronRight, Download, Search } from 'lucide-react'
-import { type ForgeProps, type Factory, stamp } from './model'
-import { machines, type Order } from './plan'
+import { type ForgeProps, type Factory, dayOf, stamp } from './model'
+import { calendar, machines, type Order } from './plan'
 import { recipe } from './factory'
-import { actual, download, machineName, productionSheet, qty, sourceLots, timeline, toRate, trace, unit } from './stockLogic'
+import { actual, download, handoverSheet, machineName, productionSheet, qty, sourceLots, timeline, toRate, trace, unit } from './stockLogic'
 import './stock.css'
 
 type SearchProps={state:Factory,rows:Order[],term:string,setTerm:(text:string)=>void}
@@ -94,9 +94,9 @@ function TracePaper({state,order,go,search}:{state:Factory,order:Order,go:ForgeP
       <span>{m.used?'淨領 '+qty(m.used)+' '+unit(m.code):'已全退'}</span><ChevronRight size={15}/>
     </button>)}
     <h3>生產履歷</h3>
-    <ol className="fgs-log">
+    <ol className="fgs-log" data-dated={dayOf(state)>0}>
       {log.map((entry,i)=><li key={i}>
-        <time>{stamp(entry.at)}</time>
+        <time>{stamp(entry.at,dayOf(state)>0)}</time>
         <div><b>{entry.action}</b>　{entry.actor}<p>{entry.detail}</p></div>
       </li>)}
     </ol>
@@ -124,7 +124,7 @@ function Trace({state,order,go}:ForgeProps){
     <SearchBox {...{state,rows,term,setTerm}}/>
     {lot&&<div className="fgs-origin">
       <b>{lot.id}　{lot.code}</b>
-      {origin&&<span>{stamp(origin.at)} 收料 {qty(origin.qty)} {unit(lot.code)}</span>}
+      {origin&&<span>{stamp(origin.at,dayOf(state)>0)} 收料 {qty(origin.qty)} {unit(lot.code)}</span>}
       <span>剩餘 {qty(lot.quantity)} {unit(lot.code)}</span><strong>淨領用 {links} 張工單</strong>
     </div>}
     <div className="fgs-grid fgs-trace">
@@ -153,10 +153,22 @@ export default function Reports(props:ForgeProps){
     <div className="fgs-top">
       <h1>追溯報表</h1>
       <div className="fgs-rail" role="group" aria-label="報表類型">
-        <button aria-pressed={!tracing} onClick={()=>{setTracing(false);props.go('reports')}}>班次實績</button>
+        <button aria-pressed={!tracing} onClick={()=>{setTracing(false);props.go('reports')}}>{dayOf(props.state)?'累計實績':'班次實績'}</button>
         <button aria-pressed={tracing} onClick={()=>open(props.order.id)}>批號追溯</button>
       </div>
     </div>
+    {!!props.state.handovers?.length&&!tracing&&<details className="fgs-shifts">
+      <summary>交班紀錄 · {dayOf(props.state)} 班</summary>
+      {props.state.handovers.map((h,i)=><div key={i} className="fgs-origin">
+        <b>{calendar(i)}</b>
+        <span>本日報工 {h.rows.reduce((n,r)=>n+r.reported,0)} 件</span>
+        <span>待製 {h.rows.reduce((n,r)=>n+r.remaining,0)} 件</span>
+        <span>停機 {Object.keys(h.faults).length} 台</span>
+        <button className="fgs-btn" onClick={()=>download('交班-'+calendar(i,'-'),handoverSheet(h,i))}>
+          <Download size={15}/>匯出交班表
+        </button>
+      </div>)}
+    </details>}
     {tracing?<Trace {...props}/>:<Summary state={props.state} open={open}/>}
   </section>
 }
