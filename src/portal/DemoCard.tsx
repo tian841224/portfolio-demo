@@ -6,7 +6,7 @@ export function DemoCard({ demo }: { demo: Demo }) {
   const { search } = useLocation()
   return (
     <article className="portfolio-item">
-      <Link id={'work-' + demo.id} to={demo.path} state={{ portalSearch: search }} aria-describedby={'caption-' + demo.id}>
+      <Link id={'work-' + demo.id} to={demo.path} state={{ portalSearch: search, portalDemo: demo.id }} aria-describedby={'caption-' + demo.id}>
         <demo.Preview />
         <span className="sr-only">體驗 </span>
         <div className="portfolio-caption">

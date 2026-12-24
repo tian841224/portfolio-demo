@@ -11,6 +11,6 @@ export function usePortalReturn(fallbackType?: string) {
   const search = state?.portalSearch ?? (type ? '?type=' + type : '')
   return {
     to: { pathname: '/', search },
-    state: origin ? { focusDemo: origin.id } : null,
+    state: origin ? { focusDemo: state?.portalDemo ?? origin.id } : null,
   }
 }

@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { Link, MemoryRouter, useLocation } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from '../App.tsx'
 import { DemoBar } from '../demos/pos/Common.tsx'
@@ -34,4 +34,26 @@ test.each([
   fireEvent.click(link)
   await waitFor(() => expect(document.activeElement?.id).toBe('work-' + demo.id))
   expect(document.title).toBe(original)
+})
+
+
+function CompanionLink() {
+  const { pathname, state } = useLocation()
+  return pathname === '/demos/booking/stay'
+    ? <Link to="/demos/dashboard/tide" state={state}>旅宿櫃檯</Link>
+    : <Link to="/demos/booking/stay" state={state}>旅客直訂</Link>
+}
+vi.mock('../demos/booking/stay/Stay.tsx', () => ({ default: CompanionLink }))
+vi.mock('../demos/dashboard/tide/Tide.tsx', () => ({ default: CompanionLink }))
+
+test('從直訂切到櫃檯後，返回原搜尋結果並聚焦原本的直訂卡片', async () => {
+  const search = '?type=booking&q=' + encodeURIComponent('旅客訂房與改期')
+  render(<MemoryRouter initialEntries={['/' + search]}><App /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('link', { name: /體驗 泊岸旅宿 TIDE 直訂/ }))
+  fireEvent.click(await screen.findByRole('link', { name: '旅宿櫃檯' }))
+  await screen.findByRole('link', { name: '旅客直訂' })
+  const back = screen.getByRole('link', { name: /返回展示中心/ })
+  expect(back.getAttribute('href')).toBe('/' + search)
+  fireEvent.click(back)
+  await waitFor(() => expect(document.activeElement?.id).toBe('work-booking-stay'))
 })
