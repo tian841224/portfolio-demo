@@ -31,7 +31,7 @@ export const categories = {
   services: ['公共服務', '公益認養、圖書館借閱、親師聯絡、校務管理與公共設施'],
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
   configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
-  operations: ['生產與維運', '生產管理、工單排程、倉儲收發、盤點、品質管理、汽修保養與設備維修'],
+  operations: ['生產與維運', '生產管理、工單排程、倉儲收發、盤點、品質管理、汽修保養與工程驗收'],
   takeout: ['線上點餐', '手搖飲、團單、自取、外帶'],
 } as const
 
@@ -543,6 +543,20 @@ export const demos: Demo[] = [
     features: ['進場里程', '外觀標記', '維修估價', '車主授權', '追加估價', '備料與叫料', '工位派工', '退回重作', '分次收款', '交車明細', '回廠車歷'],
     Preview: systemPreview('garage'),
     Page: lazy(() => import('./operations/garage/Garage.tsx')),
+  },
+  {
+    id: 'operations-inspect',
+    category: 'operations',
+    name: '築點驗收',
+    caption: '工程缺失與交屋',
+    path: '/demos/operations/inspect',
+    industry: ['建築', '室內裝修', '工程管理'],
+    style: ['工程製圖', '現場紀錄'],
+    color: ['深藍', '藍灰', '橙紅'],
+    layout: '指向缺失位置的平面圖、照片對照與複驗清冊',
+    features: ['房屋點交', '圖面縮放', '查驗點位', '照片圈註', '缺失派工', '局部與完整修補', '前後比對', '複驗退回', '逾期追蹤', '分區列印', '全戶交屋封存'],
+    Preview: systemPreview('inspect'),
+    Page: lazy(() => import('./operations/inspect/Inspect.tsx')),
   },
   {
     id: 'events-core',
