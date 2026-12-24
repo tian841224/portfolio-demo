@@ -83,13 +83,20 @@ export default function Tideland() {
         </div>
       </div>
       <div className="tl-plates">
-        {specimens.map((item,i)=> (filter < 0 || filter === item.band) && <button key={item.name} onClick={()=>setBook(item)} aria-label={'觀察'+item.name}>
-          <span className="tl-image"><img src={item.photo} alt={item.alt} loading="lazy"/>
-            {marks.some(m=>m.animal === item) && <span><Check size={15}/> 已觀察</span>}
-          </span>
-          <span className="tl-label"><span>0{i+1}</span>{item.name}<ArrowUpRight size={18}/></span>
-          <span className="tl-legend"><i>{item.latin}</i> {bands[item.band].name}</span>
-        </button>)}
+        {specimens.map((item,i)=> {
+          if (filter >= 0 && filter !== item.band) return null
+          const marked = marks.some(m=>m.animal === item)
+          const id = 'tl-plate-'+i
+          return <button key={item.name} onClick={()=>setBook(item)}
+            aria-labelledby={(marked ? id+'-marked ' : '')+id+'-name '+id+'-legend'}
+            aria-describedby={id+'-photo'}>
+            <span className="tl-image"><img id={id+'-photo'} src={item.photo} alt={item.alt} loading="lazy"/>
+              {marked && <span id={id+'-marked'}><Check size={15}/> 已觀察</span>}
+            </span>
+            <span className="tl-label" id={id+'-name'}><span>0{i+1}</span> {item.name}<ArrowUpRight size={18}/></span>
+            <span className="tl-legend" id={id+'-legend'}><i>{item.latin}</i> {bands[item.band].name}</span>
+          </button>
+        })}
       </div>
     </section>
     <footer>
