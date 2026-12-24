@@ -12,8 +12,8 @@
 .iris button:disabled { cursor: default; }
 .iris :focus-visible, .iris .ir-notch:has(:focus-visible) { outline: 3px solid #e36136; outline-offset: 3px; }
 .ir-wrap { width: min(92%, 1220px); margin: auto; padding-bottom: 36px; }
-.ir-wrap > header, .ir-wrap h1, .ir-wrap header button, .ir-shoot, .ir-shoot button, .ir-guide nav,
-.ir-guide button, .ir-album header, .ir-album footer, .ir-osd, .ir-hud, .ir-meter, .ir-wheel > div,
+.ir-wrap > header, .ir-wrap h1, .ir-wrap header button, .ir-shoot, .ir-shoot button,
+.ir-osd, .ir-hud, .ir-meter, .ir-wheel > div,
 .ir-wheel button, .ir-meter > div { display: flex; align-items: center; }
 .ir-wrap > header { gap: 24px; padding-block: 21px; }
 .ir-wrap h1 { font: bold 44px/1 Georgia, serif; letter-spacing: -.055em; gap: 8px; }
@@ -22,7 +22,7 @@
 .ir-wrap > header > span { font-size: 13px; color: #6b685f; }
 .ir-wrap header button { gap: 8px; height: 42px; }
 .ir-wrap header button svg { width: 18px; }
-.ir-wrap header button:hover:not(:disabled) { color: var(--orange); }
+.ir-wrap header button:hover:not(:disabled) { color: #9c2a17; }
 .ir-wrap header button:first-of-type { margin-left: auto; }
 .ir-wrap header button:disabled { color: #78766d; }
 .ir-camera {
@@ -122,24 +122,6 @@
   box-shadow: inset 0 1px 2px #ffa38a,inset 0 -4px #7f2c19,0 0 0 4px #121311,0 0 0 8px #50504e,0 0 0 9px #1c1c1b,0 -2px 1px 8px #787878;
 }
 .ir-shoot button:last-child:active { transform: translateY(2px); filter: brightness(.85); }
-.ir-guide { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
-.ir-guide nav { grid-column: 1/-1; margin: 24px 0 17px; border-bottom: 1px solid #cbc6bb; gap: 42px; }
-.ir-guide button { gap: 9px; padding-block: 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; color: #66645e; }
-.ir-guide button[aria-pressed=true] { color: var(--ink); border-color: var(--orange); }
-.ir-guide small { font: bold 13px var(--mono); color: #ab3418; }
-.ir-guide small svg { width: 18px; height: 18px; }
-.ir-guide strong { font-size: 17px; font-weight: 600; }
-.ir-guide p { margin-top: 6px; color: #635f57; font-size: 14px; }
-.ir-guide summary { color: #983216; }
-.ir-guide details { text-align: right; min-width: 175px; }
-.ir-album { width: min(94%,1100px); border: 0; padding: 24px; color: var(--ink); background: var(--cream); margin: auto; }
-.ir-album::backdrop { background: #111e; }
-.ir-album header { justify-content: space-between; }
-.ir-album > div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-block: 12px 20px; }
-.ir-album figcaption, .ir-album footer, .ir-album p { font-size: 13px; margin-top: 7px; }
-.ir-album footer { gap: 10px; }
-.ir-album footer button { width: 72px; }
-.ir-album footer button:disabled img { outline: 2px solid var(--orange); }
 @media(max-width:1130px) {
   .ir-camera { grid-template-columns: minmax(0,1fr) 285px; }
   .ir-gear { gap: 12px; }
@@ -152,7 +134,6 @@
   .ir-screen { width: 100%; }
   .ir-gear { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 17px 26px; }
   .ir-shoot { margin: 0 0 3px; }
-  .ir-guide nav { gap: 20px; }
 }
 @media(max-width:700px) {
   .ir-wrap { max-width: 510px; }
@@ -182,16 +163,5 @@
   .ir-shoot { margin: 7px 0 5px; }
   .ir-shoot button:first-child { width: 61px; }
   .ir-shoot button:last-child { width: 45px; font-size: 13px; }
-  .ir-guide { display: block; }
-  .ir-guide nav { gap: 8px; justify-content: space-between; margin: 12px 0; }
-  .ir-guide button { font-size: 13px; gap: 5px; }
-  .ir-guide small { font-size: 11px; }
-  .ir-guide strong { font-size: 15px; }
-  .ir-guide p { font-size: 13px; }
-  .ir-guide details { margin-top: 12px; text-align: left; font-size: 14px; }
-  .ir-album { padding: 14px; max-height: 90svh; }
-  .ir-album > div { display: block; }
-  .ir-album figure { margin-bottom: 10px; }
-  .ir-album img { margin: auto; max-height: 26svh; object-fit: contain; }
 }
 @media(prefers-reduced-motion: reduce) { .ir-shoot img { animation: none; } }

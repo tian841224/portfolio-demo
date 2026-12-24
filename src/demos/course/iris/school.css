@@ -1,0 +1,767 @@
+.iris {
+  --rust: #ad3217;
+  --rule: #c9c4b9;
+  --muted: #655f55;
+}
+.iris canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+}
+.iris :is(h2, h3) {
+  font-weight: 650;
+}
+.iris h2 {
+  font-size: clamp(27px, 3.1vw, 43px);
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+.iris p {
+  line-height: 1.8;
+}
+.ir-wrap > header {
+  border-bottom: 1px solid var(--rule);
+  gap: 32px;
+}
+.ir-wrap > header button {
+  min-width: 40px;
+  justify-content: center;
+}
+.ir-wrap > header button[aria-current] {
+  color: var(--rust);
+  font-weight: 650;
+}
+.ir-lead,
+.ir-film,
+.ir-index button,
+.ir-go > div,
+.ir-heading,
+.ir-heading button,
+.ir-feedback h3,
+.ir-attempts,
+.ir-receipt,
+.ir-info,
+.ir-strips section > div,
+.ir-confirm div,
+.ir-sides section div:last-child,
+.iris .ir-main,
+.iris .ir-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ir-lead,
+.ir-film,
+.ir-receipt,
+.ir-info,
+.ir-strips section > div {
+  justify-content: space-between;
+}
+.ir-lead {
+  margin: clamp(25px, 4.2vh, 48px) 0 25px;
+  align-items: baseline;
+}
+.ir-lead b {
+  font: 600 16px var(--mono);
+}
+.ir-lead p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ir-lead select {
+  border-bottom: 1px solid var(--ink);
+  min-height: 38px;
+}
+.ir-syllabus {
+  display: grid;
+  grid-template-columns: minmax(0, 1.74fr) minmax(340px, 1fr);
+  align-items: start;
+  column-gap: 5%;
+}
+.ir-poster {
+  background: #242522;
+  color: #ede8dc;
+  padding: 0 12px;
+  box-shadow: 0 12px 14px -12px #221e1975;
+  grid-row: 1/3;
+}
+.ir-print {
+  position: relative;
+  aspect-ratio: 1.5;
+  background: #1a1b19;
+}
+.ir-film {
+  min-height: 31px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.07em;
+  color: #e5c298;
+}
+.ir-film::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  max-width: 47%;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #f1eee5 0 5px, transparent 5px 13px);
+  opacity: 0.5;
+}
+.ir-film span:last-child {
+  order: 2;
+}
+.ir-index h3 {
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  margin: 24px 0 6px;
+  color: var(--muted);
+}
+.ir-index > div:first-child h3 {
+  margin-top: 0;
+}
+.ir-index button {
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(13px, 1.32vw, 20px) 0;
+}
+.ir-index button span {
+  font: 500 14px var(--mono);
+}
+.ir-index button strong {
+  font-size: clamp(17px, 1.42vw, 22px);
+  letter-spacing: -0.018em;
+  font-weight: 620;
+}
+.ir-index button small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ir-index button svg,
+.ir-heading button svg,
+.ir-attempts svg,
+.ir-main svg {
+  height: 18px;
+  width: 18px;
+}
+.ir-index button[aria-pressed='true'],
+.ir-index button:hover {
+  color: var(--rust);
+  border-color: currentColor;
+}
+.ir-go {
+  margin-top: 23px;
+}
+.ir-go p {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.iris .ir-main {
+  display: inline-flex;
+  justify-content: center;
+  min-height: 49px;
+  padding: 0 24px;
+  color: white;
+  background: var(--rust);
+  font-weight: 600;
+  gap: 18px;
+}
+.iris .ir-main:hover {
+  background: #872a14;
+}
+.iris .ir-link,
+.ir-info button,
+.ir-sides button {
+  color: var(--rust);
+  min-height: 40px;
+  flex-shrink: 0;
+}
+.iris .ir-link:hover,
+.ir-info button:hover,
+.ir-sides button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ir-heading {
+  gap: 26px;
+  margin: 24px 0;
+}
+.ir-heading h2 {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+.ir-heading h2 small {
+  color: var(--rust);
+  font: 600 16px var(--mono);
+  margin-right: 14px;
+}
+.ir-heading p {
+  color: #48443e;
+  font-size: 15px;
+}
+.ir-heading button {
+  min-height: 40px;
+  margin-left: auto;
+  font-size: 14px;
+  gap: 6px;
+  color: var(--rust);
+  flex-shrink: 0;
+}
+.ir-osd {
+  align-items: flex-start;
+}
+.ir-osd b {
+  margin-top: 7px;
+}
+.ir-osd > span {
+  margin-top: 12px;
+}
+.ir-hist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.ir-hist svg {
+  display: block;
+  width: 100%;
+  height: 54px;
+}
+.ir-hist span {
+  margin-top: 5px;
+}
+.ir-osd .ir-hist {
+  width: 25%;
+  margin-left: auto;
+  padding: 3px 6px;
+  background: #0009;
+  color: #fff;
+}
+.ir-osd .ir-hist svg {
+  height: auto;
+}
+.ir-osd button {
+  margin-left: 0;
+  background: #0006;
+}
+.ir-osd button:first-of-type {
+  margin-left: auto;
+}
+.ir-osd .ir-hist + button {
+  margin-left: 0;
+}
+.ir-targets[data-night='true'] button:first-child i {
+  left: 52%;
+  top: 55%;
+}
+.ir-targets[data-night='true'] button:last-child i {
+  left: 46%;
+  top: 54%;
+}
+.ir-targets button[aria-pressed='true'] i {
+  border-color: #b7ff8b;
+}
+.ir-wheel button {
+  width: 32px;
+}
+.iris .ir-failed {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #262623;
+  color: white;
+  width: 100%;
+}
+.ir-shoot button:last-child:disabled {
+  opacity: 0.55;
+}
+.ir-instructions {
+  display: grid;
+  margin-top: 30px;
+  grid-template-columns: 1fr 1fr auto;
+  column-gap: 5%;
+  font-size: 14px;
+}
+.ir-instructions p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.ir-instructions details {
+  min-width: 180px;
+}
+.iris summary {
+  color: var(--rust);
+  padding-block: 6px;
+}
+.ir-review,
+.ir-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 5%;
+}
+.ir-review {
+  margin-top: 42px;
+}
+.ir-caption {
+  color: var(--muted);
+  font-size: 14px;
+}
+.ir-review h2 {
+  margin: 12px 0;
+}
+.ir-receipt {
+  background: #232420;
+  color: #f3f0e8;
+  padding: 16px 22px;
+}
+.ir-receipt .ir-hist {
+  width: 35%;
+  max-width: 196px;
+}
+.ir-metadata {
+  font: 14px/1.8 var(--mono);
+}
+.ir-metadata span,
+.ir-metadata strong {
+  display: block;
+}
+.ir-feedback {
+  margin: 23px 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--rule);
+}
+.ir-feedback h3 {
+  margin-bottom: 9px;
+  color: var(--rust);
+  font-size: 20px;
+}
+.ir-feedback[data-pass='true'] h3 {
+  color: #315d49;
+}
+.ir-feedback details {
+  margin-top: 9px;
+}
+.ir-attempts {
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14px;
+}
+.ir-attempts + p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ir-strips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 26px;
+}
+.ir-negative {
+  display: block;
+  background: #20211f;
+  color: white;
+  text-align: left;
+  padding: 8px;
+  width: 100%;
+}
+.ir-negative .ir-metadata {
+  padding: 10px 4px 2px;
+}
+.ir-negative:hover,
+.ir-strips section:has(button[aria-pressed='true']) .ir-negative {
+  outline: 3px solid var(--rust);
+  outline-offset: 2px;
+}
+.ir-strips section > div {
+  font-size: 14px;
+  margin-top: 5px;
+}
+.ir-strips section > div button {
+  color: var(--rust);
+  min-height: 42px;
+  padding-left: 8px;
+}
+.ir-strips section > div button:disabled {
+  color: var(--muted);
+}
+.ir-empty {
+  margin: 55px 0;
+}
+.ir-empty p {
+  margin-bottom: 13px;
+}
+.ir-slider,
+.ir-slider > div {
+  position: relative;
+  aspect-ratio: 1.5;
+  align-self: start;
+}
+.ir-slider > div,
+.ir-slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.ir-slider input {
+  opacity: 0;
+  cursor: ew-resize;
+  height: 100%;
+  touch-action: pan-y;
+}
+.ir-slider:focus-within {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+.ir-slider i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin-left: -1px;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 5px #0007;
+}
+.ir-slider i::after {
+  content: '↔';
+  font: 600 16px/34px var(--mono);
+  width: 34px;
+  border-radius: 50%;
+  color: #222;
+  background: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.ir-sides section {
+  padding: 14px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.ir-sides section > span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.ir-sides .ir-metadata {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.ir-sides section div:last-child {
+  gap: 23px;
+  font-size: 14px;
+}
+.ir-sides p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ir-confirm {
+  margin: auto;
+  border: 0;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 30px;
+  width: min(90%, 425px);
+}
+.ir-confirm h2 {
+  font-size: 23px;
+}
+.ir-confirm p {
+  margin: 14px 0 24px;
+}
+.ir-confirm::backdrop {
+  background: #10110f96;
+}
+.ir-confirm div {
+  justify-content: space-between;
+}
+.ir-confirm button {
+  min-height: 40px;
+}
+@media (max-width: 1080px) {
+  .ir-syllabus,
+  .ir-review,
+  .ir-pair {
+    gap: 3%;
+  }
+  .ir-go {
+    grid-column: 1/-1;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .ir-go p {
+    margin: 0;
+  }
+  .ir-poster {
+    grid-row: auto;
+  }
+  .ir-go > div {
+    flex-shrink: 0;
+  }
+  .ir-index button {
+    padding: 13px 0;
+  }
+  .ir-instructions {
+    gap: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .ir-heading {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block: 15px;
+  }
+  .ir-heading p {
+    order: 1;
+    width: 100%;
+  }
+  .ir-syllabus {
+    grid-template-columns: minmax(0, 1fr) minmax(265px, 0.7fr);
+  }
+  .ir-index button {
+    padding: 9px 0;
+    gap: 7px;
+  }
+  .ir-index h3 {
+    margin: 14px 0 4px;
+    font-size: 13px;
+  }
+  .ir-index button strong {
+    font-size: 16px;
+  }
+  .ir-index button small {
+    font-size: 12px;
+  }
+  .ir-syllabus,
+  .ir-review,
+  .ir-pair {
+    row-gap: 20px;
+  }
+  .ir-go {
+    margin-top: 0;
+  }
+  .ir-roll .ir-lead select {
+    font-size: 14px;
+  }
+  .ir-review,
+  .ir-pair {
+    grid-template-columns: 1fr;
+  }
+  .ir-review {
+    margin-top: 20px;
+  }
+  .ir-review h2 {
+    font-size: 25px;
+  }
+  .ir-sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 15px;
+  }
+  .ir-sides p {
+    grid-column: 1/-1;
+  }
+  .ir-strips {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .ir-wrap > header {
+    gap: 11px;
+    padding-block: 8px;
+  }
+  .ir-wrap > header button {
+    font-size: 13px;
+    min-width: 33px;
+  }
+  .ir-wrap h1 {
+    font-size: 28px;
+  }
+  .ir-lead {
+    margin: 18px 0;
+  }
+  .ir-lead h2 {
+    font-size: 23px;
+  }
+  .ir-lead p,
+  .ir-lead b {
+    font-size: 12px;
+  }
+  .ir-syllabus {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .ir-poster,
+  .ir-index,
+  .ir-go {
+    width: 100%;
+  }
+  .ir-poster {
+    padding-inline: 7px;
+  }
+  .ir-film {
+    font-size: 10px;
+    min-height: 22px;
+  }
+  .ir-film::before {
+    display: none;
+  }
+  .ir-index {
+    margin-top: 20px;
+  }
+  .ir-index button {
+    padding: 9px 0;
+    min-height: 41px;
+  }
+  .ir-go {
+    display: block;
+    margin-top: 16px;
+  }
+  .ir-go p {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .ir-go .ir-main {
+    flex: 1;
+  }
+  .ir-osd .ir-hist {
+    width: 26%;
+  }
+  .ir-osd .ir-hist span {
+    display: none;
+  }
+  .ir-wheel button {
+    width: 29px;
+  }
+  .ir-heading h2 {
+    font-size: 20px;
+  }
+  .ir-heading h2 small {
+    font-size: 13px;
+    margin-right: 9px;
+  }
+  .ir-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .ir-instructions {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-top: 24px;
+  }
+  .ir-review .ir-receipt {
+    padding: 10px;
+  }
+  .ir-metadata {
+    font-size: 12px;
+  }
+  .ir-receipt .ir-hist {
+    width: 37%;
+    font-size: 10px;
+  }
+  .ir-receipt .ir-hist svg {
+    height: 32px;
+  }
+  .ir-review p,
+  .ir-info p {
+    font-size: 14px;
+  }
+  .ir-feedback {
+    margin: 15px 0;
+    padding: 14px 0;
+  }
+  .ir-info {
+    align-items: start;
+  }
+  .ir-strips {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .ir-sides section {
+    padding: 0 0 12px;
+  }
+  .ir-sides section > span {
+    font-size: 12px;
+  }
+  .ir-sides .ir-metadata {
+    font-size: 11px;
+  }
+  .ir-sides section div:last-child {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .ir-confirm {
+    padding: 19px;
+  }
+  .ir-confirm .ir-main {
+    padding: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ir-frame-in {
+    from {
+      opacity: 0.5;
+      translate: 0 5px;
+    }
+  }
+  @keyframes ir-focus {
+    from {
+      transform: translate(-50%, -50%) scale(1.55);
+    }
+  }
+  .ir-print,
+  .ir-pair,
+  .ir-screen,
+  .ir-feedback,
+  .ir-shoot canvas {
+    animation: ir-frame-in 0.21s ease-out;
+  }
+  .ir-targets button[aria-pressed='true'] i {
+    animation: ir-focus 0.17s ease-out;
+  }
+  .ir-index button {
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .ir-syllabus {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .ir-syllabus > * {
+    width: 100%;
+  }
+  .ir-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    align-items: end;
+  }
+  .ir-index > div:nth-child(-n + 3) {
+    grid-column: 1;
+  }
+  .ir-index > div:nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .ir-index > div:nth-child(5) {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .ir-index h3 {
+    margin-top: 0;
+  }
+  .ir-index button {
+    padding-block: 12px;
+  }
+}
