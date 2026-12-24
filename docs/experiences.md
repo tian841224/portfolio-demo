@@ -5,6 +5,7 @@
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
 | POS 系統 | [日隅咖啡 hibi](https://portfolio.tian1224.com/#/demos/pos/cafe) | 收取 A028 的 460 元，切換咖啡吧和烘焙台逐件完成。叫號後從看板回到製作台，試著重做一件可頌，再交付給顧客。 | [設計與來源](../src/demos/pos/cafe/README.md) |
+| POS 系統 | [澄川 SUMI](https://portfolio.tian1224.com/#/demos/pos/restaurant) | A03 桌先送前菜，再轉到二樓 D04。內場出餐後替第 2 席加點一份刺身，單獨結清這一席的 680 元，桌帳還剩 600 元。 | [設計與來源](../src/demos/pos/restaurant/README.md) |
 | 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 在照片點選主臥，切到「3D 漫遊」用方向鍵從床邊走回客廳。比較兩戶的月付金額，再預約、改期或取消看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問「誰可以比較早交？」點第二份報價的頁碼，標記「詢價待回覆」。到比較頁複核、勾選簽約檢查並匯出 CSV。切換專案能獨立查問印刷報價。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 選 1 名全票和 1 名兒童，查 08:30 的最後兩個散座。再試來回分程選位、列印車票、改搭區間車並在票夾核對補退差額。 | [設計與來源](../src/demos/booking/railpass/README.md) |

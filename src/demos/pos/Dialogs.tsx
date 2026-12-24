@@ -116,6 +116,7 @@ function Slip({ brand, receipt }: { brand: string, receipt: Receipt }) {
     {ticket.note && <p>備註　{ticket.note}</p>}
     <hr />
     {saving > 0 && <><div>小計<span>{money(subtotal)}</span></div><div>折扣 {ticket.discount}%<span>−{money(saving)}</span></div></>}
+    {!!ticket.rounding && <p>折扣已含分帳尾差 {ticket.rounding > 0 ? '＋' : '−'}{money(Math.abs(ticket.rounding))}</p>}
     <div><strong>合計</strong><strong>NT{money(total)}</strong></div>
     <div>{method}實收<span>{money(paid)}</span></div>
     {method === '現金' && <div>找零<b>{money(paid - total)}</b></div>}

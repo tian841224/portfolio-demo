@@ -23,6 +23,7 @@ export interface Ticket {
   service: string
   lines: Line[]
   discount: number
+  rounding?: number
   note: string
   stylist?: string
   rate?: number
@@ -60,9 +61,9 @@ export function cost({ item, variant, extra, qty }: Line) {
   return (item.price + item.variants[variant][1] + (extra && item.extra ? item.extra[1] : 0)) * qty
 }
 
-export function totals({ lines, discount }: Ticket) {
+export function totals({ lines, discount, rounding = 0 }: Ticket) {
   const subtotal = lines.reduce((sum, entry) => sum + cost(entry), 0)
-  const total = Math.round(subtotal * (100 - discount) / 100)
+  const total = Math.round(subtotal * (100 - discount) / 100) + rounding
   return { count: lines.reduce((sum, entry) => sum + entry.qty, 0), subtotal, saving: subtotal - total, total }
 }
 

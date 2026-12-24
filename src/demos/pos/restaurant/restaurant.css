@@ -1,25 +1,26 @@
 /* 桌面顏色代表用餐進度，朱紅外框獨立標記目前操作的桌。 */
 .pos-restaurant {
-  --canvas: #f7f5f0;
+  --canvas:#f8f7f3;
+  --basket:clamp(360px,31vw,478px);
   --paper: #fffefa;
   --line: #e0dcd3;
-  --ink: #2c2925;
-  --muted: #69635b;
-  --action: #b63720;
+  --ink:#162c39;
+  --muted:#5e5d57;
+  --action:#af3b22;
   --accent: #aa301b;
   --tint: #fff1e9;
   --contrast: white;
-  --floor: #f2eee5;
+  --floor:#eeede6;
   --empty: #fffefa;
   --open: #f2c578;
-  --busy: #403c38;
+  --busy:#203746;
   --timber: #e3c8a4;
   --radius: 8px;
   color-scheme: light;
 }
 .pos-restaurant .pos-demo { background: #191815; }
 .sumi-head, .sumi-head > div, .sumi-head nav, .sumi-head > span, .sumi-title, .sumi-title h1, .sumi-legend, .sumi-legend span,
-.sumi-bar, .sumi-table > span:not(.sumi-chairs), .sumi-windows, .sumi-entrance { display: flex; align-items: center; }
+.sumi-bar, .sumi-table > span[data-meta], .sumi-windows, .sumi-entrance { display: flex; align-items: center; }
 .sumi-head { height: 77px; flex: none; padding: 0 var(--gap); gap: 28px; background: #2c2926; color: #fffaf3; border-bottom: 1px solid #282522; }
 .sumi-head > div { gap: 12px; font: 600 24px 'Noto Serif TC','Noto Serif CJK TC','Songti TC',serif; letter-spacing: .16em; }
 .sumi-head > div svg { width: 38px; aspect-ratio: 1; padding: 6px; border-radius: 7px; color: white; background: #c64024; }
@@ -46,7 +47,7 @@
 .sumi-legend p { margin-left: auto; }
 .sumi-plan-scroll { flex: 1; display: grid; overflow: auto; padding: 0 var(--gap) var(--gap); }
 .sumi-plan {
-  --table: clamp(100px,10vw,158px);
+  --table:clamp(114px,10vw,158px);
   --seat: clamp(92px,12vh,130px);
   position: relative;
   display: grid;
@@ -54,7 +55,10 @@
   grid-template-columns: repeat(4,1fr);
   grid-template-rows: repeat(3,1fr);
   min-height: 480px;
-  background: var(--floor);
+  background-color:var(--floor);
+  background-image:linear-gradient(#50554d09 1px,transparent 1px),linear-gradient(90deg,#50554d09 1px,transparent 1px);
+  background-size:24px 24px;
+  box-shadow:inset 0 0 0 4px #eceae3,inset 0 0 0 5px #c9c8c1;
   padding: 35px 2%;
   border: 1px solid #e2dbce;
   border-radius: 10px;
@@ -67,8 +71,8 @@
 .sumi-entrance::before, .sumi-entrance::after { content: ''; width: 32px; height: 2px; background: #c6beae; }
 .sumi-bar {
   grid-column: 2/4; grid-row: 2; gap: 14px; justify-content: center;
-  border: 1px solid #c7a37b; color: #634525; width: 88%; height: 48%;
-  background: var(--timber); border-radius: 7px 7px 30px 30px;
+  border: 1px solid #c7a37b; color: #50311e; width: 88%; height: 55%;
+  background:repeating-linear-gradient(to right,#e5c5a0 0 12px,#d8b891 13px,#e5c5a0 14px 24px); border-radius: 7px 7px 30px 30px;
   font: 600 16px 'Noto Serif TC','Noto Serif CJK TC','Songti TC',serif; letter-spacing: .24em;
   box-shadow: inset 0 0 0 5px var(--timber),inset 0 0 0 6px #cbab81;
 }
@@ -91,10 +95,10 @@
   box-shadow: 0 2px 2px #4033270a;
 }
 .sumi-table strong { font-size: clamp(18px,1.6vw,29px); letter-spacing: .025em; }
-.sumi-table > span:not(.sumi-chairs), .sumi-table small { color: var(--detail); font-size: 13px; gap: 5px; }
+.sumi-table > span[data-meta], .sumi-table small { color: var(--detail); font-size: 13px; gap: 5px; }
 .sumi-table small { font-weight: 700; color: var(--label); }
 .sumi-table > svg { position: absolute; right: -11px; top: -11px; padding: 3px; width: 23px; height: 23px; border-radius: 50%; background: var(--action); color: white; stroke-width: 3; }
-.sumi-table.seats-2 { width: calc(var(--table) * .74); }
+.sumi-table.seats-2 { width:calc(var(--table) * .8); }
 .sumi-table.seats-6 { width: calc(var(--seat) * 1.05); height: calc(var(--seat) * 1.05); border-radius: 50%; }
 .sumi-table.seats-6 > svg { right: 2px; top: 2px; }
 .sumi-table[data-status=用餐中] { --fill: var(--busy); --edge: var(--busy); --label: #fffefa; --detail: #e2dfd8; }
@@ -120,10 +124,6 @@
 .seats-6 i:nth-child(3) { transform: rotate(180deg) translateY(-618%); }
 .seats-6 i:nth-child(4) { transform: rotate(240deg) translateY(-618%); }
 .seats-6 i:nth-child(5) { transform: rotate(300deg) translateY(-618%); }
-.ticket-guests { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.ticket-guests button { font-size: 14px; }
-.ticket-guests button + button { font-weight: 700; padding: 9px 14px; color: var(--accent); border: 1px solid #e7bfaf; border-radius: 7px; background: var(--tint); }
-.ticket-guests button:hover { color: #782512; border-color: var(--accent); }
 .sumi-menu { display: grid; grid-auto-rows: max-content; align-content: start; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; overflow: auto; padding: var(--gap); }
 .sumi-menu button:has(.pos-photo) { display: grid; grid-template-columns: 1fr auto; grid-template-rows: max-content max-content; align-content: start; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-align: left; gap: 0; }
 .sumi-menu .pos-photo { grid-column: span 2; width: 100%; aspect-ratio: 1.65; }
@@ -135,14 +135,14 @@
   .pos-restaurant .pos-basket { --thumb: 57px; padding-block: 17px; }
   .pos-restaurant .ticket-line { padding-block: 10px; gap: 4px; }
   .pos-restaurant .ticket-detail .pos-photo { top: 10px; }
-  .ticket-guests { padding-block: 10px; }
+
   .pos-restaurant .ticket-summary { margin: 13px 0 10px; padding-top: 11px; }
 }
 @media (max-width: 1120px) {
   .sumi-head { gap: 12px; }
   .sumi-head nav button { padding-inline: 13px; }
   .sumi-head > span { display: none; }
-  .sumi-plan { --seat: 90px; --table: 100px; }
+  .sumi-plan { --seat: 87px; --table: 111px; }
   .sumi-table > svg { width: 19px; height: 19px; top: -10px; right: -9px; }
 }
 @media (max-width: 740px) {
@@ -167,7 +167,7 @@
 @media (max-width: 600px) {
   .sumi-plan, .sumi-plan.plan-1 { grid-template-columns: 1fr 1fr; --table: 111px; --seat: 86px; gap: 43px 0; padding-block: 53px; grid-template-rows: none; align-content: start; min-height: max-content; }
   .sumi-bar { grid-row: 3; grid-column: 1/-1; height: 50px; }
-  .sumi-table > span:not(.sumi-chairs), .sumi-table small { font-size: 12px; }
+  .sumi-table > span[data-meta], .sumi-table small { font-size: 12px; }
 }
 
 /* 實拍菜單，按品項設定橫幅卡片與方形縮圖的取景位置。 */
@@ -208,4 +208,184 @@
   .sumi-head { padding-inline: 8px; }
   .sumi-head nav { gap: 1px; }
   .sumi-head nav .pos-open-admin { padding-inline: 5px; }
+}
+.pos-restaurant .sumi-head { height:69px; flex:none; gap:22px; background:#fffefa; color:var(--ink); border-bottom:1px solid var(--line); }
+.pos-restaurant .sumi-head>div { gap:10px; }
+.pos-restaurant .sumi-head>div svg { background:var(--action); color:white; border-radius:50%; width:36px; }
+.pos-restaurant .sumi-head small { color:var(--accent); }
+.pos-restaurant .sumi-head nav { gap:6px; }
+.pos-restaurant .sumi-head nav button { color:var(--muted); padding-inline:clamp(7px,1vw,16px); font-size:15px; }
+.pos-restaurant .sumi-head nav button[aria-pressed=true] { color:var(--ink); border-bottom-color:var(--action); }
+.pos-restaurant .sumi-head nav button:enabled:hover { background:var(--canvas); color:var(--accent); }
+.pos-restaurant .sumi-head button:focus-visible { outline-color:var(--accent); }
+.pos-restaurant .sumi-head b { color:white; background:var(--action); font-size:12px; }
+.pos-restaurant .sumi-head>span { color:var(--muted); }
+.pos-restaurant .sumi-head time { font-size:14px; }
+.pos-restaurant .sumi-plan-scroll { padding-bottom:0; }
+.pos-restaurant .sumi-plan-scroll:last-child { padding-bottom:var(--gap); }
+.sumi-table [data-meta]::before { content: attr(data-meta); }
+.sumi-table[data-held=true] { --fill:#fae5bc; --detail:#6d4919; --edge:#cda15b; }
+.sumi-table[data-status=用餐中] .sumi-chairs i { background:#8699a1; }
+.sumi-table[data-status=已開桌] { --fill:var(--busy); --label:white; --detail:#e3e8ef; --edge:#8699a1; }
+.sumi-table[aria-pressed=true] .sumi-chairs i { background:var(--action); }
+.sumi-table [hidden] { display:none; }
+.sumi-table small {font-size:12px;}
+.sumi-title h1 { font:700 26px/1.35 var(--serif,'Noto Serif TC',serif);letter-spacing:.05em; }
+.sumi-title>div { flex-shrink:0; }
+.sm-reserved { margin:6px var(--gap); min-height:42px; font-size:13px; text-align:left; color:#724923; white-space:nowrap; overflow:auto; }
+.pos-restaurant .sm-reserved { justify-content:flex-start; }
+.sm-check { min-height:0; display:flex; flex-direction:column; padding:0 clamp(15px,1.65vw,28px); background:var(--paper); border-left:1px solid var(--line); }
+.sm-check header,.sm-guest,.sm-line,.sm-line>div>span,.sm-lines h3,.sm-sum>div,.sm-entry,.sm-entry label,.sm-caption,.sm-seat-pick,.sm-choose,.sm-split-row,.sm-split-row label,.sm-khead,.sm-kfilters,.sm-jobs article :is(p,header,footer),.sm-location,.sm-split aside>:is(div,p) { display:flex; align-items:center;gap:10px; }
+.sm-check header { padding:19px 0 12px; border-bottom:1px solid var(--line); }
+.sm-check header h2 { font-size:24px; letter-spacing:.03em; }
+.sm-check header span { color:var(--muted);font-size:14px; }
+.sm-check header button:last-child { margin-left:auto; width:34px;height:36px; }
+.sm-guest { min-height:62px; gap:17px;border-bottom:1px solid var(--line); }
+.sm-guest button { font-size:14px; min-height:35px; }
+.sm-guest button:last-child { margin-left:auto; color:var(--accent); font-weight:650; }
+.sm-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:15px; color:var(--muted); padding:32px 0; }
+.sm-empty button:not(.pos-primary) {color:var(--accent);min-height:40px;}
+.sm-lines { flex:1; min-height:0; overflow:auto; }
+.sm-lines h3 { justify-content:space-between; font-size:13px; font-weight:600; color:var(--muted); padding:9px 0 4px; }
+.sm-lines h3 button { color:var(--action); font-weight:600; min-height:31px; }
+.sm-line { align-items:flex-start;padding:7px 0 13px; border-bottom:1px solid var(--line); }
+.sm-line .pos-photo { width:62px; height:64px; border-radius:6px; }
+.sm-line strong { font-size:15px; }
+.sm-line small,.sm-split-row small,.sm-jobs p small { display:block; color:var(--muted); margin-top:4px; font-size:12px; }
+.sm-line small[data-done=true] { color:#196347; }
+.sm-line b { margin-left:auto; }
+.sm-line>div>span { margin-top:7px; }
+.sm-line>div>span>button { font-size:13px; color:var(--muted); min-height:31px; }
+.sm-stage { margin-top:6px; min-height:39px; background:#e8eeed; color:#174841; border-radius:6px; font-size:13px; }
+.sm-sum { border-top:1px solid var(--line); padding:13px 0 21px; }
+.sm-sum>div { font-size:14px; gap:13px; }
+.sm-sum>div span { margin-left:auto; }
+.sm-sum strong { font-size:22px; }
+.sm-sum small { display:block; margin-top:6px; color:var(--muted); font-size:12px; }
+.sm-sum>div:first-child button { color:var(--muted); min-height:32px; }
+.sm-pay { margin-top:14px; }
+.sm-pay button:first-child { min-width:91px; border:1px solid #bcb5a9; border-radius:7px; min-height:50px; }
+.sm-pay .pos-primary {flex:1;}
+.sm-paid { min-height:37px; color:#2c6552; font-size:13px; }
+.sm-entry { padding:13px var(--gap) 0;gap:20px; }
+.sm-entry label,.sm-location { color:var(--muted); font-size:14px; }
+.sm-entry select,.sm-location select { border:1px solid #d2cdc2; color:var(--ink); background:white; border-radius:5px; padding:8px 10px; }
+.sm-location { justify-content:space-between; margin:21px 0; }
+.pos-dialog .sm-entry { padding:15px 0; gap:15px; justify-content:space-between; }
+.sm-error { color:#822b1b; background:#fcddd1; padding:10px var(--gap); font-size:14px; }
+.sm-split,.sm-kitchen { flex:1; min-height:0; overflow:auto; padding:30px max(4vw,calc((100vw - 1180px)/2)); }
+.sm-split { display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,32%); align-items:start; gap:5vw; }
+.sm-caption span { margin-left:auto; color:var(--muted); }
+.sm-caption h1,.sm-khead h1 { font-size:25px; }
+.sm-caption button { color:var(--accent); margin-right:11px; min-height:43px; }
+.sm-seat-pick,.sm-kfilters { gap:8px;flex-wrap:wrap; margin:21px 0; }
+.sm-seat-pick button,.sm-kfilters button { background:white; border-radius:6px; padding:10px 15px; border:1px solid var(--line); font-size:14px; }
+.sm-choose { border-bottom:1px solid var(--line); padding-bottom:5px; gap:21px; }
+.sm-choose button { min-height:38px; font-size:14px; color:var(--muted); }
+.sm-split-row { padding:17px 0; border-bottom:1px solid var(--line); }
+.sm-split-row label { flex:1; gap:15px; cursor:pointer; font-weight:650; }
+.sm-split-row input { height:20px; width:20px; accent-color:var(--accent); }
+.sm-split-row .pos-photo {width:63px;height:63px;border-radius:6px;}
+.sm-split-row b { width:76px;text-align:right; }
+.sm-split aside { background:var(--paper); padding:25px 26px; border:1px solid var(--line); border-radius:8px; position:sticky;top:0; }
+.sm-split aside :is(div,p) {justify-content:space-between;}
+.sm-split aside h2 {font-size:19px;}
+.sm-split aside p { color:var(--muted); font-size:14px; margin:16px 0; }
+.sm-split aside div { border-top:1px solid var(--line); padding-top:14px; }
+.sm-split aside strong {font-size:27px;}
+.sm-split aside small {display:block; margin:9px 0 19px; color:var(--muted); font-size:13px;}
+.sm-khead,.sm-jobs article :is(p,header,footer) { justify-content:space-between; }
+.sm-khead button { color:var(--accent); min-height:43px;font-size:14px; }
+.sm-kfilters button[aria-pressed=true] { color:white; background:var(--busy); }
+.sm-kfilters button:last-child { margin-left:auto; }
+.sm-jobs { display:grid; gap:22px; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); align-items:start; }
+.sm-jobs article { padding:18px 21px; background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--busy); }
+.sm-jobs article h2 {font-size:23px;}
+.sm-jobs article header b {color:var(--accent);}
+.sm-jobs article>div {color:var(--muted); font-size:13px; padding:5px 0 13px; border-bottom:1px dashed #cabfb1;}
+.sm-jobs article p {font-weight:650; padding-top:15px;}
+.sm-jobs article strong {display:block; margin-top:13px; color:var(--accent); font-size:14px;}
+.sm-jobs footer { margin-top:20px; padding-top:13px; border-top:1px dashed #cabfb1; }
+.sm-jobs footer .pos-primary { width:auto; padding-inline:18px; font-size:14px; min-height:43px; }
+.sm-jobs footer button:first-child:not(.pos-primary) {font-size:14px; min-height:42px;}
+.sm-jobs footer span {color:#215b43;}
+.pos-restaurant .sm-check button:not(.pos-primary):enabled:hover, .sm-seat-pick button:enabled:hover { color:var(--accent); background:var(--tint); }
+@media(prefers-reduced-motion:no-preference) {
+ .sm-line,.sm-jobs article { animation:sm-enter .18s ease-out; }
+ .sumi-table { transition:box-shadow .17s,background-color .17s; }
+ @keyframes sm-enter {from{ opacity:.4;transform:translateY(4px);}}
+}
+@media(max-width:1170px) {
+  .pos-restaurant .sumi-head {gap:10px;}
+  .pos-restaurant .sumi-head small,.pos-restaurant .sumi-head>span {display:none;}
+  .pos-restaurant .sumi-head nav button {padding-inline:8px; font-size:14px; gap:5px;}
+  .sumi-plan { --seat:87px;--table:111px; }
+  .sm-line .pos-photo { width:53px; height:60px; }
+}
+@media(max-width:960px){
+  .pos-restaurant .sumi-head nav button svg {display:none;}
+}
+@media(max-width:900px){
+ .pos-restaurant .sumi-head {padding-block:10px 0; height:auto; flex-wrap:wrap;}
+ .pos-restaurant .sumi-head>div {font-size:20px;gap:7px;}
+ .pos-restaurant .sumi-head>div svg {width:30px;}
+ .pos-restaurant .sumi-head small {display:block;}
+ .pos-restaurant .sumi-head nav { width:100%;margin:0;order:4;justify-content:space-between;gap:4px;overflow-x:auto; }
+ .pos-restaurant .sumi-head nav button { flex:none; height:41px; padding-inline:5px; }
+ .sm-check {display:none;}
+ .pos-restaurant[data-view=bill] .sm-check {display:flex;border:none; padding-inline:var(--gap);}
+ .pos-restaurant[data-view=bill] :is(.pos-main,.pos-dock){display:none;}
+ .sm-line .pos-photo {width:61px;height:64px;}
+ .sm-check header {padding:10px 0 8px;}
+ .sm-check header h2 {font-size:21px;}
+ .sm-guest {min-height:47px;}
+ .sm-sum {padding:9px 0 14px;}
+ .sm-sum .sm-pay {margin-top:8px;}
+ .sm-split {grid-template-columns:1fr; gap:22px; align-content:start;}
+ .sm-split aside {position:static;}
+}
+@media(max-width:600px){
+ .pos-restaurant .sumi-head nav button {font-size:13px; padding-inline:3px;}
+ .pos-restaurant .sumi-head {gap:5px;}
+ .sumi-plan {gap:35px 0;}
+ .sm-reserved { min-height:33px; font-size:12px; }
+ .sm-entry { gap:10px; }
+ .sm-entry label,.pos-dialog .sm-entry { font-size:13px; gap:5px; }
+ .sm-entry select {font-size:13px;padding:9px 6px;}
+ .sm-split,.sm-kitchen {padding:18px var(--gap);}
+ .sm-split-row .pos-photo {display:none;}
+ .sm-split-row {flex-wrap:wrap; gap:8px;}
+ .sm-split-row label {flex-basis:100%; gap:10px;}
+ .sm-split-row .pos-stepper {margin-left:29px;}
+ .sm-split-row b {margin-left:auto;}
+ .sm-split aside {padding:17px;}
+ .sm-split aside strong {font-size:21px;}
+ .sm-seat-pick,.sm-kfilters {gap:6px;}
+ .sm-seat-pick button,.sm-kfilters button {padding:9px; font-size:13px;}
+ .sm-kfilters button:last-child {margin-left:0;}
+ .sm-caption h1,.sm-khead h1 {font-size:20px;flex-shrink:0;}
+ .sm-khead button {font-size:12px;}
+ .sm-caption button {margin-right:3px;}
+ .sm-jobs {grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:380px){
+ .sm-entry {flex-wrap:wrap;}
+ .sm-check .sm-guest {gap:11px;}
+ .sm-guest button {font-size:13px;}
+ .sm-line .pos-photo {width:44px;height:51px;}
+ .sm-line>div>span {gap:5px;}
+}
+
+@media(max-width:900px) {
+ .pos-restaurant .sumi-head { position:relative; padding-block:6px 0; gap:2px; }
+ .pos-restaurant .sumi-head .pos-clock { display:none; }
+ .pos-restaurant .sumi-head>div { height:38px; }
+ .pos-restaurant .sumi-head nav { display:grid; grid-template-columns:repeat(5,1fr); gap:2px; }
+ .pos-restaurant .sumi-head nav button { flex-direction:row; padding-inline:0; font-size:14px; }
+ .pos-restaurant .sumi-head nav button:nth-last-child(-n+2) { position:absolute; top:5px; right:var(--gap); height:37px; width:72px; font-size:13px; }
+ .pos-restaurant .sumi-head nav button:nth-last-child(2) { right:calc(var(--gap) + 76px); }
+ .pos-restaurant .sumi-head nav b { position:static; padding:1px 4px; font-size:10px; }
+}
+@media(max-width:339px) {
+ .pos-restaurant .sumi-head small { display:none; }
 }

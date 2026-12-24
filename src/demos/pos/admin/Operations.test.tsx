@@ -12,7 +12,7 @@ beforeAll(() => {
   dialog.close = function () { this.open = false }
 })
 afterAll(() => { Object.assign(dialog, original) })
-afterEach(() => { cleanup(); vi.restoreAllMocks() })
+afterEach(() => { cleanup(); sessionStorage.removeItem('pos.restaurant.session.1'); vi.restoreAllMocks() })
 
 const start = (tab = 'orders') => render(<MemoryRouter initialEntries={['/demos/pos/restaurant?view=admin&tab='+tab]}><RestaurantPage/></MemoryRouter>)
 const button = (name: string | RegExp) => screen.getByRole('button',{name})
