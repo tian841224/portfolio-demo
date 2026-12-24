@@ -319,6 +319,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('railpass'),
     Page: lazy(() => import('./booking/railpass/Railpass.tsx')),
   },
+  {
+    id: 'portfolio-linmu',
+    category: 'portfolio',
+    name: '林沐 LIN MU',
+    path: '/demos/portfolio/linmu',
+    industry: ['商業攝影', '藝術', '時尚', '運動'],
+    style: ['攝影', '編輯設計'],
+    color: ['黑白', '朱紅'],
+    layout: '跨頁選片與接觸印樣',
+    features: ['作品分類', '全螢幕瀏覽', '拍攝筆記', '選片夾', '委託預覽'],
+    Preview: systemPreview('linmu'),
+    Page: lazy(() => import('./portfolio/linmu/Linmu.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
