@@ -120,7 +120,7 @@ function Docket({ row, lane, c, notify }: { row: Bill; lane: string; c: Counter;
       </header>
       <div className="hb-stamp">
         <span>{clock(row.receipt.time)} 收單</span>
-        <span>
+        <span key={row.complete}>
           {row.complete} / {units.length} 件完成
         </span>
         <div className="hb-gauge">

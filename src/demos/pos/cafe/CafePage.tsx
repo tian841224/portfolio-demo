@@ -113,7 +113,7 @@ function Menu({ r }: { r: Register }) {
                     </span>
                   </button>
                   {!!qty && (
-                    <b className="hb-count" id={prefix + item.photo}>
+                    <b className="hb-count" key={qty} id={prefix + item.photo}>
                       <Check size={13} />
                       <span>已選</span>
                       {qty}
