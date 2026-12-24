@@ -148,7 +148,7 @@ export default function Hinata() {
           </div>
           <div className="hi-title">
             <h1>{plan.name}</h1>
-            <button aria-label="切換戶別" onClick={() => setView('list')}>{home.id}・{home.floor} 樓<ChevronDown size={16} /></button>
+            <button aria-label={`${home.id}・${home.floor} 樓，切換戶別`} onClick={() => setView('list')}>{home.id}・{home.floor} 樓<ChevronDown size={16} /></button>
           </div>
           <p className="hi-area">建坪 {plan.area} 坪　／　室內 {plan.inside} 坪　／　{plan.light}</p>
           {walking && <div className="hi-current">

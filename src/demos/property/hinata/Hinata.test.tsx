@@ -27,7 +27,7 @@ test('點選平面圖、翻頁及放大照片保持同步，切換房型會回�
 
 test('篩選支援無結果與已售戶，對照另戶價格和格局再進入可售戶', () => {
   render(<Hinata />)
-  press('篩選戶別')
+  press('A5・5 樓，切換戶別')
   fireEvent.change(screen.getByLabelText('總價上限'), { target: { value: '1200' } })
   expect(screen.getByText('目前沒有符合條件的戶別。')).toBeTruthy()
   fireEvent.click(screen.getByLabelText('只看可售'))
@@ -38,7 +38,7 @@ test('篩選支援無結果與已售戶，對照另戶價格和格局再進入�
   fireEvent.change(screen.getByLabelText('比較戶別二'), { target: { value: 'B6' } })
   expect(screen.getByText('B6 總價多 570 萬元')).toBeTruthy()
   press('看 B6 格局')
-  expect(screen.getByText(/B6・6 樓/)).toBeTruthy()
+  expect(button('B6・6 樓，切換戶別')).toBeTruthy()
   expect(button('預約看屋').disabled).toBe(false)
 })
 
