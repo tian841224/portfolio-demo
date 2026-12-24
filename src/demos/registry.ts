@@ -402,6 +402,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('tideland'),
     Page: lazy(() => import('./media/tideland/Tideland.tsx')),
   },
+  {
+    id: 'course-iris',
+    category: 'course',
+    name: '入鏡 Iris',
+    path: '/demos/course/iris',
+    industry: ['攝影', '影像創作', '教育'],
+    style: ['相機操作', '紀實攝影'],
+    color: ['石墨黑', '暖白', '橘紅'],
+    layout: '電子觀景窗與相機轉盤',
+    features: ['曝光模擬', '快門速度', 'ISO 感光度', '景深與對焦', '拍攝任務', '照片比較'],
+    Preview: systemPreview('iris'),
+    Page: lazy(() => import('./course/iris/Iris.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。

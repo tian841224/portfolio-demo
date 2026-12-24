@@ -13,3 +13,4 @@
 | 活動報名 | [DAYBREAK 海岸路跑](https://portfolio.tian1224.com/#/demos/events/daybreak) | 查看不同組別的海拔與補給點，選紀念衣和接駁車，完成報名後下載個人號碼布。 | [設計與來源](../src/demos/events/daybreak/README.md) |
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
 | 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |
+| 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 在觀景窗選擇風車或遠方屋瓦對焦，調整曝光完成三道任務，再比較不同快門拍出的照片。 | [設計與來源](../src/demos/course/iris/README.md) |

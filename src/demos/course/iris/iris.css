@@ -1,0 +1,197 @@
+.iris {
+  --orange: #db4823;
+  --cream: #f3f0e9;
+  --ink: #222321;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  min-height: calc(100svh - 38px);
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 15px/1.5 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+}
+.iris button, .iris summary { cursor: pointer; touch-action: manipulation; }
+.iris button:disabled { cursor: default; }
+.iris :focus-visible, .iris .ir-notch:has(:focus-visible) { outline: 3px solid #e36136; outline-offset: 3px; }
+.ir-wrap { width: min(92%, 1220px); margin: auto; padding-bottom: 36px; }
+.ir-wrap > header, .ir-wrap h1, .ir-wrap header button, .ir-shoot, .ir-shoot button, .ir-guide nav,
+.ir-guide button, .ir-album header, .ir-album footer, .ir-osd, .ir-hud, .ir-meter, .ir-wheel > div,
+.ir-wheel button, .ir-meter > div { display: flex; align-items: center; }
+.ir-wrap > header { gap: 24px; padding-block: 21px; }
+.ir-wrap h1 { font: bold 44px/1 Georgia, serif; letter-spacing: -.055em; gap: 8px; }
+.ir-wrap h1 svg { width: 37px; height: 37px; color: var(--orange); }
+.ir-wrap h1 small { font: 650 19px/1 Arial, sans-serif; letter-spacing: .07em; margin: 7px 0 0 4px; }
+.ir-wrap > header > span { font-size: 13px; color: #6b685f; }
+.ir-wrap header button { gap: 8px; height: 42px; }
+.ir-wrap header button svg { width: 18px; }
+.ir-wrap header button:hover:not(:disabled) { color: var(--orange); }
+.ir-wrap header button:first-of-type { margin-left: auto; }
+.ir-wrap header button:disabled { color: #78766d; }
+.ir-camera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28%;
+  gap: 3.5%;
+  padding: 2.6% 3%;
+  color: #f9f9f7;
+  border-radius: 27px;
+  background: radial-gradient(#c1c2bc0b 22%, transparent 28%) 0 0/3px 3px, linear-gradient(123deg,#3c3c3a,#262623 56%,#20201e);
+  box-shadow: inset 0 2px 3px #777771,inset 0 -4px 1px #141413,0 1px 0 2px #141414,0 16px 30px -16px #24221e9c;
+}
+.ir-screen {
+  align-self: center; aspect-ratio: 1.5; position: relative;
+  border-radius: 6px; overflow: hidden; background: #151515;
+  box-shadow: 0 0 0 7px #131314,0 0 0 9px #3c3b3a,0 3px 1px 9px #4a4a48,0 -2px 0 8px #111;
+}
+.ir-screen canvas { width: 100%; height: 100%; display: block; }
+.ir-screen::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(#0004,transparent 20%,transparent 77%,#0009);
+  box-shadow: inset 0 1px 4px #0009;
+}
+.ir-thirds {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent calc(100% - 1px),#fffb 0),linear-gradient(transparent calc(100% - 1px),#fffb 0);
+  background-size: 33.333% 33.333%;
+}
+.ir-osd, .ir-hud {
+  position: absolute; z-index: 1; left: 3%; right: 3%;
+  font: 600 14px/1 var(--mono); color: white; text-shadow: 0 1px 3px #181818bd;
+}
+.ir-osd { top: 1.8%; gap: 12px; }
+.ir-osd b { background: white; color: #24292d; text-shadow: none; padding: 4px 6px; }
+.ir-osd button { margin-left: auto; width: 38px; height: 40px; display: grid; place-items: center; }
+.ir-osd button svg { width: 22px; }
+.ir-osd button[aria-pressed=true] { color: #aaeb65; }
+.ir-hud { bottom: 5.5%; justify-content: space-between; }
+.ir-meter { gap: 18px; width: 47%; }
+.ir-meter > div { position: relative; flex: 1; justify-content: space-between; font-size: 12px; }
+.ir-meter > div::after {
+  content: ''; position: absolute; height: 5px; left: 0; right: -1px; bottom: -8px;
+  background: repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px calc((100% - 1px) / 18));
+}
+.ir-meter i { position: absolute; bottom: -11px; width: 3px; background: #b6fe77; height: 10px; z-index: 2; }
+.ir-meter b { min-width: 7ch; text-align: end; }
+.ir-targets { position: absolute; inset: 13% 0 19%; display: flex; }
+.ir-targets button { position: relative; flex: 1; }
+.ir-targets button:focus-visible { outline-offset: -4px; }
+.ir-targets i {
+  width: 16%; aspect-ratio: 1.3; position: absolute; left: 61.4%; top: 49%; transform: translate(-50%,-50%);
+  border: 2px solid #fff9; filter: drop-shadow(0 0 2px #0008);
+  clip-path: polygon(0 0,28% 0,28% 25%,72% 25%,72% 0,100% 0,100% 32%,75% 32%,75% 68%,100% 68%,100% 100%,72% 100%,72% 75%,28% 75%,28% 100%,0 100%,0 68%,25% 68%,25% 32%,0 32%);
+}
+.ir-targets button:last-child i { left: 54%; top: 38%; }
+.ir-targets button[aria-pressed=true] i { border-color: #aaff70; border-width: 3px; }
+.ir-targets button:hover i { transform: translate(-50%,-50%) scale(1.14); }
+.ir-gear { display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px; }
+.ir-wheel > div { justify-content: space-between; }
+.ir-wheel > div:first-child { padding-inline: 2px; margin-bottom: 9px; }
+.ir-wheel span { font-size: 14px; letter-spacing: .04em; color: #d9d8d3; }
+.ir-wheel b { font: 500 22px/1.25 var(--mono); }
+.ir-wheel > div:last-child {
+  gap: 8px; border-radius: 7px; padding-inline: 3px;
+  background: linear-gradient(#111111,#242423 60%,#191918);
+  box-shadow: inset 0 2px 6px #0009,0 1px 1px #666;
+}
+.ir-wheel button { justify-content: center; height: 55px; width: 27px; }
+.ir-wheel button:disabled { opacity: .3; }
+.ir-wheel button:hover:not(:disabled) { color: #ff7748; }
+.ir-wheel button svg { width: 17px; }
+.ir-notch { flex: 1; height: 49px; position: relative; padding-inline: 9px; min-width: 0; }
+.ir-notch > div {
+  position: relative; height: 100%;
+  background: repeating-linear-gradient(90deg,#e3dfd8 0 1px,transparent 1px 6px) 0 80%/100% 5px no-repeat;
+}
+.ir-notch span {
+  position: absolute; top: 10px; transform: translateX(-50%); font: 500 11px/1 var(--mono);
+  color: #c5c4c1; letter-spacing: -.025em;
+}
+.ir-notch span::after { content: ''; position: absolute; width: 1px; height: 10px; top: 19px; left: 50%; background: currentColor; }
+.ir-notch .ir-on { color: #ff925b; font-weight: 700; }
+.ir-notch .ir-on::after { width: 3px; height: 17px; top: 15px; }
+.ir-notch input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: ew-resize; touch-action: pan-y; }
+.ir-shoot { gap: 16px; margin-top: 8px; }
+.ir-shoot button { justify-content: center; }
+.ir-shoot button:first-child {
+  width: 70px; aspect-ratio: 1.5; color: #83827d; background: #161615; border-radius: 2px;
+  box-shadow: 0 1px #686863,0 -1px 2px #161616;
+}
+.ir-shoot img { width: 100%; height: 100%; object-fit: cover; animation: ir-capture .3s ease-out; }
+@keyframes ir-capture { from { opacity: .1; transform: scale(.75); } }
+.ir-shoot span { color: #dedcd2; font-size: 14px; }
+.ir-shoot button:last-child {
+  width: clamp(54px, 4.6vw, 68px); aspect-ratio: 1; border-radius: 50%; margin-right: 10px; margin-left: auto;
+  color: white; background: linear-gradient(#ed552a,#b63219); font-weight: 600;
+  box-shadow: inset 0 1px 2px #ffa38a,inset 0 -4px #7f2c19,0 0 0 4px #121311,0 0 0 8px #50504e,0 0 0 9px #1c1c1b,0 -2px 1px 8px #787878;
+}
+.ir-shoot button:last-child:active { transform: translateY(2px); filter: brightness(.85); }
+.ir-guide { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
+.ir-guide nav { grid-column: 1/-1; margin: 24px 0 17px; border-bottom: 1px solid #cbc6bb; gap: 42px; }
+.ir-guide button { gap: 9px; padding-block: 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; color: #66645e; }
+.ir-guide button[aria-pressed=true] { color: var(--ink); border-color: var(--orange); }
+.ir-guide small { font: bold 13px var(--mono); color: #ab3418; }
+.ir-guide small svg { width: 18px; height: 18px; }
+.ir-guide strong { font-size: 17px; font-weight: 600; }
+.ir-guide p { margin-top: 6px; color: #635f57; font-size: 14px; }
+.ir-guide summary { color: #983216; }
+.ir-guide details { text-align: right; min-width: 175px; }
+.ir-album { width: min(94%,1100px); border: 0; padding: 24px; color: var(--ink); background: var(--cream); margin: auto; }
+.ir-album::backdrop { background: #111e; }
+.ir-album header { justify-content: space-between; }
+.ir-album > div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; margin-block: 12px 20px; }
+.ir-album figcaption, .ir-album footer, .ir-album p { font-size: 13px; margin-top: 7px; }
+.ir-album footer { gap: 10px; }
+.ir-album footer button { width: 72px; }
+.ir-album footer button:disabled img { outline: 2px solid var(--orange); }
+@media(max-width:1130px) {
+  .ir-camera { grid-template-columns: minmax(0,1fr) 285px; }
+  .ir-gear { gap: 12px; }
+  .ir-wheel button { height: 48px; }
+  .ir-notch span { font-size: 10px; }
+}
+@media(max-width:960px) {
+  .ir-wrap { max-width: 770px; }
+  .ir-camera { display: flex; flex-direction: column; gap: 25px; padding: 24px; }
+  .ir-screen { width: 100%; }
+  .ir-gear { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 17px 26px; }
+  .ir-shoot { margin: 0 0 3px; }
+  .ir-guide nav { gap: 20px; }
+}
+@media(max-width:700px) {
+  .ir-wrap { max-width: 510px; }
+  .ir-wrap > header { gap: 14px; padding-block: 10px; }
+  .ir-wrap h1 { font-size: 31px; gap: 5px; }
+  .ir-wrap h1 svg { width: 28px; height: 28px; }
+  .ir-wrap h1 small { display: none; }
+  .ir-wrap > header > span { font-size: 0; }
+  .ir-wrap > header > span::after { content: '展示版'; font-size: 11px; }
+  .ir-wrap header button { gap: 4px; font-size: 13px; }
+  .ir-wrap header button svg { width: 16px; }
+  .ir-camera { padding: 14px; border-radius: 15px; gap: 15px; }
+  .ir-screen { box-shadow: 0 0 0 5px #101010,0 1px 0 6px #565552; }
+  .ir-osd, .ir-hud { font-size: 11px; }
+  .ir-osd button { width: 30px; height: 30px; }
+  .ir-osd button svg { width: 17px; }
+  .ir-hud { bottom: 7.5%; }
+  .ir-meter { width: 58%; gap: 7px; }
+  .ir-meter > div { font-size: 10px; }
+  .ir-gear { display: flex; align-items: stretch; gap: 8px; }
+  .ir-wheel > div:first-child { margin-bottom: 2px; }
+  .ir-wheel b { font-size: 16px; }
+  .ir-wheel span { font-size: 12px; }
+  .ir-notch span { font-size: 10px; }
+  .ir-wheel button, .ir-notch { height: 42px; }
+  .ir-notch span { top: 5px; }
+  .ir-shoot { margin: 7px 0 5px; }
+  .ir-shoot button:first-child { width: 61px; }
+  .ir-shoot button:last-child { width: 45px; font-size: 13px; }
+  .ir-guide { display: block; }
+  .ir-guide nav { gap: 8px; justify-content: space-between; margin: 12px 0; }
+  .ir-guide button { font-size: 13px; gap: 5px; }
+  .ir-guide small { font-size: 11px; }
+  .ir-guide strong { font-size: 15px; }
+  .ir-guide p { font-size: 13px; }
+  .ir-guide details { margin-top: 12px; text-align: left; font-size: 14px; }
+  .ir-album { padding: 14px; max-height: 90svh; }
+  .ir-album > div { display: block; }
+  .ir-album figure { margin-bottom: 10px; }
+  .ir-album img { margin: auto; max-height: 26svh; object-fit: contain; }
+}
+@media(prefers-reduced-motion: reduce) { .ir-shoot img { animation: none; } }

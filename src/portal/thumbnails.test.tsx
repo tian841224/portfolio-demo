@@ -21,7 +21,7 @@ test('每個主題只屬於一個類型，形象網站收錄 23 件、購物網�
   expect(directory.find(type => type.id === 'booking')!.entries.map(entry => entry.id))
     .toEqual(['pos-salon', 'booking-frame', 'booking-railpass'])
   expect(directory.find(type => type.id === 'dashboard')!.entries.map(entry => entry.id)).toEqual(['dashboard-dispatch', 'dashboard-tide', 'dashboard-flux'])
-  expect(directory.find(type => type.id === 'course')!.entries.map(entry => entry.id)).toEqual(['course-hue'])
+  expect(directory.find(type => type.id === 'course')!.entries.map(entry => entry.id)).toEqual(['course-hue', 'course-iris'])
   expect(directory.flatMap(type => type.entries)).toHaveLength(demos.length)
   expect(entries.slice(0, 7).map(entry => entry.id))
     .toEqual(['salon-01', 'product-01', 'studio-01', 'brasa-01', 'luma-01', 'aoba-01', 'hanahi-01'])
