@@ -10,15 +10,15 @@ import './atelier.css'
 import './refine.css'
 
 const categories = [
-  { name: '髮型', en: 'Hair', note: '依髮流調整層次，保留自然好整理的弧度。含諮詢、洗護、剪裁與居家整理教學。', price: '90 分鐘 ｜ NT$ 1,800 起', photo: 'hair.webp', alt: '柔順的長捲髮' },
-  { name: '護膚', en: 'Skin', note: '先了解最近的膚況，再選擇溫和清潔、濕敷和保濕護理。', price: '75 分鐘 ｜ NT$ 2,600 起', photo: 'cleanse.webp', alt: '美容師用化妝棉輕拭客人雙頰' },
-  { name: '身體', en: 'Body', note: '從喜歡的香氣開始，選擇溫熱的植物油或熱石，依你的感受調整力道。', price: '90 分鐘 ｜ NT$ 3,200 起', photo: 'body.webp', alt: '熱石按摩' },
+  { name: '髮型', en: 'Hair', note: '依髮流調整層次，保留自然好整理的弧度。含諮詢、洗護、剪裁與居家整理教學。', price: '90 分鐘 ｜ NT$ 1,800 起', photo: 'hair.webp', alt: '深棕色長髮披在肩後，髮尾帶著柔和的波浪' },
+  { name: '護膚', en: 'Skin', note: '先了解最近的膚況，再選擇溫和清潔、濕敷和保濕護理。', price: '75 分鐘 ｜ NT$ 2,600 起', photo: 'cleanse.webp', alt: '美容師以化妝棉輕拭客人臉頰' },
+  { name: '身體', en: 'Body', note: '從喜歡的香氣開始，選擇溫熱的植物油或熱石，依你的感受調整力道。', price: '90 分鐘 ｜ NT$ 3,200 起', photo: 'body.webp', alt: '芳療師從白毛巾上拿起一顆濕潤的黑色熱石' },
 ]
 
 const slides = [
-  { art: 'muse', alt: '夕光下閉目、長髮微揚的女性', label: 'Hair  ·  Skin  ·  Body', first: '留一點白，', second: '給自己。', target: 'care', action: '探索護理項目' },
-  { art: 'space', alt: '午後日光照進霧白沙龍', label: 'Our private salon', first: '光影之間，', second: '自在停留。', target: 'intro', action: '走進霧白' },
-  { art: 'oil', alt: '玻璃滴管上的琥珀色精華油', label: 'The ritual', first: '從一滴油，', second: '慢慢放鬆。', target: 'contact', action: '探訪霧白' },
+  { art: 'muse', alt: '窗邊微笑的女性，深色層次短髮自然垂在肩上', label: 'Hair  ·  Skin  ·  Body', first: '留一點白，', second: '給自己。', target: 'care', action: '探索護理項目' },
+  { art: 'space', alt: '枝葉的光影落在鏡台和深棕色沙龍椅上', label: 'Our private salon', first: '光影之間，', second: '自在停留。', target: 'intro', action: '走進霧白' },
+  { art: 'oil', alt: '琥珀色瓶口上方的玻璃滴管，尖端凝著金色精華油', label: 'The ritual', first: '從一滴油，', second: '慢慢放鬆。', target: 'contact', action: '探訪霧白' },
 ]
 
 const links = [['intro', '關於霧白'], ['care', '護理項目'], ['team', '專業團隊'], ['journal', '美學專欄']]
@@ -37,7 +37,7 @@ function Cover() {
     <header className="atelier-hero" onKeyDown={e => { if (e.key === 'Escape') setMenu(false) }}>
       <div className="atelier-window">
       {slides.map(({ art, alt }, i) =>
-        <img key={art} src={atelier(art)} alt={alt} aria-hidden={index !== i} fetchPriority={i ? 'low' : 'high'}
+        <img key={art} data-art={art} src={atelier(art)} alt={alt} aria-hidden={index !== i} fetchPriority={i ? 'low' : 'high'}
           className={'atelier-backdrop ' + (index === i ? 'is-visible' : '')} />)}
       </div>
       <div className="atelier-bar">
@@ -83,7 +83,7 @@ export default function SalonPage() {
         <main className="atelier-paper">
           <section id="intro" className="atelier-wrap atelier-split">
             <Reveal className="atelier-space">
-              <img src={photo('room.webp')} alt="庭院的日光照進獨立護理室" loading="lazy" />
+              <img src={photo('room.webp')} alt="透過半開的木門，日光照在護理床和摺好的白毛巾上" loading="lazy" />
               <em>Taipei, Da’an</em>
             </Reveal>
             <Reveal>
@@ -101,7 +101,7 @@ export default function SalonPage() {
                 <Reveal key={category.name} delay={index * .1}>
                   <div className="atelier-service">
                     <span className="atelier-index" aria-hidden="true">0{index + 1}</span>
-                    <div><img className={category.en === 'Skin' ? 'object-[93%_center]' : undefined} src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
+                    <div><img data-art={category.en} src={photo(category.photo)} alt={category.alt} loading="lazy" /></div>
                     <h3>{category.name} <em>{category.en}</em></h3>
                     <p>{category.price}</p>
                     <p className="atelier-note">{category.note}</p>
@@ -126,7 +126,7 @@ export default function SalonPage() {
             {map ? (
               <iframe title="店家位置地圖" referrerPolicy="no-referrer-when-downgrade"
                 src={'https://www.google.com/maps?q=' + encodeURIComponent('台北市大安區') + '&z=15&output=embed'} />
-            ) : <img src={atelier('space')} alt="霧白沙龍空間" loading="lazy" />}
+            ) : <img src={atelier('space')} alt="霧白沙龍靠窗的座位與木質鏡台" loading="lazy" />}
           </section>
           <footer>
             <Signature />

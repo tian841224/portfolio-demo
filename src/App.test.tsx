@@ -149,18 +149,18 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
   await screen.findByRole('heading', { level: 1 })
   // 非作用中的團隊照片是 aria-hidden，這裡連隱藏的一起檢查網址
   expect(screen.getAllByRole('img', { hidden: true }).filter((image) => image.tagName === 'IMG').map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([
-    ['夕光下閉目、長髮微揚的女性', '/sub/atelier-muse.webp'],
-    ['午後日光照進霧白沙龍', '/sub/atelier-space.webp'],
-    ['玻璃滴管上的琥珀色精華油', '/sub/atelier-oil.webp'],
-    ['庭院的日光照進獨立護理室', '/sub/salon/room.webp'],
-    ['柔順的長捲髮', '/sub/salon/hair.webp'],
-    ['美容師用化妝棉輕拭客人雙頰', '/sub/salon/cleanse.webp'],
-    ['熱石按摩', '/sub/salon/body.webp'],
-    ['逆光中的精華油與玻璃瓶', '/sub/atelier-pipette.webp'],
-    ['髮型設計師修剪髮尾', '/sub/salon/intro.webp'],
-    ['美容師為客人清潔下顎與頸部', '/sub/salon/esthetician.webp'],
-    ['芳療師取用精油', '/sub/salon/article-serum.webp'],
-    ['霧白沙龍空間', '/sub/atelier-space.webp'],
+    ['窗邊微笑的女性，深色層次短髮自然垂在肩上', '/sub/atelier-muse.webp'],
+    ['枝葉的光影落在鏡台和深棕色沙龍椅上', '/sub/atelier-space.webp'],
+    ['琥珀色瓶口上方的玻璃滴管，尖端凝著金色精華油', '/sub/atelier-oil.webp'],
+    ['透過半開的木門，日光照在護理床和摺好的白毛巾上', '/sub/salon/room.webp'],
+    ['深棕色長髮披在肩後，髮尾帶著柔和的波浪', '/sub/salon/hair.webp'],
+    ['美容師以化妝棉輕拭客人臉頰', '/sub/salon/cleanse.webp'],
+    ['芳療師從白毛巾上拿起一顆濕潤的黑色熱石', '/sub/salon/body.webp'],
+    ['金色精華油從玻璃滴管落入深色瓶口', '/sub/atelier-pipette.webp'],
+    ['髮型設計師以細齒梳整理客人的短髮', '/sub/salon/intro.webp'],
+    ['美容師以白色毛巾輕敷客人的額角', '/sub/salon/esthetician.webp'],
+    ['短髮芳療師將精油滴入白色小碟', '/sub/salon/article-serum.webp'],
+    ['霧白沙龍靠窗的座位與木質鏡台', '/sub/atelier-space.webp'],
   ])
   vi.unstubAllEnvs()
 })

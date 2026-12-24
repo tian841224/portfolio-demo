@@ -1,27 +1,59 @@
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { useId, useRef, useState } from 'react'
 import { SectionTitle, photo, atelier } from './shared.tsx'
+import { drop, serumFrame } from './serum.ts'
+
+const origin = { originX: 0, originY: 0, transformBox: 'view-box' } as const
 
 function SerumDrop({ progress }: { progress: MotionValue<number> }) {
   const id = useId()
-  // 沿用主視覺中的油滴紋理。輪廓先在滴管口收細，脫離後收圓並加速下落。
-  const fall = useTransform(progress, [0, .38, .5, .65, .8, .94], [0, 10, 24, 63, 130, 225])
-  const base = 'C1326 502 1208 506 1208 416'
-  const outline = useTransform(progress, [0, .38, .55, .75], [
-    `M1245 308 Q1269 321 1296 308 C1296 346 1326 366 1326 416 ${base} C1208 368 1245 346 1245 308Z`,
-    `M1265 310 Q1269 310 1273 310 C1275 344 1326 365 1326 416 ${base} C1208 366 1263 344 1265 310Z`,
-    `M1265 341 Q1269 338 1273 341 C1296 349 1326 377 1326 416 ${base} C1208 377 1241 349 1265 341Z`,
-    `M1265 361 Q1269 360 1273 361 C1301 363 1326 385 1326 416 ${base} C1208 385 1236 363 1265 361Z`,
-  ])
+  const frame = useTransform(progress, serumFrame)
+  const outline = useTransform(frame, v => v.path)
+  const { tip, height, radius, rim } = drop
+  const y = useTransform(frame, v => height + radius * v.y)
+  const scaleX = useTransform(frame, v => v.width)
+  const scaleY = useTransform(frame, v => v.height)
+  const rotate = useTransform(frame, v => -14 + v.flight * 24)
+
   return (
     <svg className="absolute inset-0 size-full" viewBox="0 0 1672 941" aria-hidden="true">
       <defs>
-        <clipPath id={id + '-drop'}><motion.path d={outline} /></clipPath>
-        <clipPath id={id + '-rim'}><path d="M1200 300H1350V569Q1270 576 1200 571Z" /></clipPath>
+        {/* 在同一個局部座標內畫出油滴的折射、下緣聚光和窗戶映光。 */}
+        <radialGradient id={id + '-liquid'} cx=".49" cy=".54" r=".53" fx=".65" fy=".73">
+          <stop stopColor="#ffe596" stopOpacity=".42"/>
+          <stop offset=".38" stopColor="#dd9025" stopOpacity=".58"/>
+          <stop offset=".74" stopColor="#aa671a" stopOpacity=".78"/>
+          <stop offset=".89" stopColor="#64340f" stopOpacity=".93"/>
+          <stop offset=".97" stopColor="#ffc660" stopOpacity=".86"/>
+          <stop offset="1" stopColor="#754317"/>
+        </radialGradient>
+        <radialGradient id={id + '-light'}>
+          <stop stopColor="#fffde4"/><stop offset=".58" stopColor="#ffda79" stopOpacity=".84"/>
+          <stop offset="1" stopColor="#ffd563" stopOpacity="0"/>
+        </radialGradient>
+        <clipPath id={id + '-drop'}><motion.path d={outline}/></clipPath>
+        <clipPath id={id + '-rim'}>
+          <path d={`M${tip-radius*2} ${height-2} h${radius*4} V${rim-5} q${-radius*2} 10 ${-radius*4} 0 Z`}/>
+        </clipPath>
       </defs>
       <g clipPath={`url(#${id}-rim)`}>
-        <motion.g style={{ x: 6, y: fall }}>
-          <image href={atelier('oil')} width="1672" height="941" clipPath={`url(#${id}-drop)`} />
+        <motion.g style={{ ...origin, x: tip, y, scale: radius }}>
+          <motion.path d={outline} fill={`url(#${id}-liquid)`} stroke="#703912" strokeWidth=".022" />
+          <g clipPath={`url(#${id}-drop)`}>
+            <motion.g style={{ ...origin, scaleX, scaleY }}>
+              {/* 原圖中的玻璃窗倒影隨著油滴體積收攏，座標取自油滴最寬處。 */}
+              <image href={atelier('oil')} x={-1251/35} y={-389/42} width={1672/35} height={941/42}
+                preserveAspectRatio="none" opacity=".91"/>
+              <ellipse opacity=".28" cx=".22" cy=".66" rx=".71" ry=".32" transform="rotate(-15 .22 .66)" fill={`url(#${id}-light)`}/>
+              <path fill="none" d="M-.63 .66 Q-.2 1.05 .41 .82" stroke="#fff9c9" strokeWidth=".026" opacity=".55"/>
+              <motion.g style={{ ...origin, rotate }} opacity=".5">
+                <path d="M-.88 .19 Q-.99 -.32 -.5 -.62 Q-.74 -.32 -.88 .19" fill="#fffdf5" opacity=".83"/>
+                <ellipse cx="-.72" cy="-.32" rx=".055" ry=".124" transform="rotate(28 -.72 -.32)" fill="white"/>
+                <ellipse cx=".8" cy="-.01" rx=".055" ry=".28" fill="#fff9e7" opacity=".64"/>
+                <path d="M.31 .76 Q.53 .69 .64 .49 Q.6 .69 .31 .76" fill="white"/>
+              </motion.g>
+            </motion.g>
+          </g>
         </motion.g>
       </g>
     </svg>
@@ -33,10 +65,11 @@ export function Showcase() {
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const titleY = useTransform(scrollYProgress, [0, 1], ['6vh', '-6vh'])
-  const rotateX = useTransform(scrollYProgress, [0, 0.7], [18, 0])
-  const rotateY = useTransform(scrollYProgress, [0, 0.7], [-14, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [1.06, 1])
+  const progress = useSpring(scrollYProgress, { stiffness: 210, damping: 30, restDelta: .0005 })
+  const titleY = useTransform(progress, [0, 1], ['4vh', '-4vh'])
+  const rotateX = useTransform(progress, [0, 0.7], [10, 0])
+  const rotateY = useTransform(progress, [0, 0.7], [-6, 0])
+  const scale = useTransform(progress, [0, 1], [1.04, 1])
 
   return (
     <section ref={ref} className={`relative bg-[#301e14] ${reduced ? '' : 'h-[180vh]'}`}>
@@ -44,10 +77,10 @@ export function Showcase() {
         <motion.div className="atelier-serum" style={reduced ? undefined : { scale }}>
           <img
             src={atelier(reduced ? 'oil' : 'pipette')}
-            alt="逆光中的精華油與玻璃瓶"
+            alt={reduced ? "精華油凝在玻璃滴管下方" : "金色精華油從玻璃滴管落入深色瓶口"}
             width="1672" height="941" loading="lazy"
           />
-          {!reduced && <SerumDrop progress={scrollYProgress} />}
+          {!reduced && <SerumDrop progress={progress} />}
         </motion.div>
         <div className="atelier-serum-title relative [perspective:900px]">
           <motion.h2
@@ -66,9 +99,9 @@ export function Showcase() {
 
 // 職稱對應上方三個護理項目
 const roles = [
-  { name: '髮型設計師', note: '先聊你的作息與整理習慣，再決定剪法。', image: 'intro.webp', alt: '髮型設計師修剪髮尾' },
-  { name: '美容師', note: '每次護理前重新看膚況，不套固定流程。', image: 'esthetician.webp', position: '75% center', alt: '美容師為客人清潔下顎與頸部' },
-  { name: '芳療師', note: '依當天的疲勞部位，調整精油與手法力道。', image: 'article-serum.webp', alt: '芳療師取用精油' },
+  { name: '髮型設計師', note: '先聊你的作息與整理習慣，再決定剪法。', image: 'intro.webp', alt: '髮型設計師以細齒梳整理客人的短髮' },
+  { name: '美容師', note: '每次護理前重新看膚況，不套固定流程。', image: 'esthetician.webp', alt: '美容師以白色毛巾輕敷客人的額角' },
+  { name: '芳療師', note: '依當天的疲勞部位，調整精油與手法力道。', image: 'article-serum.webp', alt: '短髮芳療師將精油滴入白色小碟' },
 ]
 
 /** 左側圖片固定，右側文字捲到哪一段就淡入對應的照片 */
@@ -78,12 +111,12 @@ export function Team() {
   return (
     <section id="team" className="atelier-wrap">
       <div className="mx-auto grid max-w-[1080px] gap-x-16 md:grid-cols-2">
-        <div className="sticky top-0 z-10 h-[38vh] self-start overflow-hidden md:top-24 md:h-[560px] md:max-h-[min(calc(50svh+11rem),calc(100svh-6rem))] atelier-arch">
+        <div className="sticky top-[var(--demo-bar,0px)] z-10 h-[38svh] self-start overflow-hidden md:top-24 md:h-[560px] md:max-h-[min(calc(50svh+11rem),calc(100svh-6rem))] atelier-arch">
           {roles.map((role, index) => (
             <img
               key={role.image}
               src={photo(role.image)}
-              style={{ objectPosition: role.position }}
+              data-art={role.image}
               alt={role.alt}
               aria-hidden={index !== active}
               loading="lazy"

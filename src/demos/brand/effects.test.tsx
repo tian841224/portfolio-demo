@@ -1,6 +1,7 @@
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeAll, expect, test } from 'vitest'
 import { Showcase, Team } from './effects.tsx'
+import { drop, serumFrame } from './serum.ts'
 
 // 可手動觸發的 IntersectionObserver：模擬捲到某一段
 const observers: { options?: IntersectionObserverInit; targets: Set<Element>; callback: IntersectionObserverCallback }[] = []
@@ -48,7 +49,7 @@ test('團隊照片跟著跨過畫面中線的段落切換', () => {
   crossMiddle('美容師')
 
   expect(visible()).toEqual([false, true, false])
-  expect(screen.getAllByRole('img').map((image) => image.getAttribute('alt'))).toEqual(['美容師為客人清潔下顎與頸部'])
+  expect(screen.getAllByRole('img').map((image) => image.getAttribute('alt'))).toEqual(['美容師以白色毛巾輕敷客人的額角'])
 
   // 往回捲要換回第一張
   crossMiddle('美容師', false)
@@ -57,10 +58,27 @@ test('團隊照片跟著跨過畫面中線的段落切換', () => {
   expect(visible()).toEqual([true, false, false])
 })
 
-test('一般情況：橫幅固定並拉長捲動距離', () => {
+test('捲動時用空滴管當底圖，將精華油照片的倒影裁入油滴', () => {
   const { container } = render(<Showcase />)
 
   expect(container.querySelector('section')!.classList.contains('h-[180vh]')).toBe(true)
+  expect(screen.getByRole('img').getAttribute('src')).toMatch(/atelier-pipette\.webp$/)
+  const texture = container.querySelector('svg image')!
+  expect(texture.getAttribute('href')).toMatch(/atelier-oil\.webp$/)
+  expect(texture.closest('g[clip-path]')?.getAttribute('clip-path')).toMatch(/-drop\)$/)
+})
+
+test('油滴在管口成形，離開後加速下落並完全隱沒在瓶緣後方', () => {
+  const at = (progress: number) => {
+    const { y, top, height } = serumFrame(progress)
+    return { top: drop.height + (y + top) * drop.radius, bottom: drop.height + (y + height) * drop.radius }
+  }
+  for (const t of [0, .2, .4]) expect(at(t).top).toBeCloseTo(drop.height)
+  expect(at(.4).bottom).toBeGreaterThan(at(.2).bottom)
+  expect(at(.5).top).toBeGreaterThan(drop.height)
+  expect(at(.8).bottom - at(.7).bottom).toBeGreaterThan(at(.7).bottom - at(.6).bottom)
+  expect(at(.65).bottom).toBeLessThan(drop.rim)
+  expect(at(1).top).toBeGreaterThan(drop.rim)
 })
 
 test('團隊換圖用淡入，照片上沒有色塊蓋住', () => {

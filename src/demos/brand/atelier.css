@@ -1,7 +1,7 @@
 .atelier {
-  --ivory: #f9f6ef;
-  --espresso: #362b24;
-  --bronze: #8a6947;
+  --ivory: #fbfaf6;
+  --espresso: #342e28;
+  --bronze: #785d43;
   font-family: 'Noto Serif TC', 'Songti TC', serif;
   color: var(--espresso);
   background: var(--ivory);
@@ -83,7 +83,7 @@
 .atelier-service, .atelier-article { position: relative; }
 .atelier-services > div:nth-child(2) { margin-top: 62px; }
 .atelier-service div { overflow: hidden; }
-.atelier-service img { width: 100%; aspect-ratio: .79; object-fit: cover; filter: saturate(.68) sepia(.14); }
+.atelier-service img { width: 100%; aspect-ratio: .79; object-fit: cover; }
 .atelier-service h3 { font-size: 26px; margin: 18px 0 8px; }
 .atelier-service em { margin-left: 9px; }
 .atelier-service p { margin: 0; font-size: 13px; }
@@ -98,9 +98,9 @@
   left: 76%;
   translate: -76% -50%;
   transform-origin: 76% center;
-  opacity: .78;
 }
 .atelier-serum img { width: 100%; height: 100%; }
+.atelier-serum-title { translate: -16vw 0; }
 @media (max-aspect-ratio: 1/1) {
   .atelier-serum-title { translate: -21vw -12svh; }
 }
@@ -117,7 +117,7 @@
 .atelier-article span { color: #dfc5aa; font-size: 13px; width: 22%; }
 .atelier-article h3 { flex: 1; font-size: clamp(18px,2vw,28px); }
 .atelier .brand-contact { margin-bottom: 24px; font-size: 16px; }
-.atelier #contact :is(iframe,img) { height: 420px; width: 100%; object-fit: cover; object-position: 70%; }
+.atelier #contact :is(iframe,img) { height: 420px; width: 100%; object-fit: cover; object-position: center; }
 .atelier footer { display: grid; justify-items: center; gap: 35px; padding: 64px 5%; font-size: 13px; }
 .atelier footer nav { flex-wrap: wrap; justify-content: center; gap: 14px 32px; }
 .atelier footer small { opacity: .7; }
@@ -170,7 +170,10 @@
 .atelier-visit,.atelier-circle { border-color:#7353347a; }
 .atelier-visit:hover,.atelier-circle:hover { color:var(--ivory); background:var(--espresso); }
 .atelier-window { position:relative; grid-column:2; grid-row:2/4; height:76svh; min-height:510px; margin:2.4vw 0 0; overflow:hidden; border-radius:50% 50% 0 0 / 34% 34% 0 0; }
-.atelier-backdrop { position:absolute; inset:0; opacity:0; object-fit:cover; object-position:65% center; width:100%; height:100%; }
+.atelier-backdrop { position:absolute; inset:0; opacity:0; object-fit:cover; width:100%; height:100%; }
+.atelier-backdrop[data-art="muse"] { object-position: 53% 36%; }
+.atelier-backdrop[data-art="space"] { object-position: 49% 56%; }
+.atelier-backdrop[data-art="oil"] { object-position: 92% 48%; }
 .atelier-backdrop.is-visible { opacity:1; }
 .atelier-caption { align-self:center; margin:4em 0; }
 .atelier-caption h1 { font-size:clamp(38px,5.1vw,96px); }
@@ -182,7 +185,7 @@
 @media(max-width:1100px){ .atelier-scroll { font-size:0; gap:0; } .atelier-circle { width:38px; height:38px; } }
 @media(max-width:860px) {
  .atelier-hero { grid-template-columns:1fr; }
- .atelier-window { grid-column:1; grid-row:2; height:45svh; min-height:260px; margin-top:18px; }
+ .atelier-window { grid-column:1; grid-row:2; height:45svh; min-height:max(260px,48vw); margin-top:18px; }
  .atelier-caption { margin:2em 0 1.5em; }
  .atelier-caption h1 { margin:.35em 0; font-size:clamp(24px,7vw,50px); }
  .atelier-caption h1 br { display:none; }

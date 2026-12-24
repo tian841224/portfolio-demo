@@ -87,7 +87,8 @@
 .portfolio-art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.07; background: #222; color: #fff; }
 .portfolio-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .portfolio-art img + img { opacity: 0; }
-.salon-art img { object-position: 74% 50%; }
+.salon-art img { object-position: 53% 36%; }
+.salon-art img + img { object-position: 49% 56%; }
 .audio-art { background: #050505; }
 .audio-art img { object-position: 82% center; }
 .audio-art img:first-child { object-fit: cover; width: 100%; height: 89%; top: 5.5%; mask-image: linear-gradient(transparent,#000 3%,#000 95%,transparent); }

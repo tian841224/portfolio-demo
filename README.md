@@ -151,7 +151,7 @@ push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部
 ## 展示素材與互動
 
 - 購物網站各有六款商品，主圖、產品照與細節照全由 AI 生成。可用 `DEMO10` 體驗九折、選測試卡模擬拒付，再改用其他方式完成結帳。示範資料存在各店當次瀏覽的記憶體，重設或離開即清除。
-- 霧白的形象照、空間與精華油照片（`public/atelier-*.webp`）為 AI 生成的情境示意。「滋養保濕修護」的精華油滴隨捲動落入瓶口，啟用減少動態效果時改用靜態畫面。手動切換主視覺，點擊護理卡片可查看示範時長與價格。位置地圖只在點擊時才載入 Google Maps。
+- 霧白可手動切換三張主視覺。護理項目並列示範時長、價格與內容。捲動「滋養保濕修護」時，精華油在管口凝聚、拉長，隨後落入瓶內。啟用減少動態效果時改用靜態照片。位置地圖只在點擊時才載入 Google Maps。
 - 聆 One 的棚拍、配戴與旋鈕特寫（`public/one-*.webp`）為參考專案耳機模型生成的示意圖。「重點一次看」的五張寫實生成圖位於 `public/product/highlights/`。可展開部件說明與特寫，三款配色以原有渲染圖並列展示。
 - 「試聽音景」透過 Web Audio 在瀏覽器合成 12 秒旋律，點擊才播放，可手動停止。切換分頁或離開頁面時停止。降噪與通透模式以文字說明。
 - 汐序建築的三個案例與模型照片（`public/sevra/`）皆為生成的情境示意。可用縮圖、鍵盤左右鍵或觸控滑動切換封面，並從圖集或清單開啟案例詳情。
@@ -161,14 +161,7 @@ push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部
 
 [六個行業的照片來源](docs/identity-photos.md)列出使用的實景照片和授權。網站內容僅供體驗，頁面上的品牌、醫師、排程與價格均為模擬資料。
 
-`public/salon/` 的照片來自 [Unsplash](https://unsplash.com/license) 與 [Pexels](https://www.pexels.com/license/)，用於示範服務情境。圖庫不保證人像授權，客戶的正式網站請換成自己的照片。
+霧白 ATELIER 的人物、空間與產品情境均以 OpenAI 圖像工具為本專案生成。人物、店面與服務皆為虛構示意。
 
-- [hero](https://unsplash.com/photos/woman-with-blonde-hair-in-sunlight-XgyuNgZEjQ4)
-- [intro](https://unsplash.com/photos/a-woman-cutting-another-womans-hair-with-scissors-V2HDOQTJh3o)
-- [hair](https://unsplash.com/photos/person-wearing-black-top-W6cwaL7PMSw)
-- [skin](https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU)
-- [護膚清潔](https://www.pexels.com/photo/3985329/) 與 [美容師操作](https://www.pexels.com/photo/3985326/)
-- [body](https://unsplash.com/photos/person-with-hot-stones-at-spa-ZbzYDboN7fg)
-- [band](https://images.unsplash.com/photo-1573461160327-b450ce3d8e7f)
-- [room](https://images.unsplash.com/photo-1797119993453-26e226f67a91)
-- [article-serum](https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c)
+- `public/atelier-*.webp` 包含形象人像、沙龍鏡台、精華油和滴管。捲動動畫取用同一張精華油照片的窗光倒影，以 SVG 繪製變化中的油滴輪廓。
+- `public/salon/` 包含獨立護理室、髮型、護膚、身體護理，以及三位專業人員的服務情境。

@@ -1,15 +1,9 @@
-/* 霧白重新設計：統一照片色調、拱形畫框、重整中段版型 */
+/* 霧白以暖白紙面與細線襯托原色照片。 */
 .atelier {
-  --sand: #efe6d8;
+  --sand: #f0eee7;
   --bronze-deep: #6f5334;
-  --line: #d8c9b6;
+  --line: #dcd5c9;
 }
-/* 所有內容照片共用同一組暖色調，避免橘黃、灰藍、純白混在一起 */
-.atelier-paper img:not(.object-none) {
-  filter: sepia(.2) saturate(.82) contrast(1.03) brightness(.99);
-}
-.atelier-paper .atelier-service img,
-.atelier-paper .atelier-space img { filter: sepia(.22) saturate(.78) contrast(1.04); }
 
 .atelier-title { margin-bottom: clamp(34px,4vw,60px); }
 .atelier-title h2 { margin: 14px 0 0; font-weight: 400; }
@@ -31,12 +25,14 @@
 .atelier-services > div:nth-child(2) { margin-top: clamp(40px,6vw,96px); }
 .atelier-service { padding-top: 0; }
 .atelier-index {
-  position: absolute; z-index: 1; top: 18px; left: 50%; translate: -50% 0;
-  font: 12px/1 Georgia, serif; letter-spacing: .32em; color: #fffaf0;
-  text-shadow: 0 1px 8px #2a1c1180;
+  position: absolute; top: 10px; left: 0;
+  font: italic 16px/1 Georgia, serif; letter-spacing: .12em; color: var(--bronze);
 }
 .atelier-service div { border-radius: 999px 999px 0 0; }
 .atelier-service img { aspect-ratio: .72; }
+.atelier-service img[data-art="Hair"] { object-position: 50% 91%; }
+.atelier-service img[data-art="Skin"] { object-position: 56% 32%; }
+.atelier-service img[data-art="Body"] { object-position: 50% 36%; }
 .atelier-service h3 {
   display: flex; align-items: baseline; justify-content: space-between;
   margin: 24px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--line);
@@ -49,7 +45,11 @@
 .atelier-service .atelier-note { margin-top: 10px; font-size: 15px; line-height: 2; }
 
 /* 團隊：照片拱形，文字靠左、細線分段 */
-.atelier-arch { border-radius: 999px 999px 0 0; }
+.atelier-arch { background: var(--ivory); }
+.atelier-arch img { border-radius: 999px 999px 0 0; }
+.atelier-arch img[data-art="intro.webp"] { object-position: 60% 35%; }
+.atelier-arch img[data-art="esthetician.webp"] { object-position: 52% 42%; }
+.atelier-arch img[data-art="article-serum.webp"] { object-position: 57% 31%; }
 .atelier-roles { text-align: left; padding-left: clamp(0px,2vw,36px); }
 .atelier-roles > div > div { border-top: 1px solid var(--line); align-items: flex-start; }
 .atelier-roles > div:last-child > div { border-bottom: 1px solid var(--line); }
@@ -62,7 +62,7 @@
 .atelier-tint { background: var(--sand); }
 .atelier-columns figure {
   position: relative; border: 1px solid var(--line); border-top: 3px solid var(--bronze);
-  background: #f7f1e6; padding: 56px 32px 32px; height: 100%;
+  background: var(--ivory); padding: 56px 32px 32px; height: 100%;
 }
 .atelier-mark {
   position: absolute; top: 6px; left: 26px; font: 84px/1 Georgia, serif; color: #cdb596;
@@ -100,12 +100,7 @@
   .atelier-values .atelier-title { position: static; }
   .atelier-values .grid > div { padding: 26px 20px; }
 }
-
-/* 編號改成象牙色圓章，任何照片上都看得見；白底照片疊暖色，與整頁色調一致 */
-.atelier-index {
-  top: 22px; width: 38px; height: 38px; display: grid; place-items: center;
-  border-radius: 50%; background: var(--ivory); color: var(--bronze-deep);
-  text-shadow: none; letter-spacing: .08em; font-size: 12px; box-shadow: 0 6px 18px -8px #3a2a1c80;
+/* 直式捲動時，拱門的兩個上角也要遮住已滑過的職稱。 */
+@media (width < 48rem) {
+  .atelier-arch { height: min(38svh, calc(50svh - 80px)); }
 }
-.atelier-service div { background: #dcc7a8; }
-.atelier-service img { mix-blend-mode: multiply; }
