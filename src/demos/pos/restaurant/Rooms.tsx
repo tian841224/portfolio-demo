@@ -139,7 +139,10 @@ export function Floor({ desk }: { desk: Desk }) {
           onClick={() => admin('bookings')}
         >
           <CalendarDays size={17} />
-          今日訂位　{reservations.map((b) => b.time + ' ' + b.name + ' ' + b.table).join('　・　')}
+          <span>今日訂位</span>
+          <span className="sm-next-tables">
+            {reservations.map((b) => b.time + ' ' + b.name + ' ' + b.table).join('　・　')}
+          </span>
           <ChevronRight size={17} />
         </button>
       )}

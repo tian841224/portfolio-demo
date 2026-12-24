@@ -389,3 +389,44 @@
 @media(max-width:339px) {
  .pos-restaurant .sumi-head small { display:none; }
 }
+.sm-next-tables { overflow:hidden; text-overflow:ellipsis; }
+.sm-reserved > span:first-of-type { flex:none; }
+.sm-reserved { flex-shrink:0; }
+@media(min-width:560px) and (max-height:520px){
+ .pos.pos-restaurant:has(.sumi-head) { height:100dvh; min-height:0; overflow:hidden; --gap:12px; }
+ .pos.pos-restaurant .pos-work { min-height:0; }
+ .pos-restaurant .sumi-head { height:44px; flex-wrap:nowrap; padding-top:0; gap:14px; }
+ .pos-restaurant .sumi-head>div { flex:none; font-size:17px; letter-spacing:.08em; white-space:nowrap; }
+ .pos-restaurant .sumi-head small { display:none; }
+ .pos-restaurant .sumi-head nav { display:flex; overflow-x:auto; min-width:0; }
+ .pos-restaurant .sumi-head nav button:nth-last-child(-n+2) { position:static; font-size:13px; }
+ .pos-restaurant .sumi-head nav button { min-width:43px; }
+ .pos-restaurant .sumi-title { margin-block:5px; min-height:37px; flex:none; }
+ .pos-restaurant .sumi-title h1 { font-size:18px; }
+ .pos-restaurant .sumi-title>div button { height:32px; padding-inline:13px; }
+ .pos-restaurant .sumi-title .pos-search { height:35px; }
+ .pos-restaurant .pos-main:has(.sumi-legend) { position:relative; }
+ .sumi-legend { position:absolute; top:15px; margin:0; left:calc(var(--gap) + 116px); gap:15px; font-size:13px; }
+ .sumi-legend p { display:none; }
+ .pos-restaurant .sumi-plan { padding-block:25px; min-height:410px; --seat:76px; --table:100px; }
+ .sumi-windows { top:7px; }
+ .sumi-entrance { bottom:7px; }
+ .pos-restaurant .sm-reserved { margin-block:0; min-height:34px; }
+ .pos-restaurant .pos-dock { padding-block:6px; }
+ .pos-restaurant .pos-dock button { height:39px; min-height:0; }
+ .pos-restaurant .pos-main .sm-entry { padding-block:1px 3px; }
+ .pos-restaurant .pos-main .sm-entry select { height:34px; padding-block:4px; }
+ .pos-restaurant .sumi-menu { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding-block:6px; }
+ .pos-restaurant .sumi-menu button:has(.pos-photo) { grid-template-columns:96px 1fr auto; grid-template-rows:auto; }
+ .sumi-menu .pos-photo { grid-column:1; height:78px; aspect-ratio:auto; }
+ .sumi-menu button > span + span { font-size:14px; padding-inline:10px; }
+ .pos-restaurant .sm-check { overflow:auto; }
+ .sm-check .sm-lines { flex:1 0 auto; overflow:visible; }
+ .pos-restaurant .sm-check header { padding-block:3px; }
+ .sm-check .sm-guest { min-height:38px; }
+ .sm-sum { padding:6px 0 9px; }
+}
+@media(min-width:901px) and (max-height:520px){
+ .sumi-legend { display:none; }
+ .pos-restaurant .sumi-head nav { width:auto; }
+}
