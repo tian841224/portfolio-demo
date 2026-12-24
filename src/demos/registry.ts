@@ -335,7 +335,7 @@ export const demos: Demo[] = [
     style: ['攝影', '編輯設計'],
     color: ['黑白', '朱紅'],
     layout: '跨頁選片與接觸印樣',
-    features: ['作品分類', '全螢幕瀏覽', '拍攝筆記', '選片夾', '委託預覽'],
+    features: ['專題攝影', '作品分類', '接觸印樣', '大圖選片', '拍攝筆記', '照片定位註記', '選片組', '定稿', '拍攝估價', '委託紀錄', '下載摘要', '撤回委託'],
     Preview: systemPreview('linmu'),
     Page: lazy(() => import('./portfolio/linmu/Linmu.tsx')),
   },
