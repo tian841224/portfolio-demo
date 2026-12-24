@@ -15,6 +15,7 @@
 | `#/?type=booking` | 預約系統目錄，可按髮藝、影院或鐵路等產業搜尋 |
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
+| `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、現場報工、品檢、庫存、維修和批號追溯 |
 | `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運單、車次試排、物流派車、異常重派與簽收 |
 | `#/demos/dashboard/flux` | 電境 Flux 的家庭用電管理、設備開關、電動車充電時段與電費比較 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、入住退房與房務管理 |
@@ -44,6 +45,12 @@
 ## 線上課程試用方式
 
 在「線上課程」開啟**調色研究室 HUE**，點選兩排色票即可改變海報。按「檢查配色」檢驗結果，答對應用題後會記錄這次瀏覽的學習進度。課程參考 [Color Theory](https://github.com/leozhvng23/Color-Theory) 的互動教學與小測驗、[ColorMatchAI](https://github.com/Anjali-Ajesh/ColorMatchAI) 的即時配色預覽。三幅海報為本專案原創 SVG 構圖（`src/demos/course/hue/Print.tsx`），目錄縮圖截自課程畫面。
+
+## 生產管理試用方式
+
+**工序 FORGE** 以龍井精密廠的加工班為場景。先開啟 [F-248 的排程](https://portfolio.tian1224.com/#/demos/operations/forge?view=plan&order=F-248)，把預計晚 45 分鐘的軸承座工單移到 V-02 的最早空檔。接著按批號領齊毛胚和切削液。開工後先做首件檢驗，再分批報工，透過終檢、入庫及出貨完成訂單。也可以新增一張 12 件定位底板的訂單，試試缺料時怎麼補貨。
+
+[操作與測試案例](src/demos/operations/forge/README.md)列出公差、保養限制、補製及交付步驟。工序會在目前瀏覽器分頁保留工作進度，按「重設」可還原整個早班。
 
 ## 後台管理試用方式
 

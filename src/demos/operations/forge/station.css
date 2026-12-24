@@ -1,0 +1,127 @@
+.forge .fs-station{
+  --section:clamp(20px,3vw,52px);
+  display:grid;grid-template-columns:minmax(300px,35%) minmax(0,1fr);max-width:1400px;
+  gap:var(--section);align-items:start
+}
+.forge .fs-bench header,.forge .fs-bench header button,.forge .fs-machine,.forge .fs-machine button,.forge .fs-summary>div,.forge .fs-summary b,.forge .fs-quota,.forge .fs-when,.forge .fs-log>div,.forge .fs-sample,.forge .fs-result,.forge .fs-spec{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+.forge .fs-bench header button,.forge .fs-machine button{color:var(--cold);font-size:13px;min-height:36px;gap:4px}
+.forge .fs-bench header button:hover,.forge .fs-machine button:hover{color:white}
+.forge .fs-overview{position:relative;margin:24px 0;background:var(--paper);color:var(--ink);padding:26px;border-radius:3px}
+.forge .fs-identity b{font:700 17px var(--mono);color:#485149}
+.forge .fs-identity h2{font-size:26px;font-weight:750;display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+.forge .fs-identity h2 span{font-size:16px}
+.forge .fs-identity p{color:#46524c;font-size:14px;margin-top:4px}
+.forge .fs-illustration{margin-top:18px;padding-top:16px;border-top:1px dashed #9ca89d}
+.forge .fs-illustration svg{max-height:188px;width:100%;margin:auto}
+.forge .fs-queue h3,.forge .fs-log h3{font-size:15px;margin-bottom:12px;font-weight:600}
+.forge .fs-queue h3 b{font:600 15px var(--mono);margin-left:6px;color:var(--pin)}
+.forge .fs-queue>p{color:var(--cold)}
+.forge .fs-queue button{display:grid;width:100%;grid-template-columns:1fr 1fr 1.1fr 18px;gap:8px;text-align:left;align-items:center;border-top:1px solid var(--ruler);padding:13px 8px;font-size:14px}
+.forge .fs-queue button b{font:600 15px var(--mono)}
+.forge .fs-queue button span:nth-child(3){text-align:right}
+.forge .fs-queue button[aria-pressed=true]{background:#31372c;color:var(--pin)}
+.forge .fs-queue button:hover{background:#ffffff0b}
+.forge .fs-live{border-left:1px solid var(--ruler);padding-left:var(--section);min-width:0}
+.forge .fs-machine{border-bottom:1px solid var(--ruler);padding-bottom:18px;gap:16px}
+.forge .fs-machine b{font:600 21px var(--mono)}
+.forge .fs-machine span{font-size:14px;color:var(--pin)}
+.forge .fs-machine button{margin-left:auto}
+.forge :is(.fs-report,.fs-start,.fs-next,.fs-inspect){display:grid;gap:22px;padding-block:28px;overflow-wrap:anywhere}
+.forge .fs-live :is(.f-primary,.f-btn){font-size:18px;min-height:60px}
+.forge .fs-live :is(input,select){font-size:17px;min-height:50px}
+.forge .fs-live label{font-size:15px}
+.forge .fs-live h3{font-size:24px;font-weight:650}
+.forge .fs-live p{color:var(--cold);font-size:15px;line-height:1.75}
+.forge .fs-next p{font-size:17px;line-height:1.75}
+.forge .fs-live p.f-warn{color:var(--coral)}
+.forge .fs-log{margin-top:14px}
+.forge .fs-log h3{font-size:16px}
+.forge .fs-log>div{border-top:1px solid var(--ruler);padding:14px 0;flex-wrap:wrap}
+.forge .fs-log>div span,.forge .fs-quota span{color:var(--cold)}
+.forge .fs-log>div p{flex-basis:100%;overflow-wrap:anywhere;font-size:14px}
+.forge .fs-summary>div{border-block-start:1px solid var(--ruler);padding-block:16px;font-size:16px}
+.forge .fs-summary svg{color:var(--pin)}
+.forge .fs-blocked{display:grid;gap:12px}
+.forge .fs-quota b{font:700 32px var(--mono);color:var(--pin)}
+.forge .fs-meter{height:4px;background:var(--ruler);margin-top:-7px}
+.forge .fs-meter>div{height:100%;background:var(--pin)}
+.forge .fs-counts{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.forge .fs-counter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.forge .fs-counter label{grid-column:1/-1;display:grid;gap:8px;color:var(--cold)}
+.forge .fs-counter input{
+  font:560 54px/1 var(--mono);appearance:textfield;width:100%;height:106px;
+  text-align:center;color:white;background:#151719;border-radius:4px;border:1px solid #4d5355
+}
+.forge .fs-counter input::-webkit-inner-spin-button{appearance:none}
+.forge .fs-counter button{display:grid;place-items:center;height:48px;border-radius:3px;background:#303638;border:1px solid #464d50}
+.forge .fs-counter button:hover{background:#3f484b}
+.forge .fs-when label{display:flex;align-items:center;gap:14px}
+.forge .fs-when input{padding:6px 10px;background:#141617;color:white;border-radius:4px;border:1px solid #4d5355}
+.forge .fs-when button{color:var(--pin);padding:8px 0}
+.forge .fs-report p{margin-top:-11px;font-size:14px}
+.forge .fs-buttons{display:grid;gap:16px;grid-template-columns:1fr 2fr}
+.forge .fs-spec{justify-content:flex-start;color:var(--cold);font-size:17px;align-items:baseline}
+.forge .fs-spec strong{font:600 clamp(23px,2.7vw,36px) var(--mono);color:var(--paper)}
+.forge .fs-scale{margin-top:5px}
+.forge .fs-scale>div:first-child{height:28px;position:relative;border-top:2px solid #fff4;background:repeating-linear-gradient(90deg,#afb7ba 0px 1px,transparent 1px 5%) top left/100% 12px no-repeat,repeating-linear-gradient(90deg,#c8cdca 0px 2px,transparent 2px 25%),linear-gradient(to right,transparent 25%,#dafa4819 25% 75%,transparent 75%);border-right:1px solid #c8cdca}
+.forge .fs-scale>div:first-child::after{content:'';position:absolute;top:-2px;left:25%;width:50%;height:3px;background:var(--pin)}
+.forge .fs-scale>div:last-child{color:var(--cold);display:flex;width:50%;margin:8px auto;justify-content:space-between;font:500 14px var(--mono)}
+.forge .fs-scale>div:last-child span:first-child{translate:-50% 0}
+.forge .fs-scale>div:last-child span:last-child{translate:50% 0}
+.forge .fs-scale span[data-pass]{position:absolute;top:-11px;z-index:1;translate:-50% 0;width:3px;height:40px;background:currentColor;color:var(--coral)}
+.forge .fs-scale span[data-pass]::before{content:'';position:absolute;left:50%;translate:-50% -40%;border:7px solid transparent;border-top-color:currentColor}
+.forge .fs-scale span[data-pass=true]{color:var(--pin)}
+.forge .fs-sample{justify-content:flex-start;margin-top:-8px;color:var(--cold);font-size:14px}
+.forge .fs-sample button{color:var(--paper);border-radius:4px;border:1px solid #52585b;padding:8px 12px}
+.forge .fs-sample button:hover{background:#303638}
+.forge .fs-result{justify-content:flex-start;color:var(--cold);font-size:16px}
+.forge .fs-result:has(svg){color:var(--coral)}
+.forge .fs-result[data-pass=true]{color:var(--pin)}
+@media(prefers-reduced-motion:no-preference){
+  .forge .fs-scale span[data-pass]{transition:left .2s ease-out}
+  .forge :is(.fs-report,.fs-start,.fs-next,.fs-inspect){animation:forge-in .19s ease-out}
+}
+@media(max-width:920px){
+  .forge .fs-station{grid-template-columns:minmax(240px,32%) minmax(0,1fr)}
+  .forge .fs-overview{padding:16px}
+  .forge .fs-queue button{font-size:13px;grid-template-columns:55px 1fr 56px 12px;gap:4px}
+  .forge .fs-queue button b{font-size:13px}
+  .forge .fs-live :is(.f-btn,.f-primary){font-size:16px}
+}
+@media(max-width:730px){
+  .forge .fs-station{display:flex;flex-direction:column;gap:12px}
+  .forge .fs-bench{display:contents}
+  .forge .fs-station :is(.fs-bench header,.fs-overview,.fs-live,.fs-queue){width:100%}
+  .forge .fs-overview{display:grid;grid-template-columns:1.2fr .9fr;gap:6px;align-items:center;margin:0}
+  .forge .fs-identity h2{gap:8px;justify-content:flex-start;font-size:20px;margin:3px 0}
+  .forge .fs-identity b{font-size:15px}
+  .forge .fs-identity p{font-size:12px}
+  .forge .fs-illustration{margin:0;padding:0;border:0}
+  .forge .fs-queue{order:1}
+  .forge .fs-live{padding:0;border:0}
+  .forge .fs-machine{padding-bottom:10px}
+  .forge .fs-machine b{font-size:18px}
+  .forge :is(.fs-report,.fs-start,.fs-next,.fs-inspect){gap:16px;padding-block:18px}
+  .forge .fs-live h3{font-size:20px}
+  .forge .fs-live p{font-size:14px}
+  .forge .fs-log h3{font-size:15px}
+  .forge .fs-counter input{font-size:36px;height:68px}
+  .forge .fs-live :is(.f-primary,.f-btn){min-height:52px}
+  .forge .fs-when{flex-wrap:wrap}
+  .forge .fs-when label{gap:8px}
+  .forge .fs-when input{font-size:15px;padding-inline:6px}
+  .forge .fs-quota b{font-size:23px}
+  .forge .fs-identity h2 span,.forge .fs-quota span,.forge .fs-sample{font-size:13px}
+  .forge .fs-sample button{padding-inline:8px}
+  .forge .fs-scale>div:last-child{font-size:12px}
+  .forge .fs-spec{font-size:14px}
+  .forge .fs-log{margin-block:6px 18px}
+}
+@media(max-width:730px){
+  .forge .f-page.fs-station{padding-top:12px;gap:8px}
+  .forge .fs-overview{padding:10px 14px}
+  .forge .fs-machine{padding-bottom:5px}
+  .forge :is(.fs-report,.fs-start,.fs-next,.fs-inspect){gap:14px;padding-block:13px}
+}

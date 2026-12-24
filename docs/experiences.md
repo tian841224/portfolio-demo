@@ -1,6 +1,6 @@
 # 跨產業互動作品
 
-點選作品名稱即可進入示範。預約、交易與文件處理都在瀏覽器中模擬，離開作品後清空。每件作品的說明列出同業參考與原創素材。
+點選作品名稱即可進入示範。預約、交易與文件處理都在瀏覽器中模擬。部分多頁作品會在當前瀏覽器分頁保留進度，可從作品內重設。每件作品的說明列出同業參考與原創素材。
 
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@
 | 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |
 | 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 在觀景窗選擇風車或遠方屋瓦對焦，調整曝光完成三道任務，再比較不同快門拍出的照片。 | [設計與來源](../src/demos/course/iris/README.md) |
 | 產品客製 | [合間 MODU](https://portfolio.tian1224.com/#/demos/configurator/modu) | 旋轉櫃體，點格位改裝抽屜、換木紋或開門查看，再比對兩種配置的價差並下載估價單。 | [設計與來源](../src/demos/configurator/modu/README.md) |
-| 生產管理 | [工序 FORGE](https://portfolio.tian1224.com/#/demos/operations/forge) | 拖動機台工單試排生產，模擬延遲及保養衝突。找出最早空檔後比較交期，匯出派工表。 | [設計與來源](../src/demos/operations/forge/README.md) |
+| 生產管理 | [工序 FORGE](https://portfolio.tian1224.com/#/demos/operations/forge) | 將 F-248 改派至 V-02，選批領料後開工。試做首件、報廢補製及終檢，入庫出貨後用成品批號回查全程。 | [設計與來源](../src/demos/operations/forge/README.md) |
 | 活動報名 | [核聚 CORE ’27](https://portfolio.tian1224.com/#/demos/events/core) | 在兩天三廳的議程中搜尋講者。挑選場次、比對撞期的演講，下載附會前提醒的行事曆。 | [設計與來源](../src/demos/events/core/README.md) |
 | 線上點餐 | [三時茶務](https://portfolio.tian1224.com/#/demos/takeout/sip) | 改變茶底、甜度、冰量和配料，觀察杯中變化。讓同事跟團，逐人分帳並模擬叫號取餐。 | [設計與來源](../src/demos/takeout/sip/README.md) |
 | 房地產 | [近居 ROAM](https://portfolio.tian1224.com/#/demos/property/roam) | 在地圖點租金、設定通勤目的地和租屋條件，收藏兩戶，比較月租、管理費及交通費。 | [設計與來源](../src/demos/property/roam/README.md) |

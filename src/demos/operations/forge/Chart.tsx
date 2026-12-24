@@ -1,14 +1,18 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type CSSProperties } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type CSSProperties } from 'react'
 import { Check, ChevronLeft, ChevronRight, LockKeyhole, MoveHorizontal, Pause, TriangleAlert } from 'lucide-react'
 import { Machine } from './Drawing'
-import { type Order, check, changed, finish, frozen, line, late, machines, maintenance, end, now, operations, original, state, time } from './plan'
+import { locked, type Factory } from './model'
+import { type Order, changed, finish, line, late, machines, end, operations, original, time } from './plan'
 
-const hours = Array.from({length:end/4}, (_,i)=>i*4).filter(t=>t!==Math.floor(now/4)*4)
+
 const percent = (n:number) => n/end*100+'%'
 const span = (start:number,stop:number) => ({left:percent(start),width:percent(stop-start)})
 const clamp = (x:number,max:number) => Math.min(max,Math.max(0,x))
 
 type Props = {
+  factory:Factory
+  invalid:boolean
+  unscheduled:boolean
   work:Order[]
   selected:Order
   draft:Order
@@ -22,22 +26,32 @@ type Props = {
 }
 type Drag = {x:number, y:number, index:number, cell:number, order:Order, dx:number, moved:boolean, id:number}
 
-export default function Chart({work,selected,draft,compare,zoom,show,choose,place,clear,mobileOpen}:Props) {
+export default function Chart({factory,invalid,unscheduled,work,selected,draft,compare,zoom,show,choose,place,clear,mobileOpen}:Props) {
   const viewport=useRef<HTMLDivElement>(null)
   const rail=useRef<HTMLDivElement>(null)
   const drag=useRef<Drag|null>(null)
   const [moving,setMoving]=useState(false)
   const [arrows,setArrows]=useState({left:false,right:false})
-  const invalid = !!check(work,draft)
-  const preview = changed(selected,draft)
+  const now=Math.min(end,(factory.clock-480)/15)
+  const hours = Array.from({length:end/4}, (_,i)=>i*4).filter(t=>Math.abs(t-now)>2.5)
+  const frozen=(o:Order)=>locked(factory,o)
+  const maintenance=factory.maintenance.filter(m=>!m.cancelled)
+  const preview = unscheduled || changed(selected,draft)
   const scroll = () => {
-    const el=viewport.current!
+    const el=viewport.current
+    if(!el)return
     setArrows({left:el.scrollLeft>1,right:el.scrollLeft<el.scrollWidth-el.clientWidth-1})
   }
-  useEffect(()=>{
-    const el=viewport.current!
+  useLayoutEffect(()=>{
+    const el=viewport.current
+    if(!el)return
+    const track=rail.current
+    if(!track)return
+    let disposed=false
     const update=()=>{
-      const width=rail.current!.clientWidth
+      // A callback can already be queued when changing workspaces or zoom.
+      if(disposed||viewport.current!==el||rail.current!==track)return
+      const width=track.clientWidth
       const label=parseInt(getComputedStyle(el).getPropertyValue('--fg-label'))
       const space=el.clientWidth-label
       el.scrollLeft = width*(draft.start+draft.duration/2)/end - space/2
@@ -47,12 +61,13 @@ export default function Chart({work,selected,draft,compare,zoom,show,choose,plac
     if(typeof ResizeObserver==='undefined') return
     const tracker=new ResizeObserver(update)
     tracker.observe(el)
-    return ()=>tracker.disconnect()
+    return ()=>{disposed=true;tracker.disconnect()}
   },[zoom,show])
 
   function grab(event:PointerEvent<HTMLButtonElement>,o:Order){
     if (event.pointerType==='touch' || !event.isPrimary || event.button!==0 || frozen(o))return
-    const box=rail.current!.getBoundingClientRect()
+    const box=rail.current?.getBoundingClientRect()
+    if(!box?.width||!box.height)return
     drag.current={x:event.clientX,y:event.clientY,index:o.machine,cell:box.height/machines.length,order:o,dx:box.width/end,moved:false,id:event.pointerId}
     event.currentTarget.setPointerCapture?.(event.pointerId)
   }
@@ -91,14 +106,16 @@ export default function Chart({work,selected,draft,compare,zoom,show,choose,plac
     const start=clamp(current.start+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0),end-1)
     const machine=clamp(current.machine+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0),machines.length-1)
     choose({...current,start,machine})
-    const el=viewport.current!
-    const unit=rail.current!.clientWidth/end
+    const el=viewport.current
+    if(!el)return
+    const unit=(rail.current?.clientWidth??0)/end
     const space=el.clientWidth-parseInt(getComputedStyle(el).getPropertyValue('--fg-label'))
     if(start*unit<el.scrollLeft) el.scrollLeft=start*unit
     else if((start+current.duration+current.extra)*unit>el.scrollLeft+space) el.scrollLeft=(start+current.duration+current.extra)*unit-space
   }
   function pan(direction:number) {
-    const el=viewport.current!
+    const el=viewport.current
+    if(!el)return
     el.scrollLeft+=direction*Math.max(el.clientWidth*.55,160)
   }
   return <div className="fg-chart">
@@ -111,28 +128,30 @@ export default function Chart({work,selected,draft,compare,zoom,show,choose,plac
         <div className="fg-label">機台</div>
         <div className="fg-scale">
           {hours.map(t=><span key={t} style={{left:percent(t)}}>{time(t)}</span>)}
-          <strong style={{left:percent(now)}}>{time(now)}</strong>
+          <strong style={{left:'min('+percent(now)+', 100% - 30px)'}}>{time(now)}</strong>
         </div>
       </div>
       <div className="fg-body">
         <div className="fg-machines">
           {machines.map((name,m)=><div key={name}>
             <Machine index={m}/>
-            <div><b>{name}</b><small>{operations[line(m)]}</small></div>
+            <div><b>{name}</b><small>{factory.faults[m]?'故障停機':operations[line(m)]}</small></div>
           </div>)}
         </div>
         <div className="fg-rail" ref={rail}>
           <div className="fg-past" style={{width:percent(now)}}/>
           <div className="fg-now" style={{left:percent(now)}}/>
-          {machines.map((name,m)=><div className="fg-lane" key={name} data-target={preview&&draft.machine===m} data-fail={invalid}>
+          {machines.map((name,m)=><div data-out={!!factory.faults[m]} className="fg-lane" key={name} data-target={preview&&draft.machine===m} data-fail={invalid}>
             {maintenance.filter(o=>o.machine===m).map(p=><div key={p.start} className="fg-block" title={'保養 '+time(p.start)+' – '+time(p.stop)} style={span(p.start,p.stop)}><Pause size={12}/><span>保養</span></div>)}
           </div>)}
-          {work.map((o,i)=>{
-            const active=selected.id===o.id, status=state(o)
-            const old = original[i]
-            const text=o.id+' '+o.name+'，'+machines[o.machine]+'，'+time(o.start)+' 至 '+time(finish(o))+'，'+(late(o)?'逾期 '+late(o)+' 分鐘':status)
+          {work.map(o=>{
+            const job=factory.jobs[o.id]
+            const active=selected.id===o.id, status=job.status==='暫停'?'暫停':job.finished!==undefined?'已完工':job.started!==undefined?'加工中':'待加工'
+            const progress=Math.min(100,(job.good+job.scrap)/(o.quantity+job.extra)*100)
+            const old = original.find(b=>b.id===o.id)
+            const text=o.id+' '+o.name+'，'+machines[o.machine]+'，'+time(o.start)+' 至 '+time(finish(o))+'，'+job.status+(late(o)?'，逾期 '+late(o)+' 分鐘':'')
             return <button key={o.id} className="fg-job" aria-pressed={active} data-status={status} data-late={!!late(o)}
-              data-preview={active&&preview} data-diff={compare&&changed(o,old)} data-machine={o.machine}
+              data-preview={active&&preview} data-diff={compare&&(!old||changed(o,old))} data-machine={o.machine}
               style={{...span(o.start,finish(o)),'--fg-top':o.machine} as CSSProperties}
               aria-label={text} title={text+(frozen(o)?'':'。方向鍵調整，Enter 套用')}
               onPointerDown={event=>{skip.current=false;grab(event,o)}} onPointerMove={move} onPointerUp={()=>release(false)}
@@ -142,12 +161,12 @@ export default function Chart({work,selected,draft,compare,zoom,show,choose,plac
                 if(skip.current&&event.detail){skip.current=false;return}
                 choose(o);mobileOpen()
               }}>
-              <b>{o.id} {late(o)>0?<TriangleAlert size={15}/>:status==='已完工'?<Check size={14}/>:status==='加工中'?<LockKeyhole size={12}/>:null}</b>
+              <b>{o.id} {late(o)>0?<TriangleAlert size={15}/>:status==='暫停'?<Pause size={13}/>:status==='已完工'?<Check size={14}/>:status==='加工中'?<LockKeyhole size={12}/>:null}</b>
               <span>{o.name}</span>
-              {status==='加工中'&&<i style={{width:(now-o.start)/o.duration*100+'%'}}/>}
+              {(status==='加工中'||status==='暫停')&&<i style={{width:progress+'%'}}/>}
             </button>
           })}
-          {compare&&original.map((o,i)=>changed(work[i],o)?<div key={o.id} className="fg-was" style={{...span(o.start,finish(o)),'--fg-top':o.machine} as CSSProperties}>
+          {compare&&original.map(o=>work.some(n=>n.id===o.id&&changed(n,o))?<div key={o.id} className="fg-was" style={{...span(o.start,finish(o)),'--fg-top':o.machine} as CSSProperties}>
             <span>原 {o.id}</span></div>:null)}
           {preview&&<div className="fg-ghost" data-fail={invalid} style={{...span(draft.start,Math.min(end,finish(draft))),'--fg-top':draft.machine} as CSSProperties}>
             <b>{draft.id}</b><span>{time(draft.start)} – {time(finish(draft))}</span>

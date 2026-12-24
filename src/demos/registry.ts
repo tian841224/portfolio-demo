@@ -31,7 +31,7 @@ export const categories = {
   services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
   configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
-  operations: ['生產管理', '產線排程、派工、設備管理、進度比較'],
+  operations: ['生產管理', '訂單、工單排程、現場報工、品質管理、倉庫領用、機台維修與批號追溯'],
   takeout: ['線上點餐', '手搖飲、團單、自取、外帶'],
 } as const
 
@@ -439,8 +439,8 @@ export const demos: Demo[] = [
     industry: ['精密加工', '製造業', '工廠管理'],
     style: ['工業設計', '工程圖學'],
     color: ['石墨灰', '螢光黃', '橘紅'],
-    layout: '機台甘特圖與工程圖派工單',
-    features: ['拖曳改派', '延遲模擬', '保養避讓', '最早空檔', '前後比較', '撤銷變更', '匯出 CSV'],
+    layout: '工單、排程與現場工作站',
+    features: ['製造執行 MES', '訂單轉工單', '物料清單 BOM', '甘特圖', '拖曳改派', '延遲模擬', '保養避讓', '最早空檔', '前後比較', '撤銷變更', '批號領退料', '庫存補貨', '現場報工', '機台維修', '品質管理', '首件與終檢', '隔離複驗', '報廢補製', '成品入庫', '出貨結案', '批號追溯', '匯出 CSV'],
     Preview: systemPreview('forge'),
     Page: lazy(() => import('./operations/forge/Forge.tsx')),
   },
@@ -521,6 +521,6 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'services', label: '公共服務', categories: ['services'], flow: ['選擇需求', '查看對應服務', '確認預約或申請', '管理結果'] },
   { id: 'media', label: '數位出版', categories: ['media'], flow: ['探索專題', '閱讀圖文', '檢視細節', '整理收藏'] },
   { id: 'configurator', label: '產品客製', categories: ['configurator'], flow: ['挑選尺寸', '模擬外觀', '調整配件', '下載估價單'] },
-  { id: 'operations', label: '生產管理', categories: ['operations'], flow: ['查看工單', '調整機台與時間', '檢查衝突', '確認排程'] },
+  { id: 'operations', label: '生產管理', categories: ['operations'], flow: ['接單與排程', '備料及開工', '檢驗與報工', '入庫與出貨', '批號追溯'] },
   { id: 'takeout', label: '線上點餐', categories: ['takeout'], flow: ['挑選品項', '客製化', '整理團單', '確認取餐'] },
 ]

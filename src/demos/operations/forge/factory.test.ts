@@ -1,0 +1,157 @@
+// @vitest-environment node
+import { expect, test } from 'vitest'
+import { customers, earliestReport, execute, inspectors, operators, recipe, seed, validSnapshot } from './factory'
+import { available, bom, issued, planned, type Action, type Factory, type Sale } from './model'
+import { earliest } from './plan'
+
+function shift(){
+  let s=seed()
+  const run=(a:Action)=>{
+    const result=execute(s,a)
+    s=result.state
+    expect(validSnapshot(s)).toBe(true)
+    return result.id
+  }
+  const rejected=(a:Action,text:RegExp)=>{
+    const before=structuredClone(s)
+    expect(()=>run(a)).toThrow(text)
+    expect(s).toEqual(before)
+  }
+  const order=(id:string)=>s.work.find(o=>o.id===id)!
+  const plan=(id:string)=>{
+    const o=order(id)
+    const slot=earliest([...planned(s).filter(t=>t.id!==id),o],o,s.maintenance,s.faults)
+    expect(slot).toBeTruthy()
+    run({type:'plan',order:slot!})
+  }
+  const issue=(id:string)=>{
+    for(const item of bom(s,order(id))){
+      let need=item.required-item.issued
+      for(const lot of s.lots.filter(l=>l.code===item.code&&l.quantity>0)){
+        if(!need)break
+        const qty=Math.min(lot.quantity,need)
+        run({type:'issue',id,code:item.code,lot:lot.id,qty})
+        need-=qty
+      }
+      expect(need).toBe(0)
+    }
+  }
+  const start=(id:string)=>run({type:'start',id,worker:operators[1]})
+  const pass=(id:string)=>run({type:'inspect',id,inspector:inspectors[0],value:recipe(order(id)).nominal,reason:''})
+  return {run,rejected,order,plan,issue,start,pass,get s(){return s}}
+}
+
+test('F-248 改派、分批報工、異常隔離與複驗、缺料補製再出貨，保留各帳與人員',()=>{
+  const f=shift()
+  const {plan,run,rejected,issue,start,pass}=f
+  const id='F-248'
+  plan(id)
+  expect(f.order(id)).toMatchObject({machine:1,start:9})
+  rejected({type:'start',id,worker:operators[1]},/領足/)
+  issue(id)
+  rejected({type:'start',id,worker:operators[0]},/F-241/)
+  start(id)
+  const report:Action={type:'report',id,good:12,scrap:0,reason:''}
+  rejected(report,/首件/)
+  pass(id)
+  run({type:'pause',id,reason:'更換刀具'})
+  rejected(report,/加工中/)
+  run({type:'resume',id})
+  rejected({...report,at:615},/報工時間|早於/)
+  run(report)
+  rejected({...report,good:25},/待報量/)
+  rejected({...report,scrap:1},/報廢原因/)
+  run({...report,good:23,scrap:1,reason:'傷痕'})
+  expect(f.s.jobs[id].status).toBe('待補製')
+  run({type:'startMakeup',id})
+  rejected({type:'startMakeup',id},/沒有待補製/)
+  issue(id)
+  expect(issued(f.s,id,'S45C')).toBe(37)
+  expect(issued(f.s,id,'CF-02')).toBe(370)
+  start(id);pass(id)
+  run({...report,good:1})
+  expect(f.s.jobs[id]).toMatchObject({status:'待終檢',good:36,scrap:1,extra:1})
+  const inspect:Action={type:'inspect',inspector:inspectors[1],id,value:32.021,reason:''}
+  rejected(inspect,/隔離原因/)
+  run({...inspect,reason:'偏差超標'})
+  const store:Action={type:'store',id,lot:'FG-248',qty:36}
+  rejected(store,/終檢/)
+  run({type:'resolve',id,reason:'重新研磨'})
+  run({...inspect,value:31.98})
+  rejected({...store,lot:'RM-0412-01'},/已存在/)
+  rejected({...store,qty:35},/全量/)
+  run(store)
+  rejected(store,/尚未入庫/)
+  run({type:'ship',id})
+  rejected({type:'ship',id},/已交付/)
+  const j=f.s.jobs[id]
+  expect(j.status).toBe('已結案')
+  expect(j.checks[2].resolution).toBe('重新研磨')
+  expect(j.reports.map(r=>r.worker)).toEqual(Array(3).fill(operators[1]))
+  expect(f.s.moves.filter(m=>m.orderId===id).map(m=>m.kind)).toEqual(['領料','領料','領料','領料','入庫','出貨'])
+})
+
+test('新訂單展工單、改單、排程、收料、多批領退與交付，未投產可撤單',()=>{
+  const f=shift()
+  const {run,rejected,issue,start,pass,plan}=f
+  const data:Sale={customer:customers[1],part:'plate',quantity:12,due:38}
+  for(const quantity of [0,61,1.5,NaN])rejected({type:'sale',data:{...data,quantity}},/數量/)
+  const id=run({type:'sale',data})
+  expect(bom(f.s,f.order(id))[0].missing).toBe(6)
+  run({type:'sale',id,data:{...data,quantity:10}})
+  expect(f.order(id).quantity).toBe(10)
+  const take:Action={type:'issue',id,code:'AL 6061',lot:'RM-0412-01',qty:5}
+  rejected(take,/排程/)
+  const receive:Action={type:'receive',code:'AL 6061',lot:'NEW-12',qty:4}
+  for(const lot of ['','-NEW','ab','new-001','RM-0412-01'])rejected({...receive,lot},/批號/)
+  run(receive)
+  rejected(receive,/已存在/)
+  plan(id)
+  rejected({...take,lot:'RM-0412-02'},/相符/)
+  rejected({...take,qty:7},/庫存不足/)
+  run(take)
+  rejected({type:'sale',id,data},/已領料/)
+  rejected({type:'cancel',id},/已領料/)
+  rejected({...take,type:'return',qty:6},/超過/)
+  run({...take,type:'return',qty:2})
+  issue(id)
+  expect(available(f.s,'AL 6061')).toBe(0)
+  rejected(take,/尚需領用/)
+  start(id);pass(id)
+  rejected({...take,type:'return',qty:1},/投產後/)
+  run({type:'report',id,good:10,scrap:0,reason:''})
+  pass(id)
+  run({type:'store',id,lot:'FG-259',qty:10})
+  run({type:'ship',id})
+  expect(f.s.jobs[id].status).toBe('已結案')
+  const cancelId=run({type:'sale',data})
+  run({type:'cancel',id:cancelId})
+  rejected({type:'sale',data,id:cancelId},/已撤銷/)
+  expect(planned(f.s).find(o=>o.id===cancelId)).toBeUndefined()
+})
+
+test('各機台獨立報工，保養區間暫停計工，故障與排除事件對應同一工單',()=>{
+  const f=shift()
+  const {run,rejected,order}=f
+  const report:Action={type:'report',id:'F-241',good:8,scrap:0,reason:''}
+  rejected({...report,id:'F-246',good:6,at:925},/保養中/)
+  run({...report,id:'F-245',good:2,at:925})
+  expect(f.s.clock).toBe(925)
+  expect(earliestReport(f.s,order('F-241'),8)).toBe(675)
+  run(report)
+  expect(f.s.clock).toBe(925)
+  expect(f.s.jobs['F-241'].finished).toBe(675)
+  const id='F-243'
+  run({type:'breakdown',machine:2,note:'主軸異常'})
+  run({type:'repair',machine:2,note:'調整後試切'})
+  expect(f.s.events.slice(-2).map(e=>e.orderId)).toEqual([id,id])
+  run({type:'resume',id})
+  expect(f.s.jobs[id].lastRun).toBe(925)
+  rejected({...report,id,at:926},/早於/)
+  const delayed:Factory=seed()
+  delayed.jobs['F-243'].lastRun=790
+  expect(earliestReport(delayed,delayed.work[6],8)).toBe(905)
+  delayed.clock=820
+  const paused=execute(delayed,{type:'pause',id,reason:'保養'}).state
+  expect(execute(paused,{type:'resume',id}).state.clock).toBe(900)
+})
