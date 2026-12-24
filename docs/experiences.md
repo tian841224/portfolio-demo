@@ -20,6 +20,7 @@
 | 金融與帳務 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 核對遭拒的海外刷卡、暫停用卡，再試一筆刷卡。回到帳戶新增預約轉帳，推進至付款日，查看明細及列印憑證。 | [設計與來源](../src/demos/finance/yun/README.md) |
 | 金融與帳務 | [核帳所](https://portfolio.tian1224.com/#/demos/finance/books) | 在銀行對帳中選長濱書屋的 84,000 元，依到期日分配。從沖抵憑據開啟 A-107，登記折讓 1,000 元，核對逾期提醒只剩 20,000 元。 | [設計與來源](../src/demos/finance/books/README.md) |
 | 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 到「充電計畫」選今晚回家、明早出發，將電量從 42% 提高到 71%。以 6 kW 從 23 點起充，看看跨午夜的費用和每小時的供電來源。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
+| 後台管理 | [合席設計家具](https://portfolio.tian1224.com/#/demos/dashboard/hire) | 替林緯真選一個可約時段。送出後切換應徵者提出改期，再回招募週曆重新邀請。完成面談後並排查看作品，等兩位面試官各自提交意見再預覽聘書。 | [設計與來源](../src/demos/dashboard/hire/README.md) |
 | 後台管理 | [格尺 Ledger](https://portfolio.tian1224.com/#/demos/dashboard/ledger) | 在「春茶禮盒改版」修訂報價，移除第 4 列攝影費後比較兩版差額。送交客戶並切換到簽回頁，回到工作室檢查新訂單與營收預測。 | [設計與來源](../src/demos/dashboard/ledger/README.md) |
 | 後台管理 | [泊岸旅宿 TIDE](https://portfolio.tian1224.com/#/demos/dashboard/tide) | 從 201 房新旅客回看待退房訂單，為前房客加購兩份早餐，分兩次收清。辦理退房、指派清掃與驗收後，再讓新客人入住。 | [設計與來源](../src/demos/dashboard/tide/README.md) |
 | 後台管理 | [渡線 Dispatch](https://portfolio.tian1224.com/#/demos/dashboard/dispatch) | 把小島花所排進陳奕辰的車次，進入司機任務。第一站若無人應門，可先回報再配送下一站，最後從交付紀錄下載簽收憑單。 | [設計與來源](../src/demos/dashboard/dispatch/README.md) |

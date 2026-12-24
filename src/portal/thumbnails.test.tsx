@@ -20,7 +20,7 @@ test('每個主題只屬於一個類型，形象網站收錄 23 件、購物網�
     .toEqual(['pos-cafe', 'pos-restaurant', 'pos-retail', 'pos-kiosk'])
   expect(directory.find(type => type.id === 'booking')!.entries.map(entry => entry.id))
     .toEqual(['pos-salon', 'booking-frame', 'booking-railpass', 'booking-stay', 'booking-clinic'])
-  expect(directory.find(type => type.id === 'dashboard')!.entries.map(entry => entry.id)).toEqual(['dashboard-dispatch', 'dashboard-tide', 'dashboard-flux', 'dashboard-ledger'])
+  expect(directory.find(type => type.id === 'dashboard')!.entries.map(entry => entry.id)).toEqual(['dashboard-dispatch', 'dashboard-tide', 'dashboard-flux', 'dashboard-ledger', 'dashboard-hire'])
   expect(directory.find(type => type.id === 'course')!.entries.map(entry => entry.id)).toEqual(['course-hue', 'course-iris'])
   expect(directory.flatMap(type => type.entries)).toHaveLength(demos.length)
   expect(entries.slice(0, 7).map(entry => entry.id))
