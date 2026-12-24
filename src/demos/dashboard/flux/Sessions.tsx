@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { ArrowRight, ChevronRight, Download, Play, SkipForward, Square } from 'lucide-react'
 import { download, toCsv } from '../../pos/admin/csv'
 import { kw, time } from './House'
@@ -8,12 +8,23 @@ import { advance, exportRows, serial, report, type Session, type HouseState } fr
 
 const filters = ['全部', '已達標', '未達標', '提早結束']
 const outcome = (r: ReturnType<typeof report>) => (r.stopped ? filters[3] : r.missing ? filters[2] : filters[1])
+export function historyFilter(request: string | null, selected?: Session) {
+  const value = filters.find((item) => request === item)
+  return !value || (selected && outcome(report(selected)) !== value) ? filters[0] : value
+}
+export function historyQuery(id?: number, filter = filters[0]) {
+  const query: Record<string, string> = { view: 'history' }
+  if (id) query.id = String(id)
+  if (filter !== filters[0]) query.result = filter
+  return query
+}
 const pct = (n: number) => +n.toFixed(1) + '%'
 type Props = {
   state: HouseState
   change: (next: HouseState) => void
   selected?: Session
-  open: (id?: number) => void
+  filter: string
+  open: (id?: number, filter?: string) => void
   plan: () => void
 }
 
@@ -151,12 +162,11 @@ function Details({ session }: { session: Session }) {
 }
 
 export function Sessions(props: Props) {
-  const { state, open, selected, plan } = props
-  const [filter, choose] = useState(filters[0])
+  const { state, open, selected, plan, filter } = props
   const list = state.history.filter((s) => filter === filters[0] || outcome(report(s)) === filter)
   const records = useRef<HTMLDivElement>(null)
   function show(id?: number) {
-    open(id)
+    open(id, filter)
     if (id && id === selected?.id) scrollToDetail()
   }
   useEffect(() => {
@@ -183,25 +193,14 @@ export function Sessions(props: Props) {
           編輯充電計畫 <ArrowRight size={16} />
         </button>
       </div>
-      {state.run && (
-        <Live
-          {...props}
-          open={(id) => {
-            choose(filters[0])
-            show(id)
-          }}
-        />
-      )}
+      {state.run && <Live {...props} />}
       <div className="fx-records" ref={records}>
         <section className="fx-list">
           <div>
             <select
               value={filter}
               aria-label="依充電結果篩選"
-              onChange={(e) => {
-                choose(e.target.value)
-                open()
-              }}
+              onChange={(e) => open(undefined, e.target.value)}
             >
               {filters.map((n) => (
                 <option key={n}>{n}</option>

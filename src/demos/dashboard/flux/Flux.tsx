@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MemoryRouter, useInRouterContext, useLocation, useSearchParams } from 'react-router'
 import { Planner, Tariffs } from './Planner'
-import { Sessions } from './Sessions'
+import { Sessions, historyFilter, historyQuery } from './Sessions'
 import { begin, fresh, key, readSnapshot } from './records'
 import {
   ArrowRightLeft,
@@ -198,6 +198,8 @@ function Dashboard({ persist = false }: { persist?: boolean }) {
   const compare = route === 'bill'
   const linked = params.get('id')
   const selected = route === 'history' ? state.history.find((row) => String(row.id) === linked) : undefined
+  const result = params.get('result')
+  const filter = historyFilter(result, selected)
   // Only normalize incoming links. A reset can remove the selected session before
   // the router commits its transition back to the house.
   const checkedLink = useRef('')
@@ -208,10 +210,12 @@ function Dashboard({ persist = false }: { persist?: boolean }) {
     const address = location.key + location.search
     if (checkedLink.current === address) return
     checkedLink.current = address
-    if ((target !== null && target !== route) || (linked !== null && !selected)) {
-      replaceParams({ view: route }, { state: location.state, replace: true })
+    const invalidResult = result !== null && (route !== 'history' || result !== filter || result === '全部')
+    if ((target !== null && target !== route) || (linked !== null && !selected) || invalidResult) {
+      const clean = route === 'history' ? historyQuery(selected?.id, filter) : { view: route }
+      replaceParams(clean, { state: location.state, replace: true })
     }
-  }, [target, route, linked, selected, replaceParams, location])
+  }, [target, route, linked, selected, result, filter, replaceParams, location])
   useEffect(() => {
     if (!persist) return
     try {
@@ -313,7 +317,14 @@ function Dashboard({ persist = false }: { persist?: boolean }) {
         ) : route === 'rates' ? (
           <Tariffs settings={settings} set={change} plan={plan} />
         ) : route === 'history' ? (
-          <Sessions state={state} selected={selected} change={update} open={(id) => go('history', id)} plan={plan} />
+          <Sessions
+            state={state}
+            selected={selected}
+            change={update}
+            filter={filter}
+            open={(id, next) => replaceParams(historyQuery(id, next), { state: location.state })}
+            plan={plan}
+          />
         ) : (
           <main>
             <Overview now={now} set={setHour} length={readings.length} />

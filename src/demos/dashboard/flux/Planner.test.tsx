@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router'
 import { afterEach, expect, test } from 'vitest'
 import Flux from './Flux'
 import {
@@ -270,4 +270,51 @@ test('各時段以分核對買賣與淨額，無論費率高低、是否供電�
           expect(bill.daily).toEqual([a.cost, b.cost])
         }
       }
+})
+
+function HistoryKeys() {
+  const navigate = useNavigate()
+  const { search } = useLocation()
+  return (
+    <>
+      <button onClick={() => navigate(-1)}>上一頁</button>
+      <button onClick={() => navigate(1)}>下一頁</button>
+      <span data-testid="current-search">{search}</span>
+    </>
+  )
+}
+
+test('舊紀錄連結、篩選、上一頁和重新開啟都對準同一筆充電紀錄', () => {
+  const stopped = advance(advance(begin(fresh()), 'step'), 'stop')
+  sessionStorage.setItem(key, JSON.stringify(stopped))
+  const open = (path: string) => render(
+    <MemoryRouter initialEntries={['/demos/dashboard/flux' + path]}>
+      <HistoryKeys />
+      <Flux />
+    </MemoryRouter>,
+  )
+  const result = () => screen.getByLabelText('依充電結果篩選') as HTMLSelectElement
+  const details = () => document.querySelector('.fx-session h3')?.textContent
+  const query = () => screen.getByTestId('current-search').textContent!
+  const first = open('?view=history&id=2')
+  expect(details()).toContain('E002')
+  fireEvent.change(result(), { target: { value: '提早結束' } })
+  expect(new URLSearchParams(query()).get('result')).toBe('提早結束')
+  expect(details()).toContain('E003')
+  fireEvent.click(screen.getByText('上一頁'))
+  expect(details()).toContain('E002')
+  expect(result().value).toBe('全部')
+  fireEvent.click(screen.getByText('下一頁'))
+  expect(result().value).toBe('提早結束')
+  fireEvent.click(document.querySelector('.fx-list button[aria-pressed]')!)
+  const path = query()
+  expect(new URLSearchParams(path).get('id')).toBe('3')
+  first.unmount()
+  const reloaded = open(path)
+  expect(result().value).toBe('提早結束')
+  expect(details()).toContain('E003')
+  reloaded.unmount()
+  open('?view=history&id=2&result=提早結束')
+  expect(details()).toContain('E002')
+  expect(query()).toBe('?view=history&id=2')
 })
