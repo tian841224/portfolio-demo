@@ -36,7 +36,7 @@
 .fl-wrap header,.fl-logo,.fl-wrap header h1,.fl-wrap header button,
 .fl-reading,.fl-clock,.fl-clock button,.fl-clock span,.fl-legend,.fl-legend span,.fl-pin,.fl-cost,.fl-cost span,
 .fl-modes,.fl-custom,.fl-control h3,.fl-recommend,.fl-control .fl-saved,.fl-compare .fl-result,.fl-device-list h2,
-.fl-device,.fl-device button,.fl-on-off span,.fl-source {display:flex;align-items:center}
+.fl-device,.fl-device button,.fl-on-off span,.flux-source {display:flex;align-items:center}
 .fl-wrap header{height:clamp(68px,8.8vh,86px);gap:22px;border-bottom:1px solid var(--line)}
 .fl-logo{font-size:27px;font-weight:830;letter-spacing:-.05em;gap:5px}
 .fl-logo svg{width:27px}
@@ -138,26 +138,26 @@
 .fl-device-list h2{padding:17px 0 9px}
 .fl-device-list h2 small{font-size:12px;font-weight:560;color:var(--quiet);margin-right:76px}
 .fl-device-list section+section{border-top:1px solid var(--line);margin-top:10px}
-.fl-device,.fl-source{position:relative;isolation:isolate;width:100%;gap:12px}
-.fl-device:before,.fl-source:before{position:absolute;z-index:-1;content:"";inset:0 -10px;border-radius:9px;pointer-events:none}
-.fl-device:is([data-current=true],:hover):before,.fl-source:is([aria-pressed=true],:hover):before{background:var(--tray)}
-.fl-device>*,.fl-source>*{position:relative}
+.fl-device,.flux-source{position:relative;isolation:isolate;width:100%;gap:12px}
+.fl-device:before,.flux-source:before{position:absolute;z-index:-1;content:"";inset:0 -10px;border-radius:9px;pointer-events:none}
+.fl-device:is([data-current=true],:hover):before,.flux-source:is([aria-pressed=true],:hover):before{background:var(--tray)}
+.fl-device>*,.flux-source>*{position:relative}
 .fl-device button.fl-section{gap:12px;text-align:left;flex:1;padding-block:9px}
 .fl-section>span:not(.fl-share){font-size:15px;font-weight:650}
-.fl-section small,.fl-source small{display:block;font-weight:520;font-size:12px;color:var(--quiet)}
+.fl-section small,.flux-source small{display:block;font-weight:520;font-size:12px;color:var(--quiet)}
 .fl-share{display:grid;margin-left:auto;width:39%;grid-template-columns:1fr auto;align-items:baseline;gap:5px}
 .fl-share i{display:block;border-radius:3px;height:4px;grid-column:1/-1;background:var(--line);overflow:hidden}
 .fl-share i span{display:block;background:var(--accent);height:100%;border-radius:inherit}
-.fl-share b,.fl-source b{font-size:14px;font-weight:700}
+.fl-share b,.flux-source b{font-size:14px;font-weight:700}
 .fl-on-off{position:relative;width:49px;height:42px;justify-content:center}
 .fl-on-off:before{position:absolute;content:"";width:45px;height:26px;border-radius:20px;background:#718495}
 .fl-on-off[aria-checked=true]:before{background:#116258}
 .flux[data-phase=night] .fl-on-off[aria-checked=true]:before{background:#67d6bc}
 .fl-on-off span{justify-content:center;border-radius:50%;width:20px;height:20px;color:#6c7b84;background:white;transform:translateX(-9px)}
 .fl-on-off[aria-checked=true] span{transform:translateX(9px);color:#12665b}
-.fl-source{height:43px;text-align:left;font-size:14px}
-.fl-source b{margin-left:auto}
-.fl-source>svg:last-child{color:var(--quiet)}
+.flux-source{height:43px;text-align:left;font-size:14px}
+.flux-source b{margin-left:auto}
+.flux-source>svg:last-child{color:var(--quiet)}
 .fl-result{padding:23px 0 18px;justify-content:space-between}
 .fl-result span{font-size:14px;font-weight:620}
 .fl-compare table{width:100%;font-size:14px}
@@ -180,7 +180,7 @@
   .fl-control h3,.fl-device-list h2{font-size:17px}
   .fl-device-list h2{padding:25px 0 14px}
   .fl-device button.fl-section{padding-block:13px}
-  .fl-source{height:52px}
+  .flux-source{height:52px}
   .fl-timeline{padding-top:24px}
 }
 @media(max-width:1140px){
@@ -238,8 +238,8 @@
   .fl-legend i{width:10px}
   .fl-chart{margin-top:10px;height:64px}
   .fl-chart>span{font-size:11px}
-  .fl-device,.fl-device button.fl-section,.fl-source{gap:9px}
-  .fl-source{height:47px}
+  .fl-device,.fl-device button.fl-section,.flux-source{gap:9px}
+  .flux-source{height:47px}
   .fl-device-list,.fl-compare table{font-size:13px}
 }
 @media(max-width:380px){
@@ -249,9 +249,9 @@
   .fl-wrap header button:first-of-type svg,.fl-clock span svg{display:none}
   .fl-main-panel{padding:14px 12px 12px}
   .fl-clock span{font-size:17px}
-  .fl-device button.fl-section,.fl-device,.fl-source{gap:6px}
-  .fl-share b,.fl-source b{font-size:13px}
-  .fl-source,.fl-section>span:not(.fl-share){font-size:13px}
+  .fl-device button.fl-section,.fl-device,.flux-source{gap:6px}
+  .fl-share b,.flux-source b{font-size:13px}
+  .flux-source,.fl-section>span:not(.fl-share){font-size:13px}
   .fl-share{width:40%}
   .fl-device-list{padding-inline:6px}
   .fl-custom>svg{display:none}

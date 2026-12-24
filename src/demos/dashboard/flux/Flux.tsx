@@ -116,7 +116,7 @@ function Devices({
         {supply.map((id) => {
           const Icon = icons[id]
           return (
-            <button key={id} aria-pressed={current === id} className="fl-source" onClick={() => select(id)}>
+            <button key={id} aria-pressed={current === id} className="flux-source" onClick={() => select(id)}>
               <Icon size={19} />
               {names[id]}
               <small>{state[id]}</small>
