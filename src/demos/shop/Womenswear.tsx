@@ -117,7 +117,7 @@ export function Mori({ s }: ShopProps) {
         <Categories s={s} />
       </header>
       <section className="mo-cover">
-        <img src={imagePath('mori', 'cover')} alt="霧紫混色毛衣與鼠尾草綠小花洋裝實穿" />
+        <img src={imagePath('mori', 'cover')} alt="穿霧紫落肩毛衣的女子在晨間花攤選花" />
         <div>
           <em>Soft mornings</em>
           <h1>晴日，輕輕穿</h1>
