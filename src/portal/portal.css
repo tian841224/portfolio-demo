@@ -133,6 +133,10 @@
   .portfolio-caption h2 { font-size: 18px; gap: 7px; }
   .portfolio-caption p { font-size: 12px; }
 }
+@media (min-width: 851px) {
+  .type-index nav { flex-wrap: wrap; gap: 0 clamp(17px,1.85vw,34px); overflow: visible; }
+  .type-index nav a, .type-index .more-types { height: clamp(49px,4.5vw,68px); font-size: clamp(14px,1.13vw,16px); gap: 4px; }
+}
 @media (max-width: 850px) {
   .type-index nav { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); gap: 24px; }
   .type-index nav a, .type-index .more-types { height: 56px; font-size: 14px; gap: 4px; }
