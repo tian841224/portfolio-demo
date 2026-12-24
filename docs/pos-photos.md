@@ -27,17 +27,17 @@
 
 ## 澄川 SUMI
 
-|品項|攝影者與原圖|來源|
-|---|---|---|
-|蔥燒雞腿串|[Dennis Zhang](https://unsplash.com/photos/a-white-plate-topped-with-meat-and-veggies-5Q4UYvxDPVU)|Unsplash|
-|厚切鮭魚刺身|[FOX ^.ᆽ.^= ∫](https://www.pexels.com/photo/fresh-salmon-sashimi-on-black-plate-with-wasabi-36805689/)|Pexels|
-|海老天婦羅|[Noemí Jiménez](https://www.pexels.com/photo/seafood-on-plate-20891777/)|Pexels|
-|明太子玉子燒|[Max Griss](https://www.pexels.com/photo/a-tamagoyaki-dish-on-a-wooden-tray-7532859/)|Pexels|
-|炭燒牛小排|[Moise M](https://unsplash.com/photos/a-plate-of-food-DaoR6xF7evI)|Unsplash|
-|鹽味毛豆|[khezez  &#124; خزاز](https://www.pexels.com/photo/delicious-edamame-and-tomato-dish-in-baghdad-29935501/)|Pexels|
-|蒲燒鰻魚飯|[sati](https://unsplash.com/photos/a-table-topped-with-plates-and-bowls-of-food-XWPF2E43IFM)|Unsplash|
-|焙火烏龍茶|[Matt Hoffman](https://unsplash.com/photos/clear-glass-jar-with-yellow-and-red-liquid-RiLzlQzwzik)|Unsplash|
-|抹茶冰淇淋|[Lalada .](https://www.pexels.com/photo/a-portion-ice-cream-decorated-with-a-flower-19359986/)|Pexels|
+| 品項 | 圖檔 | 來源 |
+| --- | --- | --- |
+| 蔥燒雞腿串 | `restaurant/photos/yakitori.webp` | 原創生成 |
+| 厚切鮭魚刺身 | `restaurant/photos/salmon.webp` | 原創生成 |
+| 海老天婦羅 | `restaurant/photos/tempura.webp` | 原創生成 |
+| 明太子玉子燒 | `restaurant/photos/tamagoyaki.webp` | 原創生成 |
+| 炭燒牛小排 | `restaurant/photos/beef.webp` | 原創生成 |
+| 鹽味毛豆 | `restaurant/photos/edamame.webp` | 原創生成 |
+| 蒲燒鰻魚飯 | `restaurant/photos/eel.webp` | 原創生成 |
+| 焙火烏龍茶 | `restaurant/photos/oolong.webp` | 原創生成 |
+| 抹茶冰淇淋 | `restaurant/photos/icecream.webp` | 原創生成 |
 
 ## 日日堡 BUN DAY
 
