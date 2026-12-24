@@ -28,6 +28,7 @@
 | 線上課程 | [調色研究室 HUE](https://portfolio.tian1224.com/#/demos/course/hue) | 到「類似色」把主色設成 345°、輔色設成 15°，完成小測驗。到導覽內頁切灰階，把背景及文字都調到 46%，試用明度建議，再收藏並下載 CSS。 | [設計與來源](../src/demos/course/hue/README.md) |
 | 產品客製 | [合間 MODU](https://portfolio.tian1224.com/#/demos/configurator/modu) | 將牆面到前方障礙改為 134 公分，試開掀門並查看通道還差多少。套用建議或把空間調回 135 公分，替 B1 換胡桃木，暫存比較後下載估價單。 | [設計與來源](../src/demos/configurator/modu/README.md) |
 | 生產與維運 | [工序 FORGE](https://portfolio.tian1224.com/#/demos/operations/forge) | 將 F-248 改派至 V-02，選批領料後開工。試做首件、報廢補製及終檢，入庫出貨後用成品批號回查全程。 | [設計與來源](../src/demos/operations/forge/README.md) |
+| 生產與維運 | [路安車坊](https://portfolio.tian1224.com/#/demos/operations/garage) | 在左車側標記掉漆，送出估價。切到車主逐項回覆，同意更換來令片。技師叫料、驗收入庫後再開工，試試追加雨刷、退回重作及分次收款。 | [設計與來源](../src/demos/operations/garage/README.md) |
 | 生產與維運 | [倉廊 LANE](https://portfolio.tian1224.com/#/demos/operations/depot) | 入貨單 IN-401 實收 5 箱，按貨架提示分別上架 3 箱與 2 箱。將 SO-701、SO-702 合併揀貨，裝箱前核對每一張單的品項。 | [設計與來源](../src/demos/operations/depot/README.md) |
 | 活動報名 | [核聚 CORE ’27](https://portfolio.tian1224.com/#/demos/events/core) | 先加入 10 月 16 日 10:45 的「離線八小時」，候補 11:15 的「把滑鼠收起來的一堂課」。模擬釋出三席，比較撞期後選一場，下載附有提醒的行事曆。 | [設計與來源](../src/demos/events/core/README.md) |
 | 線上點餐 | [三時茶務](https://portfolio.tian1224.com/#/demos/takeout/sip) | 開一張辦公室團單，替兩位同事點不同的茶。核對分帳後切換門市，逐杯確認杯貼再叫號。取餐紀錄能查收款和再次下單。 | [設計與來源](../src/demos/takeout/sip/README.md) |

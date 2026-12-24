@@ -31,7 +31,7 @@ export const categories = {
   services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
   configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
-  operations: ['生產與維運', '生產管理、工單排程、現場報工、倉儲收發、盤點、品質管理與機台維修'],
+  operations: ['生產與維運', '生產管理、工單排程、倉儲收發、盤點、品質管理、汽修保養與設備維修'],
   takeout: ['線上點餐', '手搖飲、團單、自取、外帶'],
 } as const
 
@@ -500,6 +500,20 @@ export const demos: Demo[] = [
     features: ['倉儲管理 WMS', '入貨單', '儲位上架', '批次揀貨', '條碼掃描', '分箱出貨', '拆封重裝', '盤點複核', '庫存履歷'],
     Preview: systemPreview('depot'),
     Page: lazy(() => import('./operations/depot/Depot.tsx')),
+  },
+  {
+    id: 'operations-garage',
+    category: 'operations',
+    name: '路安車坊',
+    caption: '汽車維修接待',
+    path: '/demos/operations/garage',
+    industry: ['汽車維修', '汽車保養', '售後服務'],
+    style: ['工單', '工業設計'],
+    color: ['炭黑', '琥珀黃', '鐵鏽紅'],
+    layout: '車況標記、車主授權與技師工位',
+    features: ['進場里程', '外觀標記', '維修估價', '車主授權', '追加估價', '備料與叫料', '工位派工', '退回重作', '分次收款', '交車明細', '回廠車歷'],
+    Preview: systemPreview('garage'),
+    Page: lazy(() => import('./operations/garage/Garage.tsx')),
   },
   {
     id: 'events-core',
