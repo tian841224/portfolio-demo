@@ -49,16 +49,3 @@ export function quote(c: Cabinet) {
   const frame = 2400 + keys.length * 420 + c.frame * 780
   return { lines, frame, total: frame + lines.reduce((n, line) => n + line.price, 0) }
 }
-
-export function quotation(c: Cabinet) {
-  const { frame, lines, total } = quote(c)
-  const row = (label: string, value: number) => '<tr><td>' + label + '</td><td>' + money(value) + '</td></tr>'
-  return `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>合間 MODU 估價單</title><style>
-  body{max-width:720px;margin:5% auto;padding:20px;font:16px/1.6 sans-serif;color:#252724}
-  table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid #bbb}td+td{text-align:right}
-  strong{font-size:1.4em}small{color:#555}h1{font-size:28px}h2{text-align:right}
-  </style><body><h1>合間 MODU　模組櫃估價單</h1><p>${scale(c)}（寬 × 高 × 深）・${c.columns} 列 ${c.rows} 層</p>
-  <table><tbody>${row(frames[c.frame] + '框架與腳座', frame)}${lines.map(line => row(line.key + '　' + line.item, line.price)).join('')}</tbody></table>
-  <h2>合計 NT$ ${money(total)}</h2><small>展示試算，金額含稅。未含運費、安裝與陳設品。列由左往右，層由下往上編號。</small></body></html>`
-}

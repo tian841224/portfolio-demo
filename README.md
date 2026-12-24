@@ -21,6 +21,7 @@
 | `#/demos/property/hinata` | 日向小宅的兩種格局、照片和 3D 室內導覽、戶別比較、房貸試算與預約看屋 |
 | `#/demos/takeout/sip` | 三時茶務的門市自取、個人和團體點餐、逐人分帳、逐杯製作與叫號取餐 |
 | `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、現場報工、品檢、庫存、維修和批號追溯 |
+| `#/demos/configurator/modu` | 合間 MODU 的空間丈量、立體模組櫃、開門及走道檢查、版本比較與估價單 |
 | `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運開單、地圖派車、司機任務、異常重派與簽收憑單 |
 | `#/demos/dashboard/flux` | 電境 Flux 的家庭用電管理、設備開關、電動車充電時段與電費比較 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、今日櫃檯、訂房紀錄、住宿帳務與房務管理 |

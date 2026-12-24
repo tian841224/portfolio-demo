@@ -8,14 +8,14 @@ const PI = Math.PI
 
 // A pair of vertical softboxes reflected in the satin-metal edges.
 function metal(dark: boolean) {
-  const mat = new T.MeshPhongMaterial({ color: dark ? '#323232' : '#a4a6a6', specular: '#a8a8a8', shininess: 74 })
+  const mat = new T.MeshPhongMaterial({ color: dark ? '#323232' : '#a4a6a6', specular: '#a8a8a8', shininess: 52 })
   mat.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       vec3 r = reflect(-normalize(vViewPosition),normal);
       float strip = pow(abs(dot(r,normalize(vec3(-1.,.18,.6)))),9.);
       strip += 1.3 * pow(max(0., 1.-abs(r.y-.22)),19.);
       float bounce = clamp(.35 + r.y * .6, .15, .8);
-      outgoingLight = outgoingLight * (.59 + bounce * .85) + vec3(strip * ${dark ? '.17' : '.72'});
+      outgoingLight = outgoingLight * (.59 + bounce * .85) + vec3(strip * ${dark ? '.17' : '.49'});
       #include <opaque_fragment>
     `)
   }
@@ -52,7 +52,7 @@ export function studio(scene: T.Scene, redraw: () => void) {
   })
   const boards = finishes.map(({ hex }, index) => new T.MeshPhongMaterial({
     color: index < 4 ? hex : 0xf6efe4, map: woods[index - 4] ?? null,
-    shininess: 22, specular: 0x151515,
+    shininess: 22, specular: 0x111111,
   }))
   // A local lighting approximation for shelf cavities. The upper edge and
   // back corners receive less ambient fill than the exposed front boards.
@@ -82,7 +82,7 @@ export function studio(scene: T.Scene, redraw: () => void) {
   }
   const frames = [metal(false), metal(true)]
   const shadow = shadowMap()
-  const shade = new T.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, opacity: .45 })
+  const shade = new T.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, opacity: .65,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2 })
   const grey = new T.MeshPhongMaterial({ color: 0x565855 })
   const inside = new T.MeshPhongMaterial({ color: 0x8c9393 })
   const pick = new T.MeshBasicMaterial({ visible: false })
@@ -114,7 +114,10 @@ export function studio(scene: T.Scene, redraw: () => void) {
       const geometries = new Map<string,T.BufferGeometry>()
       const { width: w, depth: d, columns: cols, rows } = spec
       const h = height(spec), width = w * cols
-      bounds.set(width,h,w,d)
+      // Keep the outside faces of the two end posts at the nominal width.
+      // Slot centres remain evenly pitched, including after a column change.
+      root.scale.x=width/(width+2.36)
+      bounds.set(width*root.scale.x,h,w*root.scale.x,d)
       const frame = frames[spec.frame]
       scene.add(root)
       function mesh(parent: T.Object3D, geo: T.BufferGeometry, material: T.Material, x: number, y: number, z: number) {
@@ -153,7 +156,9 @@ export function studio(scene: T.Scene, redraw: () => void) {
           panel(x,(h+2.6)/2,edge,2.36,h-2.6,2.34,frame,.59)
           tube(x,2,edge,.73,3,frames[0])
           tube(x,.64,edge,1.7,1.28,black)
-          soft(x,.02,edge,17,13)
+          soft(x,.08,edge,15,11)
+          soft(x,.06,edge,7.5,6.2)
+          soft(x+.52,.04,edge-.35,5.2,4.1)
           for (let j = 0; j <= rows; j++) {
             const l = 9 + j * 37
             tube(x,l,z * (d / 2 + .03),.54,.2,grey).rotation.x = PI/2
@@ -200,9 +205,10 @@ export function studio(scene: T.Scene, redraw: () => void) {
               panel(cx,y-12,8.07,2.8,.58,.13,grey,0)
               panel(cx,y-7,8.07,.25,3,.13,m === black ? paper : black,0)
             })
-            soft(x-w/2+14,y-16.97,0,35,23)
+            soft(x-w/2+14,y-16.9,0,38,31)
           }
           if (id === 'C2') {
+            soft(x+4,y-16.9,0,39,30)
             for(let j=0;j<3;j++) panel(x+4,y-16+j*1.95,0,23,1.91,18,[paper,black,paper][j]).rotation.y = j*.11
           }
         } else {
@@ -232,8 +238,9 @@ export function studio(scene: T.Scene, redraw: () => void) {
       // Studio styling. Decorative objects sit on the top, outside the quote.
       if (cols >= 2) {
         const x = width/2 - w*.54
-        soft(x,h+.03,0,35,27)
-        tube(x,h+1,0,8,1.4,frame)
+        soft(x,h-.08,0,35,29)
+        soft(x,h-.1,0,24,24)
+        tube(x,h+.515,0,8,1.4,frame)
         tube(x,h+10,0,2.1,18,frame)
         const dome = new T.SphereGeometry(13,44,24,0,PI*2,0,PI/2)
         geometries.set('dome',dome)
@@ -242,10 +249,11 @@ export function studio(scene: T.Scene, redraw: () => void) {
         for(let j=0;j<2;j++) {
           const cx = -width/2+w*.56
           const cover = j === 0 ? sage : black
-          panel(cx,h+1.42+j*2.65,0,26.8,2.5,18.7,paper).rotation.y=.16*j
-          for (const dy of [.25,2.55]) panel(cx,h+dy+j*2.65,0,27.2,.23,19,cover,.08).rotation.y=.16*j
+          panel(cx,h+1.19+j*2.65,0,26.8,2.5,18.7,paper).rotation.y=.16*j
+          for (const dy of [.25,2.55]) panel(cx,h+dy-.29+j*2.65,0,27.2,.23,19,cover,.08).rotation.y=.16*j
         }
-        soft(-width/2+w*.56,h+.04,0,44,28)
+        soft(-width/2+w*.56,h-.065,0,48,32)
+        soft(-width/2+w*.56,h-.08,0,39,25)
       }
       const marker = new T.Group()
       root.add(marker)
@@ -255,8 +263,9 @@ export function studio(scene: T.Scene, redraw: () => void) {
       }
       return {
         targets,
-        show(id: string, amount: number) {
-          marker.position.copy(positions.get(id)!)
+        show(id: string, amount: number,mark?:string) {
+          marker.visible=Boolean(mark)
+          marker.position.copy(positions.get(mark??id)!)
           marker.position.z += 2.23
           for (const [key,group] of mechanisms) {
             const value = key === id ? amount : 0

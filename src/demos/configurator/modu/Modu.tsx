@@ -1,205 +1,222 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, Box, Check, ChevronLeft, ChevronRight, Columns3, Grid2x2, Minus, Plus, RotateCcw, Undo2, X } from 'lucide-react'
-import { finishes, frames, get, ids, modify, money, quotation, quote, scale, start, types, type Cabinet } from './cabinet'
+import { useEffect, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
+import { ArrowRight, CopyPlus, RotateCcw, Undo2, Redo2 } from 'lucide-react'
+import { ids, money } from './cabinet'
+import { analyse, invoice, initial, loadStudio, storageKey, type Design } from './planner'
+import { Stage, Measure, Edit, Review, type Mode } from './Editor'
+import { Offer, Compare, number } from './Pricing'
 import './modu.css'
+import './studio.css'
 
-function Fallback({ fail }: { fail: () => void }) {
-  useEffect(() => { fail() }, [fail])
-  return <span>正在切換正面圖…</span>
-}
-
-const Model = lazy(() => import('./CabinetStage').catch(() => ({ default: Fallback })))
-
-function Shell({ type }: { type: number }) {
-  return (
-    <svg viewBox="0 0 52 36" fill="none" stroke="currentColor" strokeWidth="1.55" aria-hidden="true">
-      <rect x="2" y="2" width="48" height="32" rx="1" />
-      {type < 2 ? <>
-        <path d="M8 7H44V28H8Z M2 2L8 7 M50 2L44 7 M50 34L44 28 M2 34L8 28" />
-        {type === 1 && <path d="M2 18H50" strokeWidth="3" />}
-      </> : type === 2 ? <path d="M20 8H32 M8 31L25 8L44 31" strokeDasharray="3 2" /> :
-        <path d="M2 18H50 M20 9H32 M20 26H32" />}
-    </svg>
-  )
-}
-
-function Front({ spec, active, choose }: { spec: Cabinet; active?: string; choose?: (id: string) => void }) {
-  return (
-    <div className="mo-front" aria-label="正面配置" style={{ gridTemplateColumns: 'repeat(' + spec.columns + ',1fr)', aspectRatio: spec.width * spec.columns / (37 * spec.rows), borderColor: spec.frame ? '#262624' : '#a5a6a2' }}>
-      {ids(spec).map(id => {
-        const cell = get(spec, id)
-        const name = id + ' ' + types[cell.type].name + ' ' + finishes[cell.finish].name
-        const style = { backgroundColor: finishes[cell.finish].hex }
-        const body = <><Shell type={cell.type} /><span>{id}</span></>
-        return choose ? (
-          <button style={style} aria-label={name} key={id} aria-pressed={active === id} onClick={() => choose(id)}>{body}</button>
-        ) : <div key={id} style={style} title={name}>{body}</div>
-      })}
-    </div>
-  )
-}
-
-function Stepper({ name, n, max, min, set }: { name: string; n: number; max: number; min: number; set: (n: number) => void }) {
-  return (
-    <div className="mo-step">
-      <button aria-label={'減少' + name} disabled={n === min} onClick={() => set(n - 1)}><Minus /></button>
-      <span>{n} {name}</span>
-      <button aria-label={'增加' + name} disabled={n === max} onClick={() => set(n + 1)}><Plus /></button>
-    </div>
-  )
-}
-
-function Choice({ title, options, value, set }: { title: string; options: string[]; value: number; set: (value: number) => void }) {
-  return (
-    <div className="mo-choice" role="group" aria-label={title}>
-      <span>{title}</span>
-      {options.map((option, i) => (
-        <button key={option} aria-pressed={i === value} onClick={() => set(i)}>{option}</button>
-      ))}
-    </div>
-  )
-}
-
-function download(spec: Cabinet) {
-  const url = URL.createObjectURL(new Blob([quotation(spec)], { type: 'text/html;charset=UTF-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'MODU-' + spec.columns + 'x' + spec.rows + '.html'
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1500)
-}
-
-function Summary({ spec }: { spec: Cabinet }) {
-  const { lines, total, frame } = quote(spec)
-  return <>
-    <Front spec={spec} />
-    <p>{scale(spec)}</p>
-    <div className="mo-line"><span>{frames[spec.frame]}框架與腳座</span><span>{money(frame)}</span></div>
-    {lines.map(l => <div className="mo-line" key={l.key}><span>{l.key}　{l.item}</span><span>{money(l.price)}</span></div>)}
-    <h3>NT$ {money(total)}</h3>
-  </>
-}
+const steps = { space: '量空間', edit: '編輯櫃體', check: '安裝檢查', price: '估價單' }
+type Page = keyof typeof steps | 'versions'
+const pages = Object.keys(steps) as (keyof typeof steps)[]
 
 export default function Modu() {
-  const [spec, setSpec] = useState(start)
-  const [id, setId] = useState('B2')
-  const [flat, setFlat] = useState(false)
-  const [failed, setFailed] = useState(() => !window.WebGL2RenderingContext)
+  const [params, navigate] = useSearchParams()
+  const location = useLocation()
+  const key = params.get('view') as Page
+  const page: Page = key === 'versions' || Object.hasOwn(steps, key) ? key : 'space'
+  const [studio, setStudio] = useState(loadStudio)
+  const { design, copies } = studio
+  const [before, history] = useState<Design[]>([])
+  const [after, future] = useState<Design[]>([])
+  const [id, pick] = useState('B2')
+  const [mode, show] = useState<{ page: Page; mode: Mode }>()
+  const [failed, fail] = useState(() => !window.WebGL2RenderingContext)
   const [open, setOpen] = useState(false)
   const [home, setHome] = useState(0)
-  const [history, save] = useState<Cabinet[]>([])
-  const [reference, remember] = useState<Cabinet>()
-  const [show, reveal] = useState(false)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const parts = ids(spec)
-  const active = parts.includes(id) ? id : parts[0]
-  const cell = get(spec, active)
-  const cost = quote(spec)
-  const diff = reference ? cost.total - quote(reference).total : 0
-  const plan = flat || failed
-  useEffect(() => { if (show) dialog.current?.showModal() }, [show])
-
-  function choose(key: string) {
-    setId(key)
+  const [notice, notify] = useState('')
+  const [local, localOnly] = useState(false)
+  const { c } = design
+  const fit = analyse(design)
+  const active = ids(c).includes(id) ? id : ids(c)[0]
+  const showing =
+    page === mode?.page
+      ? mode.mode
+      : page === 'check'
+        ? fit.gaps[2].margin < 0
+          ? 'plan'
+          : 'elevation'
+        : 'model'
+  const changeMode = (m: Mode) => show({ page, mode: m })
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(studio))
+      localOnly(false)
+    } catch {
+      localOnly(true)
+    }
+  }, [studio])
+  useEffect(() => {
+    if (notice) {
+      const timer = window.setTimeout(() => notify(''), 4000)
+      return () => clearTimeout(timer)
+    }
+  }, [notice])
+  useEffect(() => {
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [page])
+  function go(next: Page) {
+    setOpen(false)
+    show(undefined)
+    if (page !== next) navigate(next === 'space' ? {} : { view: next }, { state: location.state })
+  }
+  function choose(value: string) {
+    if (page !== 'edit') {
+      go('edit')
+      show({ page: 'edit', mode: showing })
+    }
+    setOpen(false)
+    pick(value)
+  }
+  function change(next: Design) {
+    if (JSON.stringify(design) === JSON.stringify(next)) return
+    history([...before.slice(-39), design])
+    future([])
+    setStudio({ ...studio, design: next })
     setOpen(false)
   }
-  function change(next: Cabinet) {
-    if (JSON.stringify(next) === JSON.stringify(spec)) return
-    save([...history.slice(-39), spec])
-    setSpec(next)
+  function undo(redo = false) {
+    const items = redo ? after : before
+    const d = items.at(-1)
+    if (!d) return
+    history(redo ? [...before, design] : before.slice(0, -1))
+    future(redo ? after.slice(0, -1) : [...after, design])
+    setStudio({ ...studio, design: d })
     setOpen(false)
+    notify(redo ? '已重做' : '已復原')
   }
-  function undo() {
-    if (!history.length) return
-    setSpec(history[history.length - 1])
-    save(history.slice(0, -1))
-    setOpen(false)
+  function copy() {
+    const id = studio.serial + 1
+    setStudio({ ...studio, copies: [{ id, design }, ...copies], serial: id })
+    notify('已暫存 ' + number(id) + '，可從版本比較。')
   }
   function reset() {
-    change(start)
-    choose('B2')
-    setHome(n => n + 1)
-    setFlat(false)
+    change(initial)
+    setOpen(false)
+    pick('B2')
+    show(undefined)
+    setHome((v) => v + 1)
+    notify('已重設目前配置，暫存版本保留。')
   }
-  return <div className="modu">
-    <header>
-      <h1><svg viewBox="0 0 40 31" fill="currentColor" aria-hidden="true"><path d="M0 0h10v31H0zm15 0h10v31H15zm15 0h10v31H30z" /></svg>MODU<span>合間</span></h1>
-      <span>模組家具　展示版</span>
-      <button onClick={undo} disabled={!history.length}><Undo2 />復原</button>
-      <button onClick={reset}><RotateCcw />重設</button>
-    </header>
-    <main>
-      <section className="mo-show">
-        <div className="mo-ruler">
-          <strong>{scale(spec)}</strong>
-          <span>寬 × 高 × 深</span><span className="mo-mobile-price">NT$ {money(cost.total)}</span>
-        </div>
-        <div className="mo-stage">
-          {plan ? <Front spec={spec} active={active} choose={choose} /> :
-            <Suspense fallback={<span>正在組裝…</span>}>
-              <Model spec={spec} selected={active} open={open} home={home} choose={choose} fail={() => setFailed(true)} />
-            </Suspense>}
-        </div>
-        <div className="mo-tools">
-          <span>{plan ? '點選格位編輯' : '拖曳旋轉，點選格位編輯'}</span>
-          {!plan && <button onClick={() => setHome(n => n + 1)}>回正</button>}
-          {!failed && <button onClick={() => { setFlat(!flat); setOpen(false) }}>
-            {flat ? <><Box />立體</> : <><Grid2x2 />正面圖</>}
-          </button>}
-        </div>
-      </section>
-      <section className="mo-inspector" aria-label="模組設定">
-        <div className="mo-module">
-          <h2>格位 {active}</h2>
-          {!plan && cell.type >= 2 && <button aria-pressed={open} onClick={() => setOpen(!open)}>{open ? '收合' : '打開'}{types[cell.type].name}</button>}
-          <button aria-label="上一格" onClick={() => choose(parts[(parts.indexOf(active) + parts.length - 1) % parts.length])}><ChevronLeft /></button>
-          <button aria-label="下一格" onClick={() => choose(parts[(parts.indexOf(active) + 1) % parts.length])}><ChevronRight /></button>
-        </div>
-        <div className="mo-kinds">
-          {types.map((item, type) => (
-            <button key={item.name} aria-pressed={type === cell.type} onClick={() => change(modify(spec, active, { type }))}><Shell type={type} />{item.name}</button>
-          ))}
-        </div>
-        <p>面材　{finishes[cell.finish].name}</p>
-        <div className="mo-swatches">
-          {finishes.map(({ name, hex }, finish) => (
-            <button key={name} title={name} aria-pressed={cell.finish === finish} aria-label={name}
-              style={{ backgroundColor: hex }} onClick={() => change(modify(spec, active, { finish }))}>
-              {cell.finish === finish && <Check />}
+  const edit = () => go('edit')
+  const check = () => go('check')
+  const next = page === 'space' ? 'edit' : page === 'edit' ? 'check' : fit.ok ? 'price' : 'edit'
+  return (
+    <div className="modu">
+      <header>
+        <h1>
+          <svg viewBox="0 0 40 31" fill="currentColor" aria-hidden="true">
+            <path d="M0 0h10v31H0zm15 0h10v31H15zm15 0h10v31H30z" />
+          </svg>
+          MODU<span>合間</span>
+        </h1>
+        <nav aria-label="設計步驟">
+          {pages.map((view, i) => (
+            <button key={view} aria-current={page === view ? 'step' : undefined} onClick={() => go(view)}>
+              <span aria-hidden="true">0{i + 1}</span>
+              {steps[view]}
+              {view === 'check' && !fit.ok && <i aria-hidden="true" title="有衝突" />}
             </button>
           ))}
-        </div>
-        <div className="mo-size">
-          <h2>整體配置</h2>
-          <div>
-            <Stepper name="列" n={spec.columns} min={1} max={5} set={columns => change({ ...spec, columns })} />
-            <Stepper name="層" n={spec.rows} min={1} max={4} set={rows => change({ ...spec, rows })} />
-          </div>
-          <Choice title="單格寬度" options={['40 cm', '60 cm']} value={Number(spec.width === 60)} set={i => change({ ...spec, width: i ? 60 : 40 })} />
-          <Choice title="櫃身深度" options={['30 cm', '40 cm']} value={Number(spec.depth === 40)} set={i => change({ ...spec, depth: i ? 40 : 30 })} />
-          <Choice title="框架" options={frames} value={spec.frame} set={frame => change({ ...spec, frame })} />
-        </div>
-        <div className="mo-total">
-          <strong aria-live="polite">NT$ {money(cost.total)}</strong>
-          <button onClick={() => remember(spec)} disabled={reference === spec}>
-            {reference === spec ? '已暫存' : reference ? '更新暫存' : '暫存比較'}
-          </button>
-          <button onClick={() => reveal(true)}><Columns3 />{reference ? '比較估價' : '查看估價'}</button>
-        </div>
-      </section>
-    </main>
-    {show && <dialog ref={dialog} className="mo-sheet" onClose={() => reveal(false)} aria-label="估價明細">
-      <header><h2>估價明細</h2><button aria-label="關閉" onClick={() => dialog.current?.close()}><X /></button></header>
-      <div className="mo-pair">
-        <section><h3>目前配置</h3><Summary spec={spec} />
-          <button onClick={() => download(spec)}><ArrowDownToLine />匯出估價單</button>
-        </section>
-        {reference && <section><h3>暫存配置</h3><Summary spec={reference} />
-          <button onClick={() => { change(reference); dialog.current?.close() }}>套用暫存</button>
-        </section>}
+        </nav>
+        <button aria-label="復原" title="復原" onClick={() => undo()} disabled={!before.length}>
+          <Undo2 />
+        </button>
+        <button aria-label="重做" title="重做" onClick={() => undo(true)} disabled={!after.length}>
+          <Redo2 />
+        </button>
+        <button onClick={reset} title="重設目前配置">
+          <RotateCcw />
+          重設
+        </button>
+        <button aria-current={page === 'versions' ? 'page' : undefined} onClick={() => go('versions')}>
+          版本 {copies.length}
+        </button>
+      </header>
+      {local && (
+        <p className="mo-error" role="alert">
+          分頁儲存不可用，離開後不會保留變更。
+        </p>
+      )}
+      {page === 'price' ? (
+        <Offer design={design} change={change} check={check} edit={edit} copy={copy} />
+      ) : page === 'versions' ? (
+        <Compare
+          design={design}
+          copies={copies}
+          copy={copy}
+          back={edit}
+          apply={(d) => {
+            change(d)
+            edit()
+            notify('已套用此版本。')
+          }}
+          remove={(id) => setStudio({ ...studio, copies: copies.filter((v) => v.id !== id) })}
+        />
+      ) : (
+        <main>
+          <Stage
+            editing={page === 'edit'}
+            design={design}
+            mode={showing}
+            active={active}
+            choose={choose}
+            show={changeMode}
+            home={home}
+            reset={() => setHome((v) => v + 1)}
+            open={open}
+            failed={failed}
+            fail={() => fail(true)}
+          />
+          <aside className="mo-inspector">
+            <div key={page} className={'mo-part mo-' + page + '-part'}>
+              {page === 'space' ? (
+                <Measure
+                  design={design}
+                  room={(space) => change({ ...design, space })}
+                  select={(c) => change({ ...design, c })}
+                  edit={check}
+                  alert={notify}
+                />
+              ) : page === 'edit' ? (
+                <Edit
+                  spec={c}
+                  active={active}
+                  choose={choose}
+                  change={(c) => change({ ...design, c })}
+                  plan={showing !== 'model' || failed}
+                  open={open}
+                  setOpen={setOpen}
+                />
+              ) : (
+                <Review design={design} change={change} show={changeMode} measure={() => go('space')} />
+              )}
+            </div>
+            <div className="mo-total">
+              <strong>NT$ {money(invoice(design).total)}</strong>
+              <button onClick={copy}>
+                <CopyPlus />
+                暫存比較
+              </button>
+              <button onClick={() => go(next)}>
+                {page === 'space'
+                  ? '開始編輯'
+                  : page === 'edit'
+                    ? '檢查尺寸'
+                    : fit.ok
+                      ? '查看估價'
+                      : '調整櫃體'}
+                <ArrowRight />
+              </button>
+            </div>
+          </aside>
+        </main>
+      )}
+      <div className="mo-notice" role="status">
+        {notice}
       </div>
-      {reference && <p>{diff ? '目前配置比暫存配置' + (diff > 0 ? '多' : '少') + ' NT$ ' + money(Math.abs(diff)) : '兩種配置同價'}</p>}
-      <small>含稅試算，未含安裝、運送與陳設品。估價單可用瀏覽器開啟列印。</small>
-    </dialog>}
-  </div>
+    </div>
+  )
 }
