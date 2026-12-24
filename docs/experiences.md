@@ -8,6 +8,7 @@
 
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
+| 旅遊規劃 | [嘉義散冊](https://portfolio.tian1224.com/#/demos/travel/journey) | 調整出發時間，查看哪些景點會趕不上。把北門驛移到備選，放回第二天，對照車資和步行距離。旅途中可啟用雨備、延後出發或勾選走過的站，最後分享行程或列印路書。 | [設計與來源](../src/demos/travel/journey/README.md) |
 | POS 系統 | [日隅咖啡 hibi](https://portfolio.tian1224.com/#/demos/pos/cafe) | 收取 A028 的 460 元，切換咖啡吧和烘焙台逐件完成。叫號後從看板回到製作台，試著重做一件可頌，再交付給顧客。 | [設計與來源](../src/demos/pos/cafe/README.md) |
 | POS 系統 | [OUTLINE 選物](https://portfolio.tian1224.com/#/demos/pos/retail) | 試掃 470013，從中山倉調入缺貨的鈷藍 L 號。點收、結帳，再從原單替換顏色或退回一件，核對可售量與會員點數。 | [設計與來源](../src/demos/pos/retail/README.md) |
 | POS 系統 | [日日堡 BUN DAY](https://portfolio.tian1224.com/#/demos/pos/kiosk) | 外帶魚排堡套餐，改雞塊與巧克力奶昔再加起司。模擬感應失敗後重試，到出餐站逐項備妥，再看 K037 從製作中移到請取餐。 | [設計與來源](../src/demos/pos/kiosk/README.md) |

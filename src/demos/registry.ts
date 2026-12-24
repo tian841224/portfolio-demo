@@ -33,6 +33,7 @@ export const categories = {
   configurator: ['產品客製', '家具組配、尺寸規劃、紙盒打樣、印前估價與客戶校稿'],
   operations: ['生產與維運', '生產管理、工單排程、倉儲收發、盤點、品質管理、汽修保養與工程驗收'],
   takeout: ['線上點餐', '手搖飲、團單、自取、外帶'],
+  travel: ['旅遊規劃', '城市行程、街區地圖、景點開放時段、交通規劃、旅費與路書'],
 } as const
 
 export type Category = keyof typeof categories
@@ -681,6 +682,20 @@ export const demos: Demo[] = [
     Preview: systemPreview('classroom'),
     Page: lazy(() => import('./services/classroom/Classroom.tsx')),
   },
+  {
+    id: 'travel-journey',
+    category: 'travel',
+    name: '嘉義散冊',
+    caption: '兩日自由行與旅費規劃',
+    path: '/demos/travel/journey',
+    industry: ['旅遊', '自由行', '在地觀光', '嘉義'],
+    style: ['手繪街圖', '旅行手帳'],
+    color: ['磚紅', '米白', '橄欖綠'],
+    layout: '雙日路線圖、停留時間軸與隨身路書',
+    features: ['行程規劃', '景點排序', '跨日移動', '備選景點', '步行與計程車', '開放時間檢查', '雨天備案', '旅費試算', '走訪進度', '分享連結', '列印路書'],
+    Preview: systemPreview('journey'),
+    Page: lazy(() => import('./travel/journey/Journey.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -708,4 +723,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'configurator', label: '產品客製', categories: ['configurator'], flow: ['挑選尺寸', '模擬外觀', '調整配件', '下載估價單'] },
   { id: 'operations', label: '生產與維運', categories: ['operations'], flow: ['接單與排程', '備料與揀貨', '檢驗與複核', '入庫與出貨', '作業追溯'] },
   { id: 'takeout', label: '線上點餐', categories: ['takeout'], flow: ['挑選品項', '客製化', '整理團單', '確認取餐'] },
+  { id: 'travel', label: '旅遊規劃', categories: ['travel'], flow: ['挑選景點', '安排路線', '比較時間與開銷', '帶著行程出發'] },
 ]
