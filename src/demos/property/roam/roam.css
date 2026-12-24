@@ -55,7 +55,7 @@
 .ro-tools button:last-child {background:#f1f4f2}
 .ro-tools button:last-child:not(:disabled) {background:var(--signal)}
 .ro-tools button:first-child:hover:not([aria-pressed=true]) {background:#eff4ef}
-.roam main {display:grid;grid-template-columns:minmax(0,1fr) clamp(422px,35vw,590px);flex:1;min-height:0}
+.roam .ro-explore {display:grid;grid-template-columns:minmax(0,1fr) clamp(422px,35vw,590px);flex:1;min-height:0}
 .ro-map {background:#f1eee6;position:relative;overflow:clip;cursor:grab;touch-action:none;user-select:none;isolation:isolate}
 .ro-map:active {cursor:grabbing}
 .ro-city {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -102,8 +102,8 @@
 .ro-legend small {font-size:11px;color:var(--gray)}
 .ro-results {min-height:0;display:flex;flex-direction:column;box-shadow:-3px 0 9px #113b3214;z-index:1}
 .ro-results header {justify-content:space-between;padding:18px 26px 16px;border-bottom:1px solid var(--line)}
-.ro-results h2 {font-size:21px;font-weight:720;letter-spacing:.01em}
-.ro-results h2 span {font-weight:400;color:var(--gray);font-size:14px;padding-inline-start:5px}
+.ro-results h1 {font-size:21px;font-weight:720;letter-spacing:.01em}
+.ro-results h1 span {font-weight:400;color:var(--gray);font-size:14px;padding-inline-start:5px}
 .ro-results label {gap:5px;padding:7px 0;font-size:14px}
 .ro-list {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c4d5cd white;min-height:0}
 .ro-list article {position:relative;border-bottom:1px solid var(--line)}
@@ -177,11 +177,11 @@
 .ro-compare :is(th,td) {text-align:left;vertical-align:middle;padding:9px 7px;overflow-wrap:anywhere}
 .ro-compare th {font-weight:600}
 .ro-compare th:first-child {width:16%}
-.ro-compare label {position:relative;display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--green);padding-block:8px}
-.ro-compare label svg {flex-shrink:0}
-.ro-compare select {position:absolute;inset:0;width:100%;opacity:0}
+.ro-compare th label {position:relative;display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--green);padding-block:8px}
+.ro-compare th label svg {flex-shrink:0}
+.ro-compare th select {position:absolute;inset:0;width:100%;opacity:0}
 .ro-compare tr+tr {border-top:1px solid var(--line)}
-.ro-compare tr:nth-child(7) {background:#fffbdd;font-weight:650}
+.ro-compare tr.ro-mark {background:#fffbdd;font-weight:650}
 .ro-compare .ro-photo {width:84%}
 @media(max-width:1190px) {
   .ro-nav {gap:10px;padding:14px 20px}
@@ -195,7 +195,7 @@
   .ro-nav {flex-wrap:wrap;gap:10px}
   .ro-options {order:1;width:100%;gap:10px}
   .ro-options :is(label,button) {flex:auto;justify-content:center;min-height:40px}
-  .roam main {grid-template-columns:minmax(0,1fr) 380px}
+  .roam .ro-explore {grid-template-columns:minmax(0,1fr) 380px}
   .ro-choose {padding:18px;gap:14px;grid-template-columns:41% auto}
   .ro-copy strong {font-size:16px}
   .ro-copy {gap:4px}
@@ -210,7 +210,7 @@
 }
 @media(max-width:820px) and (orientation:portrait), (max-width:760px) {
   .roam {min-height:672px}
-  .roam main {display:grid;grid-template-columns:auto;grid-template-rows:minmax(293px,46%) 1fr}
+  .roam .ro-explore {display:grid;grid-template-columns:auto;grid-template-rows:minmax(293px,46%) 1fr}
   .ro-nav {padding:8px 15px 11px;gap:6px}
   .ro-logo h1 {font-size:18px}
   .ro-logo b {font-size:25px}
@@ -221,7 +221,7 @@
   .ro-options {gap:6px}
   .ro-options :is(button,label) {height:40px;padding-inline:7px;font-size:13px;border-radius:9px}
   .ro-results header {padding:5px 17px}
-  .ro-results h2 {font-size:18px}
+  .ro-results h1 {font-size:18px}
   .ro-results label {font-size:13px}
   .ro-results {box-shadow:0 -2px 6px #12393111}
   .ro-choose {grid-template-columns:min(41%,221px) 1fr}
@@ -300,7 +300,7 @@
 }
 @media(min-width:640px) and (max-width:960px) and (max-height:520px) {
   .roam {min-height:468px}
-  .roam main {grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:1fr}
+  .roam .ro-explore {grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:1fr}
   .ro-nav {padding:7px 14px;gap:6px}
   .ro-logo h1 {font-size:18px}
   .ro-logo b {font-size:25px}

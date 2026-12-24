@@ -1,240 +1,339 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react'
-import {ArrowRight, BusFront, Check, ChevronDown, Clock3, Footprints, GitCompareArrows, Heart, MapPin, SlidersHorizontal, TrainFront, X} from 'lucide-react'
-import MapView from './MapView'
-import {amenities, cash, defaults, destinations, fits, homes, journey, stops, type Filter, type Home, type Stop, type Trip} from './routes'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
+import { CalendarDays, GitCompareArrows, Heart, Map as MapIcon, Settings2 } from 'lucide-react'
+import { Explore, Saved, base } from './Explore'
+import { Dialog, Listing, Compare } from './Property'
+import { Agenda, Appointment, VisitForm } from './Visits'
+import { homes, journey } from './routes'
+import {
+  byId,
+  cancelVisit,
+  fresh,
+  reserve,
+  restore,
+  slotLabel,
+  storageKey,
+  toggleListing,
+  upcoming,
+  type Catalog,
+  type Plan,
+  type Slot,
+} from './rental'
 import './roam.css'
+import './pages.css'
 
-const month=(n:number)=>'$'+cash(n)
-const when=(trip:Trip)=>trip.rides.length>1?'轉乘 1 次':trip.rides.length?(trip.rides[0].rail?'捷運直達':'公車直達'):'步行'
-function Photo({home}:{home:Home}) {
-  return <div role="img" aria-label={home.name+'室內示意'} className={'ro-photo'+(home.id>=4?' ro-east':'')}
-    style={{backgroundPosition:(home.id%2?'99.6%':'0.4%')+' '+(home.id%4>=2?'99.6%':'0.4%')}}/>
+type Page = 'map' | 'listing' | 'saved' | 'compare' | 'visits' | 'book' | 'visit'
+type Modal = 'cancel' | 'settings' | 'reset' | number
+const names = {
+  map: '地圖找房',
+  saved: '收藏房源',
+  compare: '比較收藏',
+  visits: '看屋行程',
+  visit: '預約明細',
 }
-function Dialog({title,close,children,wide=false}:{title:string,close:()=>void,children:ReactNode,wide?:boolean}) {
-  const el=useRef<HTMLDialogElement>(null)
-  useEffect(()=>{
-    const node=el.current!
-    if(node.showModal)node.showModal()
-    else node.setAttribute('open','')
-    return ()=>node.close?.()
-  },[])
-  return <dialog ref={el} aria-label={title} className={'ro-dialog'+(wide?' ro-wide':'')}
-    onCancel={close} onClick={e=>{if(e.target===e.currentTarget)close()}}>
-    <div><header><h2>{title}</h2><button aria-label="關閉" onClick={close}><X size={22}/></button></header>
-      {children}
-    </div>
-  </dialog>
-}
-function FilterPanel({filter,close,apply,count}:{
-  filter:Filter, close:()=>void, apply:(f:Filter)=>void, count:(f:Filter)=>number
-}){
-  const [draft,setDraft]=useState(filter)
-  return <Dialog title="更多條件" close={close}>
-    <div className="ro-filter">
-      <h3>房屋與生活機能</h3>
-      <div>{amenities.map(item=>{
-        const selected=draft.needs.includes(item)
-        return <button key={item} aria-pressed={selected} onClick={()=>setDraft({...draft,
-          needs:selected?draft.needs.filter(n=>n!==item):[...draft.needs,item]})}>
-          {selected&&<Check size={15}/>}{item}</button>
-      })}</div>
-      <label><input type="checkbox" checked={draft.direct}
-        onChange={e=>setDraft({...draft,direct:e.target.checked})}/>只看免轉乘路線</label>
-      <p>月租上限不含管理費。通勤以平日早上 9 點抵達估算，已計入步行、候車及轉乘時間。</p>
-      <footer><button onClick={()=>setDraft(defaults)}>重設全部條件</button>
-        <button className="ro-dark" onClick={()=>apply(draft)}>查看 {count(draft)} 間</button>
-      </footer>
-    </div>
-  </Dialog>
-}
-function Details({trip,dest,saved,toggle,close}:{trip:Trip,dest:Stop,saved:boolean,toggle:()=>void,close:()=>void}){
-  const {home}=trip
-  return <Dialog title={home.name} close={close} wide>
-    <div className="ro-detail">
-      <div>
-        <Photo home={home}/>
-        <div className="ro-cost"><strong>{month(home.rent)}</strong> / 月
-          <button aria-pressed={saved} onClick={toggle}><Heart fill={saved?'currentColor':'none'} size={19}/>{saved?'已收藏':'收藏'}</button>
-        </div>
-        <p>{home.area}・{home.address}</p>
-        <p>{home.rooms}　{home.size} 坪　{home.floor} 樓</p>
-        <p className="ro-needs">{home.amenities.join('　')}</p>
-        <p>{home.note}</p>
-      </div>
-      <div className="ro-route">
-        <h3>前往{stops[dest][2]} <strong>{trip.duration} 分</strong></h3>
-        <p>早上 {trip.leave} 出門，9:00 抵達</p>
-        <ol>
-          <li><Footprints size={18}/>走到{stops[home.stop][2]}站 <span>{trip.walk} 分</span></li>
-          {trip.rides.map(r=><li key={r.start}>
-            {r.rail?<TrainFront size={18}/>:<BusFront size={18}/>}<div>{r.rail?'捷運海灣線':'公車 206'}
-              <small>{stops[r.start][2]} → {stops[r.end][2]}<br/>含候車 {r.wait} 分 · 搭乘 {r.stops.length-1} 站</small></div>
-            <span>{r.duration+r.wait} 分</span>
-          </li>)}
-          <li><Footprints size={18}/>步行到目的地<span>{trip.exit} 分</span></li>
-        </ol>
-        <dl>
-          <div><dt>月租</dt><dd>{month(home.rent)}</dd></div>
-          <div><dt>管理費</dt><dd>{month(home.fees)}</dd></div>
-          <div><dt>交通費</dt><dd>{month(trip.commuteCost)}</dd></div>
-          <div><dt>每月支出</dt><dd>NT{month(trip.total)}</dd></div>
-        </dl>
-        <p>每趟 {month(trip.fare)}，以 20 個工作日來回試算，超過 $1,200 改採月票。未含水電費。</p>
-      </div>
-    </div>
-  </Dialog>
-}
-function Compare({saved,dest,choose,close}:{
-  saved:Trip[],dest:Stop,choose:(id:number)=>void,close:()=>void
-}){
-  const [ids,setIds]=useState([saved[0].home.id,saved[1].home.id])
-  const pair=ids.map(id=>saved.find(s=>s.home.id===id)!)
-  const [a,b]=pair
-  const diff=(n:number,m:number)=>n===m?'相同':cash(Math.abs(n-m))
-  return <Dialog title="比較收藏" close={close} wide>
-    <div className="ro-compare">
-      <p>前往{stops[dest][2]}，兩間通勤時間{a.duration===b.duration?'相同':'相差 '+diff(a.duration,b.duration)+' 分鐘'}，每月支出{a.total===b.total?'相同':'相差 NT$'+diff(a.total,b.total)}。</p>
-      <table><thead><tr><th>房源</th>{pair.map(({home},i)=><th key={i}>
-        <Photo home={home}/>
-        <label>{home.name}<ChevronDown size={14}/><select aria-label={'比較房源 '+(i+1)} value={home.id} onChange={e=>setIds(ids.map((id,j)=>i===j?Number(e.target.value):id))}>
-          {saved.map(({home:h})=><option key={h.id} disabled={h.id===ids[1-i]} value={h.id}>{h.name}</option>)}
-        </select></label>
-      </th>)}</tr></thead>
-      <tbody>
-        {[
-          ['格局',...pair.map(({home:h})=>h.rooms+'・'+h.size+' 坪')],
-          ['單程',...pair.map(t=>t.duration+' 分・'+when(t))],
-          ['出門',a.leave,b.leave],
-          ['月租',...pair.map(t=>month(t.home.rent))],
-          ['管理費',...pair.map(t=>month(t.home.fees))],
-          ['交通費',...pair.map(t=>month(t.commuteCost))],
-          ['每月支出',...pair.map(t=>'NT'+month(t.total))],
-          ['機能',...pair.map(t=>t.home.amenities.join('、'))],
-        ].map(([label,one,two])=><tr key={label}><th>{label}</th><td>{one}</td><td>{two}</td></tr>)}
-        <tr><th>詳情</th>{ids.map(id=><td key={id}><button className="ro-dark" onClick={()=>choose(id)}>查看房源</button></td>)}</tr>
-      </tbody></table>
-    </div>
-  </Dialog>
-}
-
-export default function Roam(){
-  const [dest,setDest]=useState<Stop>('hub')
-  const [filter,setFilter]=useState<Filter>(defaults)
-  const [active,setActive]=useState(0)
-  const [saved,setSaved]=useState<number[]>([])
-  const [onlySaved,setOnlySaved]=useState(false)
-  const [sort,setSort]=useState('精選排序')
-  const [panel,setPanel]=useState<'detail'|'compare'|'filters'|null>(null)
-  const [reset,setReset]=useState(0)
-  const list=useRef<HTMLDivElement>(null)
-  const trips=homes.map(h=>journey(h,dest))
-  const starred=trips.filter(t=>saved.includes(t.home.id))
-  const available=onlySaved?starred:trips
-  const matches=(f:Filter)=>available.filter(t=>fits(t,f))
-  const results=matches(filter)
-  if(sort==='通勤最短')results.sort((a,b)=>a.duration-b.duration)
-  if(sort==='租金最低')results.sort((a,b)=>a.home.rent-b.home.rent)
-  if(sort==='總支出最低')results.sort((a,b)=>a.total-b.total)
-  const current=results.find(t=>t.home.id===active)??results[0]
-  const details=trips.find(t=>t.home.id===active)!
-  function startOver(){
-    if(list.current)list.current.scrollTop=0
-    setReset(v=>v+1)
-  }
-  function apply(f:Filter){
-    setFilter(f)
-    startOver()
-    setPanel(null)
-  }
-  function choose(id:number){
-    setActive(id)
-    const container=list.current
-    const row=container?.querySelector<HTMLElement>('[data-home="'+id+'"]')
-    if(container&&row){
-      const crop=row.getBoundingClientRect(),bounds=container.getBoundingClientRect()
-      if(crop.top<bounds.top||crop.bottom>bounds.bottom)container.scrollTop+=crop.top-bounds.top
+export default function Roam() {
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const [c, setCatalog] = useState(restore)
+  const [now, setNow] = useState(Date.now)
+  const [panel, open] = useState<Modal>()
+  const [notice, setNotice] = useState('')
+  const [blocked, storageBlocked] = useState(false)
+  const state = useRef(c)
+  const pan = useRef({ ...base })
+  const [reset, restart] = useState(0)
+  const [pair, changePair] = useState<number[]>([])
+  const ids = [...new Set([...pair.filter((id) => c.saved.includes(id)), ...c.saved])].slice(0, 2)
+  const trips = homes.map((h) => journey(h, c.plan.dest, c.plan.arrival, c.plan.workdays, c.plan.kwh))
+  const saved = c.saved.map((id) => trips.find((t) => t.home.id === id)!)
+  const request = params.get('view')
+  const visit = c.meetings.find((m) => String(m.id) === params.get('visit'))
+  const trip = trips.find((t) => String(t.home.id) === params.get('home'))
+  const home = trip?.home
+  const active = c.meetings.find((m) => m.home === home?.id && upcoming(m, now))
+  const edit = active && visit?.id === active.id ? visit : undefined
+  const canBook = home && !c.offline.includes(home.id) && (!active || edit) && (!params.get('visit') || edit)
+  const page: Page =
+    request === 'saved' || request === 'compare'
+      ? request === 'compare' && ids.length === 2
+        ? 'compare'
+        : 'saved'
+      : request === 'visits' || request === 'visit'
+        ? request === 'visit' && visit
+          ? 'visit'
+          : 'visits'
+        : (request === 'listing' || request === 'book') && home
+          ? request === 'book' && canBook
+            ? 'book'
+            : 'listing'
+          : 'map'
+  const origin = params.get('from')
+  const back =
+    origin === 'visit' && visit
+      ? 'visit'
+      : origin === 'compare' && ids.length === 2
+        ? 'compare'
+        : origin === 'saved' || origin === 'compare'
+          ? 'saved'
+          : origin === 'visits'
+            ? 'visits'
+            : 'map'
+  const due = c.meetings.filter((m) => upcoming(m, now)).length
+  useEffect(() => {
+    const update = () => setNow(Date.now())
+    const timer = setInterval(update, 30000)
+    window.addEventListener('focus', update)
+    return () => {
+      window.removeEventListener('focus', update)
+      clearInterval(timer)
+    }
+  }, [])
+  useLayoutEffect(() => {
+    open(undefined)
+    setNotice('')
+    document.documentElement.scrollTop = 0
+  }, [page, home?.id, visit?.id])
+  function save(next: Catalog) {
+    state.current = next
+    setCatalog(next)
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(next))
+    } catch {
+      storageBlocked(true)
     }
   }
-  function toggle(id:number){
-    setSaved(ids=>ids.includes(id)?ids.filter(v=>v!==id):[...ids,id])
+  function go(view: Page, nextHome?: number, id?: number, from?: string, replace = false) {
+    const query: Record<string, string> = {}
+    if (view !== 'map') query.view = view
+    if (nextHome !== undefined) query.home = String(nextHome)
+    if (id !== undefined) query.visit = String(id)
+    if (from) query.from = from
+    open(undefined)
+    setNotice('')
+    setParams(query, { replace, state: location.state })
   }
-  const close=()=>setPanel(null)
-  const num=filter.needs.length+Number(filter.direct)
-  return <div className="roam">
-    <header className="ro-nav">
-      <div className="ro-logo">
-        <svg viewBox="0 0 46 42" width="44" aria-hidden="true">
-          <path d="M3 10L16 4L29 10L42 4V32L29 38L16 32L3 38Z" fill="#ffdd24" stroke="currentColor" strokeWidth={3} strokeLinejoin="round"/>
-          <path d="M16 4V32M29 10V38M3 28L16 21L29 28L42 16" fill="none" stroke="currentColor" strokeWidth={2.8}/>
-          <circle cx="29" cy="27" r="5" fill="#fff" stroke="currentColor" strokeWidth={3}/>
-        </svg>
-        <h1>近居 <b>roam</b></h1>
-        <small>展示版</small>
-      </div>
-      <div className="ro-options">
-        <label><MapPin size={18}/><span>通勤到</span>{stops[dest][2]}<ChevronDown size={15}/>
-          <select aria-label="通勤到" value={dest} onChange={e=>{setDest(e.target.value as Stop);startOver()}}>
-            {destinations.map(s=><option key={s} value={s}>{stops[s][2]}</option>)}
-          </select>
-        </label>
-        <label><Clock3 size={17}/>{filter.minutes?filter.minutes+' 分內':'通勤時間'}<ChevronDown size={15}/>
-          <select aria-label="通勤時間" value={filter.minutes} onChange={e=>apply({...filter,minutes:Number(e.target.value)})}>
-            {[0,10,15,20,25,30,40].map(t=><option key={t} value={t}>{t?t+' 分鐘內':'不限時間'}</option>)}
-          </select>
-        </label>
-        <label>{filter.rent?month(filter.rent)+' 內':'月租上限'}<ChevronDown size={15}/>
-          <select aria-label="月租上限" value={filter.rent} onChange={e=>apply({...filter,rent:Number(e.target.value)})}>
-            {[0,10000,13000,16000,18000,21000].map(r=><option key={r} value={r}>{r?month(r)+' 以下':'不限月租'}</option>)}
-          </select>
-        </label>
-        <button aria-label={'更多條件'+(num?' '+num:'')} aria-pressed={num>0} onClick={()=>setPanel('filters')}>
-          <SlidersHorizontal size={18}/><span>更多條件</span>{num>0&&num}
+  function details(id: number, from: string = page) {
+    if (from === 'map') save({ ...c, active: id })
+    go('listing', id, from === 'visit' ? visit?.id : undefined, from)
+  }
+  function toggle(id: number) {
+    save({ ...c, saved: c.saved.includes(id) ? c.saved.filter((n) => n !== id) : [...c.saved, id] })
+  }
+  function book(slot: Slot) {
+    try {
+      const next = reserve(state.current, home!, slot, Date.now(), edit?.id)
+      save(next)
+      go('visit', undefined, next.meetings[0].id, undefined, true)
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : '預約失敗，請重選時段')
+    }
+  }
+  function cancel() {
+    open(undefined)
+    try {
+      save(cancelVisit(state.current, visit!.id, Date.now()))
+    } catch {
+      setNotice('原預約已失效，請確認行程。')
+    }
+    document.documentElement.scrollTop = 0
+  }
+  const close = () => open(undefined)
+  const browse = () => go('map')
+  const work = (plan: Plan) => save({ ...c, plan })
+  const show = (id: number) => go('visit', undefined, id)
+  const changing = typeof panel === 'number' ? byId(panel) : undefined
+  const off = changing && c.offline.includes(changing.id)
+  const affected = changing && c.meetings.find((m) => m.home === changing.id && upcoming(m, now))
+  const props = { c, save, toggle, show: details }
+  return (
+    <div className="roam" data-page={page}>
+      <header className="ro-nav">
+        <button className="ro-logo" onClick={browse}>
+          <svg viewBox="0 0 46 42" width="44" aria-hidden="true">
+            <path
+              d="M3 10L16 4L29 10L42 4V32L29 38L16 32L3 38Z"
+              fill="#ffdd24"
+              stroke="currentColor"
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+            <path
+              d="M16 4V32M29 10V38M3 28L16 21L29 28L42 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.8}
+            />
+            <circle cx="29" cy="27" r="5" fill="#fff" stroke="currentColor" strokeWidth={3} />
+          </svg>
+          <span>
+            近居 <b>roam</b>
+          </span>
         </button>
-      </div>
-      <div className="ro-tools">
-        <button aria-pressed={onlySaved} onClick={()=>{setOnlySaved(!onlySaved);startOver()}}><Heart size={18} fill={onlySaved?'currentColor':'none'}/>收藏 {saved.length}</button>
-        <button disabled={saved.length<2} title="收藏兩間即可比較" onClick={()=>setPanel('compare')}><GitCompareArrows size={17}/>比較</button>
-      </div>
-    </header>
-    <main>
-      <MapView trips={results} current={current} destination={dest} reset={reset} onChoose={choose}/>
-      <section className="ro-results">
-        <header><h2 aria-live="polite">{onlySaved?'收藏':'青嶼市'} <span>{results.length} 間</span></h2>
-          <label>{sort}<ChevronDown size={14}/>
-            <select aria-label="房源排序" value={sort} onChange={e=>{setSort(e.target.value);startOver()}}>
-              {['精選排序','通勤最短','租金最低','總支出最低'].map(t=><option key={t}>{t}</option>)}
-            </select>
-          </label>
-        </header>
-        <div className="ro-list" ref={list}>
-          {results.length===0&&<div className="ro-empty">
-            <h3>{onlySaved&&!saved.length?'還沒有收藏的房源':'沒有符合條件的房源'}</h3>
-            <p>{onlySaved&&!saved.length?'在房源上按愛心，收藏兩間以上就能比較。':'試著延長通勤時間或放寬租金限制。'}</p>
-            <button className="ro-dark" onClick={()=>{setOnlySaved(false);apply(defaults)}}>查看全部房源</button>
-          </div>}
-          {results.map(t=>{
-            const h=t.home, picked=h.id===current?.home.id, liked=saved.includes(h.id)
-            return <article key={h.id} data-home={h.id} className={picked?'ro-picked':''}>
-              <button className="ro-choose" aria-pressed={picked} onClick={()=>{setActive(h.id);setReset(n=>n+1)}}>
-                <Photo home={h}/>
-                <span className="ro-copy">
-                  <strong>{h.name}</strong>
-                  <span>{h.area}・{h.rooms}・{h.size} 坪</span>
-                  <b><Clock3 size={15}/>{t.duration} 分 <span>{when(t)}</span></b>
-                  <em>{month(h.rent)} <small>/ 月</small></em>
-                </span>
+        <nav className="ro-tools" aria-label="租屋服務">
+          <button aria-current={page === 'map' ? 'page' : undefined} onClick={browse}>
+            <MapIcon size={18} />
+            地圖<span>找房</span>
+          </button>
+          <button aria-current={page === 'saved' ? 'page' : undefined} onClick={() => go('saved')}>
+            <Heart size={18} />
+            收藏 {saved.length}
+          </button>
+          <button
+            aria-current={page === 'compare' ? 'page' : undefined}
+            disabled={saved.length < 2}
+            title="收藏兩間即可比較"
+            onClick={() => go('compare')}
+          >
+            <GitCompareArrows size={18} />
+            比較
+          </button>
+          <button
+            aria-current={page === 'visits' || page === 'visit' ? 'page' : undefined}
+            onClick={() => go('visits')}
+          >
+            <CalendarDays size={17} />
+            <span>看屋</span>行程{due > 0 && <b>{due}</b>}
+          </button>
+        </nav>
+        <button className="ro-settings" aria-label="示範設定" onClick={() => open('settings')}>
+          <Settings2 size={19} /> <span>示範設定</span>
+        </button>
+      </header>
+      {notice && (
+        <p className="ro-alert" role="alert">
+          {notice}
+        </p>
+      )}
+      {blocked && (
+        <p className="ro-alert" role="status">
+          儲存空間無法使用，重新整理後將清空。
+        </p>
+      )}
+      {page === 'map' && <Explore key={reset} {...props} trips={trips} pan={pan} />}
+      {page === 'saved' && <Saved {...props} trips={saved} browse={browse} />}
+      {page === 'listing' && home && trip && (
+        <Listing
+          c={c}
+          trip={trip}
+          returnTo={'返回' + names[back]}
+          onBack={() => go(back, undefined, back === 'visit' ? visit?.id : undefined)}
+          update={work}
+          toggle={() => toggle(home.id)}
+          visited={!!active}
+          reserve={() =>
+            active ? show(active.id) : go('book', home.id, undefined, back === 'visit' ? 'visits' : back)
+          }
+          note={(v) => save({ ...c, notes: { ...c.notes, [home.id]: v } })}
+          simulate={() => open(home.id)}
+        />
+      )}
+      {page === 'compare' && (
+        <Compare
+          c={c}
+          ids={ids}
+          saved={saved}
+          choose={details}
+          swap={changePair}
+          back={() => go('saved')}
+          update={work}
+        />
+      )}
+      {page === 'book' && home && (
+        <VisitForm
+          c={c}
+          h={home}
+          now={now}
+          old={edit}
+          book={book}
+          back={() => (edit ? show(edit.id) : details(home.id, back))}
+        />
+      )}
+      {page === 'visits' && (
+        <Agenda c={c} now={now} open={(h) => details(h.id)} browse={browse} choose={show} />
+      )}
+      {page === 'visit' && visit && (
+        <Appointment
+          c={c}
+          m={visit}
+          now={now}
+          open={() => details(visit.home)}
+          edit={() => go('book', visit.home, visit.id)}
+          cancel={() => open('cancel')}
+          back={() => go('visits')}
+        />
+      )}
+      {panel === 'cancel' && visit && (
+        <Dialog title="取消看屋預約" close={close}>
+          <p>
+            {byId(visit.home)!.name}　{slotLabel(visit)}
+          </p>
+          <div className="ro-confirm">
+            <button onClick={close}>保留預約</button>
+            <button className="ro-dark" onClick={cancel}>
+              確認取消
+            </button>
+          </div>
+        </Dialog>
+      )}
+      {panel === 'settings' && (
+        <Dialog title="示範設定" close={close}>
+          <p>青嶼市為虛構城市。操作後可回到房源或看屋行程驗證變化。</p>
+          <div className="ro-management">
+            {homes.map((h) => (
+              <button key={h.id} onClick={() => open(h.id)}>
+                {h.name}
+                <span>{c.offline.includes(h.id) ? '重新刊登' : '模擬下架'}</span>
               </button>
-              <button aria-label={(liked?'取消收藏':'收藏')+h.name} aria-pressed={liked} className="ro-heart" onClick={()=>toggle(h.id)}>
-                <Heart size={19} fill={liked?'currentColor':'none'}/>
-              </button>
-              <button className="ro-more" aria-label={'詳情，'+h.name} onClick={()=>{setActive(h.id);setPanel('detail')}}>詳情<ArrowRight size={15}/></button>
-            </article>
-          })}
-        </div>
-      </section>
-    </main>
-    {panel==='filters'&&<FilterPanel filter={filter} apply={apply} close={close} count={f=>matches(f).length}/>}
-    {panel==='detail'&&<Details trip={details} dest={dest} close={close} saved={saved.includes(active)} toggle={()=>toggle(active)}/>}
-    {panel==='compare'&&<Compare saved={starred} dest={dest} close={close} choose={id=>{setActive(id);setPanel('detail')}}/>}
-  </div>
+            ))}
+          </div>
+          <button className="ro-text" onClick={() => open('reset')}>
+            重設示範
+          </button>
+        </Dialog>
+      )}
+      {changing && (
+        <Dialog title={off ? '重新刊登' : '模擬房東下架'} close={close}>
+          <p>
+            {changing.name}　
+            {off
+              ? '恢復公開後可重新預約。已取消的看屋行程不會自動恢復。'
+              : '下架後停止約看，收藏中的房源和筆記會保留。'}
+          </p>
+          {affected && <p className="ro-hint">將一併取消 {slotLabel(affected)} 的看屋預約。</p>}
+          <div className="ro-confirm">
+            <button onClick={close}>返回</button>
+            <button
+              className="ro-dark"
+              onClick={() => {
+                save(toggleListing(c, changing, Date.now()))
+                close()
+              }}
+            >
+              {off ? '確認重刊' : '確認下架'}
+            </button>
+          </div>
+        </Dialog>
+      )}
+      {panel === 'reset' && (
+        <Dialog title="重設示範" close={close}>
+          <p>清除本分頁的預約、筆記和收藏，恢復初始房源及通勤設定。</p>
+          <div className="ro-confirm">
+            <button onClick={close}>返回</button>
+            <button
+              className="ro-dark"
+              onClick={() => {
+                save(fresh())
+                pan.current = { ...base }
+                restart((v) => v + 1)
+                changePair([])
+                browse()
+              }}
+            >
+              確認重設
+            </button>
+          </div>
+        </Dialog>
+      )}
+    </div>
+  )
 }

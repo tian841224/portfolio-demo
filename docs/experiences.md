@@ -23,5 +23,5 @@
 | 生產管理 | [工序 FORGE](https://portfolio.tian1224.com/#/demos/operations/forge) | 將 F-248 改派至 V-02，選批領料後開工。試做首件、報廢補製及終檢，入庫出貨後用成品批號回查全程。 | [設計與來源](../src/demos/operations/forge/README.md) |
 | 活動報名 | [核聚 CORE ’27](https://portfolio.tian1224.com/#/demos/events/core) | 在兩天三廳的議程中搜尋講者。挑選場次、比對撞期的演講，下載附會前提醒的行事曆。 | [設計與來源](../src/demos/events/core/README.md) |
 | 線上點餐 | [三時茶務](https://portfolio.tian1224.com/#/demos/takeout/sip) | 開一張辦公室團單，替兩位同事點不同的茶。核對分帳後切換門市，逐杯確認杯貼再叫號。取餐紀錄能查收款和再次下單。 | [設計與來源](../src/demos/takeout/sip/README.md) |
-| 房地產 | [近居 ROAM](https://portfolio.tian1224.com/#/demos/property/roam) | 在地圖點租金、設定通勤目的地和租屋條件，收藏兩戶，比較月租、管理費及交通費。 | [設計與來源](../src/demos/property/roam/README.md) |
+| 房地產 | [近居 ROAM](https://portfolio.tian1224.com/#/demos/property/roam) | 收藏「植栽陽台的老公寓」與「市圖旁的樹景套房」。比較月付和搬入首付，再約同一天的看屋時段，看看兩間之間要留多久。 | [設計與來源](../src/demos/property/roam/README.md) |
 | 公共服務 | [川頁圖書館 STACKS](https://portfolio.tian1224.com/#/demos/services/stacks) | 搜尋書名、作者或索書號，在館內平面圖找書。可自助借還、續借、預約排隊和取書。 | [設計與來源](../src/demos/services/stacks/README.md) |

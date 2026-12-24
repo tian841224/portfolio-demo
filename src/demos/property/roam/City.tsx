@@ -115,14 +115,23 @@ export const City = memo(function City() {
 })
 
 export function Route({trip,destination}:{trip?:Trip;destination:Stop}) {
+  const rail=trip?.rides.flatMap(ride=>ride.stops.map(stationPoint))??[]
+  const [from,,to]=trip?.foot??[]
   return <>
-    {trip&&<g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points={points(trip.foot)} stroke="#fff" strokeWidth="10"/>
-      <polyline points={points(trip.foot)} stroke="#113937" strokeWidth="7" strokeDasharray="2 13"/>
-      {trip.rides.map(({stops,start})=><g key={start}>
-        <polyline points={points(stops.map(stationPoint))} stroke="#133934" strokeWidth="18"/>
-        <polyline points={points(stops.map(stationPoint))} stroke="#ffde29" strokeWidth="10"/>
-      </g>)}
+    {trip&&<g key={trip.home.id+':'+destination} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <mask id="ro-walk" maskUnits="userSpaceOnUse"
+        x={Math.min(from.x,to.x)-14} y={Math.min(from.y,to.y)-14}
+        width={Math.abs(from.x-to.x)+28} height={Math.abs(from.y-to.y)+28}>
+        <polyline className="ro-trace-walk" pathLength="1" points={points(trip.foot)} stroke="#fff" strokeWidth="20"/>
+      </mask>
+      <g mask="url(#ro-walk)">
+        <polyline points={points(trip.foot)} stroke="#fff" strokeWidth="10"/>
+        <polyline points={points(trip.foot)} stroke="#113937" strokeWidth="7" strokeDasharray="2 13"/>
+      </g>
+      {rail.length>0&&<>
+        <polyline className="ro-trace-ride" pathLength="1" points={points(rail)} stroke="#133934" strokeWidth="18"/>
+        <polyline className="ro-trace-ride" pathLength="1" points={points(rail)} stroke="#ffde29" strokeWidth="10"/>
+      </>}
     </g>}
     {(Object.keys(stops) as Stop[]).map(stop=>{
       const [x,y,name]=stops[stop]
