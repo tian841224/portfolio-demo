@@ -15,6 +15,7 @@
 | `#/?type=booking` | 預約系統目錄，可按髮藝、影院或鐵路等產業搜尋 |
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
+| `#/demos/ai-chat/folio` | 逐頁 Folio 的兩個採購案、文件問答、引用原文、比價查核及 CSV 匯出 |
 | `#/demos/finance/yun` | 沄行 YUN Bank 的個人帳戶、轉帳、到期扣款、交易憑證、金融卡授權與異常核對 |
 | `#/demos/property/hinata` | 日向小宅的兩種格局、照片和 3D 室內導覽、戶別比較、房貸試算與預約看屋 |
 | `#/demos/takeout/sip` | 三時茶務的門市自取、個人和團體點餐、逐人分帳、逐杯製作與叫號取餐 |
