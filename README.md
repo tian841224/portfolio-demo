@@ -107,7 +107,7 @@
 
 [配色參考及試用方式](docs/pos-colors.md)列出各套設計的參考畫面、實際配色與操作狀態。結帳時可試 95 折、9 折、8 折，折後應收金額四捨五入至新台幣整元。現金不足會顯示差額，可改金額再送出。信用卡按鈕只模擬收款。完成後可從「交易紀錄」重看收據，不連接金流、發票或庫存服務。
 
-五套均為虛構品牌。35 張餐飲實拍照片及 3 張髮藝師示意照取自 Unsplash 和 Pexels，詳見[攝影參考與逐張出處](docs/pos-photos.md)。OUTLINE 的服飾配件圖集 `public/pos/retail.webp` 為本專案使用 OpenAI 圖像工具產生的示意圖。目錄縮圖以實際 Demo 畫面製作。操作圖示使用 [Lucide](https://lucide.dev/license)。
+五套均為虛構品牌。35 張餐飲圖片和 3 張髮藝師肖像詳見[菜單攝影參考與圖像紀錄](docs/pos-photos.md)。OUTLINE 的服飾配件圖集 `public/pos/retail.webp` 為本專案使用 OpenAI 圖像工具產生的示意圖。目錄縮圖以實際 Demo 畫面製作。操作圖示使用 [Lucide](https://lucide.dev/license)。
 
 在澄川桌位頁選「比較三種版面」可另開比較頁。三個版面共用一筆獨立的 A03 範例訂單，參考 [Airレジ](https://airregi.jp/jp/function/order_input/) 的點餐鍵盤、[Odoo](https://www.odoo.com/app/point-of-sale-restaurant) 的出餐看板及 [Square](https://squareup.com/us/en/point-of-sale/restaurants) 的分席結帳。比較頁不改動原本的桌位訂單，重新整理後會還原範例。
 
