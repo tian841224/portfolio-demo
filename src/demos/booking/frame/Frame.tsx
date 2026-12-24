@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowRight, CalendarDays, Check, ChevronDown, CircleCheck, MapPin, Minus, Plus, RotateCcw, Sparkles, Ticket, X } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, ChevronDown, CircleCheck, MapPin, Minus, Plus, RotateCcw, Armchair, X } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
-import poster from './orbit.svg'
+import poster from './orbit.webp'
 import './frame.css'
 
 const dates = ['04/16（五）', '04/17（六）', '04/18（日）']
@@ -41,7 +41,7 @@ function moveFocus(event: KeyboardEvent<HTMLButtonElement>, row: number, seat: n
 function Poster() {
   return (
     <div className="fr-poster">
-      <img alt="暮星之際電影海報，太空旅人望向海上的巨型落日" src={poster} />
+      <img alt="暮星之際電影劇照，太空旅人站在岩岸上望向落日" src={poster} />
       <div>
         <span>ORBIT N° 9</span>
         <h2>暮星之際</h2>
@@ -60,6 +60,7 @@ export default function Frame() {
   const [confirmed, setConfirmed] = useState(false)
   const [focused, setFocused] = useState('E5')
   const title = useRef<HTMLHeadingElement>(null)
+  const order = useRef<HTMLElement>(null)
   const show = (day + dates.length - 1) % dates.length * times.length + (time + times.length - 1) % times.length
   const options = suggestions(show)
   const total = chosen.length * 340 - discounts * 40
@@ -155,25 +156,39 @@ export default function Frame() {
         </main>
       ) : (
         <main className="fr-main">
+          <section className="fr-show" aria-label="電影及場次">
+            <Poster />
+            <div className="fr-date">
+              <b>選擇場次</b>
+              <label><CalendarDays size={15} />
+                <select aria-label="放映日期" value={day} onChange={event => switchShow(Number(event.target.value), time)}>
+                  {dates.map((date, i) => <option key={date} value={i}>{date}</option>)}
+                </select><ChevronDown size={16} />
+              </label>
+            </div>
+            <div className="fr-times">
+              {times.map((t, i) => <button key={t} aria-pressed={time === i} onClick={() => switchShow(day, i)}>{t}</button>)}
+            </div>
+          </section>
           <section className="fr-stage">
             <header>
               <div><h1 ref={title} tabIndex={-1}>選擇座位</h1><span>3 廳　/　Dolby Atmos</span></div>
-              <button onClick={recommend}><Sparkles size={16} />推薦雙人座</button>
+              <button onClick={recommend}><Armchair size={17} />推薦雙人座</button>
             </header>
             <div className="fr-screen" aria-hidden="true">
               <svg viewBox="0 0 640 86" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="fr-ray" x2="0" y2="1">
-                    <stop stopColor="#a39cff" stopOpacity=".34" />
-                    <stop offset="1" stopColor="#a39cff" stopOpacity="0" />
+                    <stop stopColor="#ffe2bd" stopOpacity=".26" />
+                    <stop offset="1" stopColor="#ffcca5" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 <path d="M26 33Q320 -20 614 33L640 86H0Z" fill="url(#fr-ray)" />
-                <path d="M26 33Q320 -20 614 33" stroke="#edeaff" strokeWidth="3" fill="none" />
+                <path d="M26 33Q320 -20 614 33" stroke="#fff1df" strokeWidth="2" fill="none" />
               </svg>
               <span>SCREEN</span>
             </div>
-            <div className="fr-grid" role="group" aria-label="座位圖，可用方向鍵移動">
+            <div key={show} className="fr-grid" role="group" aria-label="座位圖，可用方向鍵移動">
               {rows.map((row, i) => (
                 <div className="fr-row" key={row}>
                   <span>{row}</span>
@@ -200,40 +215,31 @@ export default function Frame() {
             </div>
             <p role="status">{message || '點選座位即可選取或取消，每筆最多 6 張。'}</p>
           </section>
-          <aside className="fr-ticket" aria-label="訂票資訊">
-            <div className="fr-show">
-              <Poster />
-              <div className="fr-date">
-                <b>選擇場次</b>
-                <label><CalendarDays size={15} />
-                  <select aria-label="放映日期" value={day} onChange={event => switchShow(Number(event.target.value), time)}>
-                    {dates.map((date, i) => <option key={date} value={i}>{date}</option>)}
-                  </select><ChevronDown size={16} />
-                </label>
-              </div>
-              <div className="fr-times">
-                {times.map((t, i) => <button key={t} aria-pressed={time === i} onClick={() => switchShow(day, i)}>{t}</button>)}
-              </div>
+          <aside className="fr-order" aria-label="訂票資訊" ref={order} tabIndex={-1}>
+            <div className="fr-seat-list">
+              <b>已選座位</b>
+              <div>{chosen.length ? chosen.map(id =>
+                <button key={id} aria-label={'移除 ' + id} onClick={() => toggleSeat(id)}>{id}<X size={13} /></button>
+              ) : <span>尚未選位</span>}</div>
             </div>
-            <div className="fr-order">
-              <div className="fr-seat-list">
-                <b>已選座位</b>
-                <div>{chosen.length ? chosen.map(id =>
-                  <button key={id} aria-label={'移除 ' + id} onClick={() => toggleSeat(id)}>{id}<X size={13} /></button>
-                ) : <span>尚未選位</span>}</div>
+            <div className="fr-fare"><b>全票</b><span>NT$ 340</span><strong>{chosen.length - discounts} 張</strong></div>
+            <div className="fr-fare"><b>優待票</b><span>NT$ 300</span>
+              <button disabled={!discounts} aria-label="減少優待票" onClick={() => setDiscounts(discounts - 1)}><Minus size={15} /></button>
+              <strong>{discounts} 張</strong>
+              <button disabled={discounts === chosen.length} aria-label="改為優待票" onClick={() => setDiscounts(discounts + 1)}><Plus size={15} /></button>
+            </div>
+            <div className="fr-total" aria-live="polite">
+              <div>
+                <span>合計 {chosen.length} 張</span>
+                <button className="fr-review" onClick={() => {
+                  order.current?.focus({ preventScroll: true })
+                  order.current?.scrollIntoView({ block: 'center' })
+                }}>調整票種</button>
+                <strong key={total}>NT$ {total.toLocaleString('zh-TW')}</strong>
               </div>
-              <div className="fr-fare"><b>全票</b><span>NT$ 340</span><strong>{chosen.length - discounts} 張</strong></div>
-              <div className="fr-fare"><b>優待票</b><span>NT$ 300</span>
-                <button disabled={!discounts} aria-label="減少優待票" onClick={() => setDiscounts(discounts - 1)}><Minus size={15} /></button>
-                <strong>{discounts} 張</strong>
-                <button disabled={discounts === chosen.length} aria-label="改為優待票" onClick={() => setDiscounts(discounts + 1)}><Plus size={15} /></button>
-              </div>
-              <div className="fr-perf" />
-              <div className="fr-total" aria-live="polite"><div><span>合計　{chosen.length} 張</span><strong>NT$ {total.toLocaleString('zh-TW')}</strong></div>
-                <button disabled={!chosen.length} onClick={() => {setConfirmed(true); goToTop()}}>
-                  <Ticket size={18} />模擬訂票<ArrowRight size={17} />
-                </button>
-              </div>
+              <button disabled={!chosen.length} onClick={() => {setConfirmed(true); goToTop()}}>
+                模擬訂票<ArrowRight size={17} />
+              </button>
             </div>
           </aside>
         </main>
