@@ -1,9 +1,10 @@
+import { memo, useId } from 'react'
+import type { Pose } from './floorplan'
+import { bearing } from './bearing'
 import type { Layout } from './homes'
 
-const coordinates = {
-  east: [[132, 100], [121, 192], [285, 91], [304, 200]],
-  west: [[265, 103], [286, 195], [97, 93], [84, 199]],
-}
+// 文字錨點落在家具上，走道留給定位與視角。
+const labels = [[80,90],[98,197],[301,84],[309,222],[227,217]]
 
 function Bed({ x, y, single = false }: { x: number; y: number; single?: boolean }) {
   const h = single ? 42 : 66
@@ -17,17 +18,9 @@ function Bed({ x, y, single = false }: { x: number; y: number; single?: boolean 
   )
 }
 
-// The two plans share their plumbing core, with the larger west unit gaining a
-// second bedroom in place of the study. Coordinates are local to this drawing.
-export default function Plan({ layout, rooms, room, onSelect }: {
-  layout: Layout
-  rooms: string[]
-  room: number
-  onSelect: (room: number) => void
-}) {
+const Drawing = memo(function Drawing({layout}: {layout:Layout}) {
   const east = layout === 'east'
   return (
-    <div className="hi-plan" role="group" aria-label="平面圖選擇空間">
       <svg viewBox="0 0 400 262" aria-hidden="true">
         <g transform={east ? '' : 'translate(400 0) scale(-1 1)'}>
           <path d="M18 35H45V147H18Z" fill="#e8e6da" stroke="#918c77" />
@@ -46,8 +39,8 @@ export default function Plan({ layout, rooms, room, onSelect }: {
             <path d="M45 156h21v61h64v22H45z M46 178h20" />
             <rect x="73" y="221" width="19" height="13" rx="2"/>
             <circle cx="105" cy="227" r="5" /><circle cx="119" cy="227" r="5" />
-            <path d="M205 186h16v19h-16zM202 210h52v27h-52zM202 210l52 27m-52 0 52-27" />
-            <ellipse cx="239" cy="189" rx="7" ry="11" />
+            <path d="M201 186h16v19h-16zM202 210h52v27h-52zM202 210l52 27m-52 0 52-27" />
+            <ellipse cx="242" cy="189" rx="8" ry="11" />
             <Bed x={east ? 267 : 258} y={52} />
             <path d="M216 30v82h22V30zM216 71h22" />
             {east ? (
@@ -58,15 +51,16 @@ export default function Plan({ layout, rooms, room, onSelect }: {
               </>
             ) : (
               <>
-                <Bed x={266} y={183} single />
-                <path d="M261 161h47v13h-47z" />
+                <Bed x={266} y={192} single />
+                <path d="M304 159h46v15h-46z" />
+                <rect x="317" y="171" width="16" height="12" rx="4" />
               </>
             )}
           </g>
           <g stroke="#413f38" fill="none" strokeLinejoin="miter">
             <path strokeWidth="5" d="M137 240H45V28H354V240H173" />
-            <path strokeWidth="3.5" d="M212 27v88m0 29v11h142M198 155h14m12 0h40m-66 0v85m58-85v85m38-85h60"/>
-            <path strokeWidth=".8" d="M173 240v-36a36 36 0 0 0-36 36M212 115h29a29 29 0 0 1-29 29M224 155v24a24 24 0 0 1-24-24M294 155v30a30 30 0 0 1-30-30" />
+            <path strokeWidth="3.5" d="M212 27v88m0 29v11M198 155h15m27 0h24M198 155v85m58-85v85m38-85h60"/>
+            <path strokeWidth=".8" d="M173 240v-36a36 36 0 0 0-36 36M212 115h29a29 29 0 0 1-29 29M240 155v27a27 27 0 0 1-27-27M294 155v30a30 30 0 0 1-30-30" />
             <path stroke="#fff" strokeWidth="4" d="M45 47v85M92 28h72M263 28h68M354 48v62m0 58v58"/>
             <path strokeWidth=".9" d="M45 47v85M92 28h72M263 28h68M354 48v62m0 58v58" />
             <path d="M154 255v-18m-4 4 4-4 4 4" strokeWidth="1.4"/>
@@ -77,10 +71,43 @@ export default function Plan({ layout, rooms, room, onSelect }: {
           <path d="M0-13 5 8 0 4-5 8Z" fill="#545344" transform={east ? 'rotate(135)' : 'rotate(-135)'} />
         </g>
       </svg>
+  )
+})
+
+function Marker({layout,pose}: {layout:Layout;pose:Pose}) {
+  const id = useId()
+  const cone = bearing(layout,pose).map(([x,z])=>x.toFixed(1)+','+z.toFixed(1)).join(' ')
+  // 相機與圖面同以北方為零度、順時針為正，水平視角 82°。
+  return <svg className="hi-bearing" viewBox="0 0 400 262" aria-hidden="true">
+    <defs>
+      <radialGradient id={id} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="64">
+        <stop stopColor="#f86525" stopOpacity=".82"/>
+        <stop offset="1" stopColor="#f86525" stopOpacity=".06"/>
+      </radialGradient>
+    </defs>
+    <g transform={`translate(${pose.x} ${pose.z}) rotate(${pose.yaw*180/Math.PI})`}>
+      <polygon points={'0,0 '+cone} fill={`url(#${id})`}/>
+      <circle r="10" fill="#be4316" stroke="#fff" strokeWidth="2.5"/>
+      <path d="M0-6 5 4 0 2-5 4Z" fill="#fff"/>
+    </g>
+  </svg>
+}
+
+export default function Plan({layout,rooms,room,pose,onSelect}: {
+  layout:Layout
+  rooms:string[]
+  room:number
+  pose?:Pose
+  onSelect:(i:number)=>void
+}) {
+  return (
+    <div className="hi-plan" role="group" aria-label="平面圖選擇空間">
+      <Drawing layout={layout}/>
       {rooms.map((name, i) =>
-        <button key={name} style={{ left: (coordinates[layout][i][0] / 400 * 100) + '%', top: (coordinates[layout][i][1] / 262 * 100) + '%' }}
+        <button key={name} style={{ left: (layout==='east' ? labels[i][0] : 400-labels[i][0]) / 4 + '%', top: labels[i][1] / 2.62 + '%' }}
           aria-pressed={room === i} onClick={() => onSelect(i)}>{name}</button>
       )}
+      {pose && <Marker layout={layout} pose={pose}/>}
     </div>
   )
 }

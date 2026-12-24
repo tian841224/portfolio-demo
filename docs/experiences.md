@@ -4,7 +4,7 @@
 
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
-| 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 點平面圖看不同房間，對照兩戶價格、坪數與採光，再預約或更改看屋時段。 | [設計與來源](../src/demos/property/hinata/README.md) |
+| 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 用方向鍵在室內前進、後退與轉向，對照平面圖上的位置與朝向。切換格局後可比較戶別及預約看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問兩家報價的含稅差額或保固月份，點引用核對原文，再匯出比較表。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 用沿線站序規劃來回行程，選兒童半票和靠窗座位，再試改票、退票。 | [設計與來源](../src/demos/booking/railpass/README.md) |
 | 個人作品集 | [林沐 LIN MU](https://portfolio.tian1224.com/#/demos/portfolio/linmu) | 在攝影展開頁與接觸印樣間切換，收集喜歡的照片，再預覽委託內容。 | [設計與來源](../src/demos/portfolio/linmu/README.md) |
