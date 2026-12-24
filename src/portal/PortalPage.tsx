@@ -73,8 +73,6 @@ export function PortalPage() {
   const filterOptions = filtersFor(type.entries)
   const industries = type.id === 'pos'
     ? ['餐飲', '零售', '咖啡廳', '自助結帳']
-    : type.id === 'booking'
-    ? ['美業', '美髮', '沙龍']
     : [...new Set(type.entries.flatMap(demo => demo.industry))]
   const tabs = tabKey === 'industry'
     ? industries.map(name => [name, name])

@@ -18,7 +18,7 @@ test('每個主題只屬於一個類型，形象網站收錄 23 件、購物網�
   expect(directory.find(type => type.id === 'shop')!.entries).toHaveLength(8)
   expect(directory.find(type => type.id === 'pos')!.entries.map(entry => entry.id))
     .toEqual(['pos-cafe', 'pos-restaurant', 'pos-retail', 'pos-kiosk'])
-  expect(directory.find(type=>type.id === 'booking')!.entries.map(entry=>entry.id)).toEqual(['pos-salon'])
+  expect(directory.find(type=>type.id === 'booking')!.entries.map(entry=>entry.id)).toEqual(['pos-salon', 'booking-frame'])
   expect(directory.flatMap(type => type.entries)).toHaveLength(demos.length)
   expect(entries.slice(0, 7).map(entry => entry.id))
     .toEqual(['salon-01', 'product-01', 'studio-01', 'brasa-01', 'luma-01', 'aoba-01', 'hanahi-01'])
@@ -28,7 +28,7 @@ test('目錄的六個主要入口與三個延伸類型均可瀏覽，收起時�
   open()
   const navigation = within(screen.getByRole('navigation', { name: '網站類型' }))
   const names = () => navigation.getAllByRole('link').map(link => link.textContent)
-  expect(names()).toEqual(['形象網站', '購物網站8', 'POS 系統4', '預約系統1', 'AI 助理', '後台管理'])
+  expect(names()).toEqual(['形象網站', '購物網站8', 'POS 系統4', '預約系統2', 'AI 助理', '後台管理'])
   fireEvent.click(navigation.getByRole('button', { name: '更多類型' }))
   expect(names().slice(6)).toEqual(['房地產', '線上課程', '個人作品集'])
   fireEvent.click(navigation.getByRole('link', { name: '房地產' }))
@@ -81,11 +81,18 @@ test('購物網站可以依產業瀏覽，展示內容僅列出該類功能', ()
   expect(options).not.toContain('現場手記')
 })
 
-test('舊點餐分類書籤顯示整合後的 POS 目錄，預約系統只顯示 LUNE',()=>{
+test('舊點餐分類書籤顯示整合後的 POS 目錄，預約系統可切換美髮和影城',()=>{
   open('/?type=ordering')
   expect(screen.getAllByRole('article')).toHaveLength(4)
   expect(screen.queryByRole('link',{name:'點餐系統'})).toBeNull()
   fireEvent.click(screen.getByRole('link',{name:'預約系統'}))
-  expect(screen.getAllByRole('article')).toHaveLength(1)
+  expect(screen.getAllByRole('article')).toHaveLength(2)
   expect(screen.getByRole('link',{name:'體驗 LUNE 髮藝'}).getAttribute('href')).toBe('/demos/pos/salon')
+  fireEvent.click(screen.getByRole('button', {name:'影城'}))
+  expect(screen.getAllByRole('article')).toHaveLength(1)
+  const entry = screen.getByRole('link', {name:'體驗 光序影院 FRAME'})
+  expect(entry.getAttribute('href')).toBe('/demos/booking/frame')
+  expect([...entry.querySelectorAll('img')].map(img => img.getAttribute('src'))).toEqual([
+    expect.stringMatching(/systems\/frame-cover\.webp$/), expect.stringMatching(/systems\/frame-detail\.webp$/),
+  ])
 })

@@ -3,7 +3,7 @@ import { shops } from './shop/catalog.tsx'
 import { TeaPreview } from './tea/Brand.tsx'
 import { collection } from './collection/catalog.ts'
 import { collectionPreview } from './collection/Preview.tsx'
-import { posPreview, identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
+import { systemPreview, posPreview, identityPreview, ProductPreview, SalonPreview, StudioPreview } from '../portal/Previews.tsx'
 
 export const categories = {
   shop: ['購物網站', '日常女裝、運動休閒、法式選品、家居、珠寶、潮流服飾、3C、旅行箱'],
@@ -212,6 +212,19 @@ export const demos: Demo[] = [
     features: ['美業服務單', '現場客', '加購', '折扣', '模擬收款', '找零', '收據', '後台管理', '會員集點', '電子發票', '行動支付', '員工打卡', '跨店報表', '交班結算', '角色權限', '新增設計師', '設計師抽成', '預約改期', '取消預約', '服務管理', '班表'],
     Preview: posPreview('salon'),
     Page: lazy(() => import('./pos/salon/SalonPage.tsx')),
+  },
+  {
+    id: 'booking-frame',
+    category: 'booking',
+    name: '光序影院 FRAME',
+    path: '/demos/booking/frame',
+    industry: ['影城', '電影', '票務'],
+    style: ['沉浸', '暗色'],
+    color: ['螢光橙', '午夜紫'],
+    layout: '影廳座位圖',
+    features: ['場次切換', '線上選位', '推薦雙人座', '票價試算', '模擬訂票', '電子票根'],
+    Preview: systemPreview('frame'),
+    Page: lazy(() => import('./booking/frame/Frame.tsx')),
   },
   {
     id: 'pos-kiosk',

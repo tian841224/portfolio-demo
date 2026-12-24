@@ -49,13 +49,17 @@ export function identityPreview(brand: Brand) {
   }
 }
 
-export function posPreview(kind: string) {
-  return function PosPreview() {
+function screenshotPreview(directory: string, slug: string) {
+  const base = import.meta.env.BASE_URL + directory + '/' + slug
+  return function SystemPreview() {
     return (
-      <div className={'portfolio-art pos-art art-' + kind} aria-hidden="true">
-        <img alt="" loading="lazy" src={import.meta.env.BASE_URL + 'pos/' + kind + '-cover.webp'} />
-        <img alt="" loading="lazy" src={import.meta.env.BASE_URL + 'pos/' + kind + '-detail.webp'} />
+      <div className={'portfolio-art pos-art art-' + slug} aria-hidden="true">
+        <img alt="" loading="lazy" src={base + '-cover.webp'} />
+        <img alt="" loading="lazy" src={base + '-detail.webp'} />
       </div>
     )
   }
 }
+
+export const posPreview = (kind: string) => screenshotPreview('pos', kind)
+export const systemPreview = (slug: string) => screenshotPreview('systems', slug)

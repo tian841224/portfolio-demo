@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480">
+  <title>暮星之際 — 海上孤峰與落日軌道</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#181434"/><stop offset=".4" stop-color="#713973"/>
+      <stop offset=".59" stop-color="#fc6850"/><stop offset=".71" stop-color="#ffad52"/><stop offset="1" stop-color="#291537"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fff8b9"/><stop offset=".47" stop-color="#ff7629" stop-opacity=".85"/><stop offset="1" stop-color="#ff5619" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffada"/><stop offset=".6" stop-color="#ffca69"/><stop offset="1" stop-color="#ff5717"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#fa795d"/><stop offset="1" stop-color="#311446"/>
+    </linearGradient>
+    <radialGradient id="planet" cx=".25" cy=".32" r=".76">
+      <stop stop-color="#150e2c"/><stop offset=".86" stop-color="#311e51"/>
+      <stop offset=".98" stop-color="#993c5e"/><stop offset="1" stop-color="#f67d61"/>
+    </radialGradient>
+    <pattern id="stars" width="227" height="128" patternUnits="userSpaceOnUse">
+      <path d="M12 92h3m-1.5-1.5v3M175 44h2M78 21h2M15 12h1M140 90h1M86 84h3m-1.5-1.5v3M195 119h3M68 64h1M200 74h1M99 45h1M205 46h1M43 103h1" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
+    </pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v480H0z"/>
+  <path fill="url(#stars)" d="M0 0h1000v258H0z"/>
+  <circle cx="310" cy="-103" r="287" fill="url(#planet)"/>
+  <g fill="none" stroke="#ffb38d">
+    <path d="M-20 288Q460 202 890 -45" stroke-width="4"/>
+    <path d="M-20 281Q460 202 900 -58M-20 274Q460 196 850 -42" opacity=".65" stroke-width="2"/>
+    <path d="M947 15 868 65M584 118l-40 21M855 35 785 74" stroke-width="1.5"/>
+  </g>
+  <circle fill="url(#flare)" cx="703" cy="246" r="302"/>
+  <circle fill="url(#sun)" cx="703" cy="232" r="136"/>
+  <path fill="#ff8d42" d="m556 251 250 3-251 3m83-35 221-5v8m-326 47 322-7v6m-312 9h311v9H543z"/>
+  <path fill="#db5048" d="m425 274 33-14 125 4 34 14 92 20 54-7 42-30 90-18 18-22 95-55v190H425z"/>
+  <path fill="#98394b" d="M0 118 230 299l202-40 132 20 36 21 65 11 132-14 58-24 58-14 20-30 70-22v140H0z"/>
+  <path fill="url(#sea)" d="M0 309h1000v171H0z"/>
+  <path fill="#ffbb69" d="m644 310 152 1-68 4 43 2-8 3-120 2 40-4-66-3 71-1zm25 20 101-1-70 4 48 3-105-1zm-50 17 168-3-7 4-120 2 70 5h-69zm34 21h91l-132 3zm-22 22 123-6 9 4zm29 12 102-3-49 5z"/>
+  <path fill="#4d2043" d="M0 212 110 202 231 249 313 274 375 259 410 280 530 300 576 312 615 332 522 330 552 355H0zM1000 212l-72 22-39 44-44 10-51 37 206 3z"/>
+  <path fill="#291630" d="M1000 265 933 289l-14 16-27 1-81 47 70-3-59 26 178-7z"/>
+  <path fill="#100e1e" d="M0 160 72 180 113 231 200 246 300 309 390 318 426 341 534 346 573 357 581 369 667 374 682 387 756 398 795 421 847 417 864 441 929 418 1000 400v80H0z"/>
+  <path fill="#100f1c" d="M618 374l3-22-2-7-2 12-4 1 1-24 7-4q-6-12 5-14t5 14l7 4 1 23-4-1-2-12-1 10 4 23h-6l-4-21-3 21z"/>
+  <path fill="none" stroke="#f46851" stroke-width="2" d="M630 317q6 6 1 13l7 4 1 17m-5 10 2 13 30 1 14 11m-158-40 50 10 10 12"/>
+  <path filter="url(#grain)" opacity=".16" d="M0 0h1000v480H0z"/>
+</svg>

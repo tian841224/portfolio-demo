@@ -4,7 +4,7 @@
 
 ## 目前進度
 
-目前提供 23 個形象網站、8 個購物網站、4 套 POS 系統與 1 套預約系統，共 36 個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
+目前提供 23 個形象網站、8 個購物網站、4 套 POS 系統與 2 套預約系統，共 37 個 Demo。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
 
 | 入口 | 可體驗內容 |
 | --- | --- |
@@ -12,11 +12,12 @@
 | `#/?type=shop` | [八款購物網站](docs/shop.md)，可選購、模擬結帳、查詢與取消訂單 |
 | `#/?type=shop&industry=女裝` | 晴日 MORI 雙色試穿、FRIDAY CLUB 快速選尺寸、序衣 SÉRIE 整套搭配 |
 | `#/?type=pos` | POS 系統目錄，收錄餐廳、選物店、咖啡廳與自助點餐機 |
-| `#/?type=booking` | 預約系統目錄，收錄 LUNE 髮藝 |
+| `#/?type=booking` | 預約系統目錄，收錄 LUNE 髮藝與光序影院 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
 | `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
+| `#/demos/booking/frame` | 光序影院 FRAME 的電影場次、雙人選位、票價試算與電子票根 |
 | `#/demos/pos/kiosk` | 日日堡 BUN DAY 的自助點餐、套餐、優惠及取餐號碼 |
 | [澄川 POS 版面比較](POS-Layouts.html) | 在同一筆示範訂單上切換快捷點餐、訂單看板與分席結帳 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的護理項目、團隊、文章與店址 |
@@ -36,13 +37,15 @@
 
 ## POS 與預約系統試用方式
 
-從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（LUNE）。每套都有範例訂單，可直接試用。手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
+從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（LUNE、光序影院）。五款門市系統都有範例訂單，手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
 
 - **日隅咖啡 hibi** 參考 [Square 咖啡店](https://squareup.com/us/en/restaurants/coffee-shop) 的快速點單與 [iCHEF](https://www.ichefpos.com/zh-tw) 的圖像化加購。暖色照片搭配品項數量標記，選拿鐵後可換燕麥奶。客人還在考慮時可先暫存，取單時會保留當前未結訂單。
 - **澄川 SUMI** 參考 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 的平面圖與桌位管理。配色參考 [TouchBistro](https://www.touchbistro.com/restaurant-pos/) 的淺底深色桌位圖與 [Toast POS](https://pos.toasttab.com/products/point-of-sale) 的暖色點餐選項。米白底圖上的白色、琥珀色、炭灰色桌面分別表示空桌、已開桌與用餐中。朱紅外框與勾號標出目前操作的桌位。選 A02 開桌、加點後切到 A03，再切回 A02 核對餐點。每桌可分別結帳。
 - **OUTLINE 選物** 參考 [Shopify POS 服飾門市](https://www.shopify.com/pos/clothing-shoes-store) 的款式、尺寸與條碼庫存。藍色側欄旁並排顯示銷售明細和商品清單。輸入模擬條碼 `470032` 並按 Enter 可加入 M 號工裝褲，`470013` 示範缺貨。庫存依尺寸扣除已售、暫存與目前訂單數量，未結帳的商品移除後會釋回。無須實體掃描器。
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
 - **日日堡 BUN DAY** 參考 [Square Kiosk](https://squareup.com/us/en/hardware/kiosk) 的高對比操作畫面。可切換內用外帶、選套餐、加購、套用優惠並取得取餐號碼。
+
+**光序影院 FRAME** 的影廳光線與電子票券流程參考 [Nexura Cinemas](https://github.com/chathunga2007/Nexura-Cinemas-Booking-System-Frontend)。切換日期或場次後，點選空位，或多按幾次「推薦雙人座」比較連座。改成優待票可立即查看差額。按「模擬訂票」產生電子票根，可取消回到選位。全程不扣款，票券無法入場。《暮星之際》海報為本專案原創向量插圖（`src/demos/booking/frame/orbit.svg`），兩張目錄圖截自作品畫面。
 
 ### 門市後台
 
