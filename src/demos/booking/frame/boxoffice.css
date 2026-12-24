@@ -31,8 +31,9 @@
   gap: 12px;
 }
 .fr-bar button:last-child {
-  justify-content: end;
-  min-width: 30px;
+  justify-content: center;
+  min-width: 40px;
+  margin-right: -8px;
 }
 .fr-programme {
   max-width: 1440px;
@@ -972,10 +973,11 @@ body:has(.fr-dialog[open]) {
     gap: 5px;
   }
   .fr-bar button:last-child {
-    min-width: 22px;
+    min-width: 36px;
+    margin-right: -6px;
   }
   .fr-bar {
-    gap: 12px;
+    gap: 9px;
   }
   .fr-film button {
     font-size: 18px;
