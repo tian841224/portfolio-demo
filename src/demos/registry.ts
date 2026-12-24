@@ -346,6 +346,20 @@ export const demos: Demo[] = [
     Preview: systemPreview('yun'),
     Page: lazy(() => import('./finance/yun/Yun.tsx')),
   },
+  {
+    id: 'dashboard-flux',
+    category: 'dashboard',
+    name: '電境 Flux',
+    caption: '能源監控',
+    path: '/demos/dashboard/flux',
+    industry: ['能源', '智慧家庭', '物聯網'],
+    style: ['立體模型', '科技'],
+    color: ['水藍', '深藍', '琥珀色'],
+    layout: '住宅電力流向圖',
+    features: ['太陽能發電', '儲能調度', '電動車充電', '用電曲線', '分時電價', '電費試算'],
+    Preview: systemPreview('flux'),
+    Page: lazy(() => import('./dashboard/flux/Flux.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
