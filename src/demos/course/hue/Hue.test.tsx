@@ -1,0 +1,53 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, test } from 'vitest'
+import Hue from './Hue'
+
+afterEach(cleanup)
+const choose = (label: string) => fireEvent.click(screen.getByLabelText(label))
+const press = (name: string) => fireEvent.click(screen.getByText(name))
+const progress = () => screen.getByRole('progressbar')
+
+test('海報即時更新，配色與測驗錯誤可重試，進度不重複計算', () => {
+  render(<Hue />)
+  const print = screen.getByRole('img', { name: /Orbit/ })
+  const original = print.innerHTML
+  press('檢查配色')
+  expect(screen.getByRole('alert').textContent).toContain('六格')
+  choose('輔色 45°')
+  expect(print.innerHTML).not.toEqual(original)
+  expect(screen.getByText('目前相距 180°')).toBeTruthy()
+  press('檢查配色')
+  press('15° 與 45°')
+  expect(screen.getByRole('alert').textContent).toContain('色環的另一側')
+  expect(progress()).toHaveProperty('value', 0)
+  press('15° 與 195°')
+  expect(progress()).toHaveProperty('value', 1)
+  press('回到海報')
+  press('檢查配色')
+  press('15° 與 195°')
+  expect(progress()).toHaveProperty('value', 1)
+})
+
+test('跨過色環原點仍可判定類似色，三課完成後重設所有色票與進度', () => {
+  render(<Hue />)
+  press('類似色')
+  choose('主色 345°')
+  expect(screen.getByText('目前相距 30°')).toBeTruthy()
+  press('檢查配色')
+  press('345° 與 15°')
+  press('明度')
+  choose('底色 20%')
+  press('檢查配色')
+  press('明度 20%')
+  press('互補色')
+  choose('輔色 45°')
+  press('檢查配色')
+  press('15° 與 195°')
+  expect(screen.getByText('三堂課全部完成')).toBeTruthy()
+  expect(progress()).toHaveProperty('value', 3)
+  press('重新開始')
+  expect(progress()).toHaveProperty('value', 0)
+  expect(screen.getByText('目前相距 150°')).toBeTruthy()
+  press('類似色')
+  expect(screen.getByText('目前相距 60°')).toBeTruthy()
+})

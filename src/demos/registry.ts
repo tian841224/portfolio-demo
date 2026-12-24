@@ -24,7 +24,7 @@ export const categories = {
   dashboard: ['後台管理', '物流調度、旅宿房務、數據儀表板、電商管理、客戶管理、庫存管理、專案管理'],
   'ai-chat': ['AI 助理', '對話式、浮動客服、文件問答、購物導購、工作助手'],
   property: ['房地產', '豪宅展示、地圖搜尋、建案介紹、租屋平台、房仲個人'],
-  course: ['線上課程', '課程商城、學習平台、講師品牌、影音教學、會員訂閱'],
+  course: ['線上課程', '互動教室、課程商城、學習平台、講師品牌、影音教學、會員訂閱'],
   portfolio: ['個人作品集', '瀑布流、雜誌編排、全螢幕、極簡網格、創意互動'],
 } as const
 
@@ -266,6 +266,19 @@ export const demos: Demo[] = [
     features: ['飯店訂房', '房況查詢', '預訂衝突檢查', '櫃檯入住', '辦理退房', '房務清掃', '住房率'],
     Preview: systemPreview('tide'),
     Page: lazy(() => import('./dashboard/tide/Tide.tsx')),
+  },
+  {
+    id: 'course-hue',
+    category: 'course',
+    name: '調色研究室 HUE',
+    path: '/demos/course/hue',
+    industry: ['設計', '教育', '視覺傳達'],
+    style: ['瑞士風格', '現代主義'],
+    color: ['鈷藍', '橘紅'],
+    layout: '互動海報教室',
+    features: ['配色練習', '互補色', '類似色', '明度', '即時調色', '互動測驗', '學習進度'],
+    Preview: systemPreview('hue'),
+    Page: lazy(() => import('./course/hue/Hue.tsx')),
   },
 ]
 

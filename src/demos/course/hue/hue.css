@@ -1,0 +1,114 @@
+.hue-school {
+  --line: #d4d4ce;
+  --ink: #161614;
+  --secondary: #636461;
+  --blue: #1645df;
+  min-height: calc(100svh - var(--demo-bar, 0px));
+  color: var(--ink);
+  background: #fdfdfb;
+  font: 500 15px/1.65 'Manrope Variable','Noto Sans TC',sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.hue-school button { cursor: pointer; touch-action: manipulation; }
+.hue-school button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; z-index: 1; }
+.hue-top, .hue-logo, .hue-progress, .hue-top button, .hue-workspace nav, .hue-workspace button,
+.hue-lesson header, .hue-scale > div, .hue-task, .hue-quiz p {
+  display: flex; align-items: center;
+}
+.hue-top { width: 90%; max-width: 1390px; margin: auto; height: 82px; gap: 26px; border-bottom: 1px solid var(--line); }
+.hue-logo { font: 850 30px/1 'Manrope Variable', sans-serif; letter-spacing: -.07em; gap: 10px; }
+.hue-logo svg { width: 32px; }
+.hue-logo span { font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+.hue-top small { color: var(--secondary); margin-left: -12px; }
+.hue-progress { margin-left: auto; font-size: 14px; font-weight: 700; gap: 12px; }
+.hue-progress span { font-weight: 500; color: var(--secondary); }
+.hue-progress progress { width: 90px; height: 3px; appearance: none; background: var(--line); }
+.hue-progress progress::-webkit-progress-bar { background: var(--line); }
+.hue-progress progress::-webkit-progress-value { background: var(--ink); }
+.hue-progress progress::-moz-progress-bar { background: var(--ink); }
+.hue-top button { gap: 6px; font-size: 14px; min-height: 42px; }
+.hue-top button:hover, .hue-back:hover { color: var(--blue); }
+.hue-workspace {
+  display: grid; width: 90%; max-width: 1250px; margin: auto; padding-block: clamp(24px, 4.4vh, 68px);
+  grid-template-columns: 1.07fr 1fr; grid-template-rows: auto 1fr; column-gap: 7%;
+}
+.hue-wall {
+  grid-area: 1/1/3/2; display: grid; align-items: center; justify-items: center;
+  background: linear-gradient(135deg, #f0f0ee, #e3e2de); padding: 8%;
+}
+.hue-print { width: min(100%, max(448px, calc(80svh - 232px))); box-shadow: 0 3px 5px #17150f19, 5px 14px 30px #17150f28; }
+.hue-workspace nav { align-self: start; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); }
+.hue-workspace nav button {
+  gap: 8px; color: var(--secondary); border-bottom: 2px solid transparent;
+  padding-block: 8px 14px; font-weight: 600; margin-bottom: -1px; min-height: 46px;
+}
+.hue-workspace nav button:hover, .hue-workspace nav [aria-current] { color: var(--ink); border-color: var(--ink); }
+.hue-workspace nav span { font-size: 12px; font-weight: 800; }
+.hue-lesson { align-self: center; padding-block: clamp(20px, 3.8vh, 42px) 8px; }
+.hue-lesson header { gap: 18px; align-items: baseline; margin-bottom: 14px; }
+.hue-lesson h1 { font-size: clamp(38px, 4.1vw, 64px); line-height: 1.2; font-weight: 800; letter-spacing: -.04em; }
+.hue-lesson header span { color: var(--secondary); font-size: clamp(17px,1.6vw,23px); font-weight: 600; letter-spacing: -.035em; }
+.hue-lesson p { font-size: 16px; line-height: 1.8; color: #50504d; }
+.hue-scale { margin-top: clamp(18px, 3vh, 34px); }
+.hue-scale > div { justify-content: space-between; }
+.hue-scale span { font-weight: 700; }
+.hue-swatches { margin-block: 10px; isolation: isolate; }
+.hue-swatches button {
+  position: relative; flex: 1; height: clamp(42px, 4.5vw, 62px); justify-content: center;
+  outline-offset: 3px;
+}
+.hue-swatches [aria-pressed=true] { transform: scaleY(1.2); z-index: 1; box-shadow: 0 2px 6px #0001; }
+.hue-swatches [aria-pressed=true]::after {
+  content: ''; width: 13px; height: 13px; border-radius: 50%; border: 2px solid white;
+  box-shadow: 0 0 1px 1px #0005, inset 0 0 1px 1px #0005;
+}
+.hue-task { align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-top: clamp(26px, 4vh, 42px); }
+.hue-task span { color: var(--secondary); font-size: 14px; }
+.hue-cta, .hue-quiz button:not(.hue-back) {
+  padding: 14px 20px; min-height: 56px; width: 100%; margin-top: 16px; justify-content: space-between;
+  font-size: 16px; font-weight: 700; background: var(--ink); color: white;
+}
+.hue-cta:hover { background: var(--blue); }
+.hue-lesson p.hue-error { margin-top: 12px; color: #ae341a; font-size: 14px; }
+.hue-lesson h2 { font-size: 23px; line-height: 1.5; font-weight: 700; margin-block: 20px; }
+.hue-quiz p { gap: 8px; }
+.hue-quiz button:not(.hue-back) { justify-content: start; background: transparent; border: 1px solid var(--line); color: inherit; gap: 20px; }
+.hue-quiz button:not(.hue-back):hover { border-color: var(--blue); color: var(--blue); }
+.hue-quiz button svg { margin-left: auto; }
+.hue-result > svg { margin-top: 26px; color: var(--blue); }
+.hue-back { gap: 6px; min-height: 40px; margin-top: 16px; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hue-swatches button { transition: transform .18s; }
+  .hue-swatches button:hover { transform: scaleY(1.12); }
+  .hue-cta svg { transition: transform .25s; }
+  .hue-cta:hover svg { transform: translateX(5px); }
+  .hue-cta { transition: background .2s; }
+}
+@media (max-width: 980px) {
+  .hue-workspace { width: 93%; column-gap: 4%; grid-template-columns: 1fr 1fr; }
+  .hue-top { width: 93%; }
+  .hue-workspace nav button { gap: 5px; font-size: 14px; }
+  .hue-lesson p { font-size: 15px; }
+}
+@media (max-width: 730px) {
+  .hue-top { height: 62px; gap: 15px; width: 90%; }
+  .hue-top button { justify-content: center; width: 30px; }
+  .hue-top button span, .hue-progress span, .hue-logo span { display: none; }
+  .hue-top small { margin: 0; }
+  .hue-logo { font-size: 24px; gap: 6px; }
+  .hue-logo svg { width: 26px; }
+  .hue-progress { gap: 6px; font-size: 13px; }
+  .hue-progress progress { width: 46px; }
+  .hue-workspace { width: 90%; max-width: 480px; grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding-block: 0 32px; }
+  .hue-workspace nav { margin-bottom: 14px; }
+  .hue-workspace nav button { padding-block: 12px; }
+  .hue-wall { grid-area: auto; padding: 18px; }
+  .hue-print { width: min(82%, 27svh); max-height: none; }
+  .hue-lesson { padding-top: 20px; }
+  .hue-lesson h1 { font-size: 32px; }
+  .hue-lesson header { margin-bottom: 8px; gap: 12px; }
+  .hue-lesson p { font-size: 14px; }
+  .hue-scale { margin-top: 15px; }
+  .hue-task { margin-top: 23px; }
+  .hue-lesson h2 { font-size: 18px; }
+}
