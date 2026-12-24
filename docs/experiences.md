@@ -5,3 +5,4 @@
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
 | 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 點平面圖看不同房間，對照兩戶價格、坪數與採光，再預約或更改看屋時段。 | [設計與來源](../src/demos/property/hinata/README.md) |
+| AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問兩家報價的含稅差額或保固月份，點引用核對原文，再匯出比較表。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |

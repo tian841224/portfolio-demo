@@ -293,6 +293,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('hinata'),
     Page: lazy(() => import('./property/hinata/Hinata.tsx')),
   },
+  {
+    id: 'ai-chat-folio',
+    category: 'ai-chat',
+    name: '逐頁 Folio',
+    path: '/demos/ai-chat/folio',
+    industry: ['採購', '設計', '印刷'],
+    style: ['紙本', '文書排印'],
+    color: ['朱紅', '紙白'],
+    layout: '文件與問答雙欄',
+    features: ['報價比較', '原文定位', '跨文件問答', '匯出 CSV', '核對清單'],
+    Preview: systemPreview('folio'),
+    Page: lazy(() => import('./ai-chat/folio/Folio.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
