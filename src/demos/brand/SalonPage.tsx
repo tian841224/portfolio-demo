@@ -16,7 +16,7 @@ const categories = [
 ]
 
 const slides = [
-  { art: 'muse', alt: '窗邊微笑的女性，深色層次短髮自然垂在肩上', label: 'Hair  ·  Skin  ·  Body', first: '留一點白，', second: '給自己。', target: 'care', action: '探索護理項目' },
+  { art: 'muse', alt: '設計師用白色細齒梳整理顧客後頸微濕的黑色短髮', label: 'Hair  ·  Skin  ·  Body', first: '留一點白，', second: '給自己。', target: 'care', action: '探索護理項目' },
   { art: 'space', alt: '枝葉的光影落在鏡台和深棕色沙龍椅上', label: 'Our private salon', first: '光影之間，', second: '自在停留。', target: 'intro', action: '走進霧白' },
   { art: 'oil', alt: '琥珀色瓶口上方的玻璃滴管，尖端凝著金色精華油', label: 'The ritual', first: '從一滴油，', second: '慢慢放鬆。', target: 'contact', action: '探訪霧白' },
 ]

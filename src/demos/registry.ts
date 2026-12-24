@@ -61,7 +61,7 @@ export const demos: Demo[] = [
     path: '/demos/brand/salon',
     industry: ['美髮', '美容', '沙龍', '護膚'],
     style: ['優雅', '法式'],
-    color: ['可可棕', '象牙白'],
+    color: ['霧灰綠', '象牙白', '可可棕'],
     layout: '沉浸長頁',
     features: ['療程價格', '服務介紹', '團隊展示', '文章閱讀', '交通位置'],
     Preview: SalonPreview,

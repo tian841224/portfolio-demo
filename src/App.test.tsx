@@ -149,7 +149,7 @@ test('美業頁面的照片網址跟著 base 走，且都有替代文字', async
   await screen.findByRole('heading', { level: 1 })
   // 非作用中的團隊照片是 aria-hidden，這裡連隱藏的一起檢查網址
   expect(screen.getAllByRole('img', { hidden: true }).filter((image) => image.tagName === 'IMG').map((image) => [image.getAttribute('alt'), image.getAttribute('src')])).toEqual([
-    ['窗邊微笑的女性，深色層次短髮自然垂在肩上', '/sub/atelier-muse.webp'],
+    ['設計師用白色細齒梳整理顧客後頸微濕的黑色短髮', '/sub/atelier-muse.webp'],
     ['枝葉的光影落在鏡台和深棕色沙龍椅上', '/sub/atelier-space.webp'],
     ['琥珀色瓶口上方的玻璃滴管，尖端凝著金色精華油', '/sub/atelier-oil.webp'],
     ['透過半開的木門，日光照在護理床和摺好的白毛巾上', '/sub/salon/room.webp'],
