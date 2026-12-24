@@ -12,3 +12,4 @@
 | 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 在住宅模型切換用電設備，沿時間軸查看光電和儲能流向，比較不同充電時段的電費。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
 | 活動報名 | [DAYBREAK 海岸路跑](https://portfolio.tian1224.com/#/demos/events/daybreak) | 查看不同組別的海拔與補給點，選紀念衣和接駁車，完成報名後下載個人號碼布。 | [設計與來源](../src/demos/events/daybreak/README.md) |
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
+| 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |

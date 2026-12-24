@@ -29,6 +29,7 @@ export const categories = {
   finance: ['金融理財', '個人網銀、金融卡與帳務、收支試算'],
   events: ['活動報名', '運動賽事、展演、會議、個人議程'],
   services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
+  media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
 } as const
 
 export type Category = keyof typeof categories
@@ -388,6 +389,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('companion'),
     Page: lazy(() => import('./services/companion/Companion.tsx')),
   },
+  {
+    id: 'media-tideland',
+    category: 'media',
+    name: '潮間 TIDELAND',
+    path: '/demos/media/tideland',
+    industry: ['自然觀察', '媒體出版', '海洋教育'],
+    style: ['生態攝影', '雜誌編排'],
+    color: ['暖白', '深海藍綠', '硃紅'],
+    layout: '互動潮位與生態分帶',
+    features: ['潮位模擬', '海岸分帶', '生物圖鑑', '物種問答', '觀察清單'],
+    Preview: systemPreview('tideland'),
+    Page: lazy(() => import('./media/tideland/Tideland.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -411,4 +425,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'finance', label: '金融理財', categories: ['finance'], flow: ['查看收支', '調整額度', '檢查授權結果', '模擬轉帳'] },
   { id: 'events', label: '活動報名', categories: ['events'], flow: ['選活動或場次', '查看參加資訊', '模擬報名', '取得憑證'] },
   { id: 'services', label: '公共服務', categories: ['services'], flow: ['選擇需求', '查看對應服務', '確認預約或申請', '管理結果'] },
+  { id: 'media', label: '數位出版', categories: ['media'], flow: ['探索專題', '閱讀圖文', '檢視細節', '整理收藏'] },
 ]
