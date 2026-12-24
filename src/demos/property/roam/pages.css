@@ -72,6 +72,8 @@
   padding-left: 6px;
 }
 .ro-settings {
+  min-width: 40px;
+  justify-content: center;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -788,8 +790,8 @@
     gap: 12px;
   }
   .ro-nav .ro-settings {
-    justify-content: center;
-    width: 30px;
+    min-width: 36px;
+    margin-right: -4px;
   }
   .ro-sort {
     font-size: 14px;
