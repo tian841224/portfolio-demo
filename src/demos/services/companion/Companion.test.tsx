@@ -1,0 +1,88 @@
+import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
+import {afterEach, expect, test} from 'vitest'
+import Companion from './Companion.tsx'
+import {friends, full, imageOf, matches, selectFriends} from './friends.ts'
+
+afterEach(cleanup)
+const press=(text:string)=>fireEvent.click(screen.getByText(text,{selector:'button'}))
+const click=(text:string)=>fireEvent.click(screen.getByLabelText(text))
+
+test('六位夥伴的照片不重複，獨處、陪伴和家中動物均受配對條件限制',()=>{
+  expect(new Set(friends.flatMap(pet=>[imageOf(pet.id),imageOf(pet.id,true)])).size).toBe(12)
+  const house={daily:20,away:8,other:'貓咪'}
+  expect(selectFriends('全部',[],house).map(p=>p.name)).toEqual(['霧霧'])
+  expect(selectFriends('狗狗',[],house)).toHaveLength(0)
+  expect(matches(friends[0],{daily:60,away:4,other:'狗狗'})).toBe(true)
+  expect(matches(friends[0],{daily:60,away:6,other:'狗狗'})).toBe(false)
+  expect(matches(friends[0],{daily:40,away:4,other:'狗狗'})).toBe(false)
+  expect(matches(friends[0],{daily:60,away:4,other:'貓咪'})).toBe(false)
+})
+
+test('換圖、收藏、切換貓狗與收藏清單，空清單可返回介紹',()=>{
+  render(<Companion/>)
+  const album=within(screen.getByLabelText('米糕的相簿'))
+  click('下一張照片')
+  expect(album.getByRole('img').getAttribute('src')).toContain('rice-play')
+  click('收藏米糕')
+  press('貓咪')
+  expect(screen.getByText('柑仔',{selector:'h2'})).toBeTruthy()
+  press('收藏 1')
+  click('取消收藏米糕')
+  expect(screen.getByText('還沒有收藏夥伴')).toBeTruthy()
+  press('看全部夥伴')
+  expect(screen.getByText('米糕',{selector:'h2'})).toBeTruthy()
+})
+
+test('調整生活配對，清除條件後恢復全部動物',()=>{
+  render(<Companion/>)
+  press('生活配對')
+  press('20 分鐘')
+  press('8 小時')
+  fireEvent.click(within(screen.getByRole('dialog')).getByText('貓咪'))
+  press('看看這 1 位夥伴')
+  expect(screen.getByText('霧霧',{selector:'h2'})).toBeTruthy()
+  click('清除配對條件')
+  expect(screen.getByLabelText('切換動物').querySelectorAll('button')).toHaveLength(6)
+})
+
+test('見面時間不可選滿額場，改日期需要重新選時，改期與取消都可撤回',()=>{
+  render(<Companion/>)
+  expect(full(friends[0],0,1)).toBe(true)
+  press('預約和米糕見面')
+  expect(screen.getByText('14:00 已滿')).toHaveProperty('disabled',true)
+  press('11:00')
+  click('增加人數')
+  press('04/22（四）')
+  expect(screen.getByText('確認預約')).toHaveProperty('disabled',true)
+  press('14:00')
+  press('確認預約')
+  expect(screen.getByText('和米糕見面 · 2 人')).toBeTruthy()
+  press('變更時間或人數')
+  press('04/24（六）')
+  press('16:00')
+  press('確認變更')
+  expect(screen.getByText(/04\/24（六） 16:00/)).toBeTruthy()
+  press('取消預約')
+  press('保留預約')
+  expect(screen.getByText('我的預約',{selector:'button'})).toBeTruthy()
+  press('取消預約')
+  press('確認取消預約')
+  expect(screen.getByText('已取消預約')).toBeTruthy()
+})
+
+test('變更對象保留原約直到確認，展示重設後清空所有狀態',()=>{
+  render(<Companion/>)
+  press('預約和米糕見面')
+  press('11:00')
+  press('確認預約')
+  click('關閉視窗')
+  press('貓咪')
+  press('改約和柑仔見面')
+  click('關閉視窗')
+  press('我的預約')
+  expect(screen.getByText('和米糕見面 · 1 人')).toBeTruthy()
+  click('關閉視窗')
+  click('重設展示')
+  press('我的預約')
+  expect(screen.getByText(/目前沒有預約/)).toBeTruthy()
+})

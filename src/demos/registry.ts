@@ -28,6 +28,7 @@ export const categories = {
   portfolio: ['個人作品集', '瀑布流、雜誌編排、全螢幕、極簡網格、創意互動'],
   finance: ['金融理財', '個人網銀、金融卡與帳務、收支試算'],
   events: ['活動報名', '運動賽事、展演、會議、個人議程'],
+  services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
 } as const
 
 export type Category = keyof typeof categories
@@ -374,6 +375,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('daybreak'),
     Page: lazy(() => import('./events/daybreak/Daybreak.tsx')),
   },
+  {
+    id: 'services-companion',
+    category: 'services',
+    name: '適居 小動物中途之家',
+    path: '/demos/services/companion',
+    industry: ['公益', '寵物', '動物認養'],
+    style: ['生活攝影', '手繪線條'],
+    color: ['象牙白', '深藍', '橘紅'],
+    layout: '認養相簿與生活配對',
+    features: ['生活條件配對', '狗貓篩選', '動物收藏', '相簿', '預約見面', '改期'],
+    Preview: systemPreview('companion'),
+    Page: lazy(() => import('./services/companion/Companion.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -396,4 +410,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'portfolio', label: '個人作品集', categories: ['portfolio'], flow: ['篩選作品', '查看案例', '預覽洽詢內容'] },
   { id: 'finance', label: '金融理財', categories: ['finance'], flow: ['查看收支', '調整額度', '檢查授權結果', '模擬轉帳'] },
   { id: 'events', label: '活動報名', categories: ['events'], flow: ['選活動或場次', '查看參加資訊', '模擬報名', '取得憑證'] },
+  { id: 'services', label: '公共服務', categories: ['services'], flow: ['選擇需求', '查看對應服務', '確認預約或申請', '管理結果'] },
 ]
