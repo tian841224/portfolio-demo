@@ -1,344 +1,504 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
+import { Plus, RotateCcw, X } from 'lucide-react'
+import { Emblem } from './Coast'
+import { currency, lastNight, nights, price, roomByNo, rooms, shortDate, weekday } from './desk'
 import {
-  ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, ClipboardList, DoorOpen,
-  KeyRound, LogOut, Moon, Plus, RotateCcw, Search, Sparkles, Trees, Waves, X,
-} from 'lucide-react'
-import { Emblem } from './Coast.tsx'
-import terrace from './terrace.webp'
-import { covers, currency, date, initial, labels, lastNight, nights, occupant, overlap, pad, price, roomByNo,
-  rooms, shortDate, status, today, types, weekday, type Visit } from './desk.ts'
+  change,
+  openHotel,
+  summary,
+  sections,
+  arrivals,
+  departures,
+  bookingIssue,
+  guests,
+  notes,
+  paid,
+  moveIssue,
+  type Booking,
+  type Command,
+  type Panel,
+  type View,
+  type Workspace,
+} from './hotel'
+import { Calendar, Front, Service } from './Reception'
+import { Folio } from './Folio'
 import './tide.css'
 
-const tabs = ['排房日曆', '訂房紀錄', '房務管理'] as const
-const icons = [CalendarDays, ClipboardList, Sparkles]
-const guests = ['方以樂', '林子謙', '江芷瑜', '陳彥辰', '連書羽']
-const symbols = { in: KeyRound, booked: CalendarDays, arriving: DoorOpen, out: Check, cancelled: X }
-type Panel = { mode: 'new'; room: number; from: number } | { mode: 'view' | 'cancel'; visit: Visit } | { mode: 'reset' }
-
-function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-  return <dialog className="td-dialog" ref={dialog} aria-label={title} onCancel={close} onClick={e => {
-    if (e.target === dialog.current) close()
-  }}>
-    <div className="td-sheet">
-      <header><h2>{title}</h2><button aria-label="關閉" onClick={close}><X size={20}/></button></header>
-      {children}
-    </div>
-  </dialog>
+export const sessionKey = 'tide.shift.log.2'
+function init() {
+  try {
+    const log: Command[] = JSON.parse(sessionStorage.getItem(sessionKey) ?? '[]')
+    return { state: log.reduce((s, c) => change(s, c).state, openHotel()), log }
+  } catch {
+    return { state: openHotel(), log: [] as Command[] }
+  }
 }
-
-function Reserve({ panel, visits, save }: {
-  panel: Extract<Panel, { mode: 'new' }>; visits: Visit[]; save: (v: Visit) => void
-}) {
-  const [v, setVisit] = useState<Visit>({
-    id: 3101 + visits.length, room: panel.room, name: guests[0], from: panel.from, to: panel.from + 1,
-    guests: 2, note: '', state: 'booked',
-  })
-  const room = roomByNo(v.room)
-  const conflict = overlap(visits, v.room, v.from, v.to)
-  const update = (patch: Partial<Visit>) => setVisit({ ...v, ...patch })
-  return <form className="td-form" onSubmit={e => {
-    e.preventDefault()
-    if (!conflict) save(v)
-  }}>
-    <label className="td-full">房號與房型
-      <select value={v.room} onChange={e => update({ room: +e.target.value, guests: Math.min(v.guests, roomByNo(+e.target.value).capacity) })}>
-        {rooms.map(r => <option value={r.no} key={r.no}>{r.no} · {r.name} / {currency(r.rate)} 每晚</option>)}
-      </select>
-    </label>
-    <label>入住日
-      <select value={v.from} onChange={e => update({ from: +e.target.value, to: Math.min(+e.target.value + v.to - v.from, lastNight + 1) })}>
-        {nights(today, lastNight - today + 1).map(d => <option key={d} value={d}>{shortDate(d)}（{weekday(d)}）</option>)}
-      </select>
-    </label>
-    <label>退房日
-      <select value={v.to} onChange={e => update({ to: +e.target.value })}>
-        {nights(v.from+1, lastNight+1-v.from).map(d => <option key={d} value={d}>{shortDate(d)}（{weekday(d)}）</option>)}
-      </select>
-    </label>
-    <label>示範旅客
-      <select value={v.name} onChange={e => update({ name: e.target.value })}>
-        {guests.map(name => <option key={name}>{name}</option>)}
-      </select>
-    </label>
-    <label>入住人數
-      <select value={v.guests} onChange={e => update({ guests: +e.target.value })}>
-        {nights(1, room.capacity).map(n => <option key={n} value={n}>{n} 位</option>)}
-      </select>
-    </label>
-    <label className="td-full">備註
-      <select value={v.note} onChange={e => update({ note: e.target.value })}>
-        <option value="">無特殊需求</option>
-        <option>提早寄放行李</option><option>安排素食早餐</option><option>準備嬰兒床</option>
-      </select>
-    </label>
-    {conflict ? <div role="alert" className="td-warning td-full">
-      {v.room} 房於 {shortDate(conflict.from)} 至 {shortDate(conflict.to)} 已有訂房，請換房或調整日期。
-    </div> : <div className="td-charge td-full">{v.to-v.from} 晚房費 <strong>{currency(price(v))}</strong></div>}
-    <button className="td-primary td-full" disabled={!!conflict}>確認訂房</button>
-  </form>
+function persist(log: Command[]) {
+  try {
+    sessionStorage.setItem(sessionKey, JSON.stringify(log))
+    return true
+  } catch {
+    return false
+  }
 }
-
-function Summary({ visits, open }: { visits: Visit[]; open: (v: Visit) => void }) {
-  const [section, choose] = useState(0)
-  const pending = [
-    visits.filter(v => status(v) === 'arriving'),
-    visits.filter(v => v.state === 'in' && v.to === today),
-  ]
-  const booked = visits.filter(v => covers(v, today)).length
-  return <aside className="td-summary" aria-label="今日櫃檯">
-    <img className="td-coast" src={terrace} alt="泊岸旅宿的海景露台與泳池" />
-    <header><h2>今日櫃檯</h2><span>{shortDate(today)}　週{weekday(today)}</span></header>
-    <div className="td-figures">
-      <p>今晚住房率<b>{Math.round(booked/rooms.length*100)}<small>%</small></b></p>
-      <p>今晚空房<b>{rooms.length-booked}<small>間</small></b></p>
-    </div>
-    <div className="td-switch">
-      {['待入住','待退房'].map((s, i) => <button key={s} onClick={() => choose(i)} aria-pressed={i === section}>
-        {s}<span>{pending[i].length}</span>
-      </button>)}
-    </div>
-    {pending[section].map(v => <button key={v.id} className="td-guest" onClick={() => open(v)}>
-      <span className="td-initial">{v.name[0]}</span>
-      <span>{v.name}<small>{v.room} 房　·　{v.guests} 位</small></span>
-      <ChevronRight size={16}/>
-    </button>)}
-    {!pending[section].length && <p className="td-empty">今日{section ? '退房' : '入住'}作業已完成</p>}
-  </aside>
-}
-
-function Calendar({ days, roomsShown, visits, open, reserve }: {
-  days: number[]; roomsShown: typeof rooms; visits: Visit[]
-  open: (v: Visit) => void; reserve: (room: number, day: number) => void
-}) {
-  const start = days[0]
-  const end = start + days.length
-  return <section className="td-schedule" aria-label="房間排程">
-    <div className="td-grid" style={{ gridTemplateColumns: 'var(--td-room) repeat(' + days.length + ', minmax(0, 1fr))' }}>
-      <div className="td-corner">客房 <small>{roomsShown.length} 間</small></div>
-      {days.map(day => <div key={day} className={'td-day ' + (day === today ? 'td-today' : '')} data-weekend={'六日'.includes(weekday(day))}>
-        <span>{day === today ? '今天' : '週' + weekday(day)}</span><b>{pad(date(day).getUTCDate())}</b>
-      </div>)}
-      {roomsShown.map((room, i) => {
-        const Icon = room.floor === 2 ? Trees : room.floor === 3 ? Waves : Moon
-        return <div className="td-row" key={room.no}>
-          <div className="td-room" style={{ gridRow: i+2 }}>
-            <Icon size={18}/><div><b>{room.no}</b><small>{room.name}</small></div>
-          </div>
-          {days.map((d, j) => {
-            const free = d >= today && !overlap(visits, room.no, d, d+1)
-            return <div className={'td-cell ' + (d === today ? 'td-today' : '')}
-              key={d} style={{gridColumn: j+2, gridRow: i+2}}>
-              {free && <button onClick={() => reserve(room.no, d)} aria-label={room.no + ' 房 ' + shortDate(d) + ' 新增訂房'}><Plus size={16}/></button>}
-            </div>
-          })}
-          {visits.filter(v => v.room === room.no && v.state !== 'cancelled' && v.to > start && v.from < end).map(v => {
-            const left = Math.max(start, v.from)
-            const right = Math.min(end, v.to)
-            const Icon = symbols[status(v)]
-            const title = v.room + ' 房 ' + v.name + ' ' + labels[status(v)] + ' ' + shortDate(v.from) + ' 至 ' + shortDate(v.to)
-            return <button key={v.id} title={title} aria-label={title} className={'td-ribbon td-' + status(v)}
-              style={{gridRow:i+2, gridColumn: (left-start+2) + ' / span ' + (right-left)}}
-              data-left={v.from < start} data-right={v.to > end} data-short={right-left === 1} onClick={() => open(v)}>
-              <Icon size={14}/><span>{v.name}</span>
-              {right-left > 1 && <small>{v.to-v.from} 晚</small>}
-            </button>
-          })}
+function BookingForm({ state, stay, apply, panel }: Workspace & { panel: Panel }) {
+  const fresh = panel.type === 'new'
+  const [b, set] = useState<Booking>(
+    fresh
+      ? { room: panel.room, from: panel.from, to: panel.from + 1, guests: 2, name: guests[0], note: '' }
+      : {
+          room: stay.room,
+          from: stay.from,
+          to: stay.to,
+          guests: stay.guests,
+          name: stay.name,
+          note: stay.note,
+        },
+  )
+  const update = (p: Partial<Booking>) => set({ ...b, ...p })
+  const issue = bookingIssue(state, b, fresh ? undefined : stay)
+  const cost = roomByNo(b.room).rate * (b.to - b.from)
+  return (
+    <form
+      className="td-form"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!issue) apply({ type: 'reserve', data: b, id: fresh ? undefined : stay.id })
+      }}
+    >
+      <label className="td-full">
+        房號與房型
+        <select value={b.room} onChange={(e) => update({ room: +e.target.value })}>
+          {rooms.map((r) => (
+            <option key={r.no} value={r.no}>
+              {r.no}　{r.name}　{currency(r.rate)} / 晚
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        入住日
+        <select
+          value={b.from}
+          onChange={(e) =>
+            update({
+              from: +e.target.value,
+              to: Math.min(lastNight + 1, +e.target.value + b.to - b.from),
+            })
+          }
+        >
+          {nights(state.day, lastNight - state.day + 1).map((d) => (
+            <option key={d} value={d}>
+              {shortDate(d)}（{weekday(d)}）
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        退房日
+        <select value={b.to} onChange={(e) => update({ to: +e.target.value })}>
+          {nights(b.from + 1, lastNight + 1 - b.from).map((d) => (
+            <option key={d} value={d}>
+              {shortDate(d)}（{weekday(d)}）
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        示範旅客
+        <select value={b.name} disabled={!fresh} onChange={(e) => update({ name: e.target.value })}>
+          {[...new Set([...guests, b.name])].map((n) => (
+            <option key={n}>{n}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        入住人數
+        <select value={b.guests} onChange={(e) => update({ guests: +e.target.value })}>
+          {[1, 2, 3, 4].map((n) => (
+            <option key={n} value={n}>
+              {n} 位
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="td-full">
+        旅客需求
+        <select value={b.note} onChange={(e) => update({ note: e.target.value })}>
+          {[...new Set([...notes, !fresh ? stay.note : ''])].map((n) => (
+            <option key={n} value={n}>
+              {n || '無特殊需求'}
+            </option>
+          ))}
+        </select>
+      </label>
+      {issue ? (
+        <p role="alert" className="td-full td-warning">
+          {issue}
+        </p>
+      ) : (
+        <div className="td-full td-charge">
+          {b.to - b.from} 晚房費 <strong>{currency(cost)}</strong>
         </div>
-      })}
-      <div className="td-bottom">可訂空房</div>
-      {days.map(d => <div key={d} className="td-remaining">
-        {d < today ? '—' : roomsShown.filter(r => !overlap(visits, r.no, d, d+1)).length}
-      </div>)}
+      )}
+      {!fresh && !issue && (
+        <p className="td-full">
+          與原房費相差 {currency(cost - price(stay))}。已收訂金保留，溢收請於帳務辦理退款。
+        </p>
+      )}
+      <button className="td-primary td-full" disabled={!!issue}>
+        {fresh ? '確認訂房' : '儲存訂房'}
+      </button>
+    </form>
+  )
+}
+
+function Move({ state, stay, apply }: Workspace) {
+  const choices = rooms.filter((r) => !moveIssue(state, stay, r.no))
+  const [to, pick] = useState(choices[0]?.no)
+  const diff = to ? (roomByNo(to).rate - roomByNo(stay.room).rate) * (stay.to - state.day) : 0
+  return (
+    <div className="td-move">
+      <p>
+        {stay.name}　{stay.room} 房 · {shortDate(state.day)} 起剩 {stay.to - state.day} 晚
+      </p>
+      <label>
+        新房號
+        <select value={to ?? ''} onChange={(e) => pick(+e.target.value)}>
+          {!choices.length && <option value="">沒有已就緒的適用客房</option>}
+          {rooms.map((r) => {
+            const msg = moveIssue(state, stay, r.no)
+            return (
+              <option key={r.no} value={r.no} disabled={!!msg}>
+                {r.no} {r.name} · {msg || currency(r.rate) + '/晚'}
+              </option>
+            )
+          })}
+        </select>
+      </label>
+      {to ? (
+        <>
+          <p>原房將排入清掃，已住晚數保留原房價。</p>
+          <div className="td-charge">
+            剩餘房費差額 <strong>{currency(diff)}</strong>
+          </div>
+        </>
+      ) : (
+        <p className="td-warning">請先檢查房務驗收狀態或預訂衝突。</p>
+      )}
+      <button
+        className="td-primary"
+        disabled={!to}
+        onClick={() => apply({ type: 'move', id: stay.id, room: to })}
+      >
+        確認換房
+      </button>
     </div>
-  </section>
+  )
+}
+const labels = {
+  new: '新增訂房',
+  edit: '變更訂房',
+  move: '在住換房',
+  cancel: '取消訂房',
+  reset: '重設示範',
+  advance: '櫃檯交班',
+  checkout: '辦理退房',
+}
+function ShiftReport({ state, go, open, apply }: Workspace) {
+  const [day, select] = useState(state.day)
+  const now = day === state.day
+  const report = state.history.find((row) => row.day === day) ?? summary(state)
+  const pending = [...departures(state), ...arrivals(state)]
+  return (
+    <div className="td-audit">
+      <label>
+        營業日
+        <select value={day} onChange={(e) => select(+e.target.value)}>
+          {[state.day, ...state.history.map((r) => r.day).reverse()].map((d) => (
+            <option key={d} value={d}>
+              {shortDate(d)}　{d === state.day ? '當日' : '已交班'}
+            </option>
+          ))}
+        </select>
+      </label>
+      <dl>
+        <div>
+          <dt>訂金</dt>
+          <dd>{currency(report.deposits)}</dd>
+        </div>
+        <div>
+          <dt>收款</dt>
+          <dd>{currency(report.receipts)}</dd>
+        </div>
+        <div>
+          <dt>退回</dt>
+          <dd>{currency(report.refunds)}</dd>
+        </div>
+        <div>
+          <dt>當日淨收</dt>
+          <dd>
+            <b>{currency(report.net)}</b>
+          </dd>
+        </div>
+      </dl>
+      <div className="td-breakdown">
+        {report.byMethod.map((m) => (
+          <span key={m.method}>
+            {m.method}
+            <b>{currency(m.net)}</b>
+          </span>
+        ))}
+      </div>
+      <dl>
+        <div>
+          <dt>續住房</dt>
+          <dd>{report.occupied.join('、') || '無'}</dd>
+        </div>
+        <div>
+          <dt>待清掃或驗收</dt>
+          <dd>{report.unready.join('、') || '無'}</dd>
+        </div>
+        <div>
+          <dt>待退房</dt>
+          <dd>{report.departing.join('、') || '無'}</dd>
+        </div>
+        <div>
+          <dt>待入住</dt>
+          <dd>{report.arriving.join('、') || '無'}</dd>
+        </div>
+      </dl>
+      {!now ? (
+        <button className="td-primary" onClick={() => select(state.day)}>
+          查看當日交班
+        </button>
+      ) : pending.length ? (
+        <>
+          <p>請先完成 {pending.length} 筆入住及退房。</p>
+          <button className="td-primary" onClick={() => go('front', pending[0].id)}>
+            返回櫃檯處理
+          </button>
+        </>
+      ) : state.day > lastNight ? (
+        <>
+          <p>已完成最後營業日，可重設回到 10/07。</p>
+          <button className="td-primary" onClick={() => open({ type: 'reset' })}>
+            還原首日
+          </button>
+        </>
+      ) : (
+        <button className="td-primary" onClick={() => apply({ type: 'advance' })}>
+          確認交班至 {shortDate(state.day + 1)}
+        </button>
+      )}
+    </div>
+  )
+}
+function Sheet({
+  panel,
+  close,
+  reset,
+  error,
+  ...props
+}: Workspace & { panel: Panel; close: () => void; reset: () => void; error: string }) {
+  const { state, stay, apply } = props
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const el = ref.current!
+    if (el.showModal) el.showModal()
+    else el.open = true
+    return () => el.close?.()
+  }, [])
+  return (
+    <dialog
+      className="td-dialog"
+      aria-label={labels[panel.type]}
+      ref={ref}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.currentTarget === e.target) close()
+      }}
+    >
+      <div className="td-sheet">
+        <header>
+          <h2>{labels[panel.type]}</h2>
+          <button onClick={close} aria-label="關閉">
+            <X size={18} />
+          </button>
+        </header>
+        {error && (
+          <p role="alert" className="td-warning">
+            {error}
+          </p>
+        )}
+        {(panel.type === 'new' || panel.type === 'edit') && <BookingForm {...props} panel={panel} />}
+        {panel.type === 'move' && <Move {...props} />}
+        {panel.type === 'advance' && <ShiftReport {...props} />}
+        {panel.type === 'reset' && (
+          <>
+            <p>清除本分頁的修改，還原 10 月 7 日的訂房、客帳與清潔進度。</p>
+            <button className="td-primary" onClick={reset}>
+              確認重設
+            </button>
+          </>
+        )}
+        {panel.type === 'cancel' && (
+          <>
+            <p>
+              {stay.name}　{stay.room} 房 · {shortDate(stay.from)} 至 {shortDate(stay.to)}
+              <br />
+              取消後釋出房晚與加購。
+              {paid(stay) > 0 ? '已收款 ' + currency(paid(stay)) + ' 將全數原路退回。' : ''}
+            </p>
+            <button className="td-primary" onClick={() => apply({ type: 'cancel', id: stay.id })}>
+              確認取消訂房
+            </button>
+          </>
+        )}
+        {panel.type === 'checkout' && (
+          <>
+            <p>
+              {stay.name}　{stay.room} 房已結清。退房後將鎖定帳務並通知房務清掃。
+            </p>
+            <button className="td-primary" onClick={() => apply({ type: 'checkout', id: stay.id })}>
+              確認退房
+            </button>
+          </>
+        )}
+      </div>
+    </dialog>
+  )
 }
 
 export default function Tide() {
-  const [visits, setVisits] = useState(initial)
-  const [dirty, setDirty] = useState([301])
-  const [tab, setTab] = useState(0)
-  const [resetCount, setResetCount] = useState(0)
-  const [filter, setFilter] = useState(0)
-  const [term, search] = useState('')
-  const [panel, setPanel] = useState<Panel | null>(null)
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const [data, setData] = useState(init)
+  const last = useRef(data)
+  const [revision, bump] = useState(0)
+  const [panel, open] = useState<Panel>()
   const [message, say] = useState('')
-  const [offset, move] = useState(0)
-  const [compact, setCompact] = useState(() => window.innerWidth < 700)
-  useEffect(() => {
-    const resize = () => {
-      if (compact !== (window.innerWidth < 700)) {
-        setCompact(window.innerWidth < 700)
-        move(0)
-      }
-    }
-    window.addEventListener('resize', resize)
-    return () => window.removeEventListener('resize', resize)
-  }, [compact])
+  const [error, warn] = useState('')
+  const { state } = data
+  const view = (Object.keys(sections) as View[]).find((v) => v === params.get('view')) ?? 'calendar'
+  const stay =
+    state.visits.find((t) => String(t.id) === params.get('stay')) ??
+    arrivals(state)[0] ??
+    departures(state)[0] ??
+    state.visits.find((t) => t.state === 'in') ??
+    state.visits[0]
+  const room = rooms.find((r) => String(r.no) === params.get('room'))?.no ?? stay.room
+  const close = () => {
+    open(undefined)
+    warn('')
+  }
+  function go(view: View, id = stay.id, no?: number) {
+    close()
+    say('')
+    setParams(
+      { view, stay: String(id), ...(no ? { room: String(no) } : {}) },
+      { state: location.state },
+    )
+    document.documentElement.scrollTop = 0
+  }
   useEffect(() => {
     if (!message) return
-    const timeout = setTimeout(() => say(''), 3600)
-    return () => clearTimeout(timeout)
+    const id = setTimeout(() => say(''), 2600)
+    return () => clearTimeout(id)
   }, [message])
-
-  const size = compact ? 3 : 7
-  const anchor = compact ? today - 1 : today - 2
-  const start = Math.min(lastNight - size + 1, Math.max(-2, anchor + offset))
-  const days = nights(start, size)
-  const end = start + size - 1
-  const shown = rooms.filter(r => !filter || r.floor === filter)
-  const records = visits.filter(v => (!filter || roomByNo(v.room).floor === filter) &&
-    [v.name, String(v.id), String(v.room)].some(text => text.includes(term.trim()))).sort((a,b) => a.from-b.from)
-  const selected = panel?.mode === 'view' && panel.visit
-  const prior = selected && occupant(visits, selected.room)
-
-  const close = () => setPanel(null)
-  const open = (visit: Visit) => setPanel({mode: 'view', visit})
-  const reserve = (room: number, from: number) => setPanel({ mode: 'new', room, from })
-  function newVisit() {
-    const first = tab === 0 ? Math.max(today, start) : today
-    for (let day = first; day <= lastNight; day++) {
-      const room = shown.find(r => !overlap(visits, r.no, day, day+1))
-      if (room) return reserve(room.no, day)
+  function apply(c: Command) {
+    try {
+      const result = change(last.current.state, c)
+      const next = { state: result.state, log: [...last.current.log, c] }
+      last.current = next
+      setData(next)
+      close()
+      if (c.type === 'reserve' || c.type === 'move') go('front', result.stay)
+      if (c.type === 'advance') go('front', (departures(next.state)[0] ?? arrivals(next.state)[0])?.id)
+      const saved = persist(next.log)
+      say(c.type === 'tick' && saved ? '' : result.detail + (saved ? '' : '，本分頁無法儲存變更'))
+    } catch (e) {
+      warn(e instanceof Error ? e.message : '操作未完成')
     }
-    reserve(shown[0].no, today)
-  }
-  function save(v: Visit) {
-    setVisits([...visits, v])
-    setFilter(0)
-    setTab(0)
-    move(Math.floor((v.from - anchor) / size) * size)
-    open(v)
-  }
-  function update(visit: Visit, state: Visit['state']) {
-    setVisits(visits.map(v => v.id === visit.id ? { ...visit, state } : v))
-    if (state === 'out') setDirty([...dirty, visit.room])
-    close()
-    say(visit.room + ' 房 · ' + visit.name + (state === 'in' ? ' 已入住' : state === 'out' ? ' 已退房，請安排清掃' : ' 已取消訂房'))
-  }
-  function clean(no: number) {
-    setDirty(dirty.filter(n => n !== no))
-    say(no + ' 房已完成清掃')
   }
   function reset() {
-    setVisits(initial)
-    setResetCount(count => count + 1)
-    setDirty([301])
-    setFilter(0)
-    search('')
-    setTab(0)
-    move(0)
-    close()
-    say('已還原示範資料')
+    const next = { state: openHotel(), log: [] }
+    last.current = next
+    setData(next)
+    go('calendar', 3102)
+    bump((n) => n + 1)
+    say(persist([]) ? '已還原示範資料' : '已重設，但瀏覽器無法儲存變更')
   }
-
-  return <div className="tide">
-    <header className="td-bar">
-      <div className="td-logo"><Emblem/><span>TIDE</span><b>泊岸旅宿</b></div>
-      <nav aria-label="旅宿功能">{tabs.map((name,i) => {
-        const Icon = icons[i]
-        return <button key={name} aria-pressed={tab === i} onClick={() => {setTab(i);setFilter(0);search('')}}>
-          <Icon size={17}/>{name}
+  const work = { state, stay, view, room, go, apply, open }
+  const first = rooms.find(
+    (r) =>
+      !state.visits.some(
+        (t) => t.room === r.no && t.from <= state.day && t.to > state.day && t.state !== 'cancelled',
+      ),
+  )
+  return (
+    <div className="tide">
+      <header className="td-bar">
+        <div className="td-logo">
+          <Emblem />
+          <b>TIDE</b> 泊岸旅宿
+        </div>
+        <div className="td-date">
+          櫃檯營業日　<b>{shortDate(state.day)}</b>　週{weekday(state.day)}
+        </div>
+        <button className="td-reset" onClick={() => open({ type: 'reset' })} aria-label="重設示範">
+          <RotateCcw size={14} />
+          重設
         </button>
-      })}</nav>
-      <div className="td-profile"><span>展示版</span>
-        <button onClick={() => setPanel({ mode:'reset' })} aria-label="重設示範"><RotateCcw size={15}/>重設</button>
-      </div>
-    </header>
-    <main className="td-main">
-      <div className="td-operations">
-        <div className="td-toolbar">
-          {tab === 0 ? <>
-            <h1 aria-label="排房日曆"><b>{date(start).getUTCMonth()+1}{start < 1 && end > 0 && '–10'}</b> 月 <small>2026</small></h1>
-            <div className="td-pagination">
-              <button disabled={start === -2} aria-label={compact ? '前三天' : '上一週'} onClick={() => move(offset - size)}><ChevronLeft size={18}/></button>
-              <button onClick={() => move(0)}>今天</button>
-              <button disabled={end === lastNight} aria-label={compact ? '後三天' : '下一週'} onClick={() => move(offset + size)}><ChevronRight size={18}/></button>
-            </div>
-          </> : <h1>{tabs[tab]}</h1>}
-          <div className="td-actions">
-            <select aria-label="篩選房型" value={filter} onChange={e => setFilter(+e.target.value)}>
-              <option value={0}>全部房型</option>
-              {types.map(t => <option value={t.floor} key={t.floor}>{t.name}</option>)}
-            </select>
-            <button className="td-primary" onClick={newVisit}><Plus size={18}/>新增訂房</button>
+        {state.day > lastNight ? (
+          <button className="td-primary" onClick={() => open({ type: 'reset' })}>
+            還原首日
+          </button>
+        ) : (
+          <button
+            className="td-primary"
+            onClick={() => open({ type: 'new', room: first?.no ?? 201, from: state.day })}
+          >
+            <Plus size={17} />
+            新增訂房
+          </button>
+        )}
+      </header>
+      <nav aria-label="旅宿功能">
+        {(Object.keys(sections) as View[]).map((key) => (
+          <button key={key} aria-current={key === view ? 'page' : undefined} onClick={() => go(key)}>
+            {sections[key]}
+          </button>
+        ))}
+        <button onClick={() => open({ type: 'advance' })}>交班</button>
+      </nav>
+      <main key={revision + '-' + view} className="td-main">
+        {(message || error) && !panel && (
+          <div className="td-result" role={error ? 'alert' : 'status'}>
+            {error || message}
+            <button
+              aria-label="關閉訊息"
+              onClick={() => {
+                warn('')
+                say('')
+              }}
+            >
+              <X size={16} />
+            </button>
           </div>
-        </div>
-        {tab === 0 && <>
-          <Calendar days={days} roomsShown={shown} visits={visits} open={open} reserve={reserve}/>
-          <div className="td-legend">
-            {(['in','arriving','booked','out'] as const).map(s => <span key={s}><i className={'td-'+s}/>{labels[s]}</span>)}
-            <p>點選空格可新增訂房</p>
-          </div>
-        </>}
-        {tab === 1 && <section className="td-list">
-          <label><Search size={18}/><input type="search" value={term} onChange={e => search(e.target.value)}
-            aria-label="搜尋訂房" placeholder="搜尋旅客、房號或訂單編號"/></label>
-          {records.map(v => <button key={v.id} className="td-record" onClick={() => open(v)}>
-            <span>{v.name}<small>#{v.id}　·　{v.room} 房</small></span>
-            <span>{shortDate(v.from)} – {shortDate(v.to)}<small>{v.guests} 位 · {v.to - v.from} 晚</small></span>
-            <span className="td-amount">{currency(price(v))}</span>
-            <span className={'td-tag td-'+status(v)}>{labels[status(v)]}</span>
-            <ChevronRight size={16}/>
-          </button>)}
-          {!records.length && <p className="td-empty">沒有符合條件的訂房紀錄</p>}
-        </section>}
-        {tab === 2 && <section className="td-list">
-          {shown.map(r => {
-            const current = occupant(visits, r.no)
-            const next = visits.find(v => v.room === r.no && status(v) === 'arriving')
-            return <div key={r.no} className="td-service">
-              <span><b>{r.no}</b><small>{r.name}</small></span>
-              <span>{current ? current.name : '空房'}<small>{next ? next.name+' 預計入住' : '今日無新入住'}</small></span>
-              {current ? <button className="td-link" onClick={() => open(current)}>入住中 <ArrowUpRight size={14}/></button>
-                : dirty.includes(r.no) ? <button className="td-primary" onClick={() => clean(r.no)}>完成清掃</button>
-                : <span className="td-link"><Check size={16}/>已清潔</span>}
-            </div>
-          })}
-        </section>}
-      </div>
-      <Summary key={resetCount} visits={visits} open={open}/>
-    </main>
-    {panel && <Modal title={panel.mode === 'new' ? '新增訂房' : panel.mode === 'reset' ? '重設示範' :
-      panel.mode === 'cancel' ? '取消訂房' : '訂房詳情'} close={close}>
-      {panel.mode === 'new' && <Reserve panel={panel} visits={visits} save={save}/>}
-      {panel.mode === 'reset' && <>
-        <p>還原 10 月 7 日的示範資料？本次訂房與房務變更會一併清除。</p>
-        <button className="td-primary" onClick={reset}>確認重設</button>
-      </>}
-      {panel.mode === 'cancel' && <>
-        <p>確定取消 {panel.visit.name} 的 {panel.visit.room} 房預訂？取消後會釋出房晚。</p>
-        <button className="td-primary" onClick={() => update(panel.visit, 'cancelled')}>確認取消訂房</button>
-      </>}
-      {selected && <>
-        <div className="td-identity"><span>{selected.name}<small>#{selected.id}</small></span>
-          <span className={'td-tag td-'+status(selected)}>{labels[status(selected)]}</span>
-        </div>
-        <dl>
-          <div><dt>房間</dt><dd>{selected.room} · {roomByNo(selected.room).name}</dd></div>
-          <div><dt>入住期間</dt><dd>{shortDate(selected.from)} – {shortDate(selected.to)}（{selected.to-selected.from} 晚）</dd></div>
-          <div><dt>人數及床型</dt><dd>{selected.guests} 位 · {roomByNo(selected.room).beds}</dd></div>
-          <div><dt>旅客備註</dt><dd>{selected.note || '無特殊需求'}</dd></div>
-        </dl>
-        <div className="td-charge">房費合計 <strong>{currency(price(selected))}</strong></div>
-        {status(selected) === 'arriving' && (prior ? <>
-          <p className="td-warning">前一組旅客尚未退房。</p><button className="td-primary" onClick={() => open(prior)}>查看待退房訂單</button>
-        </> : dirty.includes(selected.room) ? <>
-          <p className="td-warning">此房尚未清潔，請先確認清掃完成。</p>
-          <button className="td-primary" onClick={() => clean(selected.room)}><Sparkles size={17}/>完成清掃</button>
-        </> : <button className="td-primary" onClick={() => update(selected,'in')}><KeyRound size={17}/>辦理入住</button>)}
-        {selected.state === 'in' && (selected.to === today ?
-          <button className="td-primary" onClick={() => update(selected,'out')}><LogOut size={17}/>辦理退房</button> :
-          <p>預計 {shortDate(selected.to)} 上午 11 點退房</p>)}
-        {status(selected) === 'booked' && <p>預訂成立，入住當日可辦理入住。</p>}
-        {selected.state === 'booked' && <button className="td-cancel" onClick={() => setPanel({mode:'cancel', visit:selected})}>取消訂房</button>}
-      </>}
-    </Modal>}
-    {message && <div role="status" className="td-toast"><Check size={17}/>{message}</div>}
-  </div>
+        )}
+        {view === 'calendar' ? (
+          <Calendar {...work} />
+        ) : view === 'service' ? (
+          <Service {...work} />
+        ) : view === 'folio' ? (
+          <Folio key={stay.id} {...work} />
+        ) : (
+          <Front {...work} />
+        )}
+      </main>
+      {panel && <Sheet {...work} panel={panel} error={error} close={close} reset={reset} />}
+    </div>
+  )
 }
