@@ -196,7 +196,13 @@ export default function Orders() {
                   onChange={(e) => go('list', undefined, filter, e.target.value, true)}
                 />
                 {q && (
-                  <button aria-label="清除搜尋" onClick={() => go('list', undefined, filter, '', true)}>
+                  <button
+                    aria-label="清除搜尋"
+                    onClick={() => {
+                      go('list', undefined, filter, '', true)
+                      input.current?.focus()
+                    }}
+                  >
                     <X size={17} />
                   </button>
                 )}

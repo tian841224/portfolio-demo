@@ -197,24 +197,39 @@
   right: 2px;
 }
 .pi-search {
-  gap: 8px;
+  position: relative;
+  gap: 0;
   font-size: 14px;
   background: #f4f4f2;
   color: var(--ash);
-  height: 43px;
-  padding: 0 11px;
-  border: 1px solid transparent;
+  min-height: 44px;
   border-radius: 5px;
   margin-top: 12px;
 }
 .pi-search:focus-within {
-  border-color: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.pi-search > svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+.pi-search button {
+  flex: 0 0 44px;
+  min-height: 44px;
+}
+.pi-search button:focus-visible {
+  outline-offset: -5px;
 }
 .pi-search input {
+  padding: 0 10px 0 38px;
+  min-height: 44px;
   flex: 1;
   min-width: 0;
   color: var(--ink);
-  outline: 0;
+}
+.pi-search input:focus-visible {
+  outline: none;
 }
 .pi-search input::placeholder {
   color: var(--ash);
@@ -981,7 +996,6 @@
   }
   .pi-search {
     margin-top: 3px;
-    height: 38px;
   }
   .pi-quick {
     margin-top: 1px;

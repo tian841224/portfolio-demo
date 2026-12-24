@@ -79,3 +79,18 @@ test('篩選內完成刷退不會誤入下一單，可返回全部訂單', () =>
   expect(screen.getByText(/此訂單已移出目前篩選結果/)).toBeTruthy()
   expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('P-1082')
 })
+
+test('清除搜尋後保留狀態篩選與輸入焦點，能繼續查找單號', () => {
+  open('/?view=list&filter=待退款')
+  const input = screen.getByLabelText('搜尋訂單')
+  fireEvent.change(input, { target: { value: '不存在' } })
+  expect(screen.getByText('沒有符合的訂單')).toBeTruthy()
+  const clear = screen.getByLabelText('清除搜尋')
+  clear.focus()
+  fireEvent.click(clear)
+  expect(document.activeElement).toBe(input)
+  expect(input).toHaveProperty('value', '')
+  expect(screen.getByLabelText('訂單狀態')).toHaveProperty('value', '待退款')
+  fireEvent.change(input, { target: { value: '１０８２' } })
+  expect(within(screen.getByLabelText('訂單列表')).getByText('P-1082')).toBeTruthy()
+})
