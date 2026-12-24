@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { QRCodeSVG } from 'qrcode.react'
-import { ArrowRight, Check, CheckCheck, ChevronRight, Clock3, CookingPot, Inbox, Minus, Plus, Printer, QrCode, ShoppingBag, UserRound, Users } from 'lucide-react'
+import { ArrowRight, Check, CheckCheck, ChevronRight, Clock3, CookingPot, Inbox, Minus, Plus, Printer, QrCode, ShoppingBag, UserRound } from 'lucide-react'
 import { cost, description, line, money, ticket, totals, type Ticket } from '../../../features/pos.ts'
 import { Photo } from '../Common.tsx'
-import { areas, seats } from '../restaurant/menu.ts'
+import { areas } from '../restaurant/menu.ts'
 import type { Ctx } from './BackOffice.tsx'
-import { activeChannel, channels, clock, isCounter, minutes, prepKey, stationOf, stations, type Booking, type Channel, type Stage, type WebOrder } from './business.ts'
+import { activeChannel, channels, clock, isCounter, prepKey, stationOf, stations, type Channel, type Stage, type WebOrder } from './business.ts'
 import { Chip, Page, Panel, Switch } from './Widgets.tsx'
 
 type Props = { c: Ctx }
@@ -227,51 +227,4 @@ export function Menu({ c }: Props) {
   </Page>
 }
 
-export function Reservations({c}: Props) {
-  const {r,ops} = c
-  const [day, change] = useState('今天')
-  const [name, write] = useState('')
-  const [time, setTime] = useState('18:00')
-  const [source, choose] = useState('訂餐網站')
-  const [guests, count] = useState(2)
-  const [table, pick] = useState('')
-  const [member, identify] = useState('')
-  const today = ops.reservations.filter(b=>b.day===day).sort((a,b)=>a.time.localeCompare(b.time))
-  const available = tables.filter(t=>seats(t)>=guests && !today.some(b=>b.table===t && b.status!=='已取消' && Math.abs(minutes(time)-minutes(b.time))<90))
-  const selected = available.includes(table) ? table : available[0]
-  function set(b: Booking, status: Booking['status']) {
-    ops.reserve(ops.reservations.map(v=>v===b?{...b,status}:v))
-    if (status==='已入座') { r.seat(b.table,b.guests,b.member); c.close() }
-  }
-  const active = today.filter(b=>b.status!=='已取消')
-  return <Page title="訂位管理" note="線上與現場訂位共用桌位，每筆預留 90 分鐘。"
-    actions={<div className="op-tabs">{['今天','明天','後天'].map(d=><button key={d} aria-pressed={day===d} onClick={()=>change(d)}>{d}</button>)}</div>}>
-    <div className="op-split"><Panel title={day+' · '+active.length+' 組訂位'} actions={<span className="op-row"><Users size={16}/>{active.reduce((sum,b)=>sum+b.guests,0)} 位</span>}>
-      {today.map(b=><div key={b.id} className="op-res op-bordered">
-        <strong>{b.time}</strong><div><b>{b.name} · {b.guests} 位</b><small>{b.source}　{b.table} 桌</small></div>
-        <Chip color={b.status==='已確認'?'green':b.status==='待確認'?'orange':'gray'}>{b.status}</Chip>
-        <div className="op-actions">{['已確認','待確認'].includes(b.status) && <button className="op-text" onClick={()=>set(b,'已取消')}>取消</button>}
-          {b.status==='待確認' && <button className="op-btn" onClick={()=>set(b,'已確認')}>確認訂位</button>}
-          {b.status==='已確認' && day==='今天' && <button className="op-btn" disabled={!!r.orders[b.table]} onClick={()=>set(b,'已入座')}>{r.orders[b.table]?'桌位使用中':'入座開桌'}</button>}
-        </div>
-      </div>)}
-      {!today.length && <div className="op-blank"><Users/>尚無訂位</div>}
-    </Panel>
-    <Panel title="新增訂位"><form className="op-fields" onSubmit={e=>{
-      e.preventDefault()
-      if (!selected || !name.trim()) return
-      ops.reserve([...ops.reservations,{id:ops.reservations.length+1,day,source,name:name.trim(),time,table:selected,guests,status:'待確認',member}])
-      write('');identify('');c.setMessage('已新增 '+day+' '+time+' 訂位')
-    }}>
-      <label>來源<select value={source} onChange={e=>choose(e.target.value)}>{['訂餐網站','Google','LINE OA','電話'].filter(ch=>activeChannel(ch,r.devices)).map(ch=><option key={ch}>{ch}</option>)}</select></label>
-      <label>帶入會員<select value={member} onChange={e=>{identify(e.target.value);write(r.members.find(m=>m.id===e.target.value)?.name||'')}}>
-        <option value="">非會員</option>{r.members.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
-      <label>訂位人<input required maxLength={16} value={name} onChange={e=>{write(e.target.value);identify('')}} placeholder="顧客稱呼"/></label>
-      <div className="op-two"><label>{day}入座時間<input required type="time" value={time} onChange={e=>setTime(e.target.value)}/></label>
-        <label>人數<select value={guests} onChange={e=>count(+e.target.value)}>{[1,2,3,4,5,6].map(n=><option key={n} value={n}>{n} 位</option>)}</select></label></div>
-      <label>可選桌位<select value={selected||''} onChange={e=>pick(e.target.value)}>{available.map(t=><option key={t} value={t}>{t} 桌 · {seats(t)} 人座</option>)}</select></label>
-      {!selected && <small>這個時段已滿，請調整人數或時間。</small>}
-      <button className="op-btn main" disabled={!selected||!name.trim()}><Plus size={16}/>新增訂位</button>
-    </form></Panel></div>
-  </Page>
-}
+export { Reservations } from '../restaurant/Host'

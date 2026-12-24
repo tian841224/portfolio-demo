@@ -1,6 +1,7 @@
 import { cost, totals, type Ticket, type Line } from '../../../features/pos'
 import { stations, prepKey, stationOf } from '../admin/business'
 import { areas, initial, seats } from './menu'
+import { validBookings } from './reservations'
 
 export const courses = ['前菜', '主菜', '飲品甜點'] as const
 export type Course = (typeof courses)[number]
@@ -129,10 +130,7 @@ export function validate(data: Record<string, unknown>) {
     !tables.includes(String(data.active)) ||
     !data.sumiArrivals ||
     typeof data.sumiArrivals !== 'object' ||
-    !Array.isArray(data.reservations) ||
-    !data.reservations.every(
-      (b) => typeof b.name === 'string' && typeof b.time === 'string' && tables.includes(b.table),
-    ) ||
+    !validBookings(data) ||
     new Set(batches.map((b) => b.number)).size !== batches.length
   )
     return false

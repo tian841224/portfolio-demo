@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { cost, description, money, totals } from '../../../features/pos'
 import { Photo, Stepper } from '../Common'
+import { current, turns } from './reservations'
 import { seats } from './menu'
 import { all, courses, forSeat, seatName, split, status, type Check, type Dish } from './service'
 import type { Desk, WithCheck } from './RestaurantPage'
@@ -53,9 +54,8 @@ function DishRow({ desk, line }: { desk: WithCheck; line: Dish }) {
 }
 export function CheckPanel({ desk }: { desk: Desk }) {
   const { r, order, go, view, batches, ops } = desk
-  const next = ops.reservations
-    .filter((b) => b.table === r.active && b.day === '今天' && ['待確認', '已確認'].includes(b.status))
-    .sort((a, b) => a.time.localeCompare(b.time))[0]
+  const next = turns(desk.reception).find((b) => b.table === r.active)
+  const soon = current(desk.reception).some((b) => b.table === r.active)
   const paid = order && r.history.filter((h) => h.ticket.number.startsWith(order.number + '-'))
   const sent = order?.lines.filter((l) => l.batch).length || 0
   const ready = order?.lines.filter((l) => status(l, batches, ops.prepared) === '已出餐').length || 0
@@ -88,6 +88,7 @@ export function CheckPanel({ desk }: { desk: Desk }) {
               ? next.time + '　' + next.name + ' · ' + next.guests + ' 位 · ' + next.status
               : '尚未開桌'}
           </h3>
+          {next && !soon && <p>本輪可開桌，請於下一場前結清。</p>}
           {next && (
             <button disabled={!r.access.can('booking')} onClick={() => desk.admin('bookings')}>
               查看訂位

@@ -1,16 +1,9 @@
 import { useState } from 'react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarDays,
-  Check,
-  ChevronRight,
-  CookingPot,
-  Plus,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronRight, CookingPot, Plus } from 'lucide-react'
 import { description, money, totals } from '../../../features/pos'
 import { NoResults, Photo, SearchField } from '../Common'
 import { stations } from '../admin/business'
+import { current, turns } from './reservations'
 import { areas, seats } from './menu'
 import { courses, seatName, stationJobs, status } from './service'
 import type { Desk, WithCheck } from './RestaurantPage'
@@ -36,11 +29,8 @@ export function Floor({ desk }: { desk: Desk }) {
   const floor = areas[0].includes(r.active) ? 0 : 1
   const tables = areas[floor]
   const dining = tables.filter((id) => orders[id])
-  const reservations = ops.reservations
-    .filter(
-      (b) => b.day === '今天' && tables.includes(b.table) && ['待確認', '已確認'].includes(b.status),
-    )
-    .sort((a, b) => a.time.localeCompare(b.time))
+  const today = turns(desk.reception).filter((b) => tables.includes(b.table))
+  const reservations = current(desk.reception).filter((b) => tables.includes(b.table))
   return (
     <>
       <div className="sumi-title">
@@ -60,12 +50,11 @@ export function Floor({ desk }: { desk: Desk }) {
       <div className="sumi-legend">
         <span>
           空桌{' '}
-          <b>
-            {tables.filter((id) => !orders[id] && !reservations.some((b) => b.table === id)).length}
-          </b>
+          <b>{tables.filter((id) => !orders[id] && !reservations.some((b) => b.table === id)).length}</b>
         </span>
         <span>
-          訂位 <b>{reservations.length}</b>
+          訂位{' '}
+          <b>{tables.filter((id) => !orders[id] && reservations.some((b) => b.table === id)).length}</b>
         </span>
         <span>
           用餐 <b>{dining.length} 桌</b>
@@ -99,7 +88,7 @@ export function Floor({ desk }: { desk: Desk }) {
                   : check
                     ? '已開桌'
                     : b
-                      ? b.time + ' 訂位'
+                      ? b.time + (b.status === '保留中' || b.status === '候補中' ? ' 保留' : ' 訂位')
                       : ''
             return (
               <button
@@ -132,7 +121,7 @@ export function Floor({ desk }: { desk: Desk }) {
           <div className="sumi-entrance">入 口</div>
         </div>
       </div>
-      {!!reservations.length && (
+      {!!today.length && (
         <button
           className="sm-reserved"
           disabled={!r.access.can('booking')}
@@ -141,7 +130,7 @@ export function Floor({ desk }: { desk: Desk }) {
           <CalendarDays size={17} />
           <span>今日訂位</span>
           <span className="sm-next-tables">
-            {reservations.map((b) => b.time + ' ' + b.name + ' ' + b.table).join('　・　')}
+            {today.map((b) => b.time + ' ' + b.name + ' ' + b.table).join('　・　')}
           </span>
           <ChevronRight size={17} />
         </button>

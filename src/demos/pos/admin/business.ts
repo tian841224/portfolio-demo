@@ -78,7 +78,8 @@ export type Devices = typeof connected
 export function activeChannel(ch: string, devices: Devices) {
   return devices[ch as keyof Devices] !== false
 }
-export type Booking = { id: number, day: string, time: string, name: string, guests: number, source: string, table: string, status: '待確認' | '已確認' | '已入座' | '已取消', member?: string }
+export type Booking = { id: number, day: string, time: string, name: string, guests: number, source: string, table: string, status: '待確認' | '已確認' | '已入座' | '已取消' | '已結清' | '候補中' | '保留中' | '已失效' | '未到店',
+  member?: string, guestSite?: boolean, area?: string, until?: number }
 export const bookings: Booking[] = [
   { id: 1, day: '今天', time: '12:30', name: '林以安', guests: 2, source: 'Google', table: 'A02', status: '已確認', member: 'M0128' },
   { id: 2, day: '今天', time: '13:00', name: '黃小姐', guests: 4, source: 'LINE OA', table: 'A04', status: '待確認' },

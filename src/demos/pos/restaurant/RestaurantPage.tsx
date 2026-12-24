@@ -6,6 +6,7 @@ import {
   CalendarDays,
   Check,
   ClipboardList,
+  Clock3,
   CookingPot,
   Inbox,
   LayoutDashboard,
@@ -13,12 +14,12 @@ import {
 import { cost, money, totals, type Product, type Ticket } from '../../../features/pos'
 import { useRegister, type Register } from '../useRegister'
 import { TillSession, useTillState } from '../TillSession'
-import { Clock, DemoBar, Modal, Photo, RegisterActions, Stepper } from '../Common'
+import { DemoBar, Modal, Photo, RegisterActions, Stepper } from '../Common'
 import { Dialogs } from '../Dialogs'
 import { useOperations } from '../admin/useOperations'
 import { StoreOffice } from '../admin/BackOffice'
 import { seeds } from '../admin/data'
-import type { Section } from '../admin/business'
+import { minutes, type Section } from '../admin/business'
 import { navigation } from '../admin/sections'
 import { seats } from './menu'
 import {
@@ -41,15 +42,31 @@ import {
 } from './service'
 import { Floor, Menu, Kitchen, Waves } from './Rooms'
 import { CheckPanel, PaymentSplit } from './CheckPanel'
+import {
+  start as opening,
+  meal,
+  end,
+  current,
+  zone,
+  clockAt,
+  canSeat,
+  change as updateBooking,
+  advanceTo,
+  type Reception,
+} from './reservations'
+import { ReceptionContext } from './Reception'
+import { Guest } from './Guest'
 import './restaurant.css'
+import './dining.css'
 
-const screens = ['floor', 'menu', 'bill', 'split', 'kitchen', 'admin'] as const
+const screens = ['floor', 'menu', 'bill', 'split', 'kitchen', 'admin', 'reserve', 'mine'] as const
 type View = (typeof screens)[number]
 export type Desk = {
   r: Register
   order?: Table
   orders: Record<string, Table>
   ops: ReturnType<typeof useOperations>
+  reception: Reception
   batches: Batch[]
   go: (v: View, id?: string) => void
   admin: (tab: Section) => void
@@ -150,6 +167,8 @@ function Restaurant({ reset }: { reset: () => void }) {
   })
   const ops = useOperations(seeds.restaurant, r)
   const [arrivals, link] = useTillState<Record<string, number>>('sumiArrivals', {})
+  const [now, tick] = useTillState('sumiClock', opening)
+  const [departures, leaveBy] = useTillState<Record<string, number>>('sumiDue', {})
   // Keep the current table attached to one reservation, not every guest previously seated there today.
   const reserve: typeof ops.reserve = (change) => {
     const reservations = typeof change === 'function' ? change(ops.reservations) : change
@@ -157,7 +176,10 @@ function Restaurant({ reset }: { reset: () => void }) {
       (b) =>
         b.status === '已入座' && !ops.reservations.some((v) => v.id === b.id && v.status === '已入座'),
     )
-    if (entry) link({ ...arrivals, [entry.table]: entry.id })
+    if (entry) {
+      link({ ...arrivals, [entry.table]: entry.id })
+      leaveBy({ ...departures, [entry.table]: minutes(entry.time) + meal })
+    }
     ops.reserve(reservations)
   }
   const [batches, update] = useTillState<Batch[]>('sumiBatches', [])
@@ -167,9 +189,26 @@ function Restaurant({ reset }: { reset: () => void }) {
   const [preview, route] = useState<URLSearchParams>()
   const params = preview || url
   const orders = r.orders as Record<string, Table>
+  const reception: Reception = {
+    now,
+    bookings: ops.reservations,
+    occupied: Object.fromEntries(
+      Object.keys(orders).map((id) => [id, departures[id] ?? opening + meal]),
+    ),
+    advance(to) {
+      if (!r.access.can('booking') || !Number.isInteger(to) || to <= now || to > end) return
+      tick(to)
+      ops.reserve(advanceTo(ops.reservations, to))
+    },
+    guest: () => visit({ view: 'mine' }),
+  }
+  const upcoming = current(reception)
   const selection = params.get('table')
   const requested = screens.find((v) => v === params.get('view')) || 'floor'
-  const active = requested !== 'admin' && selection && tables.includes(selection) ? selection : r.active
+  const active =
+    !['admin', 'reserve', 'mine'].includes(requested) && selection && tables.includes(selection)
+      ? selection
+      : r.active
   const order = orders[active] as Table | undefined
   const view =
     (!order && (requested === 'menu' || requested === 'split')) ||
@@ -252,7 +291,8 @@ function Restaurant({ reset }: { reset: () => void }) {
     if (bill.remaining) remaining[active] = bill.remaining
     else {
       delete remaining[active]
-      unlink()
+      const id = unlink()
+      if (id) ops.reserve(ops.reservations.map((b) => (b.id === id ? { ...b, status: '已結清' } : b)))
     }
     r.setOrders(remaining)
     divide([])
@@ -270,41 +310,37 @@ function Restaurant({ reset }: { reset: () => void }) {
       warn('仍有餐點指定較高席次。請先調整未送的餐點，或保留已送餐點的席次。')
       return
     }
-    const reservation =
-      !order &&
-      ops.reservations
-        .filter(
-          (b) => b.day === '今天' && b.table === active && ['已確認', '待確認'].includes(b.status),
-        )
-        .sort((a, b) => a.time.localeCompare(b.time))[0]
+    const reservation = !order && upcoming.find((b) => b.table === active)
     if (reservation) {
-      if (
-        !r.access.can('booking') ||
-        reservation.status !== '已確認' ||
-        guests !== reservation.guests
-      ) {
-        r.show(null)
-        warn(
-          !r.access.can('booking')
-            ? '這桌已有訂位，請由有訂位權限的人員處理。'
-            : reservation.status === '待確認'
-              ? '請先在訂位管理確認或取消這筆訂位。'
-              : '這桌為 ' +
-                reservation.name +
-                ' 預留 ' +
-                reservation.guests +
-                ' 位。請以訂位人數開桌，或到訂位管理調整。',
-        )
-        return
-      }
-      reserve(ops.reservations.map((b) => (b === reservation ? { ...b, status: '已入座' } : b)))
-      r.seat(active, guests, reservation.member)
+      const b = reservation
       r.show(null)
-    } else r.openTable(guests)
+      if (!r.access.can('booking')) return warn('這桌已有訂位，請由有訂位權限的人員處理。')
+      if (b.status === '待確認') return warn('請先在訂位管理確認或取消這筆訂位。')
+      if (b.status !== '已確認') return warn('這桌已為候補客人保留，請先在訂位管理查看通知狀態。')
+      if (!canSeat(reception, b)) return warn(b.time + ' 開始入座，可從訂位管理推進示範時間。')
+      if (guests !== b.guests)
+        return warn('這桌為 ' + b.name + ' 預留 ' + b.guests + ' 位。請以訂位人數開桌。')
+      reserve(updateBooking(reception, b, '已入座'))
+      r.seat(active, guests, b.member)
+    } else {
+      if (!order) leaveBy({ ...departures, [active]: now + meal })
+      else if (arrivals[active] && order.guests !== guests) {
+        if (!r.access.can('booking')) {
+          r.show(null)
+          return warn('這桌由訂位帶入，請由有訂位權限的人員調整人數。')
+        }
+        ops.reserve(ops.reservations.map((b) => (b.id === arrivals[active] ? { ...b, guests } : b)))
+      }
+      r.openTable(guests)
+    }
     if (!order) start()
     if (seat > guests) pick(0)
   }
   function unlink(to?: string) {
+    const dueTimes = { ...departures }
+    if (to) dueTimes[to] = reception.occupied[active]
+    delete dueTimes[active]
+    leaveBy(dueTimes)
     const linked = { ...arrivals }
     const id = linked[active]
     delete linked[active]
@@ -315,7 +351,13 @@ function Restaurant({ reset }: { reset: () => void }) {
   function cancelTable() {
     if (!order || order.parts || order.lines.some((l) => l.batch) || !r.access.can('cancel')) return
     const id = unlink()
-    if (id) ops.reserve(ops.reservations.map((b) => (b.id === id ? { ...b, status: '已確認' } : b)))
+    if (id)
+      ops.reserve(
+        advanceTo(
+          ops.reservations.map((b) => (b.id === id ? { ...b, status: '已確認' } : b)),
+          now,
+        ),
+      )
     r.leaveCurrent()
     go('floor')
   }
@@ -332,7 +374,10 @@ function Restaurant({ reset }: { reset: () => void }) {
     orders,
     batches,
     ops,
+    reception,
     move: () => {
+      if (arrivals[active] && !r.access.can('booking'))
+        return warn('這桌由訂位帶入，請由有訂位權限的人員協助轉桌。')
       select('')
       transfer(true)
     },
@@ -346,10 +391,7 @@ function Restaurant({ reset }: { reset: () => void }) {
     admin,
     send: fireCourse,
   }
-  const blocked = (id: string) =>
-    ops.reservations.some(
-      (b) => b.day === '今天' && b.table === id && ['待確認', '已確認'].includes(b.status),
-    )
+  const blocked = (id: string) => upcoming.some((b) => b.table === id)
   const locations = tables.filter(
     (id) => !orders[id] && seats(id) >= (order?.guests || 0) && !blocked(id),
   )
@@ -360,7 +402,12 @@ function Restaurant({ reset }: { reset: () => void }) {
     r.setOrders(moved.orders)
     update(moved.batches)
     const id = unlink(target)
-    if (id) ops.reserve(ops.reservations.map((b) => (b.id === id ? { ...b, table: target } : b)))
+    if (id)
+      ops.reserve(
+        ops.reservations.map((b) =>
+          b.id === id ? { ...b, table: target, guests: order.guests ?? b.guests, area: zone(target) } : b,
+        ),
+      )
     go(view, target)
   }
   const office: Register = {
@@ -370,9 +417,28 @@ function Restaurant({ reset }: { reset: () => void }) {
     orders: page === 'kitchen' ? Object.fromEntries(batches.map((t) => [t.number, t])) : orders,
   }
   const shell = !['kitchen', 'split', 'admin'].includes(view)
+  if (view === 'mine' || view === 'reserve') {
+    return (
+      <Guest
+        reception={reception}
+        register={r}
+        mine={view === 'mine'}
+        editId={Number(params.get('edit')) || undefined}
+        save={ops.reserve}
+        switchTo={(v, id) => visit(id ? { view: v, edit: String(id) } : { view: v })}
+        host={() => (r.access.can('booking') ? admin('bookings') : visit({ view: 'floor' }))}
+        reset={reset}
+      />
+    )
+  }
   return (
     <div className="pos pos-restaurant" data-view={view}>
       <DemoBar register={r} onReturn={adminVisible ? () => visit({ view: 'floor' }) : undefined}>
+        {!adminVisible && (
+          <button className="sm-guest-site" onClick={() => visit({ view: 'reserve' })}>
+            顧客訂位
+          </button>
+        )}
         <a
           href={import.meta.env.BASE_URL + 'POS-Layouts.html'}
           target="_blank"
@@ -382,13 +448,15 @@ function Restaurant({ reset }: { reset: () => void }) {
           <BookOpen size={13} />
         </a>
       </DemoBar>
-      <StoreOffice
-        kind="restaurant"
-        r={office}
-        ops={{ ...ops, reserve }}
-        visible={adminVisible}
-        close={() => visit({ view: 'floor' })}
-      />
+      <ReceptionContext.Provider value={reception}>
+        <StoreOffice
+          kind="restaurant"
+          r={office}
+          ops={{ ...ops, reserve }}
+          visible={adminVisible}
+          close={() => visit({ view: 'floor' })}
+        />
+      </ReceptionContext.Provider>
       {!adminVisible && (
         <>
           <header className="sumi-head">
@@ -423,7 +491,10 @@ function Restaurant({ reset }: { reset: () => void }) {
               <RegisterActions register={r} openAdmin={() => admin('overview')} size={18} />
             </nav>
             <span>信義店</span>
-            <Clock />
+            <time className="pos-clock" title="示範時間">
+              <Clock3 size={16} />
+              {clockAt(now)}
+            </time>
           </header>
           {error && (
             <button role="alert" className="sm-error" onClick={() => warn('')}>

@@ -46,7 +46,7 @@
 | `#/demos/dashboard/roster` | 班刻 ROTA 的雙週排班、上下班打卡、特休、同事代班、店長簽核、缺卡補登及工時 CSV |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、今日櫃檯、訂房紀錄、住宿帳務與房務管理 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的點餐收銀、咖啡吧和烘焙台、取餐看板、交易與店務管理 |
-| `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、訂位入座、分道出單、轉桌、廚房與依席分帳 |
+| `#/demos/pos/restaurant` | 澄川 SUMI 的顧客選桌、候補、店家接待、雙樓層桌位、分道出單、轉桌、廚房與依席分帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的尺碼庫存、條碼、調貨點收與退換貨 |
 | `#/demos/pos/salon` | LUNE 髮藝的顧客預約、設計師日程、加購與服務紀錄、回訪及抽成結算 |
 | `#/demos/booking/railpass` | 米徑 Railpass 的站序與時刻表、來回配位、指定座位、改票及退票 |
@@ -109,7 +109,7 @@
 從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（如 LUNE、光序影院、米徑）。五款門市系統都有範例訂單，手機版由底部按鈕展開明細。操作使用虛構範例，重設只影響當前展示。
 
 - **日隅咖啡 hibi** 預開 A028 內用和 A027 暫存兩筆單。從照片加料或按 ＋ 加入標準配方，結帳後由[製作台](https://portfolio.tian1224.com/#/demos/pos/cafe?view=bar)分站完成，再看顧客端大字取餐號。選「模擬尖峰」可加入三筆已收款訂單。[操作示例](src/demos/pos/cafe/README.md)整理收銀、分站出餐與交班。
-- **澄川 SUMI** 從 [A03 桌](https://portfolio.tian1224.com/#/demos/pos/restaurant?view=bill&table=A03) 送出前菜，轉到 D04 後從廚房回看同一份桌帳。依席次或數量分帳，可接續加點並查閱前一筆收據。另見[桌邊服務流程及設計參考](src/demos/pos/restaurant/README.md)。
+- **澄川 SUMI** 進入 [顧客訂位](https://portfolio.tian1224.com/#/demos/pos/restaurant?view=reserve) 選擇座席、加入候補或修改時間，再由店家確認到場。另可從 [A03 桌](https://portfolio.tian1224.com/#/demos/pos/restaurant?view=bill&table=A03) 送出前菜，轉到 D04 後從廚房回看同一份桌帳。依席次或數量分帳，可接續加點並查閱前一筆收據。另見[桌邊服務流程及設計參考](src/demos/pos/restaurant/README.md)。
 - **OUTLINE 選物** 以[尺碼矩陣](https://portfolio.tian1224.com/#/demos/pos/retail)比較各顏色的現貨和預留量。缺貨可向中山倉調入，點收後再加入銷售單。從交易紀錄分次退貨、換款或換尺寸，同款保留原實付價格和點數。
 - **LUNE 髮藝** 在[顧客預約](https://portfolio.tian1224.com/#/demos/pos/salon?view=client)選服務、設計師和時間，再從櫃檯改期。現場加購護理會重新檢查後續預約，結帳後可從服務紀錄接續安排回訪。[排班與抽成規則](src/demos/pos/salon/README.md)說明操作範例與設計參考。
 - **日日堡 BUN DAY** 從[套餐自助機](https://portfolio.tian1224.com/#/demos/pos/kiosk)替換配餐和飲料，收款後切換到[出餐站](https://portfolio.tian1224.com/#/demos/pos/kiosk?view=station)。可以模擬午餐尖峰，按單或按工作站製作，再到看板叫號。
