@@ -41,7 +41,7 @@ function liveSales(receipts: Receipt[]) {
     guests += ticket.guests ?? totals(ticket).count
     for (const entry of ticket.lines) {
       const [qty, amount] = items.get(entry.item.name) ?? [0, 0]
-      items.set(entry.item.name, [qty + entry.qty, amount + cost(entry)])
+      items.set(entry.item.name, [qty + (entry.item.price < 0 ? -entry.qty : entry.qty), amount + cost(entry)])
     }
   }
   return { hours, items, total, cash, mobile, guests }
@@ -67,13 +67,19 @@ export function useOffice() {
   return useState<boolean | null>(() => new URLSearchParams(search).get('view') === 'admin' ? true : null)
 }
 
-type OfficeProps = { kind: Kind, r: Register, salon?: SalonModel, close: () => void, visible?: boolean }
+interface Supply {
+  items: StockItem[]
+  moves: Movement[]
+  reserved: (id: string) => number
+  save: (moves: Movement[]) => void
+}
+type OfficeProps = { kind: Kind, r: Register, supply?: Supply, salon?: SalonModel, close: () => void, visible?: boolean }
 export function BackOffice(props: OfficeProps) {
   const ops = useOperations(seeds[props.kind], props.r)
   return <StoreOffice {...props} ops={ops} />
 }
 
-export function StoreOffice({ kind, r, close, salon, visible = true, ops }: OfficeProps & {ops: ReturnType<typeof useOperations>}) {
+export function StoreOffice({ kind, r, close, salon, supply, visible = true, ops }: OfficeProps & {ops: ReturnType<typeof useOperations>}) {
   const badgePrefix = useId()
   const { history: receipts, access, section: requested, go: setTab } = r
   const tab = access.allowed(requested) ? requested : 'access'
@@ -100,7 +106,7 @@ export function StoreOffice({ kind, r, close, salon, visible = true, ops }: Offi
     select(item)
     setTab('stock')
   }
-  const seed = { ...seeds[kind], staff: access.staff }
+  const seed = { ...seeds[kind], staff: access.staff, stock: supply?.items ?? seeds[kind].stock }
   const live = liveSales(receipts)
   const [moves, setMoves] = useTillState<Movement[]>('moves', [])
   const [message, setMessage] = useState('')
@@ -114,7 +120,7 @@ export function StoreOffice({ kind, r, close, salon, visible = true, ops }: Offi
     const qty = sale.usage?.[item.id]
     return qty ? [{ time: sale.time, kind: '出貨' as const, automatic: true, item, qty: +qty.toFixed(3), note: '配方扣料 #' + sale.ticket.number }] : []
   }))
-  const ledger = [...moves, ...used].sort((a,b) => Date.parse(b.time) - Date.parse(a.time))
+  const ledger = supply?.moves ?? [...moves, ...used].sort((a,b) => Date.parse(b.time) - Date.parse(a.time))
   const stockOf = (item: StockItem) => +(item.stock + ledger.filter(m => m.item.id === item.id)
     .reduce((sum, m) => sum + (m.kind === '進貨' ? m.qty : -m.qty), 0)).toFixed(3)
   const hours = seed.hours.map((value, i) => value + live.hours[i])
@@ -148,7 +154,7 @@ export function StoreOffice({ kind, r, close, salon, visible = true, ops }: Offi
     if (main.current) main.current.scrollTop = 0
   }, [tab])
 
-  const ctx: Ctx = { salon,r, ops, close, mobile: live.mobile, roles: access.roleOf, kind, report, restock, seed, hours, revenue, orders, guests, average, change, cashShare, ranked, low, slot, days, today, receipts, moves: ledger, stockOf, setTab, setMoves: rows => setMoves(rows.filter(m=>!m.automatic)), setMessage }
+  const ctx: Ctx = { salon,r, ops, close, mobile: live.mobile, roles: access.roleOf, kind, report, restock, seed, hours, revenue, orders, guests, average, change, cashShare, ranked, low, slot, days, today, receipts, moves: ledger, stockOf, setTab, setMoves: rows => (supply?.save ?? setMoves)(rows.filter(m=>!m.automatic)), setMessage }
   const active = tab === 'reports' && reportType === 'detail' ? 'detail' : tab
   return <div className={'adm' + (compact ? ' is-compact' : '')} hidden={!visible}>
     <nav className="adm-nav" aria-label="後台功能">
@@ -189,8 +195,8 @@ export function StoreOffice({ kind, r, close, salon, visible = true, ops }: Offi
       <button className="adm-collapse" onClick={() => setCompact(!compact)} aria-label={compact ? '展開選單' : '收合選單'}>
         {compact ? <PanelLeftOpen size={17}/> : <PanelLeftClose size={17}/>}<span>收合選單</span>
       </button>
-      <button className="adm-account" aria-label="管理人員權限" onClick={() => setTab('access')}>
-        <b>{manager.slice(0,1)}</b><span>{manager}<small>{access.role}</small></span><ChevronRight size={16}/>
+      <button className="adm-account" title={manager + '，' + access.role + '，管理人員權限'} onClick={() => setTab('access')}>
+        <b aria-hidden="true">{manager.slice(0,1)}</b><span>{manager}<small>{access.role}</small></span><ChevronRight size={16}/>
       </button>
     </nav>
     <main className="adm-main" ref={main}>
@@ -204,7 +210,7 @@ export function StoreOffice({ kind, r, close, salon, visible = true, ops }: Offi
       {tab === 'services' && salon && <Services c={ctx} s={salon}/>}
       {tab === 'overview' && <Overview c={ctx} />}
       {tab === 'reports' && <Reports c={ctx} type={['stock','moves'].includes(reportType)&&!access.can('stock')?'summary':reportType} setType={setReportType} />}
-      {tab === 'stock' && <Stock c={ctx} initial={selection} />}
+      {tab === 'stock' && <Stock c={ctx} initial={selection} reserved={supply?.reserved} />}
       {tab === 'orders' && <Orders c={ctx}/>}
       {tab === 'menu' && <Menu c={ctx}/>}
       {tab === 'bookings' && <Reservations c={ctx}/>}
@@ -308,7 +314,7 @@ function Reports({ c, type, setType }: { c: Ctx, type: ReportType, setType: (typ
   </>
 }
 
-function Stock({ c, initial }: { c: Ctx, initial?: StockItem }) {
+function Stock({ c, initial, reserved }: { c: Ctx, initial?: StockItem, reserved?: Supply['reserved'] }) {
   const { seed, low, moves, stockOf, setMoves, setMessage } = c
   const [id, setId] = useState(initial?.id ?? seed.stock[0].id)
   const [move, setMove] = useState<Move>('進貨')
@@ -317,6 +323,7 @@ function Stock({ c, initial }: { c: Ctx, initial?: StockItem }) {
   const [error, setError] = useState('')
   const item = seed.stock.find(entry => entry.id === id)!
   const have = stockOf(item)
+  const held = reserved?.(id) ?? 0
   const form = useRef<HTMLFormElement>(null)
   function pick(next: StockItem, type: Move, amount = '') {
     setId(next.id)
@@ -331,6 +338,7 @@ function Stock({ c, initial }: { c: Ctx, initial?: StockItem }) {
     const amount = Number(qty)
     if (!/^[0-9]{1,4}$/.test(qty) || amount < 1) return setError('請輸入 1 以上的整數數量')
     if (move !== '進貨' && amount > have) return setError(move + '數量不能超過現有庫存 ' + have + item.unit)
+    if (move !== '進貨' && amount > have - held) return setError('已有 ' + held + item.unit + ' 預留，可用 ' + (have - held) + item.unit)
     setMoves([{ time: stamp(), item, kind: move, qty: amount, note: note.trim() || (move === '進貨' ? item.supplier : '') }, ...moves])
     setMessage('已登錄' + move + '：' + item.name + ' ' + (move === '進貨' ? '+' : '−') + amount + item.unit)
     setQty(''); setNote(''); setError('')
@@ -345,7 +353,7 @@ function Stock({ c, initial }: { c: Ctx, initial?: StockItem }) {
             const left = stockOf(entry), state = status(entry, left)
             return <tr key={entry.id} aria-selected={entry.id === id}>
               <td>{entry.name}<small>{entry.spec} · {entry.supplier}</small></td>
-              <td><b>{left}</b> {entry.unit}</td><td>{entry.safety}</td>
+              <td><b>{left}</b> {entry.unit}{reserved && <small>預留 {reserved(entry.id)}</small>}</td><td>{entry.safety}</td>
               <td><span className={'adm-chip ' + (state === '充足' ? 'ok' : state === '偏低' ? 'warn' : 'bad')}>{state}</span></td>
               <td>{state !== '充足'
                 ? <button className="adm-link" aria-label={'補貨 ' + entry.name} onClick={() => pick(entry, '進貨', String(Math.ceil(entry.safety * 2 - left)))}>補貨</button>

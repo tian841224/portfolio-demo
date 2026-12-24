@@ -26,7 +26,7 @@
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、今日櫃檯、訂房紀錄、住宿帳務與房務管理 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的點餐收銀、咖啡吧和烘焙台、取餐看板、交易與店務管理 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、訂位入座、分道出單、轉桌、廚房與依席分帳 |
-| `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
+| `#/demos/pos/retail` | OUTLINE 選物的尺碼庫存、條碼、調貨點收與退換貨 |
 | `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
 | `#/demos/booking/railpass` | 米徑 Railpass 的站序與時刻表、來回配位、指定座位、改票及退票 |
 | `#/demos/booking/frame` | 光序影院 FRAME 的三部放映作品、27 個場次、影廳試坐、餐點加購、電子票夾與退票 |
@@ -77,7 +77,7 @@
 
 - **日隅咖啡 hibi** 預開 A028 內用和 A027 暫存兩筆單。從照片加料或按 ＋ 加入標準配方，結帳後由[製作台](https://portfolio.tian1224.com/#/demos/pos/cafe?view=bar)分站完成，再看顧客端大字取餐號。選「模擬尖峰」可加入三筆已收款訂單。[操作示例](src/demos/pos/cafe/README.md)整理收銀、分站出餐與交班。
 - **澄川 SUMI** 從 [A03 桌](https://portfolio.tian1224.com/#/demos/pos/restaurant?view=bill&table=A03) 送出前菜，轉到 D04 後從廚房回看同一份桌帳。依席次或數量分帳，可接續加點並查閱前一筆收據。另見[桌邊服務流程及設計參考](src/demos/pos/restaurant/README.md)。
-- **OUTLINE 選物** 參考 [Shopify POS 服飾門市](https://www.shopify.com/pos/clothing-shoes-store) 的款式、尺寸與條碼庫存。藍色側欄旁並排顯示銷售明細和商品清單。輸入模擬條碼 `470032` 並按 Enter 可加入 M 號工裝褲，`470013` 示範缺貨。庫存依尺寸扣除已售、暫存與目前訂單數量，未結帳的商品移除後會釋回。無須實體掃描器。
+- **OUTLINE 選物** 以[尺碼矩陣](https://portfolio.tian1224.com/#/demos/pos/retail)比較各顏色的現貨和預留量。缺貨可向中山倉調入，點收後再加入銷售單。從交易紀錄分次退貨、換款或換尺寸，同款保留原實付價格和點數。
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
 - **日日堡 BUN DAY** 從[套餐自助機](https://portfolio.tian1224.com/#/demos/pos/kiosk)替換配餐和飲料，收款後切換到[出餐站](https://portfolio.tian1224.com/#/demos/pos/kiosk?view=station)。可以模擬午餐尖峰，按單或按工作站製作，再到看板叫號。
 
@@ -100,7 +100,7 @@
 - **進出貨**：庫存清單與安全量，登錄進貨、出貨、報廢，檢查數量不得超過現有庫存，低庫存可一鍵帶入建議補貨量。
 - **店務設定**：稅別、服務費、收款方式、營業時間與人員角色權限。
 
-後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作。日隅咖啡、澄川和日日堡支援同分頁重整後接續操作。
+後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作。四款 POS 系統支援同分頁重整後接續操作。
 
 #### 門市營運與接單
 

@@ -12,11 +12,16 @@ export const members: Member[] = [
   { name: '黃宜婷', id: 'M0319', points: 16, visits: 3, spend: 3280, line: false },
   { name: '周柏宇', id: 'M0442', points: 4, visits: 1, spend: 460, line: true },
 ]
+export function reward(ticket: Ticket) {
+  // 退換貨依原單尚未退回的總額核算，避免每次部分退貨都扣到整點。
+  const meta = 'after' in ticket ? ticket.after as { pointChange?: number } : undefined
+  return meta?.pointChange ?? Math.floor(totals(ticket).total / 100)
+}
 export function profile(m: Member, receipts: Receipt[]) {
   const sales = receipts.filter(r => r.member === m.id)
   return {
-    ...m, sales, visits: m.visits + sales.length,
-    points: m.points + sales.reduce((n, r) => n + Math.floor(totals(r.ticket).total / 100), 0),
+    ...m, sales, visits: m.visits + sales.filter(s => !('after' in s.ticket)).length,
+    points: m.points + sales.reduce((n, r) => n + reward(r.ticket), 0),
     spend: m.spend + sales.reduce((n, r) => n + totals(r.ticket).total, 0),
   }
 }

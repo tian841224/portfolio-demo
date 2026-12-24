@@ -5,6 +5,7 @@
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
 | POS 系統 | [日隅咖啡 hibi](https://portfolio.tian1224.com/#/demos/pos/cafe) | 收取 A028 的 460 元，切換咖啡吧和烘焙台逐件完成。叫號後從看板回到製作台，試著重做一件可頌，再交付給顧客。 | [設計與來源](../src/demos/pos/cafe/README.md) |
+| POS 系統 | [OUTLINE 選物](https://portfolio.tian1224.com/#/demos/pos/retail) | 試掃 470013，從中山倉調入缺貨的鈷藍 L 號。點收、結帳，再從原單替換顏色或退回一件，核對可售量與會員點數。 | [設計與來源](../src/demos/pos/retail/README.md) |
 | POS 系統 | [日日堡 BUN DAY](https://portfolio.tian1224.com/#/demos/pos/kiosk) | 外帶魚排堡套餐，改雞塊與巧克力奶昔再加起司。模擬感應失敗後重試，到出餐站逐項備妥，再看 K037 從製作中移到請取餐。 | [設計與來源](../src/demos/pos/kiosk/README.md) |
 | POS 系統 | [澄川 SUMI](https://portfolio.tian1224.com/#/demos/pos/restaurant) | A03 桌先送前菜，再轉到二樓 D04。內場出餐後替第 2 席加點一份刺身，單獨結清這一席的 680 元，桌帳還剩 600 元。 | [設計與來源](../src/demos/pos/restaurant/README.md) |
 | 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 在照片點選主臥，切到「3D 漫遊」用方向鍵從床邊走回客廳。比較兩戶的月付金額，再預約、改期或取消看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |

@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Check, Copy, Headphones, History, Link2, Minus,
 import { money, totals } from '../../../features/pos.ts'
 import { Photo } from '../Common.tsx'
 import type { Ctx } from './BackOffice.tsx'
-import { activeChannel, clock, duration, hasKitchen, invoiceId, profile, type Devices as Links } from './business.ts'
+import { activeChannel, clock, duration, hasKitchen, invoiceId, profile, reward, type Devices as Links } from './business.ts'
 import { rights } from './access.ts'
 import { Chip, Csv, Page, Panel, Summary, Switch } from './Widgets.tsx'
 import { download, toCsv } from './csv.ts'
@@ -21,6 +21,7 @@ export function Members({c}: Props) {
   const clients = r.members.map(m=>profile(m,c.receipts))
   const filtered = clients.filter(m=>(m.name+m.id).toLowerCase().includes(search.trim().toLowerCase()))
   const user = filtered.find(m=>m.id===selected)||filtered[0]
+  const prior = r.members.find(m=>m.id===user?.id)
   const frequent = clients.filter(m=>m.visits>=5)
   const audience = (segment==='熟客' ? frequent : segment==='新客' ? clients.filter(m=>m.visits===1) : clients).filter(m=>m.line)
   const earned = clients.reduce((t,m)=>t+m.spend,0)
@@ -64,8 +65,8 @@ export function Members({c}: Props) {
         <div className="op-pair"><span>可用點數</span><strong>{user.points} 點</strong></div>
         <div className="op-pair">綁定 LINE OA<Switch label="綁定 LINE OA" value={user.line} toggle={line=>r.setMembers(r.members.map(m=>m.id===user.id?{...m,line}:m))}/></div>
         <h2><History size={17}/>消費紀錄</h2>
-        {user.sales.map(s=><div key={s.ticket.number} className="op-bordered op-pair"><div>{s.source||'門市'} · #{s.ticket.number}<small>{s.time}</small></div><b>{money(totals(s.ticket).total)}<small>+{Math.floor(totals(s.ticket).total/100)} 點</small></b></div>)}
-        {user.visits > user.sales.length && <div className="op-pair"><span>歷史累計 · {user.visits-user.sales.length} 次</span><b>{money(user.spend-user.sales.reduce((t,s)=>t+totals(s.ticket).total,0))}</b></div>}
+        {user.sales.map(s=><div key={s.ticket.number} className="op-bordered op-pair"><div>{s.source||'門市'} · #{s.ticket.number}<small>{s.time}</small></div><b>{money(totals(s.ticket).total)}<small>{reward(s.ticket)>0?'+':''}{reward(s.ticket)} 點</small></b></div>)}
+        {!!prior?.visits && <div className="op-pair"><span>歷史累計 · {prior.visits} 次</span><b>{money(prior.spend)}</b></div>}
         {!user.visits && <small>首次結帳時選擇此會員，即可累積點數。</small>}
       </Panel>}</div>
     </>}
