@@ -85,6 +85,15 @@
 .reset-directory { font-size: 13px; gap: 5px; margin: -12px 0 18px; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 54px clamp(20px,2vw,36px); }
 .portfolio-item a { display: block; }
+@supports (contain-intrinsic-block-size: auto 1lh) {
+  @media (max-width: 620px) and (hover: none) {
+    .portfolio-grid[data-type='identity'] .portfolio-item { min-width: 0; }
+    .portfolio-grid[data-type='identity'] .portfolio-caption :is(h2, p) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 1lh;
+    }
+  }
+}
 .portfolio-art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.07; background: #222; color: #fff; }
 .portfolio-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .portfolio-art img + img { opacity: 0; }

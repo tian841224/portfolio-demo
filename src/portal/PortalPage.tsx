@@ -204,7 +204,7 @@ export function PortalPage() {
                   <Icon name="clear" size={16} />清除所有條件
                 </button>
               )}
-              <section key={type.id} id="results" tabIndex={-1} aria-label="展示作品" className="portfolio-grid">
+              <section key={type.id} id="results" tabIndex={-1} aria-label="展示作品" className="portfolio-grid" data-type={type.id}>
                 {results.map(demo => <DemoCard key={demo.id} demo={demo} />)}
                 {!results.length && (
                   <div className="directory-empty">
