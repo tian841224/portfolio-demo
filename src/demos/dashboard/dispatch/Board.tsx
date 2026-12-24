@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -244,7 +244,7 @@ function Compare({
         </button>
         <button
           className="dx-main"
-          disabled={choice === undefined}
+          disabled={choice === undefined || !!available(tasks, choice, task)}
           onClick={() =>
             choice !== undefined && submit({ type: 'assign', id: task.id, driver: choice })
           }
@@ -272,9 +272,13 @@ function Stops({ run, current }: { run: Run; current: Task }) {
 export function Board(props: Tools) {
   const { tasks: all, task, go, show } = props
   const tasks = openTasks(all)
-  const [mode, setMode] = useState<'list' | 'assign'>()
+  const [mode, setMode] = useState<'list' | number>()
   const [choice, choose] = useState<number>()
-  const assigning = mode === 'assign' && task.driver === undefined
+  useEffect(() => {
+    setMode(undefined)
+    choose(undefined)
+  }, [task.id])
+  const assigning = mode === task.id && task.driver === undefined
   const preview = task.receipt ? undefined : assigning ? choice : task.driver
   const run = schedule(all, preview, task)
   const eta = run.stops.find((s) => s.task.id === task.id)!
@@ -379,7 +383,7 @@ export function Board(props: Tools) {
                   前往司機任務 <ArrowRight size={18} />
                 </button>
               ) : (
-                <button className="dx-main" onClick={() => setMode('assign')}>
+                <button className="dx-main" onClick={() => setMode(task.id)}>
                   指派司機 <ArrowRight size={18} />
                 </button>
               ))}

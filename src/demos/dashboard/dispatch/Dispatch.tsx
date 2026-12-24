@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 import { ClipboardList, Map, PackageCheck, Plus, RotateCcw, Truck, X } from 'lucide-react'
 import { type Command, type Tools, type View, post } from './manifest'
-import { drivers, openTasks, sample, waybill } from './work'
+import { drivers, eventsOf, openTasks, sample, type Task, waybill } from './work'
 import { schedule } from './route'
 import { WaybillForm, Dialog, ResultForm, History, Ledger } from './Ledger'
 import { Board, Driver } from './Board'
@@ -15,6 +15,14 @@ const pages = [
   ['proof', '交付紀錄', PackageCheck],
 ] as const
 type Popup = { name: Parameters<Tools['show']>[0] | 'reset'; id?: number }
+
+function driverFocus(tasks: Task[], driver: number) {
+  const next = schedule(tasks, driver).stops[0]
+  if (next) return next.task
+  return tasks
+    .filter((t) => t.driver === driver && t.receipt)
+    .sort((a, b) => eventsOf(b).at(-1)!.at - eventsOf(a).at(-1)!.at)[0]
+}
 
 export const storageKey = 'dispatch.delivery-log.2'
 function initial() {
@@ -48,13 +56,15 @@ export default function Dispatch() {
   const live = openTasks(tasks)
   const view = pages.find((p) => p[0] === params.get('view'))?.[0] ?? 'dispatch'
   const selected = tasks.find((t) => String(t.id) === params.get('id'))
-  const task =
+  const candidate =
     (view === 'dispatch' && selected?.cancelled ? undefined : selected) ??
     live.find((t) => t.driver === undefined) ??
     live[0] ??
     tasks[0]
-  const driver = Number(params.get('driver') ?? task.driver ?? 0)
+  const driver = Number(params.get('driver') ?? candidate.driver ?? 0)
   const van = drivers[driver] ? driver : 0
+  const task =
+    view === 'driver' && selected?.driver !== van ? driverFocus(tasks, van) ?? candidate : candidate
   const record = tasks.find((t) => t.id === popup?.id) ?? task
   const done = live.filter((t) => t.receipt).length
   const lastRecord = data.commands
@@ -73,11 +83,18 @@ export default function Dispatch() {
     show(undefined)
     warn('')
   }
-  function go(next: View, id = task.id, vehicle = van) {
+  function go(next: View, id?: number, vehicle = van) {
+    const requested = id === undefined ? task : tasks.find((t) => t.id === id)
+    const followRun = next === 'driver' && (requested?.driver !== vehicle || requested.receipt)
+    const target = followRun ? driverFocus(tasks, vehicle)?.id : id ?? task.id
     close()
     announce('')
     setParams(
-      { view: next, id: String(id), ...(next === 'driver' ? { driver: String(vehicle) } : {}) },
+      {
+        view: next,
+        ...(target !== undefined && { id: String(target) }),
+        ...(next === 'driver' && { driver: String(vehicle) }),
+      },
       { state: location.state },
     )
   }
