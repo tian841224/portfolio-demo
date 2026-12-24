@@ -253,23 +253,46 @@
   display: none;
 }
 .yr .yr-composer > div {
+  --inset: 12px;
+  --gutter: 10px;
+  position: relative;
   display: flex;
   align-items: end;
-  gap: 10px;
   border: 1px solid #9fac9f;
   border-radius: 12px;
-  padding: 12px;
   background: white;
 }
-.yr .yr-composer textarea {
-  display: block;
-  min-width: 0;
+.yr .yr-compose-field {
   flex: 1;
+  min-width: 0;
+  cursor: text;
+}
+/* Extend the label behind the submit button without taking over clicks on it. */
+.yr .yr-compose-field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.yr .yr-composer button {
+  position: relative;
+  margin: 0 var(--inset) var(--inset) 0;
+}
+.yr .yr-composer textarea {
+  position: relative;
+  display: block;
+  width: 100%;
   resize: vertical;
-  min-height: 59px;
-  max-height: 150px;
-  padding: 3px;
+  min-height: 83px;
+  max-height: calc(150px + 2 * var(--inset));
+  padding: calc(3px + var(--inset));
+  padding-right: calc(3px + var(--gutter));
   font-size: 16px;
+}
+.yr .yr-composer > div:has(textarea:focus-visible) {
+  outline: 2px solid #bb5d19;
+}
+.yr .yr-composer > div:has(textarea:focus-visible) textarea {
+  outline: none;
 }
 .yr .yr-composer textarea::placeholder {
   color: #66726e;
@@ -824,11 +847,11 @@
     min-height: 40px;
   }
   .yr .yr-composer > div {
-    padding: 9px;
-    gap: 5px;
+    --inset: 9px;
+    --gutter: 5px;
   }
   .yr .yr-composer textarea {
-    min-height: 46px;
+    min-height: 64px;
   }
   .yr .yr-primary {
     padding: 9px 12px;

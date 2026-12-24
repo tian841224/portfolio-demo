@@ -64,22 +64,24 @@ export function Compose({
   return (
     <div className={'yr-composer ' + (privateNote ? 'yr-private' : '')}>
       <div>
-        <textarea
-          aria-label={label}
-          id={id}
-          rows={2}
-          ref={ref}
-          maxLength={360}
-          placeholder={placeholder}
-          value={value}
-          onChange={(e) => set(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault()
-              submit()
-            }
-          }}
-        />
+        <label className="yr-compose-field" htmlFor={id}>
+          <textarea
+            aria-label={label}
+            id={id}
+            rows={2}
+            ref={ref}
+            maxLength={360}
+            placeholder={placeholder}
+            value={value}
+            onChange={(e) => set(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault()
+                submit()
+              }
+            }}
+          />
+        </label>
         <button onClick={submit} disabled={!value.trim()} className="yr-primary">
           {privateNote ? <Lock size={15} /> : <ArrowUp size={16} />}
           {label}
