@@ -38,13 +38,18 @@
 .st-search h1,.st-detail h1{font:600 clamp(34px,3.35vw,56px)/1.28 var(--st-serif);letter-spacing:.035em}
 .st-search h1{gap:18px;align-items:baseline}
 .st-search small{font:600 15px/1.4 "Manrope Variable","Noto Sans TC",sans-serif;letter-spacing:.035em;color:var(--st-fog)}
-.st-field{width:clamp(285px,29vw,465px);padding-block:0 10px;border-bottom:1.5px solid var(--st-black);gap:12px}
-.st-field:focus-within{border-color:var(--st-red);box-shadow:0 1px var(--st-red)}
-.st-field input{font-size:16px;width:0;flex:1;outline:none;background:none;min-width:0}
+.st-field{width:clamp(285px,29vw,465px);position:relative;box-shadow:inset 0 -1.5px var(--st-black)}
+.st-field:focus-within{box-shadow:inset 0 -2px var(--st-red)}
+.st-field>svg,.st-field kbd{position:absolute;pointer-events:none}
+.st-field>svg{left:0}
+.st-field input{padding:0 0 0 35px;min-height:44px;font-size:16px;width:0;flex:1;outline:none;background:none;min-width:0}
 .st-field input::-webkit-search-cancel-button{display:none}
 .st-field input::placeholder{color:var(--st-fog);letter-spacing:.03em}
-.st-field button,.st-field kbd{display:grid;place-items:center;width:24px;height:24px}
-.st-field kbd{border:1px solid #bcbcb1;border-radius:4px;font-size:13px;color:var(--st-fog)}
+.st-field button,.st-field kbd{display:grid;place-items:center}
+.st-field button{width:44px;height:44px}
+.st-field button:focus-visible{outline-offset:-5px}
+.st-field:has(kbd) input{padding-right:36px}
+.st-field kbd{right:0;width:24px;height:24px;border:1px solid #bcbcb1;border-radius:4px;font-size:13px;color:var(--st-fog)}
 .st-tools{justify-content:space-between;gap:16px;border-bottom:1px solid var(--st-line);padding-bottom:12px}
 .st-categories{gap:clamp(18px,2.2vw,40px)}
 .st-categories button{height:37px;color:#5e5e55;letter-spacing:.055em}
@@ -257,7 +262,8 @@
   .st-search{padding:27px 0 15px;gap:20px;flex-wrap:wrap}
   .st-search h1{font-size:29px;gap:10px}
   .st-search small{font-size:13px}
-  .st-field{gap:10px;padding-bottom:8px;width:100%}
+  .st-field{width:100%}
+  .st-field input,.st-field:has(kbd) input{padding-inline:29px 0}
   .st-field kbd{display:none}
   .st-field>svg{width:19px}
   .st-tools{flex-wrap:wrap;padding-bottom:0;border:0;gap:7px}
