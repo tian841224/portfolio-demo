@@ -23,7 +23,6 @@
   align-items: center;
 }
 .directory-head { min-height: 70px; border-bottom: 1px solid var(--line); }
-.directory-head:has(+ .showcase) { border-color: transparent; }
 .directory-name { font-size: 18px; font-weight: 600; letter-spacing: .06em; gap: 12px; }
 .directory-name svg { width: 29px; height: auto; }
 .directory-main { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(28px,2.5vw,42px); }
