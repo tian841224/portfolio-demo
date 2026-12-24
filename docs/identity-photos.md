@@ -10,11 +10,11 @@
 | `brasa/chef.webp` | 原創生成 | 主廚在開放式廚房擺盤 |
 | `brasa/table.webp` | 原創生成 | 季節料理與搭餐酒 |
 | `brasa/cellar.webp` | 原創生成 | 餐廳長窗與木桌 |
-| `luma/terrace.webp` | [Unsplash](https://images.unsplash.com/photo-1582719508461-905c673771fd) | — |
-| `luma/ocean.webp` | [Unsplash](https://images.unsplash.com/photo-1602002418082-a4443e081dd1) | — |
-| `luma/garden.webp` | [Unsplash](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b) | — |
-| `luma/suite.webp` | [Unsplash](https://images.unsplash.com/photo-1611892440504-42a792e24d32) | — |
-| `luma/shore.webp` | [Unsplash](https://images.unsplash.com/photo-1507525428034-b723cf961d3e) | — |
+| `luma/terrace.webp` | 原創生成 | 恆春海岸的泳池露台 |
+| `luma/ocean.webp` | 原創生成 | 潮聲雙人房 |
+| `luma/garden.webp` | 原創生成 | 樹影雙人房 |
+| `luma/suite.webp` | 原創生成 | 暖木家庭套房 |
+| `luma/shore.webp` | 原創生成 | 清晨海邊的浪花 |
 | `aoba/consult.webp` | [Pexels](https://www.pexels.com/photo/3845983/) | Anna Shvets |
 | `aoba/clinic.webp` | [Pexels](https://www.pexels.com/photo/3845981/) | Anna Shvets |
 | `aoba/family.webp` | [Pexels](https://www.pexels.com/photo/6627575/) | kaboompics |
