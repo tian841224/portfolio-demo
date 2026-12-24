@@ -63,16 +63,36 @@ export function fold(value:string) {
   return line
 }
 const utc=(date:Date)=>date.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
-export function calendar(chosen:Talk[],remind:boolean,now=new Date()) {
-  const output=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CORE//2027 Programme//ZH-TW','CALSCALE:GREGORIAN','X-WR-CALNAME:核聚 CORE 2027']
-  for(const session of chosen){
-    const stamp=(minutes:number)=>utc(new Date(Date.UTC(2027,9,16+session.day,-8,minutes)))
-    output.push('BEGIN:VEVENT','UID:'+session.id+'@core-2027.example','DTSTAMP:'+utc(now),
-      'DTSTART:'+stamp(session.start),'DTEND:'+stamp(session.end),
-      'SUMMARY:'+escapeText(session.title),'LOCATION:台北・核聚會場 '+rooms[session.room],
-      'DESCRIPTION:'+escapeText(session.speaker+'（'+session.role+'）\n'+session.description))
-    if(remind) output.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT15M','DESCRIPTION:'+escapeText(session.title),'END:VALARM')
+export function calendar(chosen: Talk[], remind: boolean | ((talk: Talk) => number), now = new Date()) {
+  const output = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//CORE//2027 Programme//ZH-TW',
+    'CALSCALE:GREGORIAN',
+    'X-WR-CALNAME:核聚 CORE 2027',
+  ]
+  for (const session of chosen) {
+    const stamp = (minutes: number) => utc(new Date(Date.UTC(2027, 9, 16 + session.day, -8, minutes)))
+    output.push(
+      'BEGIN:VEVENT',
+      'UID:' + session.id + '@core-2027.example',
+      'DTSTAMP:' + utc(now),
+      'DTSTART:' + stamp(session.start),
+      'DTEND:' + stamp(session.end),
+      'SUMMARY:' + escapeText(session.title),
+      'LOCATION:台北・核聚會場 ' + rooms[session.room],
+      'DESCRIPTION:' + escapeText(session.speaker + '（' + session.role + '）\n' + session.description),
+    )
+    const lead = typeof remind === 'boolean' ? (remind ? 15 : 0) : remind(session)
+    if (lead > 0)
+      output.push(
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        'TRIGGER:-PT' + lead + 'M',
+        'DESCRIPTION:' + escapeText(session.title),
+        'END:VALARM',
+      )
     output.push('END:VEVENT')
   }
-  return [...output,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'
+  return [...output, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n'
 }

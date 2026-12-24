@@ -19,6 +19,7 @@
 | `#/demos/portfolio/linmu` | 林沐 LIN MU 的專題攝影、接觸印樣、照片註記、選片定稿、預算試算和拍攝委託 |
 | `#/demos/services/stacks` | 川頁圖書館 STACKS 的兩館找書、版本與複本、借還續借、預約排隊、跨館調書與到期行事曆 |
 | `#/demos/events/daybreak` | DAYBREAK 海岸路跑的補給站、往返配速、接駁車、報名繳費、改組補退、領物與報到 |
+| `#/demos/events/core` | 核聚 CORE ’27 的講者與雙日議程、撞期候補、逐場提醒、會場地圖及兩日通行證 |
 | `#/demos/media/tideland` | 潮間 TIDELAND 的岩岸專題、互動潮位、物種辨識、閱讀收藏與觀察紀錄 |
 | `#/demos/ai-chat/folio` | 逐頁 Folio 的兩個採購案、文件問答、引用原文、比價查核及 CSV 匯出 |
 | `#/demos/finance/yun` | 沄行 YUN Bank 的個人帳戶、轉帳、到期扣款、交易憑證、金融卡授權與異常核對 |
