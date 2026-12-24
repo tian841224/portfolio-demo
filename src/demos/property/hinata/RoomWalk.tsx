@@ -44,16 +44,13 @@ export default function RoomWalk(props: Props) {
       const info = context.getExtension('WEBGL_debug_renderer_info')
       slow = !!info && /swiftshader|llvmpipe|software/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL))
       renderer = new T.WebGLRenderer({ canvas: target, context })
-      renderer.shadowMap.enabled = true
-      renderer.shadowMap.type = T.PCFShadowMap
-      renderer.shadowMap.autoUpdate = false
-      renderer.shadowMap.needsUpdate = true
     } catch {
       callbacks.current.onUnavailable()
       return
     }
     const scene = new T.Scene()
     const camera = new T.PerspectiveCamera(60, 1, .45, 2600)
+    let apartment: ReturnType<typeof interior>
     const start = callbacks.current.initialPose
     const walker = new Walker(layout, start && free(layout, start.x, start.z) ? start : entrance(layout))
     let drag: { x: number; y: number; pointer: number } | null = null
@@ -79,7 +76,14 @@ export default function RoomWalk(props: Props) {
       callbacks.current.onMove(pose)
       size(slow && (walker.moving || !!drag))
       camera.position.set(pose.x, units(layout) * 1.5, pose.z)
-      camera.rotation.set(pose.pitch, -pose.yaw, 0, 'YXZ')
+      // Vertical lens shift keeps architectural verticals straight when
+      // viewing a room. Steeper manual looks still tilt the lens naturally.
+      const shift = T.MathUtils.clamp(pose.pitch, -.29, .29) * .88
+      camera.rotation.set(pose.pitch-shift, -pose.yaw, 0, 'YXZ')
+      camera.projectionMatrix.elements[9] = Math.tan(shift)*camera.projectionMatrix.elements[5]
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+      const u = layout === 'east' ? pose.x : 400 - pose.x
+      apartment.mirror.visible = u > 191 && u < 260 && pose.z > 127
       renderer.render(scene, camera)
       if (!ready) { ready = true; callbacks.current.onReady?.() }
     }
@@ -133,9 +137,8 @@ export default function RoomWalk(props: Props) {
     function up() { drag = null; target.style.cursor = 'grab'; invalidate() }
     function lost() { callbacks.current.onUnavailable() }
 
-    let disposeScene: () => void
     try {
-      disposeScene = interior(scene, layout, () => { loaded = true; invalidate() })
+      apartment = interior(scene, layout, () => { loaded = true; invalidate() }, () => { if (!disposed) lost() })
     } catch (error) {
       console.error(error)
       disposed = true
@@ -170,7 +173,7 @@ export default function RoomWalk(props: Props) {
       window.removeEventListener('keydown', keyboard)
       window.removeEventListener('keyup', keyboard)
       window.removeEventListener('blur', clear)
-      disposeScene()
+      apartment.dispose()
       renderer.dispose()
     }
   }, [layout])

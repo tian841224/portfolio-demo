@@ -1,114 +1,126 @@
 import * as T from 'three'
 
-// Store the occupancy of the apartment in 6 cm cells. A short and a long
-// separable blur approximate contact shadows without a screen-space pass.
-const nx = 168, ny = 56, nz = 116
-export class Occlusion {
-  private voxels = new Uint8Array(nx * ny * nz)
-
-  add(x: number, y: number, z: number, width: number, height: number, depth: number) {
-    if (Math.min(width, height, depth) < .9) return
-    const x1 = Math.max(0, Math.round((x - width / 2 - 32) / 2))
-    const x2 = Math.min(nx, Math.round((x + width / 2 - 32) / 2))
-    const y1 = Math.max(0, Math.round((y - height / 2 + 8) / 2))
-    const y2 = Math.min(ny, Math.round((y + height / 2 + 8) / 2))
-    const z1 = Math.max(0, Math.round((z - depth / 2 - 18) / 2))
-    const z2 = Math.min(nz, Math.round((z + depth / 2 - 18) / 2))
-    if (x2 <= x1) return
-    for (let k = z1; k < z2; k++) {
-      for (let j = y1; j < y2; j++) {
-        const offset = (k * ny + j) * nx
-        this.voxels.fill(255, offset + x1, offset + x2)
-      }
-    }
-  }
-
-  finish() {
-    let input = this.voxels, output = new Uint8Array(input.length)
-    function blur(radius: number) {
-      for (const [step, count] of [[1, nx], [nx, ny], [nx * ny, nz]]) {
-        for (let b = 0; b < input.length; b += count * step) {
-          for (let channel = b; channel < b + step; channel++) {
-            let sum = 0
-            for (let j = -radius; j < count; j++) {
-              if (j + radius < count) sum += input[channel + step * (j + radius)]
-              if (j > radius) sum -= input[channel + step * (j - radius - 1)]
-              if (j >= 0) output[channel + step * j] = sum / (2 * radius + 1)
-            }
-          }
-        }
-        const temp = input
-        input = output
-        output = temp
-      }
-    }
-    blur(1)
-    const close = input.slice()
-    blur(4)
-    const packed = new Uint8Array(input.length * 2)
-    for (let i = 0; i < input.length; i++) {
-      packed[i * 2] = close[i]
-      packed[i * 2 + 1] = input[i]
-    }
-    const map = new T.Data3DTexture(packed, nx, ny, nz)
-    map.format = T.RGFormat
-    map.minFilter = map.magFilter = T.LinearFilter
-    map.needsUpdate = true
-    return map
-  }
+export type Finish = 'wood' | 'cloth' | 'stone' | 'plain' | 'lit' | 'metal' | 'sheer' | 'leaf' | 'glass'
+const roughness = {
+  wood: 0.47,
+  cloth: 0.89,
+  stone: 0.76,
+  plain: 0.38,
+  metal: 0.21,
+  sheer: 0.75,
+  leaf: 0.49,
+  glass: 0.07,
 }
 
-export function daylight(scene: T.Scene, east: boolean) {
-  const sun = new T.DirectionalLight(east ? 0xffedca : 0xffcca0, east ? 10.8 : 13.5)
-  sun.target.position.set(200, 30, 132)
-  sun.position.set(east ? 49 : 365, east ? 338 : 217, -255)
-  sun.castShadow = true
-  sun.shadow.mapSize.setScalar(2048)
-  Object.assign(sun.shadow.camera, { left: -205, right: 205, top: 168, bottom: -168, near: 120, far: 770 })
-  sun.shadow.camera.updateProjectionMatrix()
-  sun.shadow.normalBias = .16
-  sun.shadow.bias = -.00008
-  sun.shadow.radius = 2.4
-  scene.add(sun, sun.target, new T.HemisphereLight(0xfff8ed, 0xe8c399, east ? 2.9 : 2.6))
-  return sun
-}
-
-// A single sun casts real shadows through the window frames. The stipple
-// mask is fixed in light space, so patches do not swim as the camera moves.
-export function finishMaterial(map: T.Texture | null, occlusion: T.Data3DTexture, leaves: T.Texture, east: boolean) {
-  const material = new T.MeshLambertMaterial({ map, vertexColors: true })
-  material.onBeforeCompile = shader => {
-    shader.uniforms.volume = { value: occlusion }
-    shader.uniforms.leafMap = { value: leaves }
-    shader.vertexShader = 'varying vec3 planPos; varying vec3 planNormal;\n' + shader.vertexShader
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n planPos = position; planNormal = normal;')
-    shader.fragmentShader = `
-      varying vec3 planPos;
-      varying vec3 planNormal;
-      uniform highp sampler3D volume;
-      uniform sampler2D leafMap;
-      float lamp(vec3 offset) { return 82.0 / (85.0 + dot(offset, offset)); }
-    ` + shader.fragmentShader.replace('#include <aomap_fragment>', `
-      vec3 p = planPos;
-      vec3 n = normalize(planNormal);
-      vec3 cell = (p - vec3(32.,-8.,18.)) / vec3(336.,112.,232.);
-      float contact = texture(volume, cell + n / vec3(145.,49.,100.)).r;
-      float ambient = texture(volume, cell + n / vec3(61.,21.,43.)).g;
-      float visibility = max(.15, (1.0 - .91 * contact) * (1.0 - .93 * ambient));
-      float fill = .55 + .29 * max(0., 1. - abs(p.z-30.) / 122.) + .13 * max(0., 1. - abs(p.x-47.) / 117.);
-      float glow = lamp(p-vec3(81.,52.,43.)) + lamp(p-vec3(107.,57.,196.))
-        + lamp(p-vec3(275.,28.,42.)) + lamp(p-vec3(334.,43.,228.)) + lamp(p-vec3(207.,62.,191.));
-      reflectedLight.indirectDiffuse *= fill * visibility;
-      reflectedLight.indirectDiffuse += vec3(1.,.51,.14) * glow * diffuseColor.rgb * visibility * 3.;
-      vec2 ground = p.xz + p.y * ${east ? 'vec2(.49,1.256)' : 'vec2(.882,2.07)'};
-      float branch = texture2D(leafMap, ground / vec2(191.,137.)).g;
-      float light = smoothstep(.081, .4, branch);
-      reflectedLight.directDiffuse *= (.29 + .71 * light) * (.65 + .35 * visibility);
-    `).replace('#include <opaque_fragment>', `
-      vec3 soft = max(outgoingLight - .77, 0.);
-      outgoingLight = min(outgoingLight, vec3(.77)) + .23 * soft / (.23 + soft);
-      #include <opaque_fragment>
-    `)
-  }
-  return material
+// The offline lightmap contains the diffuse response of each surface to the
+// sun, sky and local lamps. Only the view dependent layer runs on the GPU.
+export function finishMaterial(
+  key: Exclude<Finish, 'lit'>,
+  map: T.Texture | null,
+  light: T.Texture,
+  sky: T.Texture,
+  east: boolean,
+) {
+  const transparent = key === 'sheer' || key === 'glass'
+  return new T.ShaderMaterial({
+    vertexColors: true,
+    transparent,
+    depthWrite: !transparent,
+    side: key === 'leaf' || transparent ? T.DoubleSide : T.FrontSide,
+    uniforms: {
+      surface: { value: map },
+      irradiance: { value: light },
+      panorama: { value: sky },
+      rough: { value: roughness[key] },
+      mirror: { value: east ? 1 : -1 },
+    },
+    defines: { [key.toUpperCase()]: 1, ...(map ? { TEXTURED: 1 } : {}) },
+    vertexShader: `
+      attribute vec2 uv1;
+      varying vec2 tex,atlas;
+      varying vec3 p,n,eye,tint;
+      uniform float mirror;
+      void main(){
+        tex=uv;atlas=uv1;tint=color;
+        p=position;n=normal;
+        eye=(cameraPosition-(modelMatrix*vec4(position,1.)).xyz)*vec3(mirror,1.,1.);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 tex,atlas;
+      varying vec3 p,n,eye,tint;
+      uniform float rough;
+      uniform sampler2D surface,irradiance,panorama;
+      float pane(vec2 q,vec2 center,vec2 radius,float blur){
+        vec2 d=abs(q-center)-radius;
+        return (1.-smoothstep(-blur,blur,d.x))*(1.-smoothstep(-blur,blur,d.y));
+      }
+      vec3 reflection(vec3 r,float grit){
+        float t=(28.-p.z)/min(-.02,r.z);
+        vec2 xy=p.xy+r.xy*t;
+        float dist=2.+grit*t*.43;
+        float k=(pane(xy,vec2(128,43),vec2(35,39),dist)+pane(xy,vec2(297,53),vec2(33,31),dist))*step(r.z,-.02);
+        t=(45.-p.x)/min(-.02,r.x);
+        vec2 zy=p.zy+r.zy*t;
+        k+=pane(zy,vec2(90,43),vec2(41,39),2.+grit*t*.43)*step(r.x,-.02)*step(p.x,211.);
+        t=(354.-p.x)/max(.02,r.x);zy=p.zy+r.zy*t;
+        k+=pane(zy,vec2(80,53),vec2(30,31),2.+grit*t*.43)*step(.02,r.x)*step(211.,p.x);
+        return vec3(.065,.057,.048)+vec3(1.65,1.81,2.)*min(1.,k);
+      }
+      vec3 finish(vec3 c){
+        vec3 excess=max(c-vec3(.58),vec3(0.));
+        return min(c,vec3(.58))+.42*excess/(.42+excess);
+      }
+      void main(){
+        vec3 N=normalize(n)*(gl_FrontFacing?1.:-1.);
+        vec3 V=normalize(eye);
+        float alpha=1.;
+        vec3 base=tint;
+        float m=.5;
+        #ifdef TEXTURED
+          vec3 grain=texture2D(surface,tex).rgb;
+          m=dot(grain,vec3(.3,.55,.15));
+          #ifdef WOOD
+            base*=mix(grain,vec3(.70,.58,.45),.22);
+          #elif defined(CLOTH)
+            base*=min(grain*1.18,vec3(1.15));
+          #else
+            base*=mix(grain,vec3(.94),.6);
+          #endif
+          vec3 dy=cross(dFdy(p),N),dx=cross(N,dFdx(p));
+          float area=dot(dFdx(p),dy);
+          float strength=rough>.8?.055:.018;
+          N=normalize(N-sign(area)*strength*(dy*dFdx(m)+dx*dFdy(m))/max(.001,abs(area)));
+        #endif
+        vec3 bake=texture2D(irradiance,atlas).rgb;
+        vec3 diffuse=6.*bake*bake;
+        vec3 R=reflect(-V,N);
+        float edge=pow(1.-max(.0,dot(V,N)),4.);
+        float gloss=clamp(rough+(m-.5)*.17,.01,.99);
+        vec3 env=reflection(R,gloss);
+        vec3 spec=env*(.046+.91*edge)*pow(1.-gloss,1.5)*smoothstep(.02,.56,diffuse.g);
+        vec3 rgb=base*diffuse+spec;
+        #ifdef METAL
+          rgb=base*(env*.78+diffuse*.24);
+        #elif defined(CLOTH)
+          rgb+=base*diffuse*.27*edge;
+        #elif defined(LEAF)
+          float vein=abs(tex.x-.5);
+          float rib=sin((tex.y+vein*.63)*44.);
+          rgb=base*(.2+diffuse*.96)*(.93+rib*.06+.37*(1.-smoothstep(.003,.038,vein)))+spec;
+        #elif defined(SHEER)
+          float fold=abs(dot(V,N));
+          float border=smoothstep(.955,.97,tex.y)+1.-smoothstep(.011,.024,tex.y);
+          rgb=vec3(1.48,1.43,1.32)*(.63+.32*m+.55*fold+.22*N.x);
+          alpha=.38+.28*(1.-fold)+.09*border;
+        #elif defined(GLASS)
+          rgb=env*.3+vec3(.33,.43,.52);
+          alpha=.09+.45*edge;
+        #endif
+        gl_FragColor=vec4(finish(rgb),alpha);
+        #include <colorspace_fragment>
+      }
+    `,
+  })
 }

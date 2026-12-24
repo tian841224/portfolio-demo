@@ -28,6 +28,16 @@ for (const layout of ['east', 'west'] as const) {
       expect(next.z).toBeCloseTo(175)
     })
 
+    test("廚房能穿越桌椅與料理檯，衛浴繞過玻璃進淋浴區", () => {
+      const atPoint=(x:number,z:number)=>free(layout,localX(layout,x),z)
+      expect(atPoint(215,210)).toBe(false)
+      expect(atPoint(226,210)).toBe(true)
+      expect(atPoint(226,197)).toBe(true)
+      for(let z=160;z<=202;z++)expect(atPoint(81,z)).toBe(true)
+      for(let x=81;x<=152;x++)expect(atPoint(x,203)).toBe(true)
+      for(let z=52;z<=120;z++)expect(atPoint(250,z)).toBe(true)
+    })
+
     test('長距離移動不穿過隔牆、家具及外牆', () => {
       const wall = step(layout, at(160, 100), 0, sign * 900)
       const desk = step(layout, at(156, 100), 0, -sign * 900)

@@ -4,7 +4,7 @@ import { bearing } from './bearing'
 import type { Layout } from './homes'
 
 // 文字錨點落在家具上，走道留給定位與視角。
-const labels = [[80,90],[98,197],[301,84],[309,222],[227,217]]
+const labels = [[80,90],[109,178],[301,84],[309,222],[227,217]]
 
 function Bed({ x, y, single = false }: { x: number; y: number; single?: boolean }) {
   const h = single ? 42 : 66
@@ -34,15 +34,15 @@ const Drawing = memo(function Drawing({layout}: {layout:Layout}) {
             <path d="M189 54h11v74h-11z M191 62v59" />
             <circle cx="170" cy="48" r="10" fill="#a5ad86" />
             <circle cx="165" cy="41" r="6" fill="#bcc2a2" />
-            <rect x="82" y="184" width="50" height="26" />
-            {[85, 111].flatMap(x => [172, 210].map(y => <rect key={x + '-' + y} x={x} y={y} width="17" height="12" rx="3" />))}
+            <rect x="94" y="157" width="50" height="26" />
+            {[97, 123].flatMap(x => [145, 183].map(y => <rect key={x + '-' + y} x={x} y={y} width="17" height="12" rx="3" />))}
             <path d="M45 156h21v61h64v22H45z M46 178h20" />
             <rect x="73" y="221" width="19" height="13" rx="2"/>
             <circle cx="105" cy="227" r="5" /><circle cx="119" cy="227" r="5" />
-            <path d="M201 186h16v19h-16zM202 210h52v27h-52zM202 210l52 27m-52 0 52-27" />
+            <path d="M201 166h16v19h-16zM202 210h52v27h-52zM202 210l52 27m-52 0 52-27" />
             <ellipse cx="242" cy="189" rx="8" ry="11" />
-            <Bed x={east ? 267 : 258} y={52} />
-            <path d="M216 30v82h22V30zM216 71h22" />
+            <Bed x={east ? 267 : 262} y={52} />
+            <path d="M216 30v82h22V30zM216 67h22" />
             {east ? (
               <>
                 <rect x="272" y="216" width="78" height="20" />

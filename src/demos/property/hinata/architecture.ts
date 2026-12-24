@@ -1,3 +1,4 @@
+import { finishing, voile } from './fittings'
 import * as T from 'three'
 import { Atelier, brass, ink, paper, taupe } from './atelier'
 import { walls } from './floorplan'
@@ -22,6 +23,7 @@ function curtain(a: Atelier, wall: number, u: number, length: number, orientatio
 
 export function shell(a: Atelier) {
   const h = a.height, box = a.box.bind(a)
+  finishing(a)
   const wall = a.east ? 0xfffdfa : 0xf6ece0
   // Offset short boards and vary their grain as a real laid floor would.
   box(199, -2.3, 134, 309, 4, 212, 0x725842)
@@ -68,6 +70,12 @@ export function shell(a: Atelier) {
     for (const u of [start + .8, center, end - .8]) edge(u, low + height / 2, 1.5, 3, height, ink)
     for (const y of [low + 1, top - 1]) edge(center, y, width, 3, 2, ink)
     edge(center, low, width + 1, 5, .7, 0x6c5b47)
+    box(orient?wall:center,low+height*.5,orient?center:wall,orient?.06:width,height,orient?width:.06,0xffffff,'glass')
+    for(const i of [-1,1]) {
+      edge(center+i*width*.25,top-2.1,width*.5,.47,.47,0x97938b,i*1.27)
+      edge(center+i*width*.25,low+2.1,width*.5,.47,.47,0x97938b,i*1.27)
+      edge(center+i*.9,low+height*.5,.55,.55,height-3.1,0x605c54,i*.8)
+    }
     edge(center + 1.4, low + height * .45, .56, 1, 7, brass, 2.1)
     if (!low) {
       for (let u = start; u < end; u += 5.1) edge(u, 17.8, .43, .43, 35.6, ink, -18)
@@ -75,7 +83,9 @@ export function shell(a: Atelier) {
       edge(center, -.9, width, 20, 1.8, taupe, -10)
     }
     if (shade > 0) {
-      edge(center, h - 5, width + 12, 3.2, 4, paper, 5)
+      if(wall===45 || low>0) voile(a,wall+sign*3,start,end,orient,low)
+      else voile(a,wall+sign*3,start,start+width*.38,orient,low)
+      edge(center, h - 5, width + 9, 3.2, 1.26, 0x967e68, 5)
       const line = wall + sign * 5
       curtain(a, line, start + shade * .25, shade, orient, low + .7)
       curtain(a, line, end - shade * .25, shade, orient, low + .7)

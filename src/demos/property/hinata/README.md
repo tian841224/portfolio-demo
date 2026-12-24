@@ -21,3 +21,14 @@
 室內模型、相機與光影使用 Three.js 製作。窗景 `canopy.webp` 及橡木 `oak.webp`、胡桃木 `walnut.webp`、棉麻 `linen.webp`、石灰岩 `limestone.webp` 材質皆以 OpenAI 圖像工具為本作品生成。
 
 窗景的取景參考[台中街道樹蔭與建築的實拍](https://github.com/mtc98/map/blob/main/assets/images/image9.jpeg)，從住戶樓層重新構想樹梢、遮陽板和陽台的前後關係。材質比對 ambientCG 的[木材](https://github.com/fabien-michel/sweethome3d-textures-ambientcg/blob/main/previews/Wood.webp)、[布料](https://github.com/fabien-michel/sweethome3d-textures-ambientcg/blob/main/previews/Fabric.webp)和[石材](https://github.com/fabien-michel/sweethome3d-textures-ambientcg/blob/main/previews/Marble.webp)樣本的紋理密度與亮度。上述連結只供設計參考，網站使用本專案重新生成的圖像。
+
+## 室內漫遊的設計與重製
+
+- [永和住宅](https://github.com/twd040517-a11y/nagi-design/blob/HEAD/Images/yonghe-residence-serene-light-1.jpg)與[淡水住宅](https://github.com/twd040517-a11y/nagi-design/blob/HEAD/Images/tamsui-hongfengqing-arch-curves-3.jpg)的窗紗、採光與天花收邊，作為雙層窗簾、遮簾盒與牆角明暗的參考。
+- [木柵](https://github.com/yulife1289-dev/chihchiehlai-portfolio/blob/HEAD/assets/projects/muzha-yuanli/10.jpg)、[南京](https://github.com/yulife1289-dev/chihchiehlai-portfolio/blob/HEAD/assets/projects/nanjing-xie/01.jpg)及[國泰](https://github.com/WayneWang-design/waynewang-design.github.io/blob/HEAD/uploads/guotai/02.jpg)的室內實拍，用於比較木作接縫、櫃體尺度、走道寬度和局部照明。模型以參數化幾何自行搭建，沒有載入案例照片。
+- 三維空間與平面圖共用 400 × 262 座標。A 戶約每公尺 35.4 單位，B 戶約每公尺 31.8 單位並左右鏡射。行走碰撞使用牆和家具的簡化包圍盒，室內配置及採光皆為示意。
+- 兩戶分別預先計算窗外日光、室內燈具、接觸陰影與五次漫反射。瀏覽器讀取 2048 × 2048 的 `light-east.webp`、`light-west.webp`，再隨相機即時繪製紋理、表面光澤及衛浴鏡面。光照圖不含相機視角，每個位置均可自由轉向。
+
+### 更新光照圖
+
+移動建材、家具或燈具時，請在專案根目錄手動執行 `bash src/demos/property/hinata/bake/relight.sh`。一般安裝、建置、瀏覽不需要此步驟。離線工具使用 Node 24、包含 OpenMP 的 C++17 編譯器、Embree 4 開發檔及 ImageMagick 的 `convert`。程式在暫存目錄匯出場景並編譯，成功後覆寫兩張光照圖，不會把編譯檔打包進網站。預設使用 2 個執行緒、每個有效像素 92 條間接光採樣射線，可用環境變數 `OMP_NUM_THREADS` 和 `SAMPLES` 調整。若變更燈具位置，需同步修改 `bake/bake.cpp` 的光源座標。若光照圖容量超出，請先調整 `irradiance.ts` 的分配或個別模型的取樣密度。
