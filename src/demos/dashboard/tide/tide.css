@@ -130,7 +130,7 @@
 .tide .td-legend i { background: var(--fill); border-left: 3px solid var(--accent); border-radius: 2px; height: 12px; width: 15px; }
 .tide .td-legend p { margin-left: auto; }
 .tide .td-summary { padding: 0 21px 10px; }
-.tide .td-coast { display: block; width: calc(100% + 42px); margin: 0 -21px; border-bottom: 2px solid var(--brass); }
+.tide .td-coast { display: block; object-fit: cover; object-position: 69% 58%; aspect-ratio: 2 / 1; width: calc(100% + 42px); margin: 0 -21px; border-bottom: 2px solid var(--brass); }
 .tide .td-summary header { justify-content: space-between; margin: 19px 0; padding-bottom: 13px; border-bottom: 3px double #cabea1; }
 .tide h2 { font: bold 21px var(--serif); letter-spacing: .05em; }
 .tide .td-summary header span { font-size: 12px; color: #59685d; }

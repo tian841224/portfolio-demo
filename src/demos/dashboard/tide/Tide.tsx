@@ -3,7 +3,8 @@ import {
   ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, ClipboardList, DoorOpen,
   KeyRound, LogOut, Moon, Plus, RotateCcw, Search, Sparkles, Trees, Waves, X,
 } from 'lucide-react'
-import { Coast, Emblem } from './Coast.tsx'
+import { Emblem } from './Coast.tsx'
+import terrace from './terrace.webp'
 import { covers, currency, date, initial, labels, lastNight, nights, occupant, overlap, pad, price, roomByNo,
   rooms, shortDate, status, today, types, weekday, type Visit } from './desk.ts'
 import './tide.css'
@@ -91,7 +92,7 @@ function Summary({ visits, open }: { visits: Visit[]; open: (v: Visit) => void }
   ]
   const booked = visits.filter(v => covers(v, today)).length
   return <aside className="td-summary" aria-label="今日櫃檯">
-    <Coast/>
+    <img className="td-coast" src={terrace} alt="泊岸旅宿的海景露台與泳池" />
     <header><h2>今日櫃檯</h2><span>{shortDate(today)}　週{weekday(today)}</span></header>
     <div className="td-figures">
       <p>今晚住房率<b>{Math.round(booked/rooms.length*100)}<small>%</small></b></p>
