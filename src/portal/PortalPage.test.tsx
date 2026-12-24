@@ -102,3 +102,17 @@ test('形象網站篩選只列出仍在展示的內容', () => {
   search('調酒 吧台故事')
   expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('紅幕酒吧 Rouge')
 })
+
+test('精選作品可直接進入、用方向鍵換頁，查詢頁從目錄開始', () => {
+  const view = open()
+  const stage = within(screen.getByRole('region', { name: '精選作品' }))
+  const frame = stage.getByRole('link', { name: '光序影院，體驗選位訂票' })
+  expect(frame.getAttribute('href')).toBe('/demos/booking/frame')
+  fireEvent.keyDown(frame, { key: 'ArrowRight' })
+  expect(stage.getByRole('link', { name: '泊岸旅宿，體驗排房日曆' }).getAttribute('href')).toBe('/demos/dashboard/tide')
+  click('上一件精選作品')
+  expect(stage.getByRole('link', { name: '光序影院，體驗選位訂票' })).toBeTruthy()
+  view.unmount()
+  render(<MemoryRouter initialEntries={['/?q=耳機']}><PortalPage /></MemoryRouter>)
+  expect(screen.queryByRole('region', { name: '精選作品' })).toBeNull()
+})

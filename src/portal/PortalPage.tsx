@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigationType, useSearchParams } from 'react-rou
 import { categories } from '../demos/registry.ts'
 import { currentType, directory, filtersFor, matches } from './catalog.ts'
 import { DirectoryHeader } from './DirectoryHeader.tsx'
+import { Showcase } from './Showcase.tsx'
 import { DemoCard } from './DemoCard.tsx'
 import { Icon } from './Icon.tsx'
 
@@ -66,7 +67,9 @@ function ComingSoon({ type }: { type: WebsiteType }) {
 
 export function PortalPage() {
   const [params, setParams] = useSearchParams()
-  const { state } = useLocation()
+  const { state, pathname } = useLocation()
+  // 首頁編輯搜尋或篩選時保留精選區高度，避免游標隨著第一個字跳位。
+  const featured = pathname === '/' && (!params.size || state?.keepShowcase)
   const type = currentType(params)
   const tabKey = ['shop', 'pos', 'booking', 'dashboard', 'course'].includes(type.id) ? 'industry' : 'category'
   const category = params.get(tabKey)
@@ -104,7 +107,7 @@ export function PortalPage() {
     if (key === 'category') next.set('type', type.id)
     if (value) next.set(key, value)
     else next.delete(key)
-    setParams(next, { replace: true })
+    setParams(next, { replace: true, state: featured ? {keepShowcase: true} : null })
   }
 
   function search(value: string) {
@@ -115,6 +118,7 @@ export function PortalPage() {
   return (
     <div className="directory">
       <DirectoryHeader />
+      {featured && <Showcase focusDemo={state?.focusDemo} />}
       <main className="directory-main">
         <TypeIndex active={type} />
         <div className="directory-body">
@@ -168,7 +172,7 @@ export function PortalPage() {
                 <span role="status">共 {results.length} 件作品</span>
               </div>
               {(query || category || count > 0) && (
-                <button className="reset-directory" onClick={() => setParams({ type: type.id })}>
+                <button className="reset-directory" onClick={() => setParams(featured ? {} : { type: type.id })}>
                   <Icon name="clear" size={16} />清除所有條件
                 </button>
               )}
