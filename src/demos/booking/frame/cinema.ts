@@ -2,7 +2,10 @@ import { type camera, centre, halfScreen, level, rowDepth, screen, screenTop, ty
 
 type Fill = string | CanvasGradient
 
-export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof camera>, width: number, height: number) {
+export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof camera>, width: number, height: number, film='orbit') {
+  // Reflections take on the colours of the projected still. The exit,
+  // ceiling and aisle lights keep the theatre's own warm colour.
+  const [right,left] = film==='pier'?['#fe4e34','#539db4']:film==='south'?['#e9e3ba','#61c7bd']:['#ff9652','#9871b3']
   const { eye, project: p } = view
   const unit = width / 1060
   const edge = 5.48, ceiling = 5.42
@@ -39,7 +42,7 @@ export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof
   ctx.fillStyle = '#08080c'
   ctx.fillRect(0, 0, width, height)
   // The low stage and a carpeted floor catch the screen's warm reflected light.
-  glow(p(1.2, .3, 1), width * .48, '#e9805244')
+  glow(p(1.2, .3, 1), width * .48, right+'38')
   const floor = gradient(p(0, 0, 0), p(0, 0, 4.8), [[0, '#100f14'], [.36, '#382324'], [1, '#110e13']])
   polygon(floor, p(-edge, 0, 0), p(edge, 0, 0), p(edge, 0, eye.z), p(-edge, 0, eye.z))
   polygon('#100d11', p(-edge, 0, 0), p(edge, 0, 0), p(edge, ceiling, 0), p(-edge, ceiling, 0))
@@ -101,10 +104,10 @@ export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof
   }
   const corners = [p(-halfScreen, screenTop, 0), p(halfScreen, screenTop, 0),
     p(halfScreen, screen.bottom, 0), p(-halfScreen, screen.bottom, 0)]
-  glow(p(1.6, 2.64, 0), width * .36, '#ff965238')
-  glow(p(-2.6, 3, 0), width * .28, '#9871b322')
+  glow(p(1.6, 2.64, 0), width * .36, right+'38')
+  glow(p(-2.6, 3, 0), width * .28, left+'33')
   line('#050509', 11, ...corners, corners[0])
-  line('#f8b98890', 1.2, ...corners, corners[0])
+  line(right+'90', 1.2, ...corners, corners[0])
   ctx.globalCompositeOperation = 'destination-out'
   polygon('#000', ...corners)
   ctx.globalCompositeOperation = 'source-over'
@@ -153,7 +156,7 @@ export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof
       }
       const rim = gradient(peak, foot, [[0, '#aa6c4d'], [.025, '#56332e'], [.17, '#321f23'], [.75, '#0c0a0e']])
       const leather = gradient(peak, foot, [[0, '#623a32'], [.1, '#331f22'], [.23, '#21171b'], [.85, '#0e0c10']])
-      cushion(0, 0, -.055, rim, '#ffbd805c')
+      cushion(0, 0, -.055, rim, right+'65')
       cushion(.021, .022, .021, leather, '#28191a')
       const bevel = gradient(at(-.34, .07), at(.34, .07), [
         [0, '#0b080dc0'], [.19, '#faa7a004'], [.5, '#0b080d1c'], [.82, '#ffc0a40a'], [1, '#0b080dc0'],
@@ -162,8 +165,7 @@ export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof
     }
   }
 
-  // Screen spill is warmer around the sun in the right half of the still.
-  glow(p(1.7, 1.3, 0), width * .21, '#ff9e5018')
+  glow(p(1.7, 1.3, 0), width * .21, right+'1d')
   const shade = ctx.createRadialGradient(width / 2, height * .35, height * .26, width / 2, height * .35, width * .61)
   shade.addColorStop(0, 'transparent')
   shade.addColorStop(1, '#03040bb0')

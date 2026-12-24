@@ -26,7 +26,7 @@
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
 | `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
-| `#/demos/booking/frame` | 光序影院 FRAME 的電影場次、座位視角模擬、雙人選位、票價試算與電子票根 |
+| `#/demos/booking/frame` | 光序影院 FRAME 的三部放映作品、27 個場次、影廳試坐、餐點加購、電子票夾與退票 |
 | `#/demos/pos/kiosk` | 日日堡 BUN DAY 的自助點餐、套餐、優惠及取餐號碼 |
 | [澄川 POS 版面比較](POS-Layouts.html) | 在同一筆示範訂單上切換快捷點餐、訂單看板與分席結帳 |
 | `#/demos/brand/salon` | 霧白 ATELIER 的護理項目、團隊、文章與店址 |
@@ -78,7 +78,7 @@
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
 - **日日堡 BUN DAY** 參考 [Square Kiosk](https://squareup.com/us/en/hardware/kiosk) 的高對比操作畫面。可切換內用外帶、選套餐、加購、套用優惠並取得取餐號碼。
 
-**光序影院 FRAME** 的影廳光線與電子票券流程參考 [Nexura Cinemas](https://github.com/chathunga2007/Nexura-Cinemas-Booking-System-Frontend)。切換日期或場次後，點選空位，或多按幾次「推薦雙人座」比較連座。選位頁直接顯示大幅影廳。移動滑鼠、用方向鍵移動焦點或在手機點座位，視角會平順移到該座位，椅背和銀幕也隨距離改變。直接在預覽下方切換排數與座號，或點選已選座號比較視角，不會改變票數。裝置啟用減少動態效果時會立即切換。影廳與座位均為本專案繪製的示意場景。改成優待票可立即查看差額。按「模擬訂票」產生電子票根，可取消回到選位。全程不扣款，票券無法入場。本專案使用 OpenAI 圖像工具原創生成虛構科幻電影《暮星之際》的劇照（`src/demos/booking/frame/orbit.webp`），用於光序影院。兩張目錄圖截自作品畫面。
+**光序影院 FRAME** 可從[暮星之際的選位頁](https://portfolio.tian1224.com/#/demos/booking/frame?view=seats&movie=orbit&day=1&time=1)直接試坐。前後排和走道兩側都有相應視角，預覽不改張數。4 月 18 日「零號碼頭」13:10 只剩三個單座，可測試沒有連座的場次。詳見[訂票、保留、付款與退票](src/demos/booking/frame/README.md)與[同業操作研究](src/demos/booking/frame/workflow.md)。
 
 ### 門市後台
 

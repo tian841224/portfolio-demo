@@ -1,33 +1,55 @@
+import { MemoryRouter } from 'react-router'
+import { storageKey } from './programming'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import Frame from './Frame.tsx'
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+afterEach(() => {
+  cleanup()
+  sessionStorage.clear()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
 
+const start = (entry = '/?view=seats&movie=orbit') =>
+  render(
+    <MemoryRouter initialEntries={[entry]}>
+      <Frame />
+    </MemoryRouter>,
+  )
 const click = (label: string) => fireEvent.click(screen.getByLabelText(label))
 const press = (text: string) => fireEvent.click(screen.getByText(text))
 
 test('全票改成優待票、開票與取消保留明細，可重設展示', () => {
   vi.stubGlobal('scrollTo', vi.fn())
-  render(<Frame />)
+  start()
   expect(screen.getByText('NT$ 680')).toBeTruthy()
   click('改為優待票')
   expect(screen.getByText('NT$ 640')).toBeTruthy()
-  press('模擬訂票')
-  expect(screen.getByText('訂票完成')).toBeTruthy()
+  press('餐飲與結帳')
+  press('確認付款')
+  expect(screen.getByText('電子票券')).toBeTruthy()
   expect(screen.getByText('E5、E6')).toBeTruthy()
   expect(screen.getByText(/04\/17.*18:40/)).toBeTruthy()
   expect(screen.getByText('NT$ 640')).toBeTruthy()
-  press('取消訂票並重新選位')
+  press('退票')
+  document.documentElement.scrollTop = 140
+  press('確認全額退票')
+  expect(document.activeElement).toBe(screen.getByText('已退票'))
+  expect(document.documentElement.scrollTop).toBe(0)
+  expect(screen.getByText('入場碼已失效')).toBeTruthy()
+  press('重新選位')
   expect(screen.getByLabelText('E 排 6 號').getAttribute('aria-pressed')).toBe('true')
   click('移除 E6')
   expect(screen.getByText('NT$ 300', { selector: 'strong' })).toBeTruthy()
   click('重設示範')
-  expect(screen.getByText('NT$ 680')).toBeTruthy()
+  press('確認重設')
+  expect(screen.getByRole('heading', { name: '零號碼頭' })).toBeTruthy()
+  expect(JSON.parse(sessionStorage.getItem(storageKey)!).tickets).toHaveLength(0)
 })
 
 test('已售座位無法選取，方向鍵略過已售位，超過六張會提示', () => {
-  render(<Frame />)
+  start()
   expect(screen.getByLabelText('E 排 7 號，已售')).toHaveProperty('disabled', true)
   fireEvent.keyDown(screen.getByLabelText('E 排 6 號'), { key: 'ArrowRight' })
   expect(document.activeElement).toBe(screen.getByLabelText('E 排 9 號'))
@@ -38,14 +60,14 @@ test('已售座位無法選取，方向鍵略過已售位，超過六張會提�
 })
 
 test('切換場次清除選位與優惠，推薦連座不跨走道', () => {
-  render(<Frame />)
+  start()
   click('改為優待票')
   press('21:30')
-  expect(screen.getByText('模擬訂票')).toHaveProperty('disabled', true)
+  expect(screen.getByText('餐飲與結帳')).toHaveProperty('disabled', true)
   expect(screen.getByText('NT$ 0')).toBeTruthy()
   press('推薦雙人座')
   expect(screen.getByText('NT$ 680')).toBeTruthy()
-  const [a, b] = screen.getAllByLabelText(/^移除 /).map(button => button.textContent!)
+  const [a, b] = screen.getAllByLabelText(/^移除 /).map((button) => button.textContent!)
   expect(a[0]).toBe(b[0])
   expect(Number(a.slice(1))).toBeGreaterThanOrEqual(3)
   expect(Number(b.slice(1))).toBeLessThanOrEqual(8)
@@ -62,7 +84,7 @@ const fromSeat = (id: string) => {
 }
 
 test('滑過空位可暫看視角，離開回復；方向鍵移動視角，不會誤訂座位', () => {
-  render(<Frame />)
+  start()
   fromSeat('E5')
   const front = screen.getByLabelText('A 排 1 號')
   fireEvent.pointerEnter(front, { pointerType: 'mouse' })
@@ -76,7 +98,7 @@ test('滑過空位可暫看視角，離開回復；方向鍵移動視角，不�
 })
 
 test('已選座位可分別試看，移除目前位置會切回其餘座位，換場次後不會殘留比較項目', () => {
-  render(<Frame />)
+  start()
   click('A 排 1 號')
   fromSeat('A1')
   click('預覽 E6')
@@ -88,21 +110,120 @@ test('已選座位可分別試看，移除目前位置會切回其餘座位，�
   press('21:30')
   expect(screen.queryByLabelText('預覽 A1')).toBeNull()
   const current = document.querySelector('[data-preview=true]')
-  expect(current).toHaveProperty('disabled',false)
+  expect(current).toHaveProperty('disabled', false)
   press('推薦雙人座')
   fromSeat(screen.getAllByLabelText(/^移除 /)[0].textContent!)
 })
 
 test('選位直接顯示影院，可換排、號與比對而不更動張數', () => {
-  render(<Frame />)
+  start()
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(screen.queryByLabelText(/放大/)).toBeNull()
   fromSeat('E5')
-  fireEvent.change(screen.getByLabelText('預覽排數'), {target:{value:'0'}})
+  fireEvent.change(screen.getByLabelText('預覽排數'), { target: { value: '0' } })
   fromSeat('A5')
-  fireEvent.change(screen.getByLabelText('預覽座號'), {target:{value:'10'}})
+  fireEvent.change(screen.getByLabelText('預覽座號'), { target: { value: '10' } })
   fromSeat('A10')
   click('預覽 E6')
   fromSeat('E6')
   expect(screen.getByText('NT$ 680')).toBeTruthy()
+})
+
+test('影片詳情、日期和場次動態變化，已開演或售完不可選，剩單座也能透過方向鍵購票', () => {
+  start('/')
+  press('電影介紹')
+  expect(screen.getByRole('dialog', { name: '零號碼頭' })).toBeTruthy()
+  press('查看場次')
+  press('週五')
+  expect(screen.getByText('已開演').closest('button')?.disabled).toBe(true)
+  expect(screen.getByText('已售完').closest('button')?.disabled).toBe(true)
+  press('週日')
+  press('13:10')
+  expect(screen.getByText('已無連座')).toHaveProperty('disabled', true)
+  fireEvent.keyDown(screen.getByLabelText('B 排 2 號'), { key: 'ArrowDown' })
+  expect(document.activeElement).toBe(screen.getByLabelText('D 排 8 號'))
+  fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' })
+  expect(document.activeElement).toBe(screen.getByLabelText('F 排 5 號'))
+})
+
+test('加購、改票、付款失敗再試、重載取票和退票均維持同筆資料，退票後原座位重新可選', () => {
+  const app = start('/')
+  press('18:20')
+  const chosen = screen.getAllByLabelText(/^移除 /).map((b) => b.textContent!)
+  press('餐飲與結帳')
+  click('增加海鹽爆米花')
+  click('增加雙人分享餐')
+  expect(screen.getByText('NT$ 975')).toBeTruthy()
+  press('返回選位')
+  click('改為優待票')
+  press('餐飲與結帳')
+  expect(screen.getByText('NT$ 935')).toBeTruthy()
+  click('模擬下一次付款失敗')
+  press('確認付款')
+  expect(screen.getByRole('alert').textContent).toMatch(/尚未扣款/)
+  expect(JSON.parse(sessionStorage.getItem(storageKey)!).tickets).toHaveLength(0)
+  press('行動支付')
+  press('確認付款')
+  expect(screen.getByText('入場及餐點領取碼')).toBeTruthy()
+  app.unmount()
+  start('/?view=wallet')
+  press('查看票券')
+  expect(screen.getByText('NT$ 935')).toBeTruthy()
+  expect(screen.getByText('已付款・行動支付')).toBeTruthy()
+  press('放映中')
+  press('18:20')
+  chosen.forEach((id) =>
+    expect(screen.getByLabelText(id[0] + ' 排 ' + id.slice(1) + ' 號，已售')).toHaveProperty(
+      'disabled',
+      true,
+    ),
+  )
+  press('我的票夾')
+  press('查看票券')
+  press('退票')
+  press('保留票券')
+  expect(screen.getByText('入場及餐點領取碼')).toBeTruthy()
+  press('退票')
+  press('確認全額退票')
+  expect(screen.getByText('入場碼已失效')).toBeTruthy()
+  press('重新選位')
+  expect(screen.getAllByLabelText(/^移除 /).map((b) => b.textContent)).toEqual(chosen)
+})
+
+test('逾時須重新確認，無效訂單和無效深連結不會錯誤開票', () => {
+  const app = start()
+  press('餐飲與結帳')
+  const cart = JSON.parse(sessionStorage.getItem(storageKey)!)
+  cart.draft.until = Date.now() - 100
+  sessionStorage.setItem(storageKey, JSON.stringify(cart))
+  app.unmount()
+  const next = start('/?view=checkout&movie=orbit')
+  expect(screen.getByText('座位保留時間已到')).toBeTruthy()
+  press('返回選位')
+  press('餐飲與結帳')
+  expect(screen.getByText('確認付款')).toBeTruthy()
+  next.unmount()
+  sessionStorage.setItem(storageKey, '{"tickets":[null]}')
+  start('/?view=ticket&ticket=unknown')
+  expect(screen.getByText('票夾還是空的')).toBeTruthy()
+})
+
+test('觸控切換片單、確認替換保留再選場，原餐點不會跟著換片', () => {
+  start('/')
+  const hero = document.querySelector('.fr-hero')!
+  fireEvent.touchStart(hero, { touches: [{ clientX: 270, clientY: 175 }] })
+  fireEvent.touchEnd(hero, { changedTouches: [{ clientX: 150, clientY: 180 }] })
+  expect(screen.getByRole('heading', { name: '暮星之際' })).toBeTruthy()
+  press('18:40')
+  press('餐飲與結帳')
+  click('增加雙人分享餐')
+  press('放映中')
+  fireEvent.keyDown(screen.getByRole('button', { name: '暮星之際' }), { key: 'ArrowRight' })
+  press('16:10')
+  press('保留原場次')
+  expect(JSON.parse(sessionStorage.getItem(storageKey)!).draft.food[2]).toBe(1)
+  press('16:10')
+  press('確認更換')
+  expect(screen.getByText('NT$ 560')).toBeTruthy()
+  expect(JSON.parse(sessionStorage.getItem(storageKey)!).draft.food[2]).toBe(0)
 })

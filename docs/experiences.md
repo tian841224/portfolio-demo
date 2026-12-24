@@ -7,6 +7,7 @@
 | 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 在照片點選主臥，切到「3D 漫遊」用方向鍵從床邊走回客廳。比較兩戶的月付金額，再預約、改期或取消看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問兩家報價的含稅差額或保固月份，點引用核對原文，再匯出比較表。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 用沿線站序規劃來回行程，選兒童半票和靠窗座位，再試改票、退票。 | [設計與來源](../src/demos/booking/railpass/README.md) |
+| 預約系統 | [光序影院 FRAME](https://portfolio.tian1224.com/#/demos/booking/frame) | 選「零號碼頭」4 月 17 日 18:20 場，切換排數和座號試看。改一張優待票、加購餐點，試一次付款失敗後重試。退票後可重新選位。 | [設計與來源](../src/demos/booking/frame/README.md) |
 | 個人作品集 | [林沐 LIN MU](https://portfolio.tian1224.com/#/demos/portfolio/linmu) | 在攝影展開頁與接觸印樣間切換，收集喜歡的照片，再預覽委託內容。 | [設計與來源](../src/demos/portfolio/linmu/README.md) |
 | 金融理財 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 核對遭拒的海外刷卡、暫停用卡，再試一筆刷卡。回到帳戶新增預約轉帳，推進至付款日，查看明細及列印憑證。 | [設計與來源](../src/demos/finance/yun/README.md) |
 | 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 找出最耗電的家電，查看一天的太陽能發電與買賣電量。切換充電時段試算電費，套用最省方案。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
