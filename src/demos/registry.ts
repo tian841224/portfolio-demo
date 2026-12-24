@@ -27,6 +27,7 @@ export const categories = {
   course: ['線上課程', '互動教室、課程商城、學習平台、講師品牌、影音教學、會員訂閱'],
   portfolio: ['個人作品集', '瀑布流、雜誌編排、全螢幕、極簡網格、創意互動'],
   finance: ['金融理財', '個人網銀、金融卡與帳務、收支試算'],
+  events: ['活動報名', '運動賽事、展演、會議、個人議程'],
 } as const
 
 export type Category = keyof typeof categories
@@ -360,6 +361,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('flux'),
     Page: lazy(() => import('./dashboard/flux/Flux.tsx')),
   },
+  {
+    id: 'events-daybreak',
+    category: 'events',
+    name: 'DAYBREAK 海岸路跑',
+    path: '/demos/events/daybreak',
+    industry: ['運動', '馬拉松', '路跑'],
+    style: ['運動攝影', '賽事海報'],
+    color: ['螢光黃', '黑白'],
+    layout: '賽道與海拔圖',
+    features: ['活動報名', '補給站', '路線圖', '報名費試算', '選手接駁', '電子號碼布'],
+    Preview: systemPreview('daybreak'),
+    Page: lazy(() => import('./events/daybreak/Daybreak.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -381,4 +395,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'course', label: '線上課程', categories: ['course'], flow: ['選課試看', '加入課程', '追蹤進度', '查看測驗結果'] },
   { id: 'portfolio', label: '個人作品集', categories: ['portfolio'], flow: ['篩選作品', '查看案例', '預覽洽詢內容'] },
   { id: 'finance', label: '金融理財', categories: ['finance'], flow: ['查看收支', '調整額度', '檢查授權結果', '模擬轉帳'] },
+  { id: 'events', label: '活動報名', categories: ['events'], flow: ['選活動或場次', '查看參加資訊', '模擬報名', '取得憑證'] },
 ]
