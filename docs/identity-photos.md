@@ -15,10 +15,10 @@
 | `luma/garden.webp` | 原創生成 | 樹影雙人房 |
 | `luma/suite.webp` | 原創生成 | 暖木家庭套房 |
 | `luma/shore.webp` | 原創生成 | 清晨海邊的浪花 |
-| `aoba/consult.webp` | [Pexels](https://www.pexels.com/photo/3845983/) | Anna Shvets |
-| `aoba/clinic.webp` | [Pexels](https://www.pexels.com/photo/3845981/) | Anna Shvets |
-| `aoba/family.webp` | [Pexels](https://www.pexels.com/photo/6627575/) | kaboompics |
-| `aoba/scan.webp` | [Unsplash](https://images.unsplash.com/photo-1588776814546-1ffcf47267a5) | — |
+| `aoba/consult.webp` | 原創生成 | 牙醫師與初診者面談 |
+| `aoba/clinic.webp` | 原創生成 | 獨立診療室 |
+| `aoba/family.webp` | 原創生成 | 兒童牙醫師介紹口鏡 |
+| `aoba/scan.webp` | 原創生成 | 醫師查看齒列影像示意 |
 | `hanahi/rose.webp` | [Pexels](https://www.pexels.com/photo/931162/) | Secret Garden |
 | `hanahi/sun.webp` | [Pexels](https://www.pexels.com/photo/931179/) | Secret Garden |
 | `hanahi/berry.webp` | [Unsplash](https://images.unsplash.com/photo-1487530811176-3780de880c2d) | — |
