@@ -7,7 +7,7 @@ const common: Link[] = [
   ['crm','會員與行銷','會員',UsersRound,'門市管理'],
   ['stock','進出貨','進出貨',Package],
   ['bom','配方與成本','配方',ClipboardList],
-  ['staff','員工打卡','出勤',Clock3],
+  ['staff','員工打卡','打卡',Clock3],
   ['reports','報表與匯出','報表',ChartColumn,'帳務分析'],
   ['detail','結帳明細','明細',ReceiptText],
   ['billing','發票與對帳','對帳',WalletCards],
@@ -22,7 +22,7 @@ export function navigation(kind: Kind) {
     ['designers','設計師管理','設計師',UserRoundPlus],
     ['services','服務項目','服務',Scissors])
   if (hasKitchen(kind)) {
-    links.push(['orders','訂單中心','接單',Inbox,'餐飲營運'])
+    links.push(['orders','訂單中心','訂單',Inbox,'餐飲營運'])
     links.push(isCounter(kind) ? ['pickup','取餐叫號','叫號',BellRing] : ['bookings','訂位管理','訂位',CalendarDays])
     links.push(['kitchen','廚房出單','廚房',CookingPot], ['products','商品管理','商品',BookOpen], ['menu','線上菜單','菜單',PanelsTopLeft])
   }

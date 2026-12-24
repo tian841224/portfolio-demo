@@ -1,5 +1,5 @@
 .pos-kiosk .adm { --color:#e6a90f; --accent:#814900; --secondary:#493a28; --canvas:#f8f7f4; }
-.pos-cafe .adm { --accent:#b34920; --color:#d76134; --secondary:#635449; --canvas:#f8f7f5; }
+.pos-cafe .adm { --accent:#9f3a17; --color:#d76134; --secondary:#635449; --canvas:#f8f7f5; }
 .pos-kiosk .adm-mark, .pos-cafe .adm-mark { display:grid; place-items:center; aspect-ratio:1; }
 .pos-cafe .op-cover { background-image:linear-gradient(90deg,#17110ee6,#17110e2b),url('../cafe/photos/latte.webp'); }
 .pos-kiosk .op-cover { background-image:linear-gradient(90deg,#17110ee6,#17110e2b),url('../kiosk/photos/classic.webp'); }

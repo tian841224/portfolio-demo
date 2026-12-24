@@ -40,6 +40,7 @@ export interface Receipt {
   clerk?: string
   paid: number
   time: string
+  timestamp?: number
 }
 
 export function line(item: Product, qty = 1, variant = 0, extra = false): Line {

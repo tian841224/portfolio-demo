@@ -1,4 +1,5 @@
-import { useEffect, useState, useRef } from 'react'
+import { useTillState } from '../TillSession.tsx'
+import { useEffect, useState, useRef, useId } from 'react'
 import { useLocation } from 'react-router'
 import { Overview } from './Overview.tsx'
 import { ArrowDownToLine, ArrowUpFromLine, Check, Download, Grid2X2, ShieldCheck, Trash2, Store, X, ChevronRight, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
@@ -66,10 +67,16 @@ export function useOffice() {
   return useState<boolean | null>(() => new URLSearchParams(search).get('view') === 'admin' ? true : null)
 }
 
-export function BackOffice({ kind, r, close, salon, visible = true }: { kind: Kind, r: Register, salon?: SalonModel, close: () => void, visible?: boolean }) {
+type OfficeProps = { kind: Kind, r: Register, salon?: SalonModel, close: () => void, visible?: boolean }
+export function BackOffice(props: OfficeProps) {
+  const ops = useOperations(seeds[props.kind], props.r)
+  return <StoreOffice {...props} ops={ops} />
+}
+
+export function StoreOffice({ kind, r, close, salon, visible = true, ops }: OfficeProps & {ops: ReturnType<typeof useOperations>}) {
+  const badgePrefix = useId()
   const { history: receipts, access, section: requested, go: setTab } = r
   const tab = access.allowed(requested) ? requested : 'access'
-  const ops = useOperations(seeds[kind], r)
   const tabs = navigation(kind).filter(([id])=>access.allowed(id==='detail'?'reports':id))
   const [expanded, expand] = useState(false)
   const { search } = useLocation()
@@ -83,7 +90,7 @@ export function BackOffice({ kind, r, close, salon, visible = true }: { kind: Ki
   const [compact, setCompact] = useState(false)
   const [reportType, setReportType] = useState<ReportType>('summary')
   const [selection, select] = useState<StockItem>()
-  const [settings, save] = useState(() => defaults(seeds[kind]))
+  const [settings, save] = useTillState('settings', () => defaults(seeds[kind]))
   function report(type: ReportType) {
     setReportType(type)
     setTab('reports')
@@ -95,7 +102,7 @@ export function BackOffice({ kind, r, close, salon, visible = true }: { kind: Ki
   }
   const seed = { ...seeds[kind], staff: access.staff }
   const live = liveSales(receipts)
-  const [moves, setMoves] = useState<Movement[]>([])
+  const [moves, setMoves] = useTillState<Movement[]>('moves', [])
   const [message, setMessage] = useState('')
   useEffect(() => {
     if (!message) return
@@ -108,7 +115,7 @@ export function BackOffice({ kind, r, close, salon, visible = true }: { kind: Ki
     return qty ? [{ time: sale.time, kind: '出貨' as const, automatic: true, item, qty: +qty.toFixed(3), note: '配方扣料 #' + sale.ticket.number }] : []
   }))
   const ledger = [...moves, ...used].sort((a,b) => Date.parse(b.time) - Date.parse(a.time))
-  const stockOf = (item: StockItem) => +(item.stock + ledger.filter(m => m.item === item)
+  const stockOf = (item: StockItem) => +(item.stock + ledger.filter(m => m.item.id === item.id)
     .reduce((sum, m) => sum + (m.kind === '進貨' ? m.qty : -m.qty), 0)).toFixed(3)
   const hours = seed.hours.map((value, i) => value + live.hours[i])
   const revenue = hours.reduce((a, b) => a + b, 0)
@@ -161,18 +168,21 @@ export function BackOffice({ kind, r, close, salon, visible = true }: { kind: Ki
           const badge = id === 'stock' ? low.length : id === 'orders' ? ops.pending : 0
           return <div key={id} className={index < 4 ? 'op-quick' : 'op-other'}>
             {group && <p>{group}</p>}
-            <button title={label} aria-label={label} aria-current={active === id ? 'page' : undefined}
+            <div className="adm-nav-item">
+              <button title={label} aria-label={label} aria-describedby={badge ? badgePrefix + id : undefined} aria-current={active === id ? 'page' : undefined}
               onClick={() => {
                 expand(false)
                 if (id === 'reports' || id === 'detail') return report(id === 'detail' ? 'detail' : 'summary')
                 select(undefined)
                 setTab(id)
               }}>
-              <Icon size={18} /><span>{label}</span><small>{short}</small>{badge > 0 && <b>{badge}</b>}
+              <Icon size={18} /><span>{label}</span><small>{short}</small>
             </button>
+            {badge > 0 && <b id={badgePrefix + id}><span>{id==='orders'?'待接訂單 ':'低庫存品項 '}</span>{badge}</b>}
+            </div>
           </div>
         })}
-        <div className="op-more"><button aria-label="全部功能" aria-expanded={expanded} onClick={() => expand(!expanded)}>
+        <div className="op-more"><button aria-label={expanded?'收合全部功能':'全部功能'} aria-expanded={expanded} onClick={() => expand(!expanded)}>
           {expanded ? <X size={18}/> : <Grid2X2 size={18}/>}<span>{expanded ? '收合' : '全部功能'}</span><small>{expanded ? '收合' : '全部'}</small>
         </button></div>
       </div>

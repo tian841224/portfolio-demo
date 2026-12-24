@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useTillState } from '../TillSession.tsx'
 import { seeds, type Kind, type Role } from './data.ts'
 import type { Section } from './business.ts'
 
@@ -20,9 +20,9 @@ const requirement: Partial<Record<Section,Right>> = {
   crm:'members', billing:'invoice', settlement:'close', stock:'stock', hq:'settings', devices:'settings', settings:'settings',
 }
 export function useAccess(kind: Kind) {
-  const [staff,setStaff] = useState(seeds[kind].staff)
-  const [user, login] = useState(staff[0][0])
-  const [matrix,configure] = useState(initial)
+  const [staff,setStaff] = useTillState('staff', seeds[kind].staff)
+  const [user, login] = useTillState('user', staff[0][0])
+  const [matrix,configure] = useTillState('matrix', initial)
   const roleOf = Object.fromEntries(staff) as Record<string,Role>
   const role = roleOf[user]
   const can = (key: Right) => matrix[role].includes(key)

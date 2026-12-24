@@ -114,8 +114,8 @@ export function Pickup({c}:Props) {
           <div className="op-pair"><strong>#{t.number}</strong>{t.service}</div>
           {t.lines.map((l,k)=><div key={k} className="op-row"><Photo item={l.item}/>{l.item.name} × {l.qty}</div>)}
           {i===0&&<button className="op-btn" onClick={()=>ops.prep({...ops.prepared,...Object.fromEntries(jobs(t).map(k=>[k,t]))})}>完成備餐</button>}
-          {i===1&&<div className="op-actions"><button className="op-btn main" onClick={()=>{ops.call([t.number,...ops.called]);c.setMessage('請 '+t.number+' 至櫃台取餐')}}><BellRing size={16}/>{ops.called.includes(t.number)?'再次叫號':'叫號'}</button>
-          <button className="op-btn" onClick={()=>ops.collect([...ops.collected,t.number])}>確認取餐</button></div>}
+          {i===1&&<div className="op-actions"><button className="op-btn main" onClick={()=>{ops.call([t.number,...ops.called.filter(id=>id!==t.number)]);c.setMessage('請 '+t.number+' 至櫃台取餐')}}><BellRing size={16}/>{ops.called.includes(t.number)?'再次叫號':'叫號'}</button>
+          <button className="op-btn" disabled={!ops.called.includes(t.number)} onClick={()=>ops.collect([...ops.collected,t.number])}>確認取餐</button></div>}
         </div>)}
       </Panel>
     })}</div>

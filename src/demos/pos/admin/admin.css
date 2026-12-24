@@ -26,8 +26,12 @@
 .pos-salon .adm-mark { background: #24242d; }
 .adm-location { font-size: 14px; margin: 23px 4px 1px; gap: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .adm-location i { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #25a46f; box-shadow: 0 0 0 3px #e7f7f0; }
-.adm-links p { color: #838991; font-size: 12px; letter-spacing: .04em; margin: 27px 13px 9px; }
+.adm-links p { color: #616873; font-size: 12px; letter-spacing: .04em; margin: 27px 13px 9px; }
 .adm-nav button { font-size: 14px; width: 100%; justify-content: flex-start; gap: 12px; padding: 0 13px; min-height: 43px; color: #505761; border-radius: 8px; }
+.adm-nav-item { position: relative; }
+.adm-nav-item > b { position: absolute; top: calc(50% - 10px); right: 12px; pointer-events: none; }
+.adm-nav-item > b > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 791px) and (max-width: 960px) { .adm-nav-item button[aria-describedby] { padding-right: 38px; } }
 .adm-links button { position: relative; margin-bottom: 4px; }
 .adm-nav button:hover { background: var(--canvas); color: var(--ink); }
 .adm-links button[aria-current] { background: var(--tint); color: var(--accent); font-weight: 700; }

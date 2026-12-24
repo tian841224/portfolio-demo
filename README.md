@@ -23,7 +23,7 @@
 | `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運開單、地圖派車、司機任務、異常重派與簽收憑單 |
 | `#/demos/dashboard/flux` | 電境 Flux 的家庭用電管理、設備開關、電動車充電時段與電費比較 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、今日櫃檯、訂房紀錄、住宿帳務與房務管理 |
-| `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
+| `#/demos/pos/cafe` | 日隅咖啡 hibi 的點餐收銀、咖啡吧和烘焙台、取餐看板、交易與店務管理 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的條碼查詢、尺寸與庫存、銷售明細 |
 | `#/demos/pos/salon` | LUNE 髮藝的設計師日程、現場開單與服務加購 |
@@ -71,9 +71,9 @@
 
 ## POS 與預約系統試用方式
 
-從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（如 LUNE、光序影院、米徑）。五款門市系統都有範例訂單，手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
+從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（如 LUNE、光序影院、米徑）。五款門市系統都有範例訂單，手機版由底部按鈕展開明細。操作使用虛構範例，重設只影響當前展示。
 
-- **日隅咖啡 hibi** 參考 [Square 咖啡店](https://squareup.com/us/en/restaurants/coffee-shop) 的快速點單與 [iCHEF](https://www.ichefpos.com/zh-tw) 的圖像化加購。暖色照片搭配品項數量標記，選拿鐵後可換燕麥奶。客人還在考慮時可先暫存，取單時會保留當前未結訂單。
+- **日隅咖啡 hibi** 預開 A028 內用和 A027 暫存兩筆單。從照片加料或按 ＋ 加入標準配方，結帳後由[製作台](https://portfolio.tian1224.com/#/demos/pos/cafe?view=bar)分站完成，再看顧客端大字取餐號。選「模擬尖峰」可加入三筆已收款訂單。[操作示例](src/demos/pos/cafe/README.md)整理收銀、分站出餐與交班。
 - **澄川 SUMI** 參考 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 的平面圖與桌位管理。配色參考 [TouchBistro](https://www.touchbistro.com/restaurant-pos/) 的淺底深色桌位圖與 [Toast POS](https://pos.toasttab.com/products/point-of-sale) 的暖色點餐選項。米白底圖上的白色、琥珀色、炭灰色桌面分別表示空桌、已開桌與用餐中。朱紅外框與勾號標出目前操作的桌位。選 A02 開桌、加點後切到 A03，再切回 A02 核對餐點。每桌可分別結帳。
 - **OUTLINE 選物** 參考 [Shopify POS 服飾門市](https://www.shopify.com/pos/clothing-shoes-store) 的款式、尺寸與條碼庫存。藍色側欄旁並排顯示銷售明細和商品清單。輸入模擬條碼 `470032` 並按 Enter 可加入 M 號工裝褲，`470013` 示範缺貨。庫存依尺寸扣除已售、暫存與目前訂單數量，未結帳的商品移除後會釋回。無須實體掃描器。
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
@@ -98,7 +98,7 @@
 - **進出貨**：庫存清單與安全量，登錄進貨、出貨、報廢，檢查數量不得超過現有庫存，低庫存可一鍵帶入建議補貨量。
 - **店務設定**：稅別、服務費、收款方式、營業時間與人員角色權限。
 
-後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作，重新整理後還原。
+後台使用虛構的示範資料。同一門市內切換收銀和後台會保留操作。日隅咖啡支援同分頁重整後接續操作。
 
 #### 門市營運與接單
 

@@ -1,3 +1,4 @@
+import { useTillState } from './TillSession.tsx'
 import { useEffect, useState } from 'react'
 import { connected, ingredients, members as sampleMembers, formula, incoming, catalog, hasKitchen, type Section } from './admin/business.ts'
 import { useAccess } from './admin/access.ts'
@@ -18,18 +19,18 @@ interface Setup {
 
 export function useRegister(setup: Setup) {
   const access = useAccess(setup.kind)
-  const [products,setProducts]=useState(()=>catalog(setup.kind))
-  const [hidden,hide]=useState<number[]>([])
+  const [products,setProducts]=useTillState('products', ()=>catalog(setup.kind))
+  const [hidden,hide]=useTillState<number[]>('hidden', [])
   const [section, go] = useState<Section>('overview')
-  const [members, setMembers] = useState(sampleMembers)
-  const [devices, setDevices] = useState(connected)
-  const [methods, setMethods] = useState({ 現金: true, 信用卡: true, 行動支付: true })
-  const [recipes, setRecipes] = useState(()=>formula(setup.kind))
-  const [online, setOnline] = useState(()=>incoming(setup.kind))
-  const [orders, setOrders] = useState(setup.orders)
-  const [active, select] = useState(setup.start)
-  const [sequence, setSequence] = useState(setup.sequence)
-  const [history, setHistory] = useState<Receipt[]>([])
+  const [members, setMembers] = useTillState('members', sampleMembers)
+  const [devices, setDevices] = useTillState('devices', connected)
+  const [methods, setMethods] = useTillState('methods', { 現金: true, 信用卡: true, 行動支付: true })
+  const [recipes, setRecipes] = useTillState('recipes', ()=>formula(setup.kind))
+  const [online, setOnline] = useTillState('online', ()=>incoming(setup.kind))
+  const [orders, setOrders] = useTillState('orders', setup.orders)
+  const [active, select] = useTillState('active', setup.start)
+  const [sequence, setSequence] = useTillState('sequence', setup.sequence)
+  const [history, setHistory] = useTillState<Receipt[]>('history', [])
   const [layer, show] = useState<Layer | null>(null)
   const [basket, openBasket] = useState(false)
   const [message, setMessage] = useState('')
@@ -106,10 +107,10 @@ export function useRegister(setup: Setup) {
     setMessage(order?.lines.length ? '已對調目前訂單與暫存單' : '已取回 #' + id)
   }
 
-  function record(sale: Omit<Receipt, 'time'>) {
-    const time = new Date().toLocaleString('zh-TW', { hour12: false })
+  function record(sale: Omit<Receipt, 'time'>, at = new Date()) {
+    const time = at.toLocaleString('zh-TW', { hour12: false })
     const usage = hasKitchen(kind) ? ingredients(sale.ticket, recipes) : undefined
-    const receipt = { ...sale, time, usage, clerk: access.user }
+    const receipt = { ...sale, time, timestamp: at.getTime(), usage, clerk: access.user }
     setHistory(list => [receipt, ...list])
     return receipt
   }
