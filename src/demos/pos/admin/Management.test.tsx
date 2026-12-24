@@ -14,16 +14,31 @@ beforeAll(() => {
 })
 afterAll(() => { Object.assign(dialog, original) })
 afterEach(() => { cleanup(); sessionStorage.removeItem('pos.salon.session.1') })
-const button=(name:string|RegExp)=>screen.getByRole('button',{name})
-const click=(name:string|RegExp)=>fireEvent.click(button(name))
-const input=(label:string,value:string)=>fireEvent.change(screen.getByLabelText(label),{target:{value}})
-const nav=(name:string)=>fireEvent.click(within(screen.getByRole('navigation',{name:'後台功能'})).getByRole('button',{name}))
+// Keep repeated queries away from the many empty schedule and product buttons.
+// Composite accessible names still use role queries within the active region.
+const region = () => document.querySelector<HTMLElement>('dialog[open]') ??
+  document.querySelector<HTMLElement>('.adm:not([hidden]) .adm-main')
+const button = (name: string | RegExp) => {
+  if (name === '返回收銀') return screen.getByText(name, { selector: 'button.pos-demo-return' })
+  if (name === '設計師') return within(screen.getByLabelText('櫃檯功能')).getByText(name, { selector: 'button' })
+  const area = within(region() ?? document.body)
+  if (typeof name === 'string') {
+    const matches = area.queryAllByText(name, { selector: 'button' })
+    if (matches.length === 1 && !matches[0].closest('[hidden]')) return matches[0]
+  }
+  return area.getByRole('button', { name })
+}
+const click = (name: string | RegExp) => fireEvent.click(button(name))
+const input = (label: string, value: string) =>
+  fireEvent.change(within(region() ?? document.body).getByLabelText(label), { target: { value } })
+const nav = (name: string) =>
+  fireEvent.click(within(screen.getByLabelText('後台功能')).getByLabelText(name, { selector: 'button' }))
 const main=()=>document.querySelector('.adm-main')!.textContent!
 const start=()=>render(<MemoryRouter initialEntries={['/demos/pos/salon']}><SalonPage/></MemoryRouter>)
 
 test('新增設計師後可依班別預約，結帳的抽成不受未來調整影響',()=>{
   start()
-  expect(screen.getByRole('link',{name:'返回展示中心'}).getAttribute('href')).toBe('/?type=booking')
+  expect(within(document.querySelector<HTMLElement>('.pos-demo')!).getByRole('link',{name:'返回展示中心'}).getAttribute('href')).toBe('/?type=booking')
   click('設計師')
   click('新增設計師')
   input('設計師姓名','Mia')
