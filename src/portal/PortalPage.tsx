@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router'
 import { categories } from '../demos/registry.ts'
 import { currentType, directory, filtersFor, matches } from './catalog.ts'
@@ -8,46 +8,78 @@ import { Icon } from './Icon.tsx'
 
 type WebsiteType = (typeof directory)[number]
 
-function TypeIndex({ active }: { active: WebsiteType }) {
-  const [open, setOpen] = useState(false)
-  const [more, setMore] = useState(false)
-  const upcoming = directory.filter(type => !type.entries.length)
-  const primary = directory.slice(0, 6)
-  useEffect(() => {
-    const nav=document.getElementById('type-links')
-    const link=nav?.querySelector<HTMLElement>('a[aria-current]')
-    if (nav&&link&&nav.scrollWidth>nav.clientWidth) {
-      nav.scrollLeft += link.getBoundingClientRect().left + link.offsetWidth/2 - nav.clientWidth/2
-    }
-  },[active.id])
+const narrow = '(max-width: 900px)'
 
-  function entry(type: WebsiteType) {
-    const current = type.id === active.id
-    return (
-      <Link key={type.id} to={'/?type=' + type.id} onClick={() => setOpen(false)}
-        aria-current={current ? 'page' : undefined}>
-        {type.label}
-        {current ? <Icon name="right" size={23} /> : type.entries.length ? <small aria-hidden="true">{type.entries.length}</small> : <Icon name="plus" size={15} />}
-      </Link>
-    )
+function TypeIndex({ active }: { active: WebsiteType }) {
+  const [mobile, setMobile] = useState(() => window.matchMedia?.(narrow).matches ?? false)
+  const [open, setOpen] = useState(false)
+  const nav = useRef<HTMLElement>(null)
+  const drawer = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const media = window.matchMedia?.(narrow)
+    function resize() {
+      setOpen(false)
+      setMobile(!!media?.matches)
+    }
+    media?.addEventListener('change', resize)
+    resize()
+    return () => media?.removeEventListener('change', resize)
+  }, [])
+
+  useEffect(() => {
+    if (open) drawer.current?.showModal()
+    const menu = nav.current
+    const current = menu?.querySelector<HTMLElement>('a[aria-current]')
+    if (!menu || !current) return
+    if (open) current.focus({ preventScroll: true })
+    const revealCurrent = () => {
+      const top = current.offsetTop
+      const bottom = top + current.offsetHeight
+      if (top < menu.scrollTop) menu.scrollTop = top
+      else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight
+    }
+    revealCurrent()
+    window.addEventListener('resize', revealCurrent)
+    return () => window.removeEventListener('resize', revealCurrent)
+  }, [active.id, open, mobile])
+
+  function close() {
+    drawer.current?.close()
   }
+
+  const links = (
+    <nav aria-label="網站類型" ref={nav}>
+      {directory.map(type => (
+        <Link key={type.id} to={'/?type=' + type.id} onClick={close}
+          aria-current={type.id === active.id ? 'page' : undefined}>
+          {type.label}
+          <small aria-hidden="true">{type.entries.length || '規劃中'}</small>
+        </Link>
+      ))}
+    </nav>
+  )
 
   return (
     <aside className="type-index">
-      <p>網站類型</p>
-      <button className="type-trigger" aria-expanded={open} aria-controls="type-links" onClick={() => setOpen(!open)}>
-        網站類型 <Icon name="down" size={17} />
-      </button>
-      <nav aria-label="網站類型" id="type-links" className={open ? 'type-open' : ''}>
-        {directory.filter(type => type.entries.length).map(entry)}
-        {!!upcoming.length && <p>規劃中</p>}
-        {upcoming.filter(type => more || primary.includes(type) || type.id === active.id).map(entry)}
-        {upcoming.some(type => !primary.includes(type)) && (
-          <button className="more-types" aria-expanded={more} onClick={() => setMore(!more)}>
-            {more ? '收起類型' : '更多類型'} <Icon name="down" size={16} />
-          </button>
-        )}
-      </nav>
+      {!mobile ? links : <>
+        <button ref={trigger} className="type-trigger" aria-expanded={open} aria-controls="type-drawer"
+          aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          <Icon name="menu" size={18} /> 網站類型
+        </button>
+        <dialog id="type-drawer" ref={drawer} aria-labelledby="type-drawer-title"
+          onClick={event => { if (event.target === event.currentTarget) close() }}
+          onClose={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }) }}>
+          <div className="type-sheet">
+            <div>
+              <strong id="type-drawer-title">網站類型</strong>
+              <button aria-label="關閉網站類型" onClick={close}><Icon name="clear" size={21} /></button>
+            </div>
+            {links}
+          </div>
+        </dialog>
+      </>}
     </aside>
   )
 }

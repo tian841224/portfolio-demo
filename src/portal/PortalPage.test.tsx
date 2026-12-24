@@ -10,6 +10,7 @@ const brands = directory.find(type => type.id === 'identity')!.entries
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 const open = () => render(<PortalPage />, { wrapper: MemoryRouter })
@@ -25,8 +26,10 @@ test('展示中心只列出能直接體驗的版本，每個 ID 和路徑都唯�
   expect(new Set(demos.map(demo => demo.id)).size).toBe(demos.length)
   expect(new Set(demos.map(demo => demo.path)).size).toBe(demos.length)
   const links = within(screen.getByRole('region', { name: '展示作品' })).getAllByRole('link')
-  expect(links.map(link => [link.getAttribute('aria-label'), link.getAttribute('href')]))
-    .toEqual(brands.map(demo => ['體驗 ' + demo.name, demo.path]))
+  expect(links.map(link => link.getAttribute('href'))).toEqual(brands.map(demo => demo.path))
+  brands.forEach((demo, index) => {
+    expect(within(links[index].closest('article')!).getByRole('link', { name: '體驗 ' + demo.name })).toBe(links[index])
+  })
 })
 
 test('關鍵字可跨產業、品牌、展示內容搜尋，忽略大小寫並與類型交集', () => {
@@ -66,7 +69,7 @@ test('頁首只留站名連結，作品只提供體驗入口', () => {
   expect(header.queryByRole('button')).toBeNull()
   for (const card of screen.getAllByRole('article')) {
     expect(within(card).queryByRole('button')).toBeNull()
-    expect(within(card).getByRole('link').getAttribute('aria-label')).toMatch(/^體驗 /)
+    expect(within(card).getByRole('link', { name: /^體驗 / })).toBeTruthy()
   }
 })
 
@@ -111,4 +114,42 @@ test('首頁與查詢頁直接提供目錄及搜尋，不插入輪播', () => {
     expect(screen.queryByRole('region', { name: '精選作品' })).toBeNull()
     view.unmount()
   }
+})
+
+test('桌機類型目錄常駐，體驗連結保留原名並提供版面與風格說明', () => {
+  open()
+  expect(screen.queryByRole('button', { name: '網站類型' })).toBeNull()
+  const links = within(screen.getByRole('navigation', { name: '網站類型' })).getAllByRole('link')
+  expect(links).toHaveLength(directory.length)
+  expect(links[0].getAttribute('aria-current')).toBe('page')
+  const card = screen.getByRole('link', { name: '體驗 霧白 ATELIER', description: /法式.*沉浸長頁/ })
+  expect(card.getAttribute('aria-describedby')).toBe('caption-salon-01')
+})
+
+test('窄螢幕的左側選單可透過遮罩或切換類型收起，關閉後回到觸發按鈕', () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+  open()
+  const trigger = screen.getByRole('button', { name: '網站類型' })
+  const drawer = document.getElementById(trigger.getAttribute('aria-controls')!) as HTMLDialogElement
+  // jsdom 尚未實作原生對話框，實機另驗證 Esc 與焦點圈限。
+  drawer.showModal = () => { drawer.open = true }
+  drawer.close = () => {
+    drawer.open = false
+    drawer.dispatchEvent(new Event('close'))
+  }
+  fireEvent.click(trigger)
+  expect(screen.getByRole('dialog', { name: '網站類型' })).toBe(drawer)
+  expect(document.activeElement).toBe(screen.getByRole('link', { name: '形象網站' }))
+  fireEvent.click(drawer)
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  expect(document.activeElement).toBe(trigger)
+  fireEvent.click(trigger)
+  fireEvent.click(screen.getByRole('link', { name: '預約系統' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.getByRole('heading', {level: 1}).textContent).toBe('預約系統')
+  expect(document.activeElement).toBe(trigger)
+  fireEvent.click(trigger)
+  expect(document.activeElement).toBe(screen.getByRole('link', { name: '預約系統' }))
+  click('關閉網站類型')
+  expect(drawer.open).toBe(false)
 })
