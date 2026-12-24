@@ -79,12 +79,12 @@ const Landscape = memo(function Landscape() {
 
 export function DebitCard({flipped, frozen, flip}:{flipped:boolean, frozen:boolean, flip:()=>void}) {
   return <button className="yn-plastic" onClick={flip} data-flipped={flipped} data-frozen={frozen}
-    aria-label={'山海金融卡末四碼 1786，'+(flipped?'翻回正面':'翻至背面')}>
+    aria-label={flipped?'Yun Bank DEMO 山海系列 玉山初日 本卡僅供展示，不具支付功能。山海金融卡末四碼 1786，翻回正面':'YUN •••• 1786 DEBIT 山海金融卡末四碼 1786，翻至背面'}>
     <span className="yn-rotor" aria-hidden="true">
       <span className="yn-obverse">
         <Landscape/>
         <span className="yn-card-name"><Seal/> YUN</span>
-        <span className="yn-card-tail">••••　1786</span>
+        <span className="yn-card-tail">••••　1786</span>{' '}
         <span className="yn-card-type">DEBIT</span>
       </span>
       <span className="yn-reverse">

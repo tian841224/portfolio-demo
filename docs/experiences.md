@@ -8,7 +8,7 @@
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問兩家報價的含稅差額或保固月份，點引用核對原文，再匯出比較表。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 用沿線站序規劃來回行程，選兒童半票和靠窗座位，再試改票、退票。 | [設計與來源](../src/demos/booking/railpass/README.md) |
 | 個人作品集 | [林沐 LIN MU](https://portfolio.tian1224.com/#/demos/portfolio/linmu) | 在攝影展開頁與接觸印樣間切換，收集喜歡的照片，再預覽委託內容。 | [設計與來源](../src/demos/portfolio/linmu/README.md) |
-| 金融理財 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 翻開山海金融卡、調整用卡限額，試算授權結果，向範例收款人轉帳並查帳。 | [設計與來源](../src/demos/finance/yun/README.md) |
+| 金融理財 | [沄行 YUN Bank](https://portfolio.tian1224.com/#/demos/finance/yun) | 核對遭拒的海外刷卡、暫停用卡，再試一筆刷卡。回到帳戶新增預約轉帳，推進至付款日，查看明細及列印憑證。 | [設計與來源](../src/demos/finance/yun/README.md) |
 | 後台管理 | [電境 Flux](https://portfolio.tian1224.com/#/demos/dashboard/flux) | 找出最耗電的家電，查看一天的太陽能發電與買賣電量。切換充電時段試算電費，套用最省方案。 | [設計與來源](../src/demos/dashboard/flux/README.md) |
 | 後台管理 | [泊岸旅宿 TIDE](https://portfolio.tian1224.com/#/demos/dashboard/tide) | 從 201 房新旅客回看待退房訂單，為前房客加購兩份早餐，分兩次收清。辦理退房、指派清掃與驗收後，再讓新客人入住。 | [設計與來源](../src/demos/dashboard/tide/README.md) |
 | 後台管理 | [渡線 Dispatch](https://portfolio.tian1224.com/#/demos/dashboard/dispatch) | 把小島花所排進陳奕辰的車次，進入司機任務。第一站若無人應門，可先回報再配送下一站，最後從交付紀錄下載簽收憑單。 | [設計與來源](../src/demos/dashboard/dispatch/README.md) |
