@@ -2,6 +2,10 @@
 
 點選作品名稱即可進入示範。預約、交易與文件處理都在瀏覽器中模擬。部分多頁作品會在當前瀏覽器分頁保留進度，可從作品內重設。每件作品的說明列出同業參考與原創素材。
 
+從[日向小宅的朝木主臥](https://portfolio.tian1224.com/#/demos/property/hinata?unit=A5&room=bedroom&mode=walk)開始，拖曳環視，按 ↑ ↓ 前進後退，按 ← → 轉向。切到[暮禾走廊](https://portfolio.tian1224.com/#/demos/property/hinata?unit=B7&room=hall&mode=walk)，對照平面圖找出主臥、次臥及衛浴的入口。裝置不支援 3D 時可看相同鏡位的照片。
+
+到[光序影院的選位畫面](https://portfolio.tian1224.com/#/demos/booking/frame?view=seats&movie=orbit&day=1&time=1)，先試前排靠側邊的位置，再選後排中間，比較銀幕大小和視角。
+
 | 網站類型 | 作品 | 可以試試看 | 設計紀錄 |
 | --- | --- | --- | --- |
 | POS 系統 | [日隅咖啡 hibi](https://portfolio.tian1224.com/#/demos/pos/cafe) | 收取 A028 的 460 元，切換咖啡吧和烘焙台逐件完成。叫號後從看板回到製作台，試著重做一件可頌，再交付給顧客。 | [設計與來源](../src/demos/pos/cafe/README.md) |

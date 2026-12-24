@@ -4,7 +4,7 @@
 
 ## 目前進度
 
-目前共 66 個 Demo。[跨產業互動作品](docs/experiences.md)收錄新增的網站和操作說明。在左側選擇網站類型，再依主題、產業、風格、配色、版面和展示內容篩選。手機與窄螢幕可點左上方的「網站類型」展開左側選單，選好後即會收起。也可以按 Esc、點遮罩或關閉鈕收起選單。手機版的細分類型收在「進階篩選」裡。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
+目前共 66 個 Demo。[跨產業互動作品](docs/experiences.md)收錄各功能型網站和操作說明。在左側選擇網站類型，再依主題、產業、風格、配色、版面和展示內容篩選。手機與窄螢幕可點左上方的「網站類型」展開左側選單，選好後即會收起。也可以按 Esc、點遮罩或關閉鈕收起選單。手機版的細分類型收在「進階篩選」裡。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
 
 | 入口 | 可體驗內容 |
 | --- | --- |
@@ -58,13 +58,17 @@
 | `#/demos/brand/aoba` | 青禾牙醫 Aoba 的診療項目、醫師、看診流程與初診須知 |
 | `#/demos/brand/hanahi` | 枝日 Hanahi 的季節花束、花室故事與鮮花照顧 |
 
-新增 30 款的[網址、展示內容與生成圖片清單](docs/collection.md)可依類別查閱。從目錄開啟這批作品後，按「返回展示中心」會捲回原本的作品。
+山澗茶席等 16 個品牌的[網址、展示內容與生成圖片清單](docs/collection.md)可依類別查閱。從目錄開啟這批作品後，按「返回展示中心」會捲回原本的作品。
 
-目錄使用純白背景，作品保留品牌原色。原本的 `#/demos/brand` 連結會開啟同一份形象網站目錄。尚未開放的類型標示為「規劃中」，可查看預計流程與版面方向。
+目錄使用純白背景，作品保留品牌原色。舊的 `#/demos/brand` 連結可開啟形象網站目錄。
 
 - [產品與開發計畫](docs/roadmap.md)說明挑選產業情境、判斷設計差異與驗收作品的方式。
 - [產業系統研究與驗收案例](docs/industry-workflows.md)整理 25 件互動作品的使用情境、同業介面參考和跨頁操作檢查。
 - [門診、排班與企業報價的設計研究](docs/service-research.md)整理三種跨角色操作的介面和驗收情境。
+- [旅宿、社區與汽修](docs/cross-role-research.md)追蹤櫃檯、住戶、車主與現場人員如何交接。
+- [倉庫、對帳與親師聯絡](docs/office-workflows.md)整理批次作業、部分完成、異常與更正。
+- [售後客服、招募與工程驗收](docs/support-and-projects.md)比較多人如何查證資料、補件與覆核。
+- [網店出退貨、紙盒打樣與城市旅行](docs/fulfillment-and-planning.md)說明運費、估價與行程時間如何隨操作更新。
 - [Demo 開發手冊](docs/demo-guide.md)說明如何加入新版本、共用功能、隔離示範資料，以及核對圖片與驗收流程。
 
 ## 線上課程試用方式
@@ -169,10 +173,10 @@ npm run preview  # 預覽 build 結果
 - `src/demos/brand/`：美業形象網站（React Router 換頁、Motion 進場動畫）
 - `src/demos/product/`：產品形象網站（虛構耳機「聆 One」）
 - `src/demos/studio/`：企業形象網站（虛構建築事務所「汐序建築 SEVRA」）
-- `src/demos/identity/` 收錄餐飲、旅宿、運動、醫療、花藝與汽車頁面，共用品牌識別和頁尾資訊。
+- `src/demos/identity/` 收錄炭室、澄隅、青禾與枝日，共用品牌識別和頁尾資訊。
 - `src/demos/tea/` 收錄山澗茶席，使用獨立的直式導覽、滿版攝影、互動茶譜與沖泡指南。[茶品牌設計參考](docs/brand-references.md#山澗茶席的設計取捨)
-- `src/demos/collection/` 收錄新增形象網站中的 29 款，按品牌設計首屏與閱讀順序（[同業參考與版面設計](docs/brand-references.md)），搭配品牌專文、專屬線稿、圖文介紹、主題指南和實用資訊。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
-- `src/demos/shop/` 收錄五種商店首頁、商品規格、庫存、購物車、折扣、模擬付款與訂單流程。生成的圖片位於 `public/shop/`。
+- `src/demos/collection/` 收錄 15 款形象網站，按品牌設計首屏與閱讀順序（[同業參考與版面設計](docs/brand-references.md)），搭配品牌專文、專屬線稿、圖文介紹、主題指南和實用資訊。對應的 `public/collection/` 僅含本次生成的 WebP 與縮圖。
+- `src/demos/shop/` 收錄八種商店首頁、商品規格、庫存、購物車、折扣、模擬付款與訂單流程。生成的圖片位於 `public/shop/`。
 - `src/demos/pos/` 收錄五套 POS／點餐展示頁、澄川的版面比較頁，以及 `admin/` 後台（報表、匯出、進出貨、設定）。
 - `src/features/pos.ts` 處理品項合併、折扣、庫存與收款驗證。
 - `scripts/render-product.mjs`：算出 `public/product/` 的產品圖，不需安裝套件。目錄封面採用各品牌的主視覺與情境照
@@ -195,7 +199,7 @@ push 到 `main` 後，`.github/workflows/deploy.yml` 會跑測試、建置並部
 - 聆 One 的棚拍、配戴與旋鈕特寫（`public/one-*.webp`）為參考專案耳機模型生成的示意圖。「重點一次看」的五張寫實生成圖位於 `public/product/highlights/`。可展開部件說明與特寫，三款配色以原有渲染圖並列展示。
 - 「試聽音景」透過 Web Audio 在瀏覽器合成 12 秒旋律，點擊才播放，可手動停止。切換分頁或離開頁面時停止。降噪與通透模式以文字說明。
 - 汐序建築的三個案例與模型照片（`public/sevra/`）皆為生成的情境示意。可用縮圖、鍵盤左右鍵或觸控滑動切換封面，並從圖集或清單開啟案例詳情。
-- 沙龍使用 Noto Serif TC，耳機頁使用 Manrope，皆由 Fontsource 隨專案提供。各頁均支援系統減少動態效果偏好。
+- Noto Sans TC、Inter、Noto Serif TC 與 Manrope 由 Fontsource 隨站提供，瀏覽器按字元需要讀取字型分片。各字型的授權文件收在 [`public/licenses/`](public/licenses/)。
 
 ## 照片
 
