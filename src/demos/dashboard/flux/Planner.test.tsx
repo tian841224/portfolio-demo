@@ -4,6 +4,10 @@ import { afterEach, expect, test } from 'vitest'
 import Flux from './Flux'
 import {
   capacity,
+  cents,
+  chargeCost,
+  chargeStatement,
+  statement,
   chargeStart,
   day,
   ends,
@@ -213,4 +217,57 @@ test('從本次模擬產生的紀錄重設，舊編號不會覆蓋返回全屋�
   fireEvent.click(screen.getByRole('button', { name: '重設' }))
   expect(await screen.findByRole('heading', { name: '全屋用電' })).toBeTruthy()
   expect(readSnapshot(sessionStorage.getItem(key))).toEqual(fresh())
+})
+
+test('跨夜尾差分配給翌日，首頁、試算、紀錄和試算表同以分相加', () => {
+  const settings = schedule(
+    { ...initial, vehicle: { ...vehicle, from: 42, to: 71, power: 6000, plug: 20, leave: 31 } },
+    23,
+  )
+  const readings = day(settings)
+  const record = advance(begin({ ...fresh(), settings }), 'finish').history[0]
+  const raw = report(record)
+  expect(raw.actual).toBeCloseTo(8.724, 6)
+  expect(raw.daily[1]).toBeCloseTo(15.906, 6)
+  const bill = chargeStatement(raw)
+  expect(bill).toEqual({ daily: [-7.18, 15.9], actual: 8.72, baseline: -33.04, cost: 41.76 })
+  expect(chargeStatement(chargeCost(settings))).toEqual(bill)
+  expect(statement(readings, 0).cost).toBe(bill.daily[0])
+  expect(statement(readings, 1).cost).toBe(bill.daily[1])
+  expect(statement(readings).cost).toBe(bill.actual)
+  const row = exportRows([record])[1]
+  expect(row.slice(11, 14)).toEqual([bill.cost, bill.actual, bill.baseline])
+  expect(row.slice(22, 24)).toEqual(bill.daily)
+})
+
+test('各時段以分核對買賣與淨額，無論費率高低、是否供電和是否提前結束', () => {
+  for (const solar of [0, 1])
+    for (const rate of [0, 0.01, 1.27, 2.4, 21.02, 50])
+      for (const power of [1500, 3000, 6000]) {
+        const settings = schedule(
+          {
+            ...initial,
+            solar,
+            vehicle: { ...vehicle, power, plug: 18, leave: 32 },
+            prices: { ...standard, sell: rate, peak: rate * 0.5, cheap: 1.33 },
+          },
+          22,
+        )
+        for (const steps of [0, 1, 3, 12]) {
+          const readings = day(settings, steps)
+          const all = statement(readings),
+            a = statement(readings, 0),
+            b = statement(readings, 1)
+          const bill = chargeStatement(chargeCost(settings, readings))
+          for (const k of ['cost', 'purchases', 'income'] as const) {
+            expect(cents(a[k]) + cents(b[k])).toBe(cents(all[k]))
+          }
+          for (const p of [all, a, b]) {
+            expect(cents(p.purchases) - cents(p.income)).toBe(cents(p.cost))
+            expect(Math.min(p.purchases, p.income)).toBeGreaterThanOrEqual(0)
+          }
+          expect(cents(bill.actual) - cents(bill.baseline)).toBe(cents(bill.cost))
+          expect(bill.daily).toEqual([a.cost, b.cost])
+        }
+      }
 })

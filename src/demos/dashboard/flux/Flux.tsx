@@ -19,7 +19,7 @@ import {
   choices,
   day,
   needs,
-  totals,
+  statement,
   horizon,
   initial,
   type Device,
@@ -228,10 +228,10 @@ function Dashboard({ persist = false }: { persist?: boolean }) {
   }
   const readings = day(settings)
   const now = readings[hour]
-  const summary = totals(readings)
+  const summary = statement(readings)
   const offset = hour < 24 ? 0 : 24
-  const today = totals(readings.slice(offset, offset + 24))
-  const original = offset ? totals(day(initial, 24, 48).slice(24)) : reference
+  const today = statement(readings, offset ? 1 : 0)
+  const original = offset ? statement(day(initial, 24, 48), 1) : reference
   const diff = today.cost - original.cost
   const panel = useRef<HTMLDivElement>(null)
   const shell = useRef<HTMLDivElement>(null)

@@ -12,14 +12,15 @@ import {
   preferredHour,
   span,
   standard,
-  totals,
+  statement,
+  cents,
   type Device,
   type Reading,
   type Settings,
 } from './energy'
 import { kw, names, time } from './House'
 
-export const reference = totals(day(initial))
+export const reference = statement(day(initial))
 const dollars = (v: number) => Math.abs(v).toFixed(2)
 export const balance = (v: number) => (v < -0.005 ? '淨收入' : '電費')
 export const period = (start: number, s: Settings = initial) => {
@@ -39,7 +40,7 @@ type Props = {
 function Charging({ settings, change, summary }: Props) {
   const start = chargeStart(settings)
   const { plans, best } = schedules(settings)
-  const save = summary.cost - best.cost
+  const save = summary.cost - cents(best.cost) / 100
   const { car, wanted, missing, achievable, latest } = needs(settings)
   if (!wanted) return <p>目前電量 {car.from}%，已達目標，今天不用充電。</p>
   return (
@@ -123,7 +124,9 @@ export function Control(props: Props) {
               return (
                 <button key={name} aria-pressed={settings[current] === i} onClick={() => change(option)}>
                   {name}
-                  <small>{settings[current] === i ? '使用中' : delta(totals(day(option)).cost - summary.cost)}</small>
+                  <small>
+                    {settings[current] === i ? '使用中' : delta(statement(day(option)).cost - summary.cost)}
+                  </small>
                 </button>
               )
             })}
@@ -137,7 +140,7 @@ export function Control(props: Props) {
 
 export function Comparison({ summary, settings }: { summary: typeof reference; settings: Settings }) {
   const across = horizon(settings) === 48
-  const baseline = across ? totals(day(initial, 24, 48)) : reference
+  const baseline = across ? statement(day(initial, 24, 48)) : reference
   const diff = baseline.cost - summary.cost
   const fields = {
     load: '全屋用電',

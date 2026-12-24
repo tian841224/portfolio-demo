@@ -11,7 +11,9 @@ import {
   schedule,
   schedules,
   standard,
-  totals,
+  statement,
+  cents,
+  chargeStatement,
   type Prices,
   type Settings,
   type Vehicle,
@@ -126,11 +128,11 @@ export function Planner({ settings: s, set, run, active }: { run: () => void; ac
   const { car, wanted, missing, achievable, duration, latest } = needs(s)
   const { plans, best } = schedules(s)
   const readings = day(s)
-  const summary = totals(readings)
-  const bill = chargeCost(s, readings)
+  const summary = statement(readings)
+  const bill = chargeStatement(chargeCost(s, readings))
   const overnight = horizon(s) === 48
   const exact = car.from + achievable / 600
-  const cost = summary.cost - best.cost
+  const cost = summary.cost - cents(best.cost) / 100
   const choose = (n: number) => set(schedule(s, n))
   function update(patch: Partial<Vehicle>) {
     const vehicle = { ...car, ...patch }
@@ -318,9 +320,9 @@ export function Tariffs({ settings: s, set, plan }: Base & { plan: () => void })
   const timeBased = draft.grid === 0
   const fields: Field[] = timeBased ? ['cheap', 'peak', 'sell'] : ['flat', 'sell']
   const valid = validPrices(price) && fields.every((k) => validRate(rate[k]))
-  const current = totals(day(s)),
+  const current = statement(day(s)),
     readings = day(draft),
-    total = totals(readings)
+    total = statement(readings)
   const { best } = schedules(draft)
   function edit(next: Settings) {
     change(next)

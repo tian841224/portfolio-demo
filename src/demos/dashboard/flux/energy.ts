@@ -146,3 +146,52 @@ export function chargeCost(s: Settings, series: Reading[] = day(s)) {
   const delta = actual - baseline
   return { actual, baseline, cost: Math.abs(delta) < 1e-8 ? 0 : delta, daily: dailyCosts(series) }
 }
+
+// Statements round half a cent away from zero. Numerical noise in sums of Wh-priced rows is less
+// than 1e-7 cent, well below their smallest possible increment of 0.001 cent.
+// Keep scheduling and physical accounting on their original unrounded values.
+export const cents = (value: number) => Math.sign(value) * Math.round(Math.abs(value) * 100 + 1e-7) || 0
+
+function splitDays(total: number, first: number, count: number) {
+  const net = cents(total)
+  if (count === 1) return [net]
+  const today = cents(first)
+  return [today, net - today]
+}
+
+// Allocate net cents to today first. Purchases and sales must stay non-negative
+// and add up to the same totals when the two daily statements are combined.
+export function statement(series: Reading[], index?: 0 | 1) {
+  const all = totals(series)
+  const first = totals(series.slice(0, 24))
+  const second = totals(series.slice(24))
+  const [a, b = 0] = splitDays(all.cost, first.cost, series.length > 24 ? 2 : 1)
+  const minA = Math.max(0, a),
+    minB = Math.max(0, b)
+  const buy = Math.max(cents(all.purchases), minA + minB)
+  const buyA = !first.income
+    ? minA
+    : !second.income
+      ? buy - minB
+      : Math.max(minA, Math.min(buy - minB, cents(first.purchases)))
+  const net = index === 0 ? a : index === 1 ? b : a + b
+  const purchases = index === 0 ? buyA : index === 1 ? buy - buyA : buy
+  return {
+    ...(index === 0 ? first : index === 1 ? second : all),
+    cost: net / 100,
+    purchases: purchases / 100,
+    income: (purchases - net) / 100,
+  }
+}
+
+export function chargeStatement(values: ReturnType<typeof chargeCost>) {
+  const actual = cents(values.actual)
+  const baseline = cents(values.baseline)
+  const daily = splitDays(values.actual, values.daily[0], values.daily.length)
+  return {
+    actual: actual / 100,
+    baseline: baseline / 100,
+    cost: (actual - baseline) / 100,
+    daily: daily.map((n) => n / 100),
+  }
+}

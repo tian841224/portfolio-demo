@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronRight, Download, Play, SkipForward, Square } from 'lucide-react'
 import { download, toCsv } from '../../pos/admin/csv'
 import { kw, time } from './House'
-import { chargeStart, needs } from './energy'
+import { chargeStart, chargeStatement, needs } from './energy'
 import { Meter } from './Planner'
 import { advance, exportRows, serial, report, type Session, type HouseState } from './records'
 
@@ -63,6 +63,7 @@ function Live({ state, change, open }: Props) {
 
 function Details({ session }: { session: Session }) {
   const r = report(session)
+  const bill = chargeStatement(r)
   return (
     <article className="fx-session">
       <h3>
@@ -124,25 +125,26 @@ function Details({ session }: { session: Session }) {
         ))}
       </div>
       <div className="fx-lines">
-        {r.daily.map((net, i) => (
+        {bill.daily.map((net, i) => (
           <div key={i}>
             {i ? '翌日' : '今日'}含充電淨支出<b>{net.toFixed(2)} 元</b>
           </div>
         ))}
-        {r.daily.length === 2 && (
+        {bill.daily.length === 2 && (
           <div>
-            兩日合計淨支出<b>{r.actual.toFixed(2)} 元</b>
+            兩日合計淨支出<b>{bill.actual.toFixed(2)} 元</b>
           </div>
         )}
         <div>
-          {r.daily.length === 2 ? '兩日' : '同條件'}未充電淨支出<b>{r.baseline.toFixed(2)} 元</b>
+          {bill.daily.length === 2 ? '兩日' : '同條件'}未充電淨支出<b>{bill.baseline.toFixed(2)} 元</b>
         </div>
         <div>
-          充電增加費用<b>{r.cost.toFixed(2)} 元</b>
+          充電增加費用<b>{bill.cost.toFixed(2)} 元</b>
         </div>
       </div>
       <p className="fx-hint">
         費用比較使用充電當下的設定。計入發電與家用電池對整段期間買電、售電的影響。淨支出負值表示售電收入較高。
+        {bill.daily.length === 2 && '金額計至分，跨日尾差列入翌日。'}
       </p>
     </article>
   )

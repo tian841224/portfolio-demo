@@ -2,6 +2,7 @@ import {
   capacity,
   carSize,
   chargeCost,
+  chargeStatement,
   clockLabel,
   horizon,
   chargeStart,
@@ -147,6 +148,7 @@ export const serial = (id: number) => 'E' + String(id).padStart(3, '0')
 export function exportRows(list: Session[]) {
   const rows = list.map((row) => {
     const v = report(row)
+    const bill = chargeStatement(v)
     const prices = row.settings.prices ?? standard
     return [
       serial(row.id),
@@ -160,9 +162,9 @@ export function exportRows(list: Session[]) {
       v.target.toFixed(1),
       kWh(v.amount),
       kWh(v.solar),
-      +v.cost.toFixed(2),
-      +v.actual.toFixed(2),
-      +v.baseline.toFixed(2),
+      bill.cost,
+      bill.actual,
+      bill.baseline,
       row.settings.grid === 1 ? '單一費率' : '時間電價',
       prices.peak,
       prices.cheap,
@@ -171,8 +173,8 @@ export function exportRows(list: Session[]) {
       row.settings.reserve ?? 10,
       hour(v.car.plug),
       v.daily.length,
-      +v.daily[0].toFixed(2),
-      v.daily.length > 1 ? +v.daily[1].toFixed(2) : '',
+      bill.daily[0],
+      v.daily.length > 1 ? bill.daily[1] : '',
       hour(prices.begin),
       prices.end === 24 ? '24:00' : hour(prices.end),
       v.car.power / 1000,
