@@ -10,6 +10,7 @@
 | POS 系統 | [澄川 SUMI](https://portfolio.tian1224.com/#/demos/pos/restaurant) | A03 桌先送前菜，再轉到二樓 D04。內場出餐後替第 2 席加點一份刺身，單獨結清這一席的 680 元，桌帳還剩 600 元。 | [設計與來源](../src/demos/pos/restaurant/README.md) |
 | 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 在照片點選主臥，切到「3D 漫遊」用方向鍵從床邊走回客廳。比較兩戶的月付金額，再預約、改期或取消看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問「誰可以比較早交？」點第二份報價的頁碼，標記「詢價待回覆」。到比較頁複核、勾選簽約檢查並匯出 CSV。切換專案能獨立查問印刷報價。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
+| AI 助理 | [湧器 YURA](https://portfolio.tian1224.com/#/demos/ai-chat/care) | 選「咖啡機不出水」和「正常水位」，轉交客服。寫一則內部筆記再公開回覆，提出收件方案。切回顧客端改約、收回檢測，完成後可評分或重開原單。 | [設計與來源](../src/demos/ai-chat/care/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 選 1 名全票和 1 名兒童，查 08:30 的最後兩個散座。再試來回分程選位、列印車票、改搭區間車並在票夾核對補退差額。 | [設計與來源](../src/demos/booking/railpass/README.md) |
 | 預約系統 | [禾晴門診](https://portfolio.tian1224.com/#/demos/booking/clinic) | 用女兒禾禾的範例身分掛 9 月 15 日上午的兒科，再改到林佑珊醫師同一午別。櫃檯開診後報到、叫號，試試過號重排和公用候診看板。 | [設計與來源](../src/demos/booking/clinic/README.md) |
 | 預約系統 | [泊岸旅宿 TIDE 直訂](https://portfolio.tian1224.com/#/demos/booking/stay) | 預訂兩晚海景雙床房，先選授權失敗，再改用正常授權。從確認頁進入櫃檯，核對 2,880 元訂金，安排 301 房清掃和入住。 | [設計與來源](../src/demos/booking/stay/README.md) |
