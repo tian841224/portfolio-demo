@@ -36,6 +36,7 @@
 | 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 選「點亮紙燈籠」先拍一張。按講評提示把焦點移到前方燈籠，換成 F2.8、1/60 秒、ISO 400 再拍。打開相片比較，拖動分界檢查前後景。 | [設計與來源](../src/demos/course/iris/README.md) |
 | 線上課程 | [調色研究室 HUE](https://portfolio.tian1224.com/#/demos/course/hue) | 到「類似色」把主色設成 345°、輔色設成 15°，完成小測驗。到導覽內頁切灰階，把背景及文字都調到 46%，試用明度建議，再收藏並下載 CSS。 | [設計與來源](../src/demos/course/hue/README.md) |
 | 產品客製 | [合間 MODU](https://portfolio.tian1224.com/#/demos/configurator/modu) | 將牆面到前方障礙改為 134 公分，試開掀門並查看通道還差多少。套用建議或把空間調回 135 公分，替 B1 換胡桃木，暫存比較後下載估價單。 | [設計與來源](../src/demos/configurator/modu/README.md) |
+| 產品客製 | [摺作製盒 PRESS](https://portfolio.tian1224.com/#/demos/configurator/press) | 拖曳折合進度，從刀模看紙盒如何成形。調整尺寸、圖文和紙張再送校，從客戶端指定要修改的面。改稿後核對兩版價差，核可並下載刀模。 | [設計與來源](../src/demos/configurator/press/README.md) |
 | 生產與維運 | [工序 FORGE](https://portfolio.tian1224.com/#/demos/operations/forge) | 將 F-248 改派至 V-02，選批領料後開工。試做首件、報廢補製及終檢，入庫出貨後用成品批號回查全程。 | [設計與來源](../src/demos/operations/forge/README.md) |
 | 生產與維運 | [築點驗收](https://portfolio.tian1224.com/#/demos/operations/inspect) | 點選衛浴 01，切換工班接單，先送出局部修補。監造拖曳照片比對，在接縫缺口圈註並退回。工班完整修補後再驗一次，打開交屋報告看歷程。 | [設計與來源](../src/demos/operations/inspect/README.md) |
 | 生產與維運 | [路安車坊](https://portfolio.tian1224.com/#/demos/operations/garage) | 在左車側標記掉漆，送出估價。切到車主逐項回覆，同意更換來令片。技師叫料、驗收入庫後再開工，試試追加雨刷、退回重作及分次收款。 | [設計與來源](../src/demos/operations/garage/README.md) |
