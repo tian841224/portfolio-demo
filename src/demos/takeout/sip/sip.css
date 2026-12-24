@@ -1,0 +1,179 @@
+.sip-app {
+  --sip-paper:#fffcf3;
+  --sip-ink:#183f32;
+  --sip-red:#ae3f26;
+  --sip-muted:#626b5e;
+  --sip-line:#dcded1;
+  --sip-serif:'Noto Serif TC',serif;
+  --sip-high:calc(100svh - var(--demo-bar,0px) - 78px);
+  background:var(--sip-paper);
+  color:var(--sip-ink);
+  font:500 15px/1.55 'Noto Sans TC',sans-serif;
+  min-height:calc(100svh - var(--demo-bar,0px));
+  outline:0;
+}
+.sip-app button {display:flex; justify-content:center; align-items:center; gap:8px; cursor:pointer; min-height:42px}
+.sip-app button:disabled {opacity:.45; cursor:not-allowed}
+.sip-app button:focus-visible {outline:3px solid #d77534; outline-offset:2px}
+.sip-app h1,.sip-app h2,.sip-app legend,.sip-logo,.sip-caption b {font-family:var(--sip-serif); font-weight:700}
+.sip-head {height:78px; display:flex; align-items:center; padding:0 4%; gap:28px; border-bottom:1px solid var(--sip-line)}
+.sip-logo,.sip-branch {display:flex; align-items:center; gap:10px}
+.sip-logo {font-size:25px; letter-spacing:.12em}
+.sip-logo svg {color:var(--sip-red)}
+.sip-branch {font-size:14px; gap:6px}
+.sip-reset {margin-left:auto; color:var(--sip-muted); font-size:13px}
+.sip-reset span {border-left:1px solid #b7b9b2; padding-left:15px; margin-left:7px}
+.sip-bag {border:1px solid; padding:0 18px; border-radius:3px; font-weight:650}
+.sip-bag b {min-width:20px; height:20px; font-size:13px; border-radius:50%; background:var(--sip-red); color:white; padding:0 4px}
+.sip-layout {display:grid; grid-template-columns:1fr 1.1fr}
+.sip-picture {
+  position:sticky; top:var(--demo-bar,0); height:var(--sip-high); min-height:540px;
+  background:#d4e6d0; overflow:hidden; align-self:start;
+}
+.sip-land {position:absolute; width:100%; height:100%; inset:0}
+.sip-current {position:absolute; inset:6% 0 9%; display:flex; justify-content:center; align-items:flex-end}
+.sip-glass {width:auto; height:auto; aspect-ratio:36/53; max-height:100%; max-width:80%; overflow:visible}
+.sip-caption {display:none}
+.sip-roman {position:absolute; top:8%; left:6%; writing-mode:vertical-rl; font:700 15px/1.5 var(--sip-serif); letter-spacing:.25em}
+.sip-order {min-width:0; width:min(610px,84%); margin:auto; padding-top:clamp(24px,4.5vh,58px)}
+.sip-title {display:flex; align-items:baseline; gap:16px; justify-content:space-between}
+.sip-title h1,.sip-status h1 {font-size:clamp(26px,2.5vw,34px); letter-spacing:.07em}
+.sip-title b {font-size:30px; color:var(--sip-red); font-variant-numeric:tabular-nums}
+.sip-title small {font-size:15px; margin-right:5px}
+.sip-title span {font-size:15px; color:var(--sip-muted)}
+.sip-note {font-size:14px; color:var(--sip-muted); margin:5px 0 20px; line-height:1.7}
+.sip-choices {display:block; padding:clamp(11px,1.95vh,23px) 0; border-top:1px solid var(--sip-line); min-width:0}
+.sip-choices legend {float:left; width:17%; height:46px; font-size:17px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px}
+.sip-choices legend small {font:500 12px/1.1 'Noto Sans TC',sans-serif; color:var(--sip-muted)}
+.sip-choices>div {display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:8px}
+.sip-choices button {height:46px; border:1px solid #c1cabb; font-size:15px; border-radius:3px; gap:6px; font-weight:540}
+.sip-choices button small {font-size:12px; font-weight:500; opacity:.89}
+.sip-choices button[aria-pressed="true"] {background:var(--sip-ink); color:var(--sip-paper); border-color:var(--sip-ink)}
+.sip-choices+.sip-note {margin:0 0 16px 17%; font-size:12px}
+.sip-bar {display:flex; align-items:center; gap:16px; position:sticky; bottom:0; background:var(--sip-paper);
+  border-top:1px solid var(--sip-line); padding:20px 0 max(24px,env(safe-area-inset-bottom)); box-shadow:0 -6px 12px #fffcf3c7; margin-top:12px}
+.sip-counter {display:flex; align-items:center; border:1px solid #b3bdad; border-radius:3px; height:54px}
+.sip-counter b {font-size:18px; min-width:30px; text-align:center}
+.sip-counter button {width:48px; height:100%}
+.sip-primary,.sip-secondary,.sip-invite {font-weight:640; border-radius:3px; height:54px}
+.sip-primary {background:var(--sip-red); color:white; flex:1; font-size:17px}
+.sip-secondary {border:1px solid; padding:0 24px}
+.sip-person {border-top:1px solid var(--sip-line); padding:15px 0}
+.sip-person h2 {font-size:18px; display:flex; align-items:center; gap:16px; margin-bottom:8px}
+.sip-person h2 b {margin-left:auto; font:650 16px/1.5 'Noto Sans TC',sans-serif}
+.sip-item {display:flex; align-items:center; font-size:14px}
+.sip-item>div:first-child {flex:1; min-width:0}
+.sip-item>div:nth-child(2) {color:var(--sip-muted); margin-inline:10px}
+.sip-item p {font-size:13px; color:var(--sip-muted)}
+.sip-item button {width:40px}
+.sip-item button:last-child {color:var(--sip-red)}
+.sip-item+.sip-item {margin-top:10px}
+.sip-invite {width:100%; border:1px dashed #9baa8f; background:#edf2e7; font-size:14px; margin:10px auto 18px; height:48px}
+.sip-sum {display:flex; justify-content:space-between; align-items:center; font-size:16px; padding:6px 0}
+.sip-sum b {font-size:20px; color:var(--sip-red)}
+.sip-sum+.sip-sum {font-size:14px; padding-top:0}
+.sip-sum+.sip-sum b {font-size:16px; color:inherit}
+.sip-empty {display:grid; justify-items:center; gap:16px; padding:44px 0}
+.sip-ticket {display:grid; gap:10px; justify-items:center; margin-bottom:20px}
+.sip-status {display:flex; align-items:center; gap:12px}
+.sip-status svg {color:var(--sip-red)}
+.sip-code {display:flex; align-items:center; justify-content:center; gap:24px; width:100%; background:#e8efe0; padding:15px}
+.sip-code b {font-size:32px; font-weight:700; letter-spacing:.04em}
+.sip-payment {font-size:14px; font-family:'Noto Sans TC',sans-serif; color:var(--sip-red)}
+.sip-payment span {display:grid; place-items:center; width:18px; height:18px; border:1px solid; border-radius:2px}
+.sip-payment[aria-pressed="true"] {color:var(--sip-ink)}
+.sip-payment[aria-pressed="true"] span {background:var(--sip-ink); color:white}
+
+@media (hover:hover) {
+  .sip-choices button[aria-pressed="false"]:enabled:hover,.sip-secondary:hover,.sip-bag:hover,.sip-counter button:enabled:hover {background:#e8efe0; border-color:var(--sip-ink)}
+  .sip-invite:hover {background:#dce8cc}
+  .sip-primary:enabled:hover {background:#8b2e1a}
+  .sip-reset:hover,.sip-item button:hover {color:#8b2e1a; text-decoration:underline}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sip-choices button {transition:background-color .18s,color .18s}
+  .sip-glass stop {transition:stop-color .44s}
+  .sip-swish {animation:sip-pour .72s ease-out both}
+  .sip-ice {animation:sip-cubes .55s ease-out both}
+  .sip-fall {animation:sip-pearls .64s ease-out both}
+  @keyframes sip-pour {from {transform:translateY(-65px);opacity:.4} to {transform:none}}
+  @keyframes sip-cubes {from {transform:translateY(-32px);opacity:.1} 70% {transform:translateY(6px)} to {transform:none}}
+  @keyframes sip-pearls {from {transform:translateY(-190px);opacity:0} 70% {transform:translateY(6px)} to {transform:none}}
+}
+@media(max-width:1190px) {
+  .sip-order {width:89%}
+  .sip-layout {grid-template-columns:43% 57%}
+  .sip-choices button {flex-direction:column; gap:0; line-height:1.35; height:50px}
+  .sip-choices legend {height:50px; font-size:16px}
+  .sip-choices>div {gap:6px}
+  .sip-picture {min-height:0}
+}
+@media(max-width:925px) {
+  .sip-layout {grid-template-columns:38% 62%}
+  .sip-head {gap:18px; padding-inline:3%}
+  .sip-glass {max-width:110%}
+  .sip-roman {display:none}
+  .sip-order {width:92%}
+  .sip-choices button {font-size:14px}
+  .sip-choices legend {font-size:15px; width:18%}
+}
+@media(max-width:740px) {
+  .sip-layout {display:block}
+  .sip-head {height:62px; gap:12px; padding-inline:4%}
+  .sip-logo {font-size:19px; gap:5px; letter-spacing:.06em}
+  .sip-logo svg {width:31px}
+  .sip-branch {display:none}
+  .sip-reset {font-size:12px; gap:4px!important}
+  .sip-reset span {padding-left:6px; margin-left:2px}
+  .sip-bag {min-height:38px!important; padding-inline:10px; gap:5px!important; font-size:14px}
+  .sip-picture {display:none}
+  .sip-mix .sip-picture {display:block; height:clamp(158px,25svh,265px); z-index:2}
+  .sip-current {inset:0 0 0 auto; width:53%; transform:translateY(1.5%)}
+  .sip-glass {max-width:98%}
+  .sip-land {width:100%; height:176%; top:-35%}
+  .sip-caption {position:absolute; display:grid; left:5%; top:50%; transform:translateY(-50%); width:46%; gap:12px; color:var(--sip-ink)}
+  .sip-caption b {font-size:clamp(18px,5vw,24px); letter-spacing:.035em}
+  .sip-caption span {font-size:13px; font-weight:550; max-width:15em}
+  .sip-caption::before {content:"中山北店　門市自取"; font-size:12px; color:#35493a}
+  .sip-picture::before {content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,#f8efd5 6%,#f6f0dbf2 31%,#f6f0dbcc 44%,transparent 65%); pointer-events:none}
+  .sip-caption,.sip-current {z-index:2}
+  .sip-order {width:91%; padding-top:24px}
+  .sip-mix .sip-order {padding-top:10px}
+  .sip-mix .sip-title h1 {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .sip-mix .sip-title {float:right}
+  .sip-title b {font-size:20px}
+  .sip-title small {font-size:12px}
+  .sip-mix .sip-title+.sip-note {font-size:13px; min-height:24px; max-width:72%; margin:6px 0 12px}
+  .sip-choices {padding:8px 0; scroll-margin-block:calc(28svh + 64px) 92px}
+  .sip-choices legend {width:17%; height:44px; font-size:15px}
+  .sip-choices legend small {font-size:10px}
+  .sip-choices>div {gap:5px}
+  .sip-choices button {height:44px; min-width:0; padding:0 2px; scroll-margin-block:calc(28svh + 64px) 92px}
+  .sip-choices button small {font-size:11px}
+  .sip-bar {gap:10px; margin:8px 0 0; padding:12px 0 max(12px,env(safe-area-inset-bottom)); z-index:3}
+  .sip-counter,.sip-primary,.sip-secondary {height:49px}
+  .sip-counter b {min-width:20px; font-size:16px}
+  .sip-counter button {width:40px}
+  .sip-primary {font-size:15px}
+  .sip-person {padding:12px 0}
+  .sip-person h2 {font-size:16px}
+  .sip-item>div:nth-child(2) {margin-inline:4px}
+  .sip-item button {min-width:34px; width:34px}
+}
+@media (max-width:375px) {
+  .sip-head {gap:8px; padding-inline:3%}
+  .sip-logo {font-size:17px}
+  .sip-bag {font-size:13px; padding-inline:7px}
+  .sip-choices button {font-size:13px}
+  .sip-choices legend {font-size:14px; width:16%}
+}
+@media (max-width:343px) {
+  .sip-logo svg {width:25px}
+  .sip-reset span {padding-left:2px; margin-left:0; border-left:0}
+  .sip-bag svg {display:none}
+  .sip-choices legend {font-size:13px}
+  .sip-choices legend small {font-size:9px}
+}
+@media (max-height:570px) and (max-width:740px) {
+  .sip-mix .sip-picture {position:relative; top:0}
+}

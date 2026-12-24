@@ -32,6 +32,7 @@ export const categories = {
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
   configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
   operations: ['生產管理', '產線排程、派工、設備管理、進度比較'],
+  takeout: ['線上點餐', '手搖飲、團單、自取、外帶'],
 } as const
 
 export type Category = keyof typeof categories
@@ -456,6 +457,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('core'),
     Page: lazy(() => import('./events/core/Core.tsx')),
   },
+  {
+    id: 'takeout-sip',
+    category: 'takeout',
+    name: '三時茶務',
+    path: '/demos/takeout/sip',
+    industry: ['手搖飲', '茶飲', '餐飲', '外帶'],
+    style: ['臺灣茶舖', '插畫'],
+    color: ['茶青', '奶油白', '朱紅'],
+    layout: '手調茶飲與辦公室團單',
+    features: ['飲料客製', '冰量甜度', '加料', '團體點餐', '分帳', '取餐叫號'],
+    Preview: systemPreview('sip'),
+    Page: lazy(() => import('./takeout/sip/Sip.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -482,4 +496,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'media', label: '數位出版', categories: ['media'], flow: ['探索專題', '閱讀圖文', '檢視細節', '整理收藏'] },
   { id: 'configurator', label: '產品客製', categories: ['configurator'], flow: ['挑選尺寸', '模擬外觀', '調整配件', '下載估價單'] },
   { id: 'operations', label: '生產管理', categories: ['operations'], flow: ['查看工單', '調整機台與時間', '檢查衝突', '確認排程'] },
+  { id: 'takeout', label: '線上點餐', categories: ['takeout'], flow: ['挑選品項', '客製化', '整理團單', '確認取餐'] },
 ]

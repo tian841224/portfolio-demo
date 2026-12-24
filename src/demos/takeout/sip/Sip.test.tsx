@@ -1,0 +1,70 @@
+import { afterEach, expect, test } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { colleagues, cups, initial, members, nextGuest, outstanding, save, subtotal, toggleExtra, total, unit } from './tea'
+import Sip from './Sip'
+
+afterEach(cleanup)
+const label=(name:string)=>screen.getByRole('button',{name:new RegExp('^'+name)})
+const click=(name:string)=>fireEvent.click(label(name))
+const press=(name:string|RegExp)=>fireEvent.click(screen.getByText(name,{selector:'button'}))
+
+test('基茶、調味、大小、兩種配料與杯數分開計費，配料不重複且上限兩種',()=>{
+  expect(unit(initial)).toBe(65)
+  const list=toggleExtra(initial.extras,2)
+  expect(list).toEqual([0,2])
+  expect(toggleExtra(list,1)).toEqual([0,2])
+  expect(toggleExtra(list,0)).toEqual([2])
+  expect(subtotal({...initial,tea:3,size:1,extras:list,quantity:4})).toBe(380)
+})
+
+test('多位同事與主揪多張杯單分開小計，修改不會改變歸屬',()=>{
+  const lines=save(save(colleagues,initial,null),{...initial,quantity:2},null)
+  expect(new Set(lines.map(r=>r.id)).size).toBe(5)
+  expect(cups(lines)).toBe(6)
+  expect(members(lines)).toEqual(['我','小晴','鈞哥','沛文'])
+  expect(total(lines)).toBe(370)
+  expect(outstanding(lines,['小晴','鈞哥'])).toBe(65)
+  expect(nextGuest(lines)).toBeUndefined()
+  expect(save(lines,initial,1)[0].owner).toBe('小晴')
+  expect(colleagues[0].style).toBe(2)
+})
+
+test('調味、甜度、冰量會顯示在杯身說明，配料與數量限制可回復',()=>{
+  render(<Sip/>)
+  expect(screen.getByRole('button',{name:'大杯 700 ml ＋10'})).toBeTruthy()
+  expect(screen.getByRole('button',{name:'黑糖珍珠 ＋10'})).toBeTruthy()
+  expect(screen.getByRole('button',{name:'茉香綠 $30'})).toBeTruthy()
+  click('茉香綠'); click('鮮檸'); click('去冰'); click('無糖'); click('椰果')
+  expect(label('焙茶凍')).toHaveProperty('disabled',true)
+  expect(screen.getByRole('img').getAttribute('aria-label')).toContain('鮮檸茉香綠，中杯、無糖、去冰、黑糖珍珠、椰果')
+  click('黑糖珍珠'); click('焙茶凍')
+  expect(label('減少杯數')).toHaveProperty('disabled',true)
+  for(let i=0;i<8;i++)click('增加杯數')
+  expect(label('增加杯數')).toHaveProperty('disabled',true)
+  press(/加入團單.*630/)
+  expect(screen.getByText('鮮檸茉香綠 × 9')).toBeTruthy()
+  click('修改我的鮮檸茉香綠'); click('減少杯數'); press(/儲存修改/)
+  expect(screen.getByText('鮮檸茉香綠 × 8')).toBeTruthy()
+})
+
+test('空單不可送出，跟團後可核對款項、換時段、叫號取餐與撤回收款紀錄',()=>{
+  render(<Sip/>)
+  press('團單')
+  click('刪除小晴的鮮檸四季春')
+  expect(screen.getByText('核對分帳')).toHaveProperty('disabled',true)
+  press('模擬小晴跟團')
+  press('模擬鈞哥跟團')
+  press('核對分帳')
+  click('15:30')
+  press(/送出模擬訂單.*110/)
+  expect(screen.getByText(/15:30 自取/)).toBeTruthy()
+  expect(screen.queryByText('確認已取餐')).toBeNull()
+  click('小晴待收款')
+  expect(screen.getByText('NT$50')).toBeTruthy()
+  press('模擬店員叫號'); press('確認已取餐'); click('鈞哥待收款')
+  expect(screen.getByText('已結清')).toBeTruthy()
+  click('小晴已收款')
+  expect(screen.getByText('NT$60')).toBeTruthy()
+  press('重新開團')
+  expect(screen.getByText('紅玉鮮奶茶',{selector:'h1'})).toBeTruthy()
+})
