@@ -483,6 +483,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('roam'),
     Page: lazy(() => import('./property/roam/Roam.tsx')),
   },
+  {
+    id: 'services-stacks',
+    category: 'services',
+    name: '川頁圖書館 STACKS',
+    path: '/demos/services/stacks',
+    industry: ['圖書館', '閱讀', '文化', '教育'],
+    style: ['書籍裝幀', '館藏目錄'],
+    color: ['書紙白', '印泥紅', '墨黑'],
+    layout: '書架陳列與館內找書地圖',
+    features: ['館藏搜尋', '依索書號找書', '借書還書', '續借', '預約到館'],
+    Preview: systemPreview('stacks'),
+    Page: lazy(() => import('./services/stacks/Stacks.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。

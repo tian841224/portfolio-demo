@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168">
+  <filter id="fibres"><feTurbulence type="fractalNoise" baseFrequency=".79" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path fill="#fff" d="M0 0h168v168H0z" filter="url(#fibres)" opacity=".7"/>
+</svg>
