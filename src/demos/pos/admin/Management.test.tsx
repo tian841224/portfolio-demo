@@ -13,7 +13,7 @@ beforeAll(() => {
   dialog.close = function () { this.open = false }
 })
 afterAll(() => { Object.assign(dialog, original) })
-afterEach(cleanup)
+afterEach(() => { cleanup(); sessionStorage.removeItem('pos.salon.session.1') })
 const button=(name:string|RegExp)=>screen.getByRole('button',{name})
 const click=(name:string|RegExp)=>fireEvent.click(button(name))
 const input=(label:string,value:string)=>fireEvent.change(screen.getByLabelText(label),{target:{value}})

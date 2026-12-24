@@ -1,180 +1,401 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, CalendarDays, Check, ChevronDown, ChevronRight, Clock3, ChevronLeft, UsersRound, Calculator, CalendarPlus, ListChecks, PencilLine, Plus, Scissors, Store, Tags, Trash2, UserRoundPlus } from 'lucide-react'
-import { cost, line, money, totals } from '../../../features/pos.ts'
-import { Clock, DemoBar, RegisterActions, Modal } from '../Common.tsx'
-import { Dialogs } from '../Dialogs.tsx'
-import { BackOffice, useOffice } from '../admin/BackOffice.tsx'
-import { useRegister, type Register } from '../useRegister.ts'
-import { BookingEditor } from './BookingEditor.tsx'
+import { useLayoutEffect, useState } from 'react'
+import { useLocation, useNavigationType, useSearchParams } from 'react-router'
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  Plus,
+  Scissors,
+  Tags,
+  Trash2,
+} from 'lucide-react'
+import { cost, money, totals } from '../../../features/pos'
+import { DemoBar, RegisterActions, Modal } from '../Common'
+import { Dialogs } from '../Dialogs'
+import { StoreOffice } from '../admin/BackOffice'
+import { seeds } from '../admin/data'
+import { navigation } from '../admin/sections'
+import type { Section } from '../admin/business'
+import { useOperations } from '../admin/useOperations'
+import { useRegister, type Register } from '../useRegister'
+import { TillSession } from '../TillSession'
+import { BookingEditor } from './BookingEditor'
+import {
+  dateOf,
+  extensionFor,
+  inactive,
+  lengthOf,
+  orders,
+  period,
+  today,
+  useSalon,
+  validate,
+} from './model'
+import { Schedule, Portrait } from './Schedule'
+import { Customer, Journal } from './Journey'
 import './salon.css'
 
-import { hours, time, today, next, orders, period, lengthOf, useSalon, type Booking, type SalonModel } from './model.ts'
-
-function Mark() {
-  return <svg viewBox="0 0 42 42" fill="currentColor" aria-hidden="true">
-    <path d="M22 2A19 19 0 1 0 40 25 17 17 0 0 1 22 2Z" />
-    <path d="M31 3Q31 13 41 14 31 15 31 25 30 15 20 14 30 13 31 3Z" />
-  </svg>
-}
-
-function Service({ r, s, booking, add, create }: { r: Register, s: SalonModel, booking?: Booking, add: () => void, create: () => void }) {
-  const { order } = r
-  if (!order || !booking) return <div className="pos-empty"><Check />尚無待收款的服務單<button disabled={!r.access.can('booking')} onClick={create}>預約時段</button></div>
-  const { subtotal, total, saving } = totals(order)
-  return <>
-    <div className="lune-order-head"><h2>服務單</h2><span>#{order.number}</span></div>
-    <div className="lune-client">
-      <span>{booking.name.slice(0, 1)}</span>
-      <div><strong>{booking.name}</strong><small><Clock3 size={14} />{period(booking)} · {s.team[booking.stylist].name}</small></div>
-    </div>
-    <div className="lune-edit">
-      <button disabled={!r.access.can('booking')} onClick={()=>s.open(booking)}>修改預約</button>
-      <button disabled={!r.access.can('cancel')} onClick={()=>s.ask(booking)}>取消預約</button>
-      <button disabled={!r.access.can('booking')||booking.status==='服務中'} onClick={()=>s.status(booking,booking.status==='已到店'?'服務中':'已到店')}>{booking.status==='已到店'?'開始服務':booking.status==='服務中'?'服務中':'顧客到店'}</button>
-    </div>
-    <div className="lune-lines">
-      {order.lines.map((entry,i) => <div className="lune-row" key={entry.item.photo}>
-        <span data-service={entry.item.category}><b>{entry.item.name}</b><small>{i === 0 ? '預約時段 · ' + lengthOf(booking) * 60 + ' 分鐘' : '加購服務'}</small></span>
-        <strong>{money(cost(entry))}</strong>
-        {i > 0 && <button aria-label={'移除' + entry.item.name} onClick={() => r.change({ ...entry, qty: 0 }, entry)}><Trash2 size={16} /></button>}
-      </div>)}
-      <button className="lune-more" onClick={add}><Plus size={18} />加購服務</button>
-    </div>
-    <div className="ticket-actions">
-      <button disabled={!r.access.can('discount')} onClick={() => r.show({ name: 'discount' })} aria-pressed={!!saving}><Tags size={17} />折扣</button>
-      <button onClick={() => r.show({ name: 'note' })} aria-pressed={!!order.note}><PencilLine size={16} />備註</button>
-    </div>
-    {order.note && <button className="ticket-note" onClick={() => r.show({ name: 'note' })}>{order.note}</button>}
-    <div className="ticket-summary">
-      <div>小計<b>{money(subtotal)}</b></div><div>折扣{saving ? ' ' + order.discount + '%' : ''}<b>{saving ? '−' : ''}{money(saving)}</b></div>
-      <div>合計<strong>NT{money(total)}</strong></div>
-    </div>
-    <button className="pos-primary ticket-pay" onClick={() => r.show({ name: 'payment' })}>結帳 <ArrowRight size={20} /></button>
-  </>
-}
-
-function Salon({ reset }: { reset: () => void }) {
+const workspace = ['desk', 'pending', 'client', 'visits', 'admin'] as const
+type View = (typeof workspace)[number]
+function useDesk() {
   const r = useRegister({ kind: 'salon', start: 'L023', sequence: 35, brand: 'LUNE 髮藝', orders })
-  const [admin, setAdmin] = useOffice()
-  const s=useSalon(r)
-  const [list,setList]=useState(false)
-  const [add,setAdd]=useState(false)
-  const {active,customer,pending,visible:bookings}=s
-  const menu=s.services
-  const staff=s.team.map(p=>p.name)
-  const manage=(tab:'designers'|'settlement'|'calendar')=>{
-    r.openBasket(false);r.go(tab);setAdmin(true)
+  const s = useSalon(r)
+  const ops = useOperations(seeds.salon, r)
+  const location = useLocation()
+  const navigationType = useNavigationType()
+  const [url, navigate] = useSearchParams()
+  const [pending, set] = useState<URLSearchParams>()
+  const params = pending || url
+  const view = workspace.find((v) => v === params.get('view')) || 'desk'
+  const tab = navigation('salon').find(([id]) => id === params.get('tab') && id !== 'detail')?.[0]
+  const page = tab && tab !== 'detail' ? tab : r.section
+  const [add, more] = useState(false)
+  useLayoutEffect(() => {
+    if (navigationType === 'POP' || url.toString() === pending?.toString()) set(undefined)
+    if (navigationType === 'POP') {
+      r.show(null)
+      r.openBasket(false)
+      s.open(null)
+      s.ask(null)
+      more(false)
+      const selected = s.bookings.find((b) => b.id === url.get('booking') && !inactive(b))
+      const day = url.get('date')
+      if (url.get('view') === 'desk' || url.get('view') === 'pending' || !url.get('view')) {
+        if (selected) s.selectDay(dateOf(selected), selected.id)
+        else if (day) s.selectDay(day)
+      }
+    }
+  }, [location.key])
+  useLayoutEffect(() => {
+    if ((s.pending.length || r.active) && !s.pending.some((b) => b.id === r.active))
+      r.select(s.pending[0]?.id || '')
+  }, [s.pending, r.active])
+  function go(view: View, extra: Record<string, string> = {}) {
+    r.show(null)
+    r.openBasket(false)
+    s.open(null)
+    s.ask(null)
+    more(false)
+    const target = { view, ...extra }
+    const next = new URLSearchParams(target)
+    if (next.toString() === params.toString()) return
+    set(next)
+    navigate(target, { state: location.state })
   }
-  useEffect(()=>{
-    if (!pending.some(b=>b.id===r.active)) r.select(pending[0]?.id||'')
-  }, [r.active,pending,r.select])
-  const select = (id: string) => {
-    const receipt = r.history.find(entry => entry.ticket.number === id)
+  function admin(tab: Section) {
+    r.go(tab)
+    go('admin', { tab })
+  }
+  function select(id: string, date = s.date) {
+    const receipt = r.history.find((sale) => sale.ticket.number === id)
     if (receipt) return r.show({ name: 'receipt', receipt })
-    r.select(id)
+    s.selectDay(date, id)
+    go(view === 'pending' ? 'pending' : 'desk', { date, booking: id })
     if (window.matchMedia?.('(max-width: 900px)').matches) r.openBasket(true)
   }
-  const create = () => s.open('new')
-  const service = <Service r={r} s={s} booking={active} add={() => setAdd(true)} create={create} />
-  return <div className="pos pos-salon">
-    <DemoBar register={r} onReturn={admin ? () => setAdmin(false) : undefined} />
-    {admin !== null && <BackOffice salon={s} kind="salon" r={r} visible={admin} close={() => setAdmin(false)} />}
-    {!admin && <>
-    <header className="lune-head">
-      <div><Mark /><strong>LUNE</strong><span>髮藝</span></div>
-      <span><Store size={16} />敦南店</span>
-      <Clock />
-      <button className="lune-walk" disabled={!r.access.can('booking')} onClick={()=>s.open('walk')}><UserRoundPlus size={17}/>現場開單</button>
-      <button disabled={!r.access.can('booking')} onClick={create}><CalendarPlus size={17}/>新增預約</button>
-    </header>
-    <div className="lune-shell">
-      <nav aria-label="櫃檯功能">
-        <button aria-pressed={!list} onClick={() => setList(false)}><CalendarDays />日程表</button>
-        <button aria-pressed={list} onClick={() => setList(true)}><ListChecks />待收款</button>
-        <button onClick={()=>manage('designers')}><UsersRound/>設計師</button>
-        <button onClick={()=>manage('settlement')}><Calculator/>結算</button>
-        <RegisterActions register={r} openAdmin={() => setAdmin(true)} />
-      </nav>
-      <main className="pos-work">
-        <section className="pos-main">
-          <div className="lune-tools">
-            <h1>{list ? '待收款' : s.date===today()?'今日預約':'預約日程'}<span>{list ? pending.length : bookings.length}</span></h1>
-            <div className="lune-date">
-              <button disabled={s.date<=today()} onClick={()=>s.selectDay(next(s.date,-1))} aria-label="前一天"><ChevronLeft size={16}/></button>
-              <input type="date" aria-label="日程日期" min={today()} value={s.date} onChange={e=>s.selectDay(e.target.value)}/>
-              <button onClick={()=>s.selectDay(next(s.date,1))} aria-label="後一天"><ChevronRight size={16}/></button>
-              {s.date!==today()&&<button onClick={()=>s.selectDay(today())}>今天</button>}
-            </div>
-          </div>
-          {list ? <div className="lune-list">
-            {pending.map(b => <button key={b.id} aria-pressed={r.active === b.id} onClick={() => select(b.id)}>
-              <time>{time(b.start)}</time>
-              <span data-service={menu[b.service].category}><b>{b.name}</b><small>{staff[b.stylist]} · {menu[b.service].name}</small></span>
-              <strong>{money(totals(r.orders[b.id]).total)}</strong><ChevronRight size={17} />
-            </button>)}
-            {!pending.length && <div className="pos-empty">今日服務單已全數結清</div>}
-          </div> : <>
-            <div className="lune-board" style={{'--people':staff.length} as React.CSSProperties}>
-            <div className="lune-people">
-              <Clock3 size={17} />
-              {staff.map((name,i) => <div key={name}><span className={'lune-person stylist-' + i}>{i>2&&name[0]}</span>
-                <span>{name}{(!s.team[i].active||s.team[i].off.includes(s.date))&&<small>休假</small>}</span></div>)}
-            </div>
-            <div className="lune-scroll" aria-label="今日預約時段">
-              <div className="lune-schedule">
-                {s.team.flatMap((p,i)=>{
-                  const dayOff=!p.active||p.off.includes(s.date)
-                  const gaps=dayOff?[[10,19]]:[[10,p.from],[p.to,19]]
-                  return gaps.filter(([start,end])=>end>start).map(([start,end])=><div key={i+'-'+start} className="lune-off" style={{gridColumn:i+2,gridRow:((start-10)*2+1)+' / span '+(end-start)*2}}>休息</div>)
-                })}
-                {hours.map((h,i) => <div className="lune-hour" key={h} style={{ gridRow: (i*2+1) + ' / span 2' }}><time>{time(h)}</time></div>)}
-                {bookings.map(b => {
-                  const paid = !r.orders[b.id]
-                  return <button key={b.id} className="lune-slot" data-service={menu[b.service].category} data-paid={paid}
-                    aria-pressed={r.active === b.id} aria-label={customer(b) + ' ' + period(b) + ' ' + menu[b.service].name + (paid ? ' 已收款' : '')}
-                    style={{ gridColumn: b.stylist + 2, gridRow: ((b.start - 10) * 2 + 1) + ' / span ' + lengthOf(b) * 2 }}
-                    onClick={() => select(b.id)}>
-                    <small>{period(b)}</small>
-                    <b>{b.name}</b>
-                    <span>{paid ? '已收款' : menu[b.service].name}{!paid&&b.status&&b.status!=='已預約'&&' · '+b.status}</span>
-                    {(paid || r.active === b.id) && <Check size={16} />}
-                  </button>
-                })}
-              </div>
-            </div>
-            </div>
-          </>}
-        </section>
-        <aside className="pos-basket" aria-label="服務單">{service}</aside>
-        <div className="pos-dock">
-          {r.order ? <button className="pos-primary" onClick={() => r.openBasket(true)}>
-            <Scissors size={18} /><span>{active?.name} · 服務單</span> <b>NT{money(totals(r.order).total)}</b><ChevronRight size={17} /></button>
-            : <button className="pos-primary" disabled={!r.access.can('booking')} onClick={create}>新增預約</button>}
-        </div>
-        {r.basket && <Modal title="服務單" sheet close={() => r.openBasket(false)}>
-          <button className="pos-close-sheet" onClick={() => r.openBasket(false)}><ChevronDown size={18} />收起服務單</button>
-          <div className="pos-basket">{service}</div>
-        </Modal>}
-      </main>
-    </div>
-    {add && <Modal title="加購服務" close={() => setAdd(false)}>
-      <div className="lune-addons">
-        {!menu.some(item=>!item.length&&item.enabled)&&<p className="pos-explain">目前沒有可用的加購服務。</p>}
-        {menu.filter(item=>!item.length&&item.enabled).map(item => {
-          const selected = r.order?.lines.some(entry => entry.item.photo === item.photo)
-          return <button key={item.photo} disabled={selected} onClick={() => { r.change(line(item)); setAdd(false) }}>
-            {item.name}<strong>{money(item.price)}</strong>{selected ? <Check size={18} /> : <Plus size={18} />}
-          </button>
-        })}
-      </div>
-    </Modal>}
-    </>}
-    {(s.editor||s.cancel)&&<BookingEditor s={s} r={r} admin={!!admin}/>}
-    <Dialogs r={r} rate={active&&s.team[active.stylist].rate} reset={reset} />
-  </div>
+  const showDay = (date: string) => {
+    if (!date || date < today()) return
+    s.selectDay(date)
+    go(view === 'pending' ? 'pending' : 'desk', { date })
+  }
+  const record = (id: string) => go('visits', { booking: id })
+  const book = (id?: string) => go('client', id ? { from: id } : {})
+  const office: Register = {
+    ...r,
+    section: page,
+    go: (tab) => admin(typeof tab === 'function' ? tab(page) : tab),
+  }
+  const confirm = (id: string, date: string) => {
+    go('desk', { date, booking: id })
+    r.select(id)
+  }
+  return {
+    r,
+    s,
+    ops,
+    office,
+    view,
+    go,
+    params,
+    admin,
+    select,
+    showDay,
+    record,
+    book,
+    add,
+    more,
+    confirm,
+  }
 }
-
+export type Desk = ReturnType<typeof useDesk>
+function Service({ desk }: { desk: Desk }) {
+  const { r, s, more, record } = desk
+  const { order } = r
+  const b = s.active
+  if (!order || !b)
+    return (
+      <div className="pos-empty">
+        <CalendarDays />
+        這一天沒有待收款的服務單
+        <button disabled={!r.access.can('booking')} onClick={() => s.open('new')}>
+          預約時段
+        </button>
+      </div>
+    )
+  const { total, saving } = totals(order)
+  const current = dateOf(b) === today()
+  const started = b.status === '服務中',
+    arrived = b.status === '已到店'
+  const can = r.access.can('booking')
+  return (
+    <>
+      <div className="lu-head">
+        <h2>服務單</h2>
+        <button onClick={() => record(b.id)}>
+          #{b.id}　履歷
+          <ChevronRight size={16} />
+        </button>
+      </div>
+      <div className="lu-client">
+        <Portrait index={b.stylist} name={s.team[b.stylist].name} />
+        <div>
+          <strong>{b.name}</strong>
+          <small>
+            {s.team[b.stylist].name}　{period(b)}
+          </small>
+        </div>
+        <span>{b.status || '已預約'}</span>
+      </div>
+      <div className="lu-edit">
+        <button disabled={!can || started} onClick={() => s.open(b)}>
+          修改預約
+        </button>
+        <button disabled={!r.access.can('cancel') || started} onClick={() => s.ask(b)}>
+          取消預約
+        </button>
+        {current && (
+          <button disabled={!can || started} onClick={() => s.status(b, arrived ? '服務中' : '已到店')}>
+            {started ? '服務中' : arrived ? '開始服務' : '顧客到店'}
+          </button>
+        )}
+      </div>
+      <div className="lu-lines">
+        {order.lines.map((entry, i) => {
+          const hours = i ? extensionFor(entry.item.photo) : lengthOf(b) - (b.extension || 0)
+          return (
+            <div className="lu-line" key={entry.item.photo}>
+              <div>
+                <b>{entry.item.name}</b>
+                <small>
+                  {i ? '加購 · ' : '主要服務 · '}
+                  {hours ? hours * 60 + ' 分鐘' : '同時進行'}
+                </small>
+              </div>
+              <strong>{money(cost(entry))}</strong>
+              {i > 0 && (
+                <button
+                  disabled={!can || !current}
+                  aria-label={'移除' + entry.item.name}
+                  onClick={() => s.addon(b, entry.item, true)}
+                >
+                  <Trash2 size={16} />
+                </button>
+              )}
+            </div>
+          )
+        })}
+        {current && (
+          <button className="lu-plus" onClick={() => more(true)} disabled={!can}>
+            <Plus size={18} />
+            加購服務
+          </button>
+        )}
+        <button className="lu-note" onClick={() => r.show({ name: 'note' })}>
+          <b>髮況與服務備註　{order.note ? '修改' : '新增'}</b>
+          {order.note && <span>{order.note}</span>}
+        </button>
+      </div>
+      <div className="lu-total">
+        <button disabled={!r.access.can('discount')} onClick={() => r.show({ name: 'discount' })}>
+          <Tags size={16} />
+          折扣{saving ? ' −' + money(saving) : ''}
+        </button>
+        <span>合計</span>
+        <strong>NT{money(total)}</strong>
+      </div>
+      <button
+        className="pos-primary ticket-pay"
+        disabled={!current}
+        onClick={() => r.show({ name: 'payment' })}
+      >
+        {current ? '結帳' : '服務當日開放結帳'}
+        <ArrowRight size={17} />
+      </button>
+    </>
+  )
+}
+function Addons({ desk }: { desk: Desk }) {
+  const { s, r, more } = desk
+  const b = s.active!
+  return (
+    <Modal title="加購服務" close={() => more(false)}>
+      <p className="lu-caption">本次時段 {period(b)}。延長服務會一併檢查下一筆預約。</p>
+      {!s.services.some((item) => !item.length && item.enabled) && <p>目前沒有可用的加購服務。</p>}
+      {s.services
+        .filter((item) => !item.length && item.enabled)
+        .map((item) => {
+          const included = r.order?.lines.some((entry) => entry.item.photo === item.photo)
+          const extra = extensionFor(item.photo)
+          const conflict =
+            !!extra &&
+            (!s.slots(dateOf(b), b.stylist, lengthOf(b) + extra, b.id).includes(b.start) ||
+              s.memberBusy(b.member, dateOf(b), b.start, lengthOf(b) + extra, b.id))
+          return (
+            <button
+              key={item.photo}
+              className="lu-addon"
+              disabled={included || conflict}
+              onClick={() => {
+                s.addon(b, item)
+                more(false)
+              }}
+            >
+              <span>
+                {item.name}
+                <small>
+                  {included
+                    ? '已加入'
+                    : conflict
+                      ? '需多 30 分鐘，空檔不足'
+                      : extra
+                        ? '延長 30 分鐘'
+                        : '與主服務同時進行'}
+                </small>
+              </span>
+              <strong>{money(item.price)}</strong>
+              <Plus size={17} />
+            </button>
+          )
+        })}
+    </Modal>
+  )
+}
+function Salon({ reset }: { reset: () => void }) {
+  const desk = useDesk()
+  const { r, s, view, go, admin, book } = desk
+  const isOffice = view === 'admin'
+  const deskMode = view === 'desk' || view === 'pending'
+  const can = r.access.can('booking')
+  const service = <Service desk={desk} />
+  const settle: Register['settle'] = (method, paid, member, invoice, rate) => {
+    const b = s.active
+    if (
+      !b ||
+      !r.order ||
+      dateOf(b) !== today() ||
+      r.history.some((h) => h.ticket.number === b.id) ||
+      paid < totals(r.order).total
+    )
+      return
+    s.record(b.id, '完成服務　' + method + ' ' + money(totals(r.order).total))
+    r.settle(method, paid, member, invoice, rate)
+  }
+  return (
+    <div className="pos pos-salon">
+      <DemoBar register={r} onReturn={isOffice ? () => go('desk') : undefined} />
+      <StoreOffice
+        kind="salon"
+        ops={desk.ops}
+        salon={s}
+        r={desk.office}
+        visible={isOffice}
+        close={() => go('desk', { date: s.date })}
+      />
+      {!isOffice && (
+        <>
+          <header className="lu-mast">
+            <div>
+              <svg viewBox="0 0 42 42" fill="currentColor" aria-hidden="true">
+                <path d="M22 2A19 19 0 1 0 40 25 17 17 0 0 1 22 2Z" />
+                <path d="M31 3Q31 13 41 14 31 15 31 25 30 15 20 14 30 13 31 3Z" />
+              </svg>
+              <strong>LUNE</strong>
+              <span>敦南店</span>
+            </div>
+            <nav aria-label="櫃檯功能">
+              <button aria-pressed={view === 'desk'} onClick={() => go('desk', { date: s.date })}>
+                日程表
+              </button>
+              <button aria-pressed={view === 'pending'} onClick={() => go('pending', { date: s.date })}>
+                待收款
+              </button>
+              <button aria-pressed={view === 'client'} onClick={() => book()}>
+                顧客預約
+              </button>
+              <button aria-pressed={view === 'visits'} onClick={() => go('visits')}>
+                服務紀錄
+              </button>
+              <button onClick={() => admin('designers')}>設計師</button>
+              <button onClick={() => admin('settlement')}>結算</button>
+              <RegisterActions register={r} openAdmin={() => admin('overview')} size={16} />
+            </nav>
+          </header>
+          {deskMode ? (
+            <main className="pos-work">
+              <section className="pos-main lu-work">
+                <Schedule desk={desk} />
+              </section>
+              <aside aria-label="服務單" className="pos-basket">
+                {service}
+              </aside>
+              <div className="pos-dock">
+                {r.order && s.active ? (
+                  <button className="pos-primary" onClick={() => r.openBasket(true)}>
+                    <Scissors size={18} />
+                    {s.active.name} · 服務單<b>NT{money(totals(r.order).total)}</b>
+                    <ChevronRight size={17} />
+                  </button>
+                ) : (
+                  <button className="pos-primary" disabled={!can} onClick={() => s.open('new')}>
+                    選擇預約時段
+                  </button>
+                )}
+              </div>
+              {r.basket && s.active && (
+                <Modal title="服務單" sheet close={() => r.openBasket(false)}>
+                  <button className="pos-close-sheet" onClick={() => r.openBasket(false)}>
+                    <ChevronDown size={18} />
+                    收起服務單
+                  </button>
+                  <div className="pos-basket">{service}</div>
+                </Modal>
+              )}
+            </main>
+          ) : view === 'client' ? (
+            <Customer key={desk.params.toString()} desk={desk} />
+          ) : (
+            <Journal desk={desk} />
+          )}
+          {desk.add && s.active && <Addons desk={desk} />}
+        </>
+      )}
+      {(s.editor || s.cancel) && <BookingEditor s={s} r={r} admin={isOffice} onSave={desk.confirm} />}
+      <Dialogs
+        r={{ ...r, settle }}
+        rate={s.active && s.team[s.active.stylist].rate}
+        reset={() => {
+          go('desk')
+          reset()
+        }}
+      />
+    </div>
+  )
+}
 export default function SalonPage() {
-  const [version, set] = useState(0)
-  return <Salon key={version} reset={() => set(version + 1)} />
+  return (
+    <TillSession kind="salon" validate={validate}>
+      {(reset) => <Salon reset={reset} />}
+    </TillSession>
+  )
 }

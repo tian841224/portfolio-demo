@@ -1,164 +1,249 @@
 .pos-salon {
-  --ink: #212127;
-  --action: #1b1b22;
-  --muted: #696876;
-  --accent: #6042cb;
-  --tint: #f1edff;
-  --canvas: #fff;
-  --line: #e6e5eb;
-  --radius: 10px;
-  --gutter: 72px;
-  --unit: clamp(47px,5.6vh,75px);
-  --basket: clamp(336px,28vw,470px);
+ --paper:#fffcf8; --canvas:#f6f2ed; --line:#ddd6cf; --ink:#292536; --muted:#655e6b;
+ --action:#51416f; --accent:#553b80; --tint:#efe9fa; --radius:7px;
+ --basket:clamp(330px,27.5vw,430px);
+ --sans:'Manrope Variable','Noto Sans TC','PingFang TC',sans-serif;
+ --serif:'Noto Serif TC','Noto Serif CJK TC','Songti TC',serif;
 }
-.lune-head, .lune-head > div, .lune-head > span, .lune-tools, .lune-tools h1, .lune-tools > span, .lune-people > div, .lune-order-head, .lune-client, .lune-client small, .lune-row { display: flex; align-items: center; }
-.lune-head { flex: none; height: 76px; gap: 24px; border-bottom: 1px solid var(--line); padding: 0 26px; }
-.lune-head > div { gap: 13px; }
-.lune-head > div strong { font: 600 29px/1 Georgia,serif; letter-spacing: .13em; }
-.lune-head > div svg { width: 35px; }
-.lune-head > div span { font-size: 16px; letter-spacing: .22em; }
-.lune-head > span { gap: 9px; border-left: 1px solid var(--line); padding-left: 22px; color: var(--muted); font-size: 14px; }
-.lune-head .pos-clock { margin-left: auto; }
-.lune-head > button { border-radius: 30px; color: #fff; background: var(--action); padding: 12px 21px; font-weight: 700; }
-.lune-head > button:hover { background: #3a3945; }
-.lune-shell { display: flex; flex: 1; min-height: 0; }
-.lune-shell > nav { display: flex; flex-direction: column; align-items: stretch; gap: 16px; width: 86px; padding: 20px 8px; color: #d6d5df; background: #191920; }
-.lune-shell > nav button { border-radius: 12px; padding: 14px 0; font-size: 12px; flex-direction: column; }
-.lune-shell > nav .pos-open-admin { --admin-fill: #e1d9ff; --admin-ink: #40239c; }
-.lune-shell > nav button:hover { background: #303039; }
-.lune-shell > nav [aria-pressed=true] { background: #684ad8; color: #fff; }
-.lune-tools { justify-content: space-between; padding: 0 26px; min-height: 74px; border-bottom: 1px solid var(--line); }
-.lune-tools h1 { font-size: 23px; gap: 10px; }
-.lune-tools h1 span { padding: 4px 10px; font-size: 13px; color: #5b5a64; background: #f3f2f5; border-radius: 24px; }
-.lune-tools > span { gap: 10px; font-size: 15px; font-weight: 600; }
-.lune-people,.lune-schedule { display: grid; grid-template-columns: var(--gutter) repeat(3,minmax(0,1fr)); }
-.lune-people { min-height: 74px; border-bottom: 1px solid var(--line); box-shadow: 0 3px 8px #21153806; z-index: 1; }
-.lune-people > svg { align-self: center; justify-self: center; color: var(--muted); }
-.lune-people > div { gap: 12px; justify-content: center; font-size: 17px; font-weight: 800; border-left: 1px solid var(--line); }
-.lune-person { width: 40px; height: 40px; background-position: center; background-size: cover; border-radius: 50%; box-shadow: 0 0 0 1px #fff,0 0 0 3px var(--halo); }
-.stylist-0 { --halo: #f9c288; background-image: url('./photos/nina.webp'); }
-.stylist-1 { --halo: #93bef7; background-image: url('./photos/kai.webp'); }
-.stylist-2 { --halo: #86d6c6; background-image: url('./photos/zoe.webp'); }
-.lune-scroll,.lune-list { overflow-y: auto; }
-.lune-schedule { grid-template-rows: repeat(18,var(--unit)); }
-.lune-hour { grid-column: 1/-1; border-bottom: 1px solid var(--line); position: relative; pointer-events: none; }
-.lune-hour::after { content: ''; position: absolute; left: var(--gutter); right: 0; top: 50%; border-bottom: 1px dashed #efedf4; }
-.lune-hour::before { content: ''; position: absolute; inset: 0 0 0 var(--gutter); background: linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0 / calc(100% / 3) 100%; }
-.lune-hour time { display: block; width: var(--gutter); padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
-.pos-salon [data-service=剪髮] { --color: #d5eaff; --edge: #5497e5; }
-.pos-salon [data-service=染髮] { --color: #ffdfb3; --edge: #e49237; }
-.pos-salon [data-service=護理] { --color: #c5efe5; --edge: #34ab92; }
-.pos-salon [data-service=燙髮] { --color: #ffd8e9; --edge: #e67eb2; }
-.pos-salon [data-service=造型] { --color: #e8deff; --edge: #9172db; }
-.lune-schedule .lune-slot {
-  position: relative; align-items: start; justify-content: start; flex-direction: column; gap: 2px;
-  margin: 4px; padding: 9px 14px; background: var(--color); border-left: 4px solid var(--edge);
-  border-radius: 9px; font-size: 14px; text-align: left; min-width: 0;
+.lu-mast,.lu-mast>div,.lu-mast nav,.lu-day,.lu-dates,.lu-head,.lu-client,.lu-edit,.lu-line,.lu-total,.lu-designer,.lu-mobile-staff,.lu-days,.lu-date-field,.lu-summary dl>div,.lu-success section,.lu-file-price,.lu-file-name {
+ display:flex;align-items:center;gap:12px;
 }
-.lune-slot small { font-size: 12px; font-weight: 650; }
-.lune-slot b { font-size: 16px; overflow: hidden; max-width: 100%; white-space: nowrap; text-overflow: ellipsis; }
-.lune-slot svg { position: absolute; right: 10px; top: 10px; }
-.lune-slot[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--ink); border-left-color: var(--ink); }
-.lune-slot[data-paid=true] { background: #efeff2; color: #696876; border-color: #afadb7; }
-.lune-slot:hover { filter: brightness(.96); }
-.lune-list { padding: 10px 24px; }
-.lune-list button { width: 100%; text-align: left; padding: 16px; border-bottom: 1px solid var(--line); justify-content: start; gap: 22px; }
-.lune-list button:is(:hover,[aria-pressed=true]) { background: var(--tint); border-radius: 9px; }
-.lune-list strong { margin-left: auto; }
-.lune-list small,.lune-row small { color: var(--muted); display: block; margin-top: 4px; font-size: 13px; }
-.lune-list [data-service], .lune-row > span { display: block; padding-left: 13px; border-left: 4px solid var(--edge); }
-.lune-order-head { justify-content: space-between; margin-bottom: 21px; }
-.lune-order-head h2 { font-size: 22px; }
-.lune-order-head > span { color: var(--muted); font-size: 14px; }
-.lune-client { gap: 14px; padding: 17px; border-radius: 14px; background: #f6f5f9; }
-.lune-client > span { display: grid; place-items: center; width: 45px; height: 45px; flex-shrink: 0; background: #e1dcf7; border-radius: 50%; color: #4d3795; font-size: 19px; font-weight: 700; }
-.lune-client strong { font-size: 18px; overflow-wrap: anywhere; }
-.lune-client small { gap: 6px; font-size: 13px; margin-top: 5px; color: var(--muted); }
-.lune-lines { flex: 1; overflow: auto; min-height: 168px; margin-bottom: 20px; }
-.lune-row { padding: 21px 0; border-bottom: 1px solid var(--line); gap: 6px; }
-.lune-row b,.lune-row strong { font-size: 16px; }
-.lune-row strong { margin-left: auto; }
-.lune-row > button { color: var(--muted); width: 32px; height: 36px; }
-.lune-row > button:hover { color: #b4294b; }
-.lune-lines .lune-more { width: 100%; height: 46px; color: var(--accent); background: var(--tint); font-weight: 700; margin: 20px 0 5px; border-radius: 10px; }
-.lune-lines .lune-more:hover { background: #e7e0ff; }
-.pos-salon .ticket-pay { border-radius: 32px; }
-.lune-form label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 18px; }
-.lune-form input,.lune-form select { width: 100%; border-radius: 9px; border: 1px solid #cdcbd6; padding: 12px; font-size: 16px; margin-top: 7px; }
-.lune-addons button { width: 100%; padding: 18px 8px; border-top: 1px solid var(--line); }
-.lune-addons strong { margin-left: auto; }
-.lune-addons button:hover:enabled { background: var(--tint); }
-@media (max-width: 1120px) {
-  .pos-salon { --gutter: 56px; }
-  .lune-shell > nav { width: 75px; }
-  .lune-schedule .lune-slot { padding-inline: 9px; }
-  .lune-slot svg { right: 7px; }
+.pos-salon small,.lu-client small,.lu-lines small,.lu-file p,.lu-caption,.lu-pick p,.lu-summary p,.lu-success p{display:block;color:var(--muted);font-size:14px;}
+.lu-mast{height:76px;flex:none;padding:0 var(--gap);background:var(--paper);border-bottom:1px solid var(--line);justify-content:space-between;}
+.lu-mast>div svg{width:32px;color:var(--accent);}
+.lu-mast>div strong{font:500 28px Georgia,serif;letter-spacing:.15em;}
+.lu-mast>div span{font-size:13px;color:var(--muted);padding-left:14px;border-left:1px solid var(--line);}
+.lu-mast nav{height:100%;gap:clamp(18px,2.1vw,39px);}
+.lu-mast nav button{height:100%;border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap;}
+.lu-mast nav button[aria-pressed=true]{border-color:var(--accent);font-weight:700;color:var(--accent);}
+.lu-mast nav button:hover{color:var(--ink);}
+.lu-mast .pos-open-admin{--admin-fill:transparent;--admin-ink:var(--ink);font-weight:600;}
+.lu-work{background:#fffdfa;padding:0 var(--gap) var(--gap);}
+.lu-day{min-height:101px;flex:none;}
+.lu-day h1,.lu-pick h1,.lu-success h1,.lu-files h1,.lu-file h1{font:600 26px/1.35 var(--serif);letter-spacing:.06em;}
+.lu-day small{margin-top:4px;font-size:13px;}
+.lu-dates{margin-right:auto;margin-left:10px;gap:2px;}
+.lu-dates button,.lu-dates input{height:40px;padding:0 7px;font:600 15px var(--sans);min-width:0;}
+.lu-dates button:hover{color:var(--accent);}
+.lu-day>button{padding:0 15px;height:43px;font-size:14px;white-space:nowrap;border:1px solid #bbb2c5;border-radius:6px;}
+.lu-day .lu-dark{background:var(--ink);color:white;border-color:var(--ink);}
+.lune-person{width:45px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#e7e1f2 center/cover;color:var(--accent);font-weight:700;flex:none;}
+.stylist-0{background-image:url(./photos/nina.webp)}
+.stylist-1{background-image:url(./photos/kai.webp)}
+.stylist-2{background-image:url(./photos/zoe.webp)}
+.lu-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.lu-grid{--left:65px;--top:77px;display:grid;grid-template-columns:var(--left) repeat(var(--count),minmax(152px,1fr));grid-template-rows:var(--top) repeat(18,minmax(43px,1fr));position:relative;overflow:auto;border-block:1px solid var(--line);isolation:isolate;flex:1;}
+.lu-column{display:contents;}
+.lu-corner,.lu-designer{position:sticky;top:0;grid-row:1;z-index:4;background:#fffdfa;padding:0 13px;border-bottom:1px solid #bfb8b3;}
+.lu-corner{grid-column:1;left:0;z-index:6;display:grid;place-items:center;color:var(--muted);}
+.lu-designer{border-left:1px solid var(--line);font-size:17px;font-weight:700;}
+.lu-designer small{font-size:12px;margin-top:2px;font-weight:500;}
+.lu-designer b{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--muted);}
+.lu-hour{position:sticky;left:0;grid-column:1;z-index:3;text-align:center;padding-top:9px;background:#fffdfa;border-bottom:1px solid var(--line);font-size:13px;font-weight:650;}
+.lu-grid .lu-gap{border-left:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;}
+.lu-gap:nth-child(even){border-bottom-style:dashed;}
+.lu-gap[data-blocked=true]{background:repeating-linear-gradient(-45deg,#ece8e4 0 1px,#f8f6f4 1px 6px);color:var(--muted);text-align:center;}
+.lu-gap:is(button){color:var(--muted);}
+.lu-gap:is(button) time{display:none;}
+.lu-gap:is(button) svg{opacity:.4;}
+.lu-gap:is(button):hover,.lu-gap:is(button):focus-visible{background:var(--tint);color:var(--accent);}
+.lu-gap:is(button):is(:hover,:focus-visible) time{display:block;}
+.lu-grid button:focus-visible{outline-offset:-3px;}
+.lu-grid .lu-slot{--fill:#eee9e6;--bar:#927863;display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:center;gap:2px;min-width:0;margin:2px;padding:6px 10px 7px 13px;background:var(--fill);border-left:3px solid var(--bar);border-radius:2px;overflow:hidden;transition:background .18s ease,box-shadow .18s ease;}
+.lu-slot[data-service=剪髮],.lu-slot[data-service=造型]{--fill:#e3eee9;--bar:#678778;}
+.lu-slot[data-service=燙髮],.lu-slot[data-service=染髮]{--fill:#f6e8df;--bar:#b77c5c;}
+.lu-slot[data-service=護理]{--fill:#ece8f3;--bar:#8c7ba3;}
+.lu-slot:hover{box-shadow:inset 0 0 0 1px var(--bar);}
+.lu-slot[data-paid=true]{background:#edeeed;color:#666;}
+.lu-grid .lu-slot[aria-pressed=true]{background:#483c5e;color:#fffefa;border-color:#bb9ed3;}
+.lu-slot time{font-size:12px;font-weight:600;order:-1;}
+.lu-slot>b{font-size:16px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.lu-slot>span{font-size:13px;}
+.lu-list{overflow:auto;flex:1;}
+.lu-list button,.lu-files>button,.lu-addon{width:100%;justify-content:flex-start;text-align:left;gap:16px;padding:16px 14px;border-bottom:1px solid var(--line);}
+.lu-list button[aria-pressed=true],.lu-files>button[aria-pressed=true]{background:var(--tint);}
+.lu-list time{font-size:19px;}
+.lu-list button strong,.lu-files>button>span+span,.lu-addon>strong{margin-left:auto;}
+.lu-list small,.lu-files small,.lu-addon small{font-size:13px;margin-top:4px;}
+.pos-salon .pos-basket{background:#f8f5f1;}
+.lu-head,.lu-line,.lu-total{justify-content:space-between;}
+.lu-head{border-bottom:1px solid var(--line);padding-bottom:13px;}
+.lu-head h2{font:600 22px var(--serif);}
+.lu-head button{font-size:13px;color:var(--accent);min-height:37px;}
+.lu-client{margin:22px 0 18px;}
+.lu-client>div{min-width:0;}
+.lu-client strong{display:block;font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lu-client small{margin-top:3px;font-size:13px;}
+.lu-client>span:last-child{font-size:13px;color:var(--accent);margin-left:auto;white-space:nowrap;}
+.lu-edit{gap:8px;}
+.lu-edit button,.lune-absent{flex:1;min-height:37px;font-size:13px;border:1px solid #cfc8d1;border-radius:5px;}
+.lu-edit button:last-child{color:var(--accent);background:#ede8f5;border-color:transparent;}
+.lu-lines{flex:1;overflow:auto;margin-block:18px 12px;border-top:1px solid var(--line);}
+.lu-line{padding:17px 0;border-bottom:1px solid var(--line);}
+.lu-line strong{font-size:16px;margin-left:auto;}
+.lu-line small{font-size:13px;margin-top:5px;}
+.lu-line button{width:32px;height:38px;}
+.lu-plus,.lu-link{color:var(--accent);min-height:46px;font-size:14px;font-weight:650;}
+.lu-lines .lu-note{width:100%;display:grid;text-align:left;justify-content:start;border-top:1px solid var(--line);font-size:14px;padding:17px 0;color:var(--muted);overflow-wrap:anywhere;}
+.lu-total{border-top:1px solid var(--line);padding-block:18px;}
+.lu-total button{font-size:14px;}
+.lu-total>span{margin-left:auto;}
+.lu-total>strong{font-size:24px;}
+.lune-form label,.lu-summary label{font-weight:600;font-size:14px;display:block;margin-bottom:15px;}
+.lune-form input,.lune-form select,.lu-summary input{width:100%;min-width:0;appearance:auto;border-radius:6px;border:1px solid #cdcbd6;padding:11px;font-size:15px;margin-top:6px;text-overflow:ellipsis;}
+.lune-form input[type=date]{padding-inline:5px;}
+.lune-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.lune-absent{width:100%;margin-top:10px;}
+.lu-customer,.lu-journal{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,32%);gap:clamp(24px,4.5vw,78px);flex:1;min-height:0;overflow:auto;align-items:start;padding:clamp(24px,4vw,62px) max(4vw,calc((100% - 1320px)/2));background:var(--paper);}
+.lu-customer h1,.lu-success h1,.lu-files h1{font-size:33px;margin-bottom:9px;}
+.lu-pick h2,.lu-summary h2,.lu-file h2{font:600 20px var(--serif);margin:32px 0 14px;}
+.lu-catalog,.lu-choose,.lu-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;}
+.lu-pick button{border:1px solid var(--line);border-radius:6px;min-height:62px;padding:12px;text-align:left;}
+.lu-pick button:hover{border-color:#9686ab;}
+.lu-catalog button{justify-content:space-between;}
+.lu-catalog small,.lu-choose small{font-size:12px;}
+.lu-pick button[aria-pressed=true],.lu-mobile-staff button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:var(--accent);}
+.lu-pick .lu-choose button{justify-content:flex-start;}
+.lu-date-field{margin:32px 0 14px;justify-content:space-between;}
+.lu-date-field input{min-width:0;border-bottom:1px solid #b3adbd;padding:4px;}
+.lu-date-field h2{margin:0;}
+.lu-days{gap:5px;margin-bottom:12px;}
+.lu-days button,.lu-times button{flex:1;flex-direction:column;gap:3px;padding:7px 0;font-size:14px;}
+.lu-days button{border-color:transparent;}
+.lu-days small,.lu-times small{font-size:12px;}
+.lu-times{grid-template-columns:repeat(auto-fill,minmax(81px,1fr));}
+.lu-summary{position:sticky;top:0;background:var(--canvas);padding:25px;}
+.lu-summary h2{margin:0;}
+.lu-summary dl{margin:13px 0 20px;}
+.lu-summary dl>div{padding-block:14px;border-bottom:1px solid var(--line);justify-content:space-between;}
+.lu-summary dd{font-weight:650;}
+.lu-summary input{background:var(--paper);}
+.lu-summary p{font-size:13px;margin-top:13px;}
+.lu-success{flex:1;display:grid;overflow:auto;place-items:center;padding:var(--gap);}
+.lu-success>div{width:min(100%,560px);margin:auto;background:var(--paper);text-align:center;padding:clamp(18px,4vw,55px);}
+.lu-success>div>svg{margin:0 auto 25px;color:var(--accent);}
+.lu-success section{padding-block:23px;margin:27px 0;border-block:1px solid var(--line);text-align:left;}
+.lu-success section b{margin-left:auto;}
+.lu-success section p{font-size:13px;}
+.lu-journal{grid-template-columns: minmax(320px,.8fr) minmax(0,1fr);overflow:hidden;grid-template-rows:minmax(0,1fr);align-items:stretch;}
+.lu-files,.lu-file{overflow:auto;padding:5px;}
+.lu-files .pos-search{margin:18px 0;}
+.lu-files>button{font-size:14px;}
+.lu-files>button>span+span{white-space:nowrap;}
+.lu-file>.lu-link:first-child{display:none;}
+.lu-file-name,.lu-file-price{justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);}
+.lu-file-name{margin-bottom:12px;}
+.lu-file-name h1{overflow-wrap:anywhere;}
+.lu-file-name span{white-space:nowrap;}
+.lu-hair{padding:16px 0;overflow-wrap:anywhere;}
+.lu-trail{font-size:14px;padding:3px 0 15px 18px;border-left:1px solid #cec4dc;position:relative;}
+.lu-trail:before{content:'';position:absolute;top:9px;left:-4px;border-radius:50%;width:7px;height:7px;background:#86729e;}
+.lu-trail small{margin-top:4px;font-size:12px;}
+.lu-file .pos-primary{margin-top:20px;}
+.lu-wait{display:grid;align-content:center;justify-items:center;gap:20px;color:var(--muted);background:var(--canvas);}
+@media(max-width:1230px){
+ .lu-mast nav{gap:19px;}
+ .lu-grid{--left:56px;}
+ .lu-designer{padding:0 10px;gap:8px;}
+ .lu-designer>b{display:none;}
+ .lu-day{gap:7px;}
+ .lu-day>button{padding-inline:10px;}
+ .lu-dates{margin-left:0;}
+ .lu-dates input{width:126px;font-size:14px;}
+ .lu-day h1{font-size:22px;}
+ .lu-day>button svg{display:none;}
 }
-@media (max-width: 900px) {
-  .lune-shell { flex-direction: column; }
-  .lune-shell > nav { width: 100%; flex-direction: row; padding: 6px 10px; gap: 5px; }
-  .lune-shell > nav button { flex-direction: row; padding: 8px 0; border-radius: 8px; font-size: 14px; flex: 1; }
-  .lune-shell > nav svg { width: 17px; height: 17px; }
-  .pos-salon .pos-work { grid-template-rows: minmax(0,1fr) auto; }
+@media(max-width:1030px){
+ .lu-mast>div span,.lu-mast nav svg{display:none;}
+ .lu-mast nav{gap:15px;font-size:14px;}
+ .lu-dates button{padding-inline:3px;}
+ .lu-grid{--left:50px;grid-template-columns:var(--left) repeat(var(--count),minmax(138px,1fr));}
+ .lu-grid .lu-slot{padding-inline:7px;}
+ .lu-day{min-height:82px;}
+ .lu-day>button{padding-inline:8px;font-size:13px;}
+ .lu-total>strong{font-size:21px;}
 }
-@media (max-width: 600px) {
-  .pos-salon { --gutter: 42px; --unit: 42px; }
-  .lune-head { height: 61px; padding: 0 14px; gap: 10px; }
-  .lune-head > div { gap: 7px; }
-  .lune-head > div strong { font-size: 21px; }
-  .lune-head > div span { font-size: 13px; }
-  .lune-head > div svg { width: 27px; }
-  .lune-head > span,.lune-head .pos-clock { display: none; }
-  .lune-head > button { margin-left: auto; padding: 10px 14px; font-size: 14px; }
-  .lune-tools { padding-inline: 15px; min-height: 55px; }
-  .lune-tools h1 { font-size: 18px; gap: 6px; }
-  .lune-tools h1 span { font-size: 12px; padding: 2px 7px; }
-  .lune-tools > span { font-size: 13px; gap: 5px; }
-  .lune-people { min-height: 69px; }
-  .lune-people > div { flex-direction: column; font-size: 13px; gap: 5px; }
-  .lune-person { width: 29px; height: 29px; }
-  .lune-hour time { font-size: 11px; }
-  .lune-schedule .lune-slot { margin: 3px 2px; border-left-width: 2px; border-radius: 6px; padding: 7px 4px; gap: 2px; font-size: 12px; }
-  .lune-slot small { font-size: clamp(9px,2.85vw,12px); white-space: nowrap; letter-spacing: -.02em; }
-  .lune-slot b { font-size: 14px; }
-  .lune-slot svg { display: none; }
-  .lune-list { padding: 5px 12px; }
-  .lune-list button { padding: 14px 9px; font-size: 14px; gap: 12px; }
-  .lune-list button > span { min-width: 0; word-break: break-all; }
-  .lune-list small { font-size: 12px; }
-  .pos-salon .pos-dock button { white-space: nowrap; }
+@media(min-width:901px) and (max-width:1020px){
+ .lu-client .lune-person{display:none;}
+ .lu-grid .lune-person{width:35px;}
+ .lu-day h1{font-size:18px;}
 }
-.pos-salon .pos-dock span { overflow: hidden; text-overflow: ellipsis; }
-
-.lune-head > button.lune-walk { background:white; color:var(--ink); border:1px solid #d8d7df; }
-.lune-head .lune-walk:hover { color:var(--accent); background:var(--tint); }
-.lune-head { gap:14px; }
-.lune-shell > nav { overflow:auto; flex:none; gap:9px; }
-.lune-shell > nav button { flex:none; }
-.lune-board { overflow:auto; min-height:0; flex:1; }
-.lune-board .lune-scroll { overflow:visible; }
-.lune-people, .lune-schedule { grid-template-columns:var(--gutter) repeat(var(--people),minmax(0,1fr)); min-width:calc(var(--gutter) + var(--people) * 142px); }
-.lune-people { position:sticky;top:0;background:white; }
-.lune-people > div > span:last-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:68%; }
-.lune-people small { display:block;font-size:11px;color:var(--muted); }
-.lune-person { flex:none; display:grid; place-items:center; background-color:#e7e1fc;color:#6042cb;--halo:#d0c4f8; font-weight:700; }
-.lune-hour::before { background-size:calc(100% / var(--people)) 100%; }
-.lune-off { display:grid;place-items:center;font-size:12px;color:var(--muted);background:repeating-linear-gradient(135deg,#f9f9fa,#f9f9fa 7px,#eeeef3 7px,#eeeef3 8px); }
-.lune-date { display:flex; gap:6px; align-items:center; }
-.lune-date :is(button,input) { border:1px solid var(--line); border-radius:7px; height:35px; font-size:14px; padding-inline:9px; min-width:0; background:white; }
-.lune-date button:hover { background:var(--tint);color:var(--accent); }
-.lune-date input { width:145px; }
-.lune-edit { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; margin-top:12px; }
-.lune-edit button, .lune-absent { min-height:36px; border:1px solid var(--line);border-radius:8px;font-size:13px; }
-.lune-edit button:last-child { background:var(--tint);color:var(--accent);border-color:transparent; }
-.lune-edit button:first-child:hover { border-color:var(--accent); }
-.lune-edit button:nth-child(2):hover { color:#ac2934; background:#fff1f1; }
-.lune-absent { width:100%; margin-top:10px; }
-.lune-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
-.lune-form input,.lune-form select { min-width:0;appearance:auto; }
-.lune-form input[type=date] { padding-inline:7px; }
-.lune-form label { margin-bottom:13px; }
-.lune-form select { text-overflow:ellipsis; }
+@media(max-width:900px){
+ .lu-head h2{font-size:18px;}
+ .lu-mast{height:67px;}
+ .lu-mast>div{gap:6px;}
+ .lu-mast>div strong{font-size:21px;}
+ .lu-mast>div svg{width:26px;}
+ .lu-mast nav{font-size:13px;gap:13px;}
+ .lu-dates button{padding-inline:7px;}
+ .lu-day h1{font-size:23px;}
+ .lu-day>button{font-size:14px;padding:0 13px;}
+ .lu-work{padding-bottom:0;}
+ .lu-client{margin-block:14px;}
+ .lu-lines{margin:12px 0;}
+ .lu-total{padding-block:13px;}
+ .lu-customer{grid-template-columns:minmax(0,1fr) minmax(272px,35%);}
+ .lu-catalog,.lu-choose{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .lu-summary{padding:18px;}
+ .lu-files>button{padding-inline:6px;gap:8px;}
+}
+@media(max-width:730px){
+ .lu-mast{position:relative;height:auto;flex-wrap:wrap;gap:0;padding-top:9px;}
+ .lu-mast>div{height:35px;}
+ .lu-mast nav{gap:9px;margin-top:2px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;width:100%;height:44px;}
+ .lu-mast nav button:nth-last-child(-n+2){position:absolute;right:var(--gap);top:9px;height:36px;}
+ .lu-mast nav button:nth-last-child(2){right:calc(var(--gap) + 69px);}
+ .lu-mast nav button:nth-last-child(2) svg{display:block;}
+ .lu-customer,.lu-journal{display:block;overflow:auto;padding:24px var(--gap);}
+ .lu-journal[data-open=true] .lu-files,.lu-wait{display:none;}
+ .lu-file>.lu-link:first-child{display:flex;}
+ .lu-customer h1,.lu-success h1,.lu-files h1{font-size:27px;}
+ .lu-pick .lu-catalog button{display:block;}
+ .lu-pick .lu-catalog button b{display:block;margin-top:5px;}
+ .lu-choose button{font-size:14px;padding:7px;}
+ .lu-choose .lune-person{width:35px;}
+ .lu-times{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+ .lu-summary{position:static;margin-top:26px;}
+ .lu-days button{font-size:12px;}
+ .lu-date-field h2,.lu-pick h2{font-size:17px;}
+ .lu-success section{flex-wrap:wrap;}
+ .lu-summary dd{font-size:15px;}
+}
+@media(max-width:680px){
+ .lu-work{padding-inline:var(--gap);}
+ .lu-mobile-staff{margin-bottom:9px;gap:7px;overflow-x:auto;flex:none;}
+ .lu-mobile-staff button{height:48px;min-width:83px;flex:1;padding:0 8px;border-radius:5px;border:1px solid var(--line);font-size:14px;}
+ .lu-mobile-staff .lune-person{width:30px;}
+ .lu-grid{--top:0px;--left:56px;}
+ .lu-corner,.lu-designer{display:none;}
+ .lu-grid .lu-slot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:3px 8px;padding-inline:10px;}
+ .lu-slot time{order:0;}
+ .lu-slot>span{grid-column:1/-1;}
+ .lu-day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding-block:10px;}
+ .lu-day h1{font-size:19px;letter-spacing:0;}
+ .lu-day small{display:none;}
+ .lu-day>button{width:100%;height:38px;}
+ .lu-day>button svg{display:block;}
+ .lu-dates{gap:0;margin-left:auto;margin-right:0;}
+ .lu-dates input{width:119px;padding-inline:3px;}
+ .lu-dates button{height:35px;padding:0 6px;}
+ .lu-dates input,.lu-dates button,.lu-day>button{font-size:13px;}
+}
+@media(max-width:399px){
+ .lu-mast nav{font-size:12px;gap:5px;}
+ .lu-mast>div strong{font-size:20px;}
+ .lu-mast nav button:nth-last-child(2) svg{display:none;}
+ .lu-mobile-staff button{gap:5px;}
+ .lu-day{grid-template-columns:auto 1fr;}
+ .lu-day h1{font-size:17px;}
+ .lu-dates button{padding-inline:4px;}
+ .lu-day>button{padding:0 6px;}
+ .lu-day>button svg{display:none;}
+ .lu-customer h2{font-size:16px;letter-spacing:0;}
+ .lu-days button{font-size:11px;}
+ .lu-days{gap:3px;}
+}
+@media(prefers-reduced-motion:reduce){.lu-grid .lu-slot{transition:none;}}
 .adm .lune-designer { display:flex; width:100%; border-top:1px solid var(--rule); padding:18px 12px; text-align:left; gap:17px; }
 .adm .lune-designer[aria-pressed=true] { background:var(--tint);border-radius:9px; border-color:transparent; }
 .adm .lune-designer:hover { color:var(--accent); }
@@ -172,52 +257,59 @@
 .lune-shifts:last-of-type { margin-bottom:10px; }
 .lune-appt { display:grid;grid-template-columns:1fr 1fr 1fr .8fr auto;gap:12px;align-items:center; }
 .lune-appt .op-actions { min-width:162px;justify-content:flex-end; }
-@media(max-width:1100px) {
-  .adm .lune-designer { gap:10px; padding-inline:9px; }
-  .lune-appt { grid-template-columns:1fr 1fr 1fr auto; }
-  .lune-appt .op-actions { grid-column:1/-1; }
+@media(max-width:1100px){
+ .adm .lune-designer{gap:10px;padding-inline:9px;}
+ .lune-appt{grid-template-columns:1fr 1fr 1fr auto;}
+ .lune-appt .op-actions{grid-column:1/-1;}
 }
-@media(max-width:900px) {
-  .lune-shell > nav button { flex:1;white-space:nowrap;font-size:13px; }
-  .lune-shell > nav { gap:4px; }
-  .lune-head > span { display:none; }
+@media(max-width:650px){
+ .lune-fields input,.lune-fields select{font-size:14px;padding:10px 6px;}
+ .lune-appt{grid-template-columns:1fr 1fr auto;font-size:13px;gap:8px;}
+ .lune-appt .op-actions{grid-column:2/-1;min-width:0;}
+ .adm .lune-designer{gap:10px;font-size:12px;padding:14px 7px;}
+ .lune-designer .lune-person{width:30px;}
+ .lune-designer b{font-size:14px;}
+ .lune-designer small{font-size:11px;}
+ .lune-shifts{grid-template-columns:50px repeat(9,1fr);font-size:12px;}
+ .lune-shifts small{font-size:11px;}
 }
-@media(max-width:650px) {
-  .lune-head { gap:7px; padding-inline:10px; }
-  .lune-head .pos-clock, .lune-head > div span { display:none; }
-  .lune-head > button { font-size:13px;gap:4px;padding:8px 10px;margin:0; }
-  .lune-head .lune-walk { margin-left:auto; }
-  .lune-shell > nav button { font-size:12px;flex-direction:column;gap:4px;padding:6px 0; }
-  .lune-people,.lune-schedule { min-width:calc(var(--gutter) + var(--people)*92px); }
-  .lune-date { gap:3px; }
-  .lune-date :is(button,input) { padding-inline:5px; font-size:12px; height:31px; }
-  .lune-date input { width:119px; }
-  .lune-tools { padding-inline:10px; }
-  .lune-tools h1 { font-size:16px; }
-  .lune-tools h1 span { padding:3px 5px; }
-  .lune-fields input, .lune-fields select { font-size:14px; padding:10px 6px; }
-  .lune-appt { grid-template-columns:1fr 1fr auto; font-size:13px; gap:8px; }
-  .lune-appt .op-actions { grid-column:2/-1; min-width:0; }
-  .adm .lune-designer { gap:10px; font-size:12px; padding:14px 7px; }
-  .lune-designer .lune-person { width:30px; height:30px; }
-  .lune-designer b { font-size:14px; }
-  .lune-designer small { font-size:11px; }
-  .lune-shifts { grid-template-columns:50px repeat(9,1fr); font-size:12px; }
-  .lune-shifts small { font-size:11px; }
+/* Landscape keeps the selected service and the final time slot reachable. */
+@media(min-width:560px) and (max-height:520px){
+ .pos.pos-salon:has(.lu-mast){height:100dvh;min-height:0;overflow:hidden;--gap:12px;}
+ .pos.pos-salon .pos-work{min-height:0;}
+ .lu-mast{height:43px;flex-wrap:nowrap;padding-top:0;gap:12px;}
+ .lu-mast nav{flex:1;justify-content:flex-end;gap:12px;font-size:13px;margin:0;height:100%;overflow:auto;}
+ .lu-mast nav button{flex:none;}
+ .lu-mast nav button:nth-last-child(-n+2){position:static;height:100%;}
+ .lu-mast nav button:nth-last-child(2) svg{display:none;}
+ .lu-mast>div strong{font-size:17px;}
+ .lu-mast>div svg{width:22px;}
+ .lu-mast>div span,.lu-day small,.lu-day>button svg{display:none;}
+ .lu-day{display:flex;min-height:52px;padding:0;gap:9px;}
+ .lu-day>button{height:35px;padding-inline:10px;width:auto;}
+ .lu-day h1{font-size:18px;}
+ .lu-dates{margin-left:0;margin-right:auto;}
+ .lu-mobile-staff{margin-bottom:5px;}
+ .lu-mobile-staff button{height:35px;}
+ .lu-mobile-staff .lune-person{width:25px;}
+ .lu-grid{--top:44px;}
+ .lu-grid .lune-person{width:30px;}
+ .lu-designer{font-size:14px;}
+ .lu-designer small{display:inline;margin-left:8px;}
+ .pos-salon .pos-dock{padding-block:6px;}
+ .pos-salon .pos-dock button{height:39px;min-height:0;}
+ .pos-salon .pos-basket .lu-lines{overflow:visible;flex:0 0 auto;margin-block:10px;}
+ .lu-head,.lu-client,.lu-total,.lu-line,.lu-lines .lu-note{margin-block:0;padding-block:7px;}
+ .lu-summary{position:static;}
+ .lu-journal{padding-block:10px;}
+ .lu-file,.lu-files{padding-block:0;}
 }
-@media(max-width:390px) {
-  .lune-head button svg { display:none; }
-  .lune-head > div strong { font-size:18px; }
-  .lune-head > div svg { width:23px; }
-  .lune-tools h1 span { display:none; }
-  .adm .lune-designer .op-chip { padding-inline:4px; font-size:11px; }
+@media(min-width:560px) and (max-width:740px) and (max-height:520px){
+ .lu-mast nav{justify-content:space-between;gap:8px;}
+ .lu-mast>div strong{display:none;}
+ .lu-grid{--top:0px;}
+ .lu-day>button{font-size:13px;}
 }
-
-@media (min-width: 901px) and (max-height: 665px) {
-  .lune-shell > nav { padding-block: 10px; gap: 5px; }
-  .lune-shell > nav button { padding-block: 7px; gap: 4px; }
-}
-@media (max-width: 380px) {
-  .lune-shell > nav { padding-inline: 5px; gap: 2px; }
-  .lune-shell > nav .pos-open-admin { padding-inline: 4px; }
+@media(min-width:681px) and (max-height:520px){
+ .lu-grid{--top:44px;}
 }
