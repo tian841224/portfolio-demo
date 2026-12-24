@@ -470,6 +470,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('sip'),
     Page: lazy(() => import('./takeout/sip/Sip.tsx')),
   },
+  {
+    id: 'property-roam',
+    category: 'property',
+    name: '近居 ROAM',
+    path: '/demos/property/roam',
+    industry: ['租屋', '房仲', '通勤', '不動產'],
+    style: ['城市製圖', '租屋搜尋'],
+    color: ['深松綠', '訊號黃'],
+    layout: '河港交通圖與房源清單',
+    features: ['租屋地圖', '移動縮放', '通勤時間', '租金與機能篩選', '每月支出', '收藏比較'],
+    Preview: systemPreview('roam'),
+    Page: lazy(() => import('./property/roam/Roam.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
