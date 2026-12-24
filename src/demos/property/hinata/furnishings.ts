@@ -1,3 +1,4 @@
+import { quiltGrid, thread } from './thread'
 import { centre, dining, fixtures, type Rect } from './dimensions'
 import { headboard, closetDoors } from './resident'
 import { bathroom, cooking, livingDetails, study } from './objects'
@@ -16,10 +17,12 @@ function cushion(
   d: number,
   color: number,
   tilt: number,
+  onBed = false,
 ) {
   const geometry = new T.SphereGeometry(1, 48, 34)
   const p = geometry.attributes.position
-  const puff = (n: number) => Math.sign(n) * Math.abs(n) ** 0.41
+  const puff = (n: number) => Math.sign(n) * Math.abs(n) ** (onBed ? 0.56 : 0.41)
+  const lean = onBed ? (z < 0 ? 0.035 : -0.043) : 0
   for (let i = 0; i < p.count; i++) {
     const u = puff(p.getX(i)),
       v = puff(p.getY(i)),
@@ -27,15 +30,23 @@ function cushion(
     const tension = Math.pow(Math.max(Math.abs(q), Math.abs(v)), 4)
     const tuck = Math.sin(q * 22 + v * 19) * Math.max(0, Math.abs(q * v) - 0.42)
     const crease = Math.sin((v + 0.1 * q) * 31) * 0.042 + Math.cos((q + v * 0.13) * 24) * 0.039
+    // The seam pulls in the corners while the filling bulges at the centre.
+    const compress = onBed ? Math.abs(v * q) ** 2 : 0
+    const ridge = onBed ? Math.sin(q * 6 + z * 0.3) * v * v * 0.31 : 0
     p.setXYZ(
       i,
-      w * (u * 0.5 + tuck * 0.11 + crease * tension),
-      h * v * 0.5 - u * u * 0.36,
-      d * q * 0.5 + 0.38 * Math.sin(v * 3),
+      w * (u * (0.5 - 0.14 * compress) + tuck * 0.11 + crease * tension),
+      h * v * (0.5 - 0.05 * compress) - u * u * 0.36 + ridge,
+      d * q * (0.5 - 0.04 * compress) + 0.38 * Math.sin(v * 3),
     )
   }
   geometry.computeVertexNormals()
-  a.add(geometry.rotateZ(tilt).translate(x, y, z), color, 'cloth', 3.2, [[d * 2 + w * 2, h * 1.4]])
+  if (lean) geometry.rotateX(lean)
+  const repeat = onBed ? 1 : 3.2
+  const fabric = a.add(geometry.rotateZ(tilt).translate(x, y, z), color, 'cloth', repeat, [
+    [d * 2 + w * 2, h * 1.4],
+  ])
+  if (onBed) a.finishing.push(() => thread(fabric, 'pillow'))
 }
 
 function throwCloth(
@@ -215,7 +226,8 @@ function bed(a: Atelier, x: number, z: number, single: boolean) {
   box(x + 54, 16.15, z, 56, 5.6, width + 1.4, cloth, 'cloth', 2.6)
   // A heavier quilt sags over three edges. Fold height varies continuously
   // from the foot of the bed to the seam behind the pillows.
-  const quilt = new T.PlaneGeometry(1, 1, 49, 77)
+  const { columns, rows, first, span } = quiltGrid
+  const quilt = new T.PlaneGeometry(1, 1, columns, rows)
   const qp = quilt.attributes.position
   for (let i = 0; i < qp.count; i++) {
     const u = qp.getX(i) + 0.5,
@@ -239,29 +251,38 @@ function bed(a: Atelier, x: number, z: number, single: boolean) {
     )
   }
   quilt.computeVertexNormals()
-  a.add(quilt, cloth, 'cloth', 5, [[63, width + 22]])
-  box(x + 29, 20.2, z, 11, 4.5, width + 1.5, 0xebe2d0, 'cloth', 1.85)
-  for (const offset of single ? [0] : [-15.7, 15.7]) {
-    cushion(a, x + 10, 22, z + offset, 9, 18, 29, paper, 0.6)
-    cushion(a, x + 16, 19, z + offset, 7, 15, 26, single ? 0x9a875b : 0xfffdf4, 1.09)
+  const cover = a.add(quilt, cloth, 'cloth', 1, [[63, width + 22]])
+  // The B master already receives high-contrast, raking afternoon light.
+  const creaseDepth = !a.east && !single ? 0.48 : 1
+  a.finishing.push(() => thread(cover, 'quilt', width, creaseDepth))
+  const turnback = box(x + 29, 20.2, z, 11, 4.5, width + 1.5, 0xebe2d0, 'cloth', 1.85)
+  a.finishing.push(() => thread(turnback, 'turnback'))
+  for (const offset of single ? [0] : [-14.9, 14.9]) {
+    cushion(a, x + 10, 22, z + offset, 9, 18, 29, paper, offset < 0 ? 0.55 : 0.59, true)
+    cushion(a, x + 16, 19, z + offset, 7, 15, 26, single ? 0x9a875b : 0xfffdf4, 1.09, true)
   }
-  // A rumpled linen runner folded over the end of the duvet.
-  const runner = new T.PlaneGeometry(1, 1, 16, 48)
+  // Copy continuous columns from the quilt so the runner follows its exact
+  // triangulation, even where the cover falls over either mattress edge.
+  const runner = new T.PlaneGeometry(1, 1, span, rows)
   const p = runner.attributes.position
   for (let i = 0; i < p.count; i++) {
-    const v = -p.getY(i) * (width + 25),
-      u = p.getX(i)
-    const drape = Math.max(Math.abs(v) - width / 2, 0)
-    const wrinkle = Math.cos(v * 0.5 + u * 9) * 0.27 + Math.sin(v * 0.21 + u * 23) * 0.47
+    const col = i % (span + 1),
+      row = Math.floor(i / (span + 1))
+    const index = (columns + 1) * row + first + col
+    const across = (row / rows - 0.5) * (width + 25)
+    const bend = Math.min(1, Math.max(0, (Math.abs(across) - width / 2) / 3.2))
+    const hem = Number(col === 0 || col === span)
+    const lift = 0.24 + 0.062 * Math.sin(col * 1.31 + across * 0.27) + 0.035 * hem
     p.setXYZ(
       i,
-      x + 64 + u * 19 + Math.sin(v * 0.31) * 0.51,
-      21.63 - drape * 1.08 + wrinkle * 0.62,
-      z + v + Math.sign(v) * (Math.min(1, drape / 4) * (3.54 + wrinkle) - drape),
+      qp.getX(index),
+      qp.getY(index) + lift * (1 - 0.95 * bend),
+      qp.getZ(index) + Math.sign(across) * lift * bend,
     )
   }
   runner.computeVertexNormals()
-  a.add(runner, blanket, 'cloth', 2, [[19, width + 25]])
+  const throwFabric = a.add(runner, blanket, 'cloth', 1, [[19, width + 25]])
+  a.finishing.push(() => thread(throwFabric, 'throw', width))
 }
 function placedBed(a: Atelier, area: Rect, single: boolean) {
   const { z, w, d } = centre(area)

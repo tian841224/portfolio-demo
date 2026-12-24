@@ -26,6 +26,7 @@ export class Atelier {
   height: number
   private groups = new Map<Finish, T.BufferGeometry[]>()
   atlas = new LightAtlas()
+  readonly finishing: Array<() => void> = []
   private seed = 733
 
   constructor(east: boolean) {
@@ -142,6 +143,10 @@ export class Atelier {
 
   finish(scene: T.Scene, redraw: () => void, failed: () => void) {
     this.atlas.pack()
+    // Fine occlusion belongs to the display pass. Keep the albedo used by
+    // the offline light collector independent of this secondary shading.
+    for (const shade of this.finishing) shade()
+    this.finishing.length = 0
     const loader = new T.TextureLoader(new T.LoadingManager(redraw, undefined, failed))
     const load = (src: string) => {
       const texture = loader.load(src)

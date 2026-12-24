@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 import * as T from 'three'
 import { entrance, free, Walker, units, type Pose, type WalkHandle, type WalkKey } from './floorplan'
+import { MovingResolution } from './movingResolution'
 import { interior } from './interior'
 import type { Layout } from './homes'
 
@@ -53,28 +54,36 @@ export default function RoomWalk(props: Props) {
     let apartment: ReturnType<typeof interior>
     const start = callbacks.current.initialPose
     const walker = new Walker(layout, start && free(layout, start.x, start.z) ? start : entrance(layout))
-    let drag: { x: number; y: number; pointer: number } | null = null
+    let drag: { x: number; y: number; pointer: number; changed: boolean } | null = null
     let frame = 0
-    let last = 0
+    let probe = 0
+    let polish = 0
     let disposed = false
     let ready = false
     let loaded = false
-    let slowFrames = 0
+    const budget = new MovingResolution(slow)
     function invalidate() {
       if (!frame && loaded && !disposed) frame = requestAnimationFrame(render)
     }
     function render(stamp: number) {
       frame = 0
-      const now = performance.now()
-      if (walker.moving || drag) {
-        if (last && now - last > 43 && ++slowFrames >= 3) slow = true
-        last = now
-      } else last = 0
+      clearTimeout(polish)
       walker.tick(stamp)
+      let ceiling = Infinity
+      if (walker.moving || drag?.changed) {
+        ceiling = budget.begin(stamp)
+        // Queue the timing probe first so it runs before the next redraw.
+        probe = requestAnimationFrame(next => budget.complete(stamp, next))
+        if (drag) {
+          drag.changed = false
+          // A paused drag should look as crisp as a released pointer.
+          if (Number.isFinite(ceiling)) polish = window.setTimeout(invalidate, 180)
+        }
+      }
       if (walker.moving) invalidate()
       const pose = walker.pose
       callbacks.current.onMove(pose)
-      size(slow && (walker.moving || !!drag))
+      size(ceiling)
       camera.position.set(pose.x, units(layout) * 1.5, pose.z)
       // Vertical lens shift keeps architectural verticals straight when
       // viewing a room. Steeper manual looks still tilt the lens naturally.
@@ -88,10 +97,10 @@ export default function RoomWalk(props: Props) {
       if (!ready) { ready = true; callbacks.current.onReady?.() }
     }
 
-    function size(moving: boolean) {
+    function size(ceiling: number) {
       const { clientWidth: w, clientHeight: h } = target
       if (!w || !h) return
-      const ratio = moving ? Math.min(1, 360 / w) : Math.min(window.devicePixelRatio, 1.75, 1480 / w)
+      const ratio = Math.min(window.devicePixelRatio, 1.75, 1480 / w, ceiling / w)
       const width = Math.ceil(w * ratio), height = Math.ceil(h * ratio)
       if (target.width === width && target.height === height && camera.aspect === w / h) return
       renderer.setSize(width, height, false)
@@ -122,7 +131,7 @@ export default function RoomWalk(props: Props) {
     function down(e: PointerEvent) {
       if (callbacks.current.active === false || !e.isPrimary || e.button !== 0) return
       target.setPointerCapture(e.pointerId)
-      drag = { x: e.clientX, y: e.clientY, pointer: e.pointerId }
+      drag = { x: e.clientX, y: e.clientY, pointer: e.pointerId, changed: false }
       target.style.cursor = 'grabbing'
     }
     function look(e: PointerEvent) {
@@ -132,6 +141,7 @@ export default function RoomWalk(props: Props) {
       walker.pose = { ...pose, yaw: pose.yaw - (e.clientX - drag.x) * unit, pitch: clampPitch(pose.pitch + (e.clientY - drag.y) * unit) }
       drag.x = e.clientX
       drag.y = e.clientY
+      drag.changed = true
       invalidate()
     }
     function up() { drag = null; target.style.cursor = 'grab'; invalidate() }
@@ -164,6 +174,8 @@ export default function RoomWalk(props: Props) {
     return () => {
       disposed = true
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(probe)
+      clearTimeout(polish)
       observer.disconnect()
       controls.current = null
       target.removeEventListener('webglcontextlost', lost)
