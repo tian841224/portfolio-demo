@@ -1,0 +1,1151 @@
+.cp-app {
+  --muted: #626058;
+  --warm: #b03f1e;
+  --grass: #1e624d;
+  --orchard: #f6bb50;
+  --lilac: #e5e8ff;
+  --number: 'Manrope Variable', 'Noto Sans TC', sans-serif;
+}
+.cp-header button {
+  position: relative;
+}
+.cp-header button i {
+  position: absolute;
+  right: -6px;
+  top: 6px;
+}
+.cp-app :is(input, select):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.cp-app :is(input[type='checkbox'], input[type='range'], select) {
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+.cp-cost {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  font: 650 15px var(--number);
+}
+.cp-cost button {
+  font-size: 14px;
+  color: var(--blue);
+  gap: 3px;
+  min-height: 32px;
+}
+.cp-cost button:hover,
+.cp-app .cp-text:hover,
+.cp-help-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.cp-profile dl > div:has(.cp-cost) {
+  padding-block: 5px;
+}
+.cp-profile .cp-active-note {
+  font-size: 13px;
+  margin: -10px 0 15px;
+}
+.cp-app .cp-back {
+  font-size: 14px;
+  color: var(--blue);
+  min-height: 42px;
+  gap: 8px;
+}
+.cp-compare,
+.cp-book {
+  padding: 20px 0 66px;
+}
+.cp-comparison-body,
+.cp-book-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 29fr) minmax(0, 61fr);
+  gap: clamp(28px, 7vw, 110px);
+  margin-top: 22px;
+  align-items: start;
+}
+.cp-book-grid {
+  grid-template-rows: max-content 1fr;
+  row-gap: 0;
+}
+.cp-book-paper {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+.cp-comparison-body aside {
+  position: sticky;
+  top: calc(66px + var(--demo-bar, 0px));
+}
+.cp-compare h2,
+.cp-book h2 {
+  font: 800 clamp(29px, 2.35vw, 38px)/1.4 var(--serif);
+  letter-spacing: 0.04em;
+}
+.cp-comparison-body aside > p,
+.cp-book-paper > p,
+.cp-history p,
+.cp-model p,
+.cp-friend p {
+  font-size: 15px;
+  color: #4e4c51;
+  line-height: 1.9;
+  margin-top: 11px;
+}
+.cp-comparison-body aside small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.cp-slider {
+  margin-top: 27px;
+  text-align: left;
+}
+.cp-slider label,
+.cp-slider > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cp-slider label {
+  font-weight: 600;
+}
+.cp-slider label b {
+  font: 800 clamp(22px, 1.85vw, 30px) var(--number);
+  color: var(--blue);
+}
+.cp-slider input {
+  width: 100%;
+  height: 31px;
+  display: block;
+  margin: 5px 0 0;
+}
+.cp-slider > div {
+  font: 650 13px var(--number);
+  color: var(--muted);
+}
+.cp-model {
+  border-block: 1px solid var(--line);
+  margin: 26px auto 15px;
+  padding: 16px 0;
+}
+.cp-model button {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 6px;
+  min-height: 34px;
+}
+.cp-model button svg {
+  margin-left: auto;
+  color: var(--blue);
+}
+.cp-model button span {
+  font-size: 14px;
+  color: var(--blue);
+}
+.cp-model p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.cp-compare table {
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+.cp-compare th,
+.cp-compare td {
+  vertical-align: top;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+}
+.cp-compare tbody th,
+.cp-compare thead td {
+  width: 88px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-left: 2px;
+}
+.cp-compare thead {
+  position: sticky;
+  top: var(--demo-bar, 0px);
+  z-index: 2;
+  background: var(--paper);
+}
+.cp-compare thead :is(td, th) {
+  vertical-align: bottom;
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+.cp-compare thead td {
+  line-height: 1.5;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cp-compare :is(th, td):nth-child(3) {
+  border-left: 1px solid var(--line);
+}
+.cp-compare thead img {
+  width: clamp(90px, 10.6vw, 136px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 49% 48% 5% 5%;
+  margin-bottom: 8px;
+}
+.cp-compare th label {
+  display: flex;
+  position: relative;
+  width: fit-content;
+  align-items: center;
+  color: var(--blue);
+}
+.cp-compare label > svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.cp-compare select {
+  color: var(--blue);
+  background: transparent;
+  appearance: none;
+  font: 800 clamp(19px, 1.7vw, 26px)/1.6 var(--serif);
+  letter-spacing: 0.09em;
+  padding-right: 29px;
+  min-height: 40px;
+}
+.cp-compare tbody td {
+  color: #44444b;
+  line-height: 1.75;
+}
+.cp-compare td b {
+  font-weight: 650;
+  color: var(--ink);
+}
+.cp-compare .cp-subtotal td {
+  padding-top: 19px;
+  padding-bottom: 12px;
+}
+.cp-subtotal strong {
+  display: block;
+  color: var(--ink);
+  font: 800 clamp(18px, 1.6vw, 24px) var(--number);
+}
+.cp-expense {
+  height: 10px;
+  background: #dfdbd1;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  margin: 11px 0;
+}
+.cp-expense span {
+  position: absolute;
+  width: 2px;
+  top: -4px;
+  bottom: -4px;
+  background: var(--ink);
+}
+.cp-food {
+  background: var(--blue);
+}
+.cp-supplies {
+  background: var(--orchard);
+}
+.cp-reserve {
+  background: #66aa93;
+}
+.cp-compare .cp-fees :is(td, th) {
+  padding-block: 9px;
+}
+.cp-fees i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.cp-fit {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 3px;
+}
+.cp-compare [data-tight='false'] {
+  font-weight: 600;
+  color: var(--grass);
+}
+.cp-compare [data-tight='true'] {
+  font-weight: 600;
+  color: var(--warm);
+}
+.cp-compare tfoot td {
+  border-bottom: 0;
+}
+.cp-compare tfoot button {
+  color: var(--blue);
+  min-height: 39px;
+}
+.cp-book-bar,
+.cp-book-top,
+.cp-row-end,
+.cp-check,
+.cp-help-link,
+.cp-week,
+.cp-archive button span,
+.cp-friend button span,
+.cp-stamp,
+.cp-book-top span,
+.cp-diary-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cp-book-bar,
+.cp-book-top,
+.cp-archive button,
+.cp-friend button span {
+  justify-content: space-between;
+}
+.cp-friend {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+}
+.cp-friend button {
+  display: block;
+  text-align: left;
+  color: var(--blue);
+  width: 100%;
+}
+.cp-friend img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.24;
+  object-fit: cover;
+  object-position: 50% 26%;
+  border-radius: 3px 52px 3px 3px;
+}
+.cp-friend button span {
+  margin-top: 12px;
+  font-size: 14px;
+  gap: 3px;
+}
+.cp-friend button b {
+  font: 750 27px/1.4 var(--serif);
+  letter-spacing: 0.04em;
+  margin-right: auto;
+  color: var(--ink);
+}
+.cp-friend > div > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.cp-friend p {
+  font-size: 14px;
+}
+.cp-archive {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 18px;
+}
+.cp-archive #cp-records,
+.cp-book-paper h3 {
+  font:
+    650 16px/1.55 'Noto Sans TC',
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.cp-app #cp-entry,
+.cp-app #cp-records {
+  outline: none;
+  scroll-margin-top: calc(var(--demo-bar, 0px) + 13px);
+}
+.cp-archive button {
+  font-size: 13px;
+  min-height: 51px;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.cp-archive button span:last-child {
+  gap: 2px;
+  white-space: nowrap;
+}
+.cp-archive button[aria-pressed='true'] {
+  color: var(--blue);
+  font-weight: 650;
+}
+.cp-book-paper {
+  min-width: 0;
+  width: 100%;
+  max-width: 725px;
+}
+.cp-book-top {
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue);
+  font-weight: 600;
+  padding-bottom: 14px;
+}
+.cp-book-top small {
+  font-size: 13px;
+}
+.cp-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 22px 0 32px;
+  gap: 10px;
+}
+.cp-milestones li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  color: var(--muted);
+  font-size: 14px;
+}
+.cp-milestones li + li:before {
+  content: '';
+  width: clamp(9px, 2.6vw, 40px);
+  border-top: 1px dashed currentColor;
+}
+.cp-milestones i {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  font: 700 14px var(--number);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.cp-milestones li[aria-current] {
+  color: var(--blue);
+  font-weight: 650;
+}
+.cp-milestones li[aria-current] i {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.cp-milestones [data-done='true'] {
+  color: var(--grass);
+}
+.cp-book-paper blockquote {
+  color: var(--ink);
+  font: 500 18px/2 var(--serif);
+  margin: 23px auto;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.cp-book-paper fieldset {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  margin-top: 19px;
+  padding-bottom: 19px;
+}
+.cp-book-paper legend {
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+.cp-book-paper fieldset > div,
+.cp-reasons fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cp-book-paper fieldset button {
+  border: 1px solid #b7b2a9;
+  border-radius: 24px;
+  padding: 7px 15px;
+  min-height: 42px;
+  font-size: 14px;
+}
+.cp-book-paper fieldset button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--lilac);
+  border-color: var(--blue);
+  font-weight: 650;
+}
+.cp-row-end {
+  margin-top: 27px;
+  gap: 24px;
+}
+.cp-row-end .cp-primary {
+  max-width: 355px;
+}
+.cp-app .cp-help-link,
+.cp-app .cp-row-end .cp-text {
+  font-size: 14px;
+  color: #514f49;
+  min-height: 42px;
+  margin-top: 9px;
+  text-underline-offset: 5px;
+}
+.cp-app .cp-row-end .cp-text {
+  margin-top: 0;
+  white-space: nowrap;
+}
+.cp-check {
+  gap: 12px;
+  cursor: pointer;
+  line-height: 1.7;
+  padding: 13px 0;
+  font-size: 15px;
+}
+.cp-check input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.cp-prep {
+  margin: 18px auto;
+}
+.cp-prep .cp-check {
+  border-bottom: 1px solid var(--line);
+}
+.cp-prep .cp-check:has(:checked) {
+  color: var(--grass);
+  font-weight: 500;
+}
+.cp-week {
+  margin-top: 20px;
+  justify-content: space-between;
+  gap: 4px;
+}
+.cp-week button {
+  font: 650 14px var(--number);
+  gap: 7px;
+  flex-direction: column;
+  position: relative;
+  flex: 1;
+}
+.cp-week button:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+.cp-week button b,
+.cp-week button svg {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #ece7db;
+  border-radius: 50%;
+}
+.cp-week button svg {
+  padding: 7px;
+  color: #fff;
+  background: var(--grass);
+}
+.cp-week button[aria-pressed='true'] {
+  color: var(--blue);
+}
+.cp-week button[aria-pressed='true'] :is(b, svg) {
+  background: var(--blue);
+  color: white;
+}
+.cp-help {
+  padding-top: 17px;
+  color: var(--warm);
+}
+.cp-help .cp-check {
+  font-size: 14px;
+}
+.cp-review {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  margin-top: 20px;
+}
+.cp-review summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--blue);
+}
+.cp-diary-list {
+  margin-top: 20px;
+}
+.cp-diary-list > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 21px;
+}
+.cp-diary-list p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cp-diary-list b {
+  font-weight: 600;
+}
+.cp-diary-list time {
+  font: 700 14px var(--number);
+  color: var(--blue);
+}
+.cp-diary-list button {
+  color: var(--blue);
+  font-size: 14px;
+  margin-left: auto;
+  min-width: 42px;
+  min-height: 42px;
+}
+.cp-reasons fieldset button {
+  flex: 1 1 44%;
+  padding-inline: 8px;
+}
+.cp-page .cp-check {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.cp-history h2 {
+  margin-top: 20px;
+}
+.cp-stamp {
+  color: var(--grass);
+  font-weight: 650;
+  width: fit-content;
+  letter-spacing: 0.08em;
+  transform: rotate(-3deg);
+  padding: 5px 11px;
+  gap: 6px;
+  border: 2px solid;
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 7px;
+  margin: 30px 6px 23px;
+}
+.cp-stamp[data-adopted='false'] {
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cp-expense i {
+    transition: width 0.22s ease-out;
+  }
+  .cp-expense span {
+    transition: left 0.22s ease-out;
+  }
+  .cp-week button:enabled:hover b {
+    transform: translateY(-2px);
+  }
+  .cp-week button svg,
+  .cp-milestones li[aria-current] i,
+  .cp-prep input:checked {
+    animation: cp-check-in 0.2s ease-out;
+  }
+  .cp-compare thead img,
+  .cp-observe,
+  .cp-book-paper h2,
+  .cp-stamp {
+    animation: cp-arrive 0.26s ease-out;
+  }
+  @keyframes cp-check-in {
+    from {
+      scale: 0.75;
+    }
+    60% {
+      scale: 1.09;
+    }
+  }
+  @keyframes cp-arrive {
+    from {
+      translate: 0 6px;
+      opacity: 0.3;
+    }
+  }
+}
+@media (max-width: 1080px) {
+  .cp-comparison-body,
+  .cp-book-grid {
+    column-gap: 4vw;
+    grid-template-columns: minmax(220px, 31fr) minmax(0, 69fr);
+  }
+  .cp-compare th,
+  .cp-compare td {
+    padding-inline: 13px;
+  }
+  .cp-compare tbody th,
+  .cp-compare thead td {
+    width: 78px;
+  }
+  .cp-milestones li {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .cp-milestones li + li:before {
+    width: 14px;
+  }
+  .cp-archive button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .cp-header {
+    gap: 20px;
+  }
+  .cp-slider label {
+    display: block;
+  }
+  .cp-slider label b {
+    display: block;
+  }
+}
+@media (max-width: 840px) {
+  .cp-comparison-body,
+  .cp-book-grid {
+    display: block;
+    margin-top: 8px;
+  }
+  .cp-comparison-body aside {
+    position: static;
+  }
+  .cp-slider {
+    margin-top: 12px;
+  }
+  .cp-slider label {
+    display: flex;
+  }
+  .cp-model {
+    padding-block: 9px;
+    margin: 14px 0 10px;
+  }
+  .cp-compare table {
+    margin-top: 18px;
+  }
+  .cp-compare thead img {
+    width: 97px;
+  }
+  .cp-compare,
+  .cp-book {
+    padding: 8px 0 26px;
+  }
+  .cp-book-grid,
+  .cp-book-grid aside {
+    display: contents;
+  }
+  .cp-book {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cp-archive {
+    order: 5;
+    margin-top: 14px;
+  }
+  .cp-friend {
+    grid-template-columns: 92px minmax(0, 1fr);
+    max-width: none;
+    gap: 14px;
+    align-items: center;
+  }
+  .cp-friend button {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cp-friend img {
+    border-radius: 50%;
+    width: 75px;
+    aspect-ratio: 1;
+  }
+  .cp-friend button span {
+    margin: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .cp-friend button b {
+    font-size: 17px;
+  }
+  .cp-friend p {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .cp-book-top {
+    padding-bottom: 9px;
+    font-size: 14px;
+  }
+  .cp-milestones {
+    margin: 15px 0 19px;
+  }
+  .cp-milestones li {
+    gap: 3px;
+  }
+  .cp-milestones i {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+  .cp-archive button {
+    font-size: 14px;
+  }
+  .cp-header button {
+    gap: 5px;
+  }
+}
+@media (max-width: 570px) {
+  .cp-header {
+    gap: clamp(8px, 3.6vw, 15px);
+  }
+  .cp-header button:not(:last-child) svg {
+    display: none;
+  }
+  .cp-header button {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .cp-header button:last-child {
+    width: 27px;
+  }
+  .cp-header h1 {
+    font-size: 22px;
+  }
+  .cp-app .cp-actions .cp-save {
+    min-width: 81px;
+    white-space: nowrap;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .cp-app .cp-actions .cp-save svg {
+    width: 19px;
+  }
+  .cp-app .cp-actions .cp-primary {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+  .cp-compare h2,
+  .cp-book h2 {
+    font-size: 25px;
+  }
+  .cp-comparison-body aside > p,
+  .cp-book-paper > p,
+  .cp-history p {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-top: 6px;
+  }
+  .cp-comparison-body aside small {
+    font-size: 12px;
+  }
+  .cp-app .cp-back {
+    font-size: 13px;
+    min-height: 35px;
+  }
+  .cp-compare table {
+    margin-top: 12px;
+  }
+  .cp-compare thead img {
+    width: 76px;
+    margin: 0 auto;
+  }
+  .cp-compare th label {
+    margin: auto;
+  }
+  .cp-compare select {
+    padding-right: 22px;
+    font-size: 18px;
+  }
+  .cp-compare th,
+  .cp-compare td {
+    padding: 11px 7px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .cp-compare .cp-subtotal td {
+    padding-block: 13px;
+  }
+  .cp-compare tbody th,
+  .cp-compare thead td {
+    width: 60px;
+    padding-right: 1px;
+  }
+  .cp-fees i {
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+  }
+  .cp-subtotal strong {
+    font-size: 16px;
+  }
+  .cp-compare thead th {
+    padding: 3px;
+  }
+  .cp-compare tfoot button {
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .cp-compare .cp-fees :is(th, td) {
+    padding-block: 6px;
+  }
+  .cp-friend {
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+  }
+  .cp-friend img {
+    width: 66px;
+  }
+  .cp-friend p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .cp-friend > div > span {
+    font-size: 13px;
+  }
+  .cp-milestones {
+    gap: 4px;
+  }
+  .cp-milestones li {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .cp-milestones li + li:before {
+    position: absolute;
+    width: calc(100% - 30px);
+    right: calc(50% + 18px);
+    top: 12px;
+  }
+  .cp-book-paper blockquote {
+    font-size: 16px;
+    padding-block: 13px;
+    margin: 17px 0;
+  }
+  .cp-book-paper fieldset {
+    margin-top: 13px;
+    padding: 0 0 13px;
+  }
+  .cp-book-paper legend,
+  .cp-check {
+    font-size: 14px;
+  }
+  .cp-book-paper fieldset button {
+    font-size: 13px;
+    padding: 6px 10px;
+    min-height: 40px;
+  }
+  .cp-week button {
+    font-size: 12px;
+  }
+  .cp-week button b,
+  .cp-week button svg {
+    width: 30px;
+    height: 30px;
+  }
+  .cp-week {
+    gap: 3px;
+    margin-top: 17px;
+  }
+  .cp-week button svg {
+    padding: 5px;
+  }
+  .cp-row-end {
+    gap: 12px;
+    margin-top: 17px;
+  }
+  .cp-row-end .cp-primary {
+    max-width: none;
+  }
+  .cp-diary-list > div {
+    gap: 11px;
+  }
+  .cp-diary-list p {
+    font-size: 13px;
+  }
+  .cp-diary-list b {
+    font-size: 14px;
+  }
+  .cp-app .cp-page header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    padding: 13px 0;
+    margin: -12px 0 10px;
+  }
+  .cp-app .cp-page header button {
+    width: 40px;
+    height: 40px;
+  }
+  .cp-app .cp-page > section {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 366px) {
+  .cp-header h1 {
+    gap: 4px;
+    font-size: 20px;
+  }
+  .cp-header h1 svg {
+    width: 27px;
+  }
+  .cp-header {
+    gap: 8px;
+  }
+  .cp-header button {
+    font-size: 12px;
+  }
+  .cp-header button i {
+    right: -3px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+  }
+  .cp-app .cp-actions .cp-primary {
+    font-size: 13px;
+    gap: 3px;
+    padding-inline: 11px;
+  }
+  .cp-cost button {
+    font-size: 13px;
+  }
+  .cp-profile dl > div {
+    gap: 12px;
+  }
+  .cp-app .cp-archive button {
+    font-size: 12px;
+  }
+  .cp-book-top {
+    font-size: 13px;
+  }
+  .cp-book-top small {
+    font-size: 12px;
+  }
+  .cp-week button {
+    font-size: 11px;
+  }
+  .cp-book-paper fieldset button {
+    padding-inline: 8px;
+  }
+  .cp-book-paper fieldset > div {
+    gap: 6px;
+  }
+  .cp-reasons fieldset button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 560px) {
+  .cp-comparison-body aside,
+  .cp-compare thead {
+    position: static;
+  }
+  .cp-compare thead img {
+    width: 76px;
+  }
+  .cp-page > section {
+    padding-top: 0;
+  }
+  .cp-page header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    padding: 8px 0;
+    margin: 0 0 8px;
+  }
+  .cp-page :is(input, button) {
+    scroll-margin-block: 68px 18px;
+  }
+}
+@media (min-width: 560px) and (max-width: 840px) and (max-height: 560px) {
+  .cp-app {
+    --width: 92vw;
+  }
+  .cp-header {
+    height: 56px;
+  }
+  .cp-filters {
+    padding-block: 6px;
+  }
+  .cp-pair {
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+    grid-template-areas: 'select select' 'photo profile';
+    gap: 14px 23px;
+    align-items: start;
+  }
+  .cp-pair .cp-select {
+    padding: 5px 0 2px;
+  }
+  .cp-select button {
+    flex-direction: row;
+    font-size: 14px;
+  }
+  .cp-select img {
+    width: 39px;
+  }
+  .cp-profile {
+    padding: 0 0 16px;
+  }
+  .cp-name h2 {
+    font-size: 31px;
+  }
+  .cp-name > div {
+    font-size: 19px;
+  }
+  .cp-profile h3 {
+    font-size: 17px;
+    margin-top: 10px;
+  }
+  .cp-profile > p:not(.cp-facts) {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .cp-profile dl > div {
+    font-size: 13px;
+  }
+  .cp-app .cp-actions .cp-primary {
+    font-size: 14px;
+    padding-inline: 12px;
+    min-height: 48px;
+  }
+  .cp-app .cp-actions .cp-save {
+    font-size: 13px;
+    min-width: 83px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1150px) and (min-height: 960px) {
+  .cp-header {
+    height: 92px;
+  }
+  .cp-filters {
+    padding-block: 30px;
+  }
+  .cp-pair {
+    grid-template-columns: 47% minmax(0, 1fr);
+    row-gap: 40px;
+  }
+  .cp-name h2 {
+    font-size: 54px;
+  }
+  .cp-profile dl {
+    margin-block: 24px 29px;
+  }
+  .cp-profile dl > div {
+    padding-block: 12px;
+  }
+  .cp-select {
+    padding-block: 34px;
+  }
+  .cp-select img {
+    width: 65px;
+  }
+}
+@media (min-width: 841px) and (max-width: 1150px) {
+  .cp-comparison-body {
+    margin-top: 12px;
+  }
+  .cp-compare tbody :is(td, th) {
+    padding-block: 11px;
+  }
+}

@@ -25,7 +25,7 @@
 | 後台管理 | [泊岸旅宿 TIDE](https://portfolio.tian1224.com/#/demos/dashboard/tide) | 從 201 房新旅客回看待退房訂單，為前房客加購兩份早餐，分兩次收清。辦理退房、指派清掃與驗收後，再讓新客人入住。 | [設計與來源](../src/demos/dashboard/tide/README.md) |
 | 後台管理 | [渡線 Dispatch](https://portfolio.tian1224.com/#/demos/dashboard/dispatch) | 把小島花所排進陳奕辰的車次，進入司機任務。第一站若無人應門，可先回報再配送下一站，最後從交付紀錄下載簽收憑單。 | [設計與來源](../src/demos/dashboard/dispatch/README.md) |
 | 活動報名 | [DAYBREAK 海岸路跑](https://portfolio.tian1224.com/#/demos/events/daybreak) | 每公里選 5 分 30 秒，拖動里程看往返時間。報半馬加接駁，轉帳後改成 5K，再用新號碼布領取物資並報到。 | [設計與來源](../src/demos/events/daybreak/README.md) |
-| 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
+| 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 在「生活配對」選每天 20 分鐘、外出 8 小時、家有貓咪。比較霧霧和米糕的照顧費用，安排見面，模擬到場並完成試養準備。日記可以中途儲存。 | [設計與來源](../src/demos/services/companion/README.md) |
 | 公共服務 | [橡果國小](https://portfolio.tian1224.com/#/demos/services/classroom) | 家長勾選功課並簽閱，切換另一個孩子送出兩天假單。切到導師核准、在座位表標記遲到，再按其餘人到校，確認不會蓋掉請假與遲到紀錄。 | [設計與來源](../src/demos/services/classroom/README.md) |
 | 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 選中午 12 點記下站位，勾選「斗笠狀殼有放射紋」，和笠螺特寫比對後帶回暫定名稱。在觀察簿修訂描述，再回到原來的潮位與站位。 | [設計與來源](../src/demos/media/tideland/README.md) |
 | 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 選「點亮紙燈籠」先拍一張。按講評提示把焦點移到前方燈籠，換成 F2.8、1/60 秒、ISO 400 再拍。打開相片比較，拖動分界檢查前後景。 | [設計與來源](../src/demos/course/iris/README.md) |

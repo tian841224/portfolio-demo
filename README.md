@@ -19,6 +19,7 @@
 | `#/demos/portfolio/linmu` | 林沐 LIN MU 的專題攝影、接觸印樣、照片註記、選片定稿、預算試算和拍攝委託 |
 | `#/demos/services/stacks` | 川頁圖書館 STACKS 的兩館找書、版本與複本、借還續借、預約排隊、跨館調書與到期行事曆 |
 | `#/demos/services/classroom` | 橡果國小的親師聯絡簿、家庭簽閱、請假與點名、班級通知及回條版本紀錄 |
+| `#/demos/services/companion` | 適居的生活配對、照顧費用、預約改期、見面、七天試養日記、交回及模擬認養 |
 | `#/demos/events/daybreak` | DAYBREAK 海岸路跑的補給站、往返配速、接駁車、報名繳費、改組補退、領物與報到 |
 | `#/demos/events/core` | 核聚 CORE ’27 的講者與雙日議程、撞期候補、逐場提醒、會場地圖及兩日通行證 |
 | `#/demos/media/tideland` | 潮間 TIDELAND 的岩岸專題、互動潮位、物種辨識、閱讀收藏與觀察紀錄 |
