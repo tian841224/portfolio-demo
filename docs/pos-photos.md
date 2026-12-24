@@ -1,6 +1,6 @@
 # POS 圖像來源
 
-本專案使用 OpenAI 圖像工具製作標示「原創生成」的菜單及設計師肖像。其餘原圖與授權見各品項的 [Unsplash](https://unsplash.com/license) 或 [Pexels](https://www.pexels.com/license/) 來源。圖檔位於 `src/demos/pos/`，網頁進入各店後才會載入，離線版內嵌全部圖像。品牌、人物、預約、餐點與份量均為示意。目錄預覽取自實際操作畫面。
+本專案使用 OpenAI 圖像工具製作標示「原創生成」的菜單及設計師肖像。圖檔位於 `src/demos/pos/`，網頁進入各店後才會載入，離線版內嵌全部圖像。品牌、人物、預約、餐點與份量均為示意。目錄預覽取自實際操作畫面。
 
 ## 菜單攝影參考
 
@@ -41,22 +41,24 @@
 
 ## 日日堡 BUN DAY
 
-|用途|攝影者與原圖|來源|
-|---|---|---|
-|經典起司牛肉堡|[amirali mirhashemian](https://unsplash.com/photos/burger-with-lettuce-and-tomatoes-sc5sTPMrVfk)|Unsplash|
-|香辣脆雞堡|[Sultan Abdulrazzaq](https://unsplash.com/photos/a-fried-chicken-sandwich-on-a-wooden-table-UDYjeBwFZf8)|Unsplash|
-|雙層重磅牛肉堡|[amirali mirhashemian](https://unsplash.com/photos/double-patty-cheeseburger-jh5XyK4Rr3Y)|Unsplash|
-|煙燻培根牛肉堡|[amirali mirhashemian](https://unsplash.com/photos/closeup-photo-of-burger-on-brown-surface-88YAXjnpvrM)|Unsplash|
-|海鹽薯條|[Mitchell Luo](https://unsplash.com/photos/a-basket-of-french-fries-sitting-on-top-of-a-wooden-table-ChXHveqrb28)|Unsplash|
-|黃金洋蔥圈|[Nathan Dumlao](https://unsplash.com/photos/brown-bread-on-white-table-CJC8sLgahjw)|Unsplash|
-|酥炸雞塊|[Léo Roza](https://unsplash.com/photos/person-dipping-fried-cuisine-on-dip-CLMpC9UhyTo)|Unsplash|
-|紐奧良雞翅|[Diego Arenas de Rodrigo](https://unsplash.com/photos/crispy-fried-chicken-wings-with-dipping-sauce-Qx7XfoUnsU0)|Unsplash|
-|冰可樂|[Qasim Malick](https://unsplash.com/photos/clear-drinking-glass-with-ice-and-black-liquid-i597Mg_WSPw)|Unsplash|
-|檸檬紅茶|[Mae Mu](https://unsplash.com/photos/clear-drinking-glass-with-tea-kbch-i63YTg)|Unsplash|
-|巧克力奶昔|[Jonathan Borba](https://unsplash.com/photos/full-filled-cream-glass-on-table-7TeR1A1MUpM)|Unsplash|
-|草莓奶昔|[ikhsan baihaqi](https://unsplash.com/photos/pink-ice-cream-on-white-ceramic-plate-DlhfsnrX2es)|Unsplash|
-|招牌脆雞堡套餐|[sk](https://unsplash.com/photos/hamburger-by-french-fries-on-board-uVPV_nV17Tw)|Unsplash|
-|香酥魚排堡套餐|[sk](https://unsplash.com/photos/hamburger-beside-fries-and-ketchup-CK6tjAIMJWM)|Unsplash|
+品項攝影參考 [BurgerTown 牛肉堡](https://github.com/swarupa14/BurgerTown/blob/HEAD/public/css/food4.jpg)的麵包和肉排厚度、[Kilifi Fried Chicken 餐點](https://github.com/WILSON-MWANGI-WAMBUI/kilifi_fried_chicken/tree/HEAD/src/assets)的炸衣、托盤和飲料組合，以及 [Dairy Dive 奶昔](https://github.com/adriennetriplett/DairyDive/blob/HEAD/images/milkshakebreak.jpg)的杯型和份量。新圖採用本專案獨立生成的食物與用餐場景。
+
+| 品項 | 圖檔 | 來源 |
+| --- | --- | --- |
+| 經典起司牛肉堡 | `kiosk/photos/classic.webp` | 原創生成 |
+| 香辣脆雞堡 | `kiosk/photos/chicken.webp` | 原創生成 |
+| 雙層重磅牛肉堡 | `kiosk/photos/double.webp` | 原創生成 |
+| 煙燻培根牛肉堡 | `kiosk/photos/bacon.webp` | 原創生成 |
+| 海鹽薯條 | `kiosk/photos/fries.webp` | 原創生成 |
+| 黃金洋蔥圈 | `kiosk/photos/rings.webp` | 原創生成 |
+| 酥炸雞塊 | `kiosk/photos/nuggets.webp` | 原創生成 |
+| 紐奧良雞翅 | `kiosk/photos/wings.webp` | 原創生成 |
+| 冰可樂 | `kiosk/photos/cola.webp` | 原創生成 |
+| 檸檬紅茶 | `kiosk/photos/lemon.webp` | 原創生成 |
+| 巧克力奶昔 | `kiosk/photos/chocolate.webp` | 原創生成 |
+| 草莓奶昔 | `kiosk/photos/berry.webp` | 原創生成 |
+| 招牌脆雞堡套餐 | `kiosk/photos/combo.webp` | 原創生成 |
+| 香酥魚排堡套餐 | `kiosk/photos/fish.webp` | 原創生成 |
 
 ## LUNE 髮藝
 
