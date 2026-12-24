@@ -31,6 +31,7 @@ export const categories = {
   services: ['公共服務', '公益認養、會員服務、公共設施、查詢申辦'],
   media: ['數位出版', '互動專題、自然誌、電子圖鑑、文章閱讀'],
   configurator: ['產品客製', '家具組配、選色與估價、尺寸規劃'],
+  operations: ['生產管理', '產線排程、派工、設備管理、進度比較'],
 } as const
 
 export type Category = keyof typeof categories
@@ -429,6 +430,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('modu'),
     Page: lazy(() => import('./configurator/modu/Modu.tsx')),
   },
+  {
+    id: 'operations-forge',
+    category: 'operations',
+    name: '工序 FORGE',
+    path: '/demos/operations/forge',
+    industry: ['精密加工', '製造業', '工廠管理'],
+    style: ['工業設計', '工程圖學'],
+    color: ['石墨灰', '螢光黃', '橘紅'],
+    layout: '機台甘特圖與工程圖派工單',
+    features: ['拖曳改派', '延遲模擬', '保養避讓', '最早空檔', '前後比較', '撤銷變更', '匯出 CSV'],
+    Preview: systemPreview('forge'),
+    Page: lazy(() => import('./operations/forge/Forge.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
@@ -454,4 +468,5 @@ export const websiteTypes: WebsiteType[] = [
   { id: 'services', label: '公共服務', categories: ['services'], flow: ['選擇需求', '查看對應服務', '確認預約或申請', '管理結果'] },
   { id: 'media', label: '數位出版', categories: ['media'], flow: ['探索專題', '閱讀圖文', '檢視細節', '整理收藏'] },
   { id: 'configurator', label: '產品客製', categories: ['configurator'], flow: ['挑選尺寸', '模擬外觀', '調整配件', '下載估價單'] },
+  { id: 'operations', label: '生產管理', categories: ['operations'], flow: ['查看工單', '調整機台與時間', '檢查衝突', '確認排程'] },
 ]
