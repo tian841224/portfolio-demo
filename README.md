@@ -63,7 +63,7 @@
 - **LUNE 髮藝** 參考 [Fresha](https://www.fresha.com/for-business) 的分欄日程表和預約色塊。選取時段即可加購服務或結帳。現場開單會依設計師與服務時長篩選空檔。
 - **日日堡 BUN DAY** 參考 [Square Kiosk](https://squareup.com/us/en/hardware/kiosk) 的高對比操作畫面。可切換內用外帶、選套餐、加購、套用優惠並取得取餐號碼。
 
-**光序影院 FRAME** 的影廳光線與電子票券流程參考 [Nexura Cinemas](https://github.com/chathunga2007/Nexura-Cinemas-Booking-System-Frontend)。切換日期或場次後，點選空位，或多按幾次「推薦雙人座」比較連座。將滑鼠移到空位上或用方向鍵移動焦點，可試看不同位置的銀幕角度。按「放大」切換排數與座號，或點選預覽下方的已選座號比較視角，票數不會改變。影廳與座位均為本專案繪製的示意場景。改成優待票可立即查看差額。按「模擬訂票」產生電子票根，可取消回到選位。全程不扣款，票券無法入場。本專案使用 OpenAI 圖像工具原創生成虛構科幻電影《暮星之際》的劇照（`src/demos/booking/frame/orbit.webp`），用於光序影院。兩張目錄圖截自作品畫面。
+**光序影院 FRAME** 的影廳光線與電子票券流程參考 [Nexura Cinemas](https://github.com/chathunga2007/Nexura-Cinemas-Booking-System-Frontend)。切換日期或場次後，點選空位，或多按幾次「推薦雙人座」比較連座。選位頁直接顯示大幅影廳。移動滑鼠、用方向鍵移動焦點或在手機點座位，視角會平順移到該座位，椅背和銀幕也隨距離改變。直接在預覽下方切換排數與座號，或點選已選座號比較視角，不會改變票數。裝置啟用減少動態效果時會立即切換。影廳與座位均為本專案繪製的示意場景。改成優待票可立即查看差額。按「模擬訂票」產生電子票根，可取消回到選位。全程不扣款，票券無法入場。本專案使用 OpenAI 圖像工具原創生成虛構科幻電影《暮星之際》的劇照（`src/demos/booking/frame/orbit.webp`），用於光序影院。兩張目錄圖截自作品畫面。
 
 ### 門市後台
 

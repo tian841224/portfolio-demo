@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { ArrowRight, CalendarDays, Check, ChevronDown, CircleCheck, MapPin, Minus, Plus, RotateCcw, Armchair, Expand, Eye, X } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, ChevronDown, CircleCheck, MapPin, Minus, Plus, RotateCcw, Armchair, Eye, X } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import poster from './orbit.webp'
 import SeatView from './SeatView.tsx'
@@ -58,11 +58,8 @@ function Viewfinder({ seat, chosen, show, view }: {
   show: number
   view: (id: string) => void
 }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [expanded, setExpanded] = useState(false)
   const row = rows.indexOf(seat[0])
   const number = Number(seat.slice(1))
-  const label = `${seat[0]} 排 ${number} 號`
 
   function changeRow(next: number) {
     const available = seats.filter(n => !sold(next, n, show))
@@ -81,40 +78,19 @@ function Viewfinder({ seat, chosen, show, view }: {
 
   return (
     <div className="fr-viewfinder">
-      <button className="fr-picture" aria-label={'放大 ' + label + ' 視角'} aria-haspopup="dialog"
-        onClick={() => {
-          dialog.current!.showModal()
-          setExpanded(true)
-        }}>
-        {!expanded && <SeatView seat={seat} />}
-        <span className="fr-zoom"><Expand size={17} />放大</span>
-      </button>
+      <div className="fr-picture"><SeatView seat={seat}/></div>
       <div className="fr-viewline">
-        <span><Eye size={16} />{label}視角</span>
-        {!expanded && compare}
-      </div>
-      <dialog ref={dialog} className="fr-theater" aria-label="模擬觀影視角"
-        onClose={()=>setExpanded(false)} onClick={e=>{if (e.target===e.currentTarget) dialog.current?.close()}}>
-        <div>
-          <header>
-            <span>暮星之際　/　3 廳</span>
-            <button aria-label="關閉觀影視角" onClick={()=>dialog.current?.close()}><X size={20}/></button>
-          </header>
-          <div className="fr-wide">{expanded && <SeatView seat={seat} />}</div>
-          <div className="fr-viewline">
-            <div className="fr-view-controls">
-              <label><select aria-label="預覽排數" value={row} onChange={e=>changeRow(Number(e.target.value))}>
-                {rows.map((name,i)=><option key={name} value={i}>{name} 排</option>)}
-              </select><ChevronDown size={15}/></label>
-              <label><select aria-label="預覽座號" value={number} onChange={e=>view(seat[0]+e.target.value)}>
-                {seats.map(n=><option key={n} disabled={sold(row,n,show)} value={n}>{n} 號</option>)}
-              </select><ChevronDown size={15}/></label>
-            </div>
-            {expanded && compare}
-          </div>
-          <p>切換視角可比較不同位置，不會更改已選座位。</p>
+        <div className="fr-view-controls" role="group" aria-label="切換模擬視角">
+          <Eye size={17}/><span>視角</span>
+          <label><select aria-label="預覽排數" value={row} onChange={e=>changeRow(Number(e.target.value))}>
+            {rows.map((name,i)=><option key={name} value={i}>{name} 排</option>)}
+          </select><ChevronDown size={14}/></label>
+          <label><select aria-label="預覽座號" value={number} onChange={e=>view(seat[0]+e.target.value)}>
+            {seats.map(n=><option key={n} disabled={sold(row,n,show)} value={n}>{n} 號</option>)}
+          </select><ChevronDown size={14}/></label>
         </div>
-      </dialog>
+        {compare}
+      </div>
     </div>
   )
 }
@@ -257,7 +233,7 @@ export default function Frame() {
                 <button onClick={recommend}><Armchair size={17} />推薦雙人座</button>
               </header>
               <div className="fr-screen" aria-hidden="true"><span>SCREEN</span></div>
-              <div key={show} className="fr-grid" role="group" aria-label="座位圖，可用方向鍵移動">
+              <div key={show} className="fr-grid" role="group" aria-label="座位圖，可用方向鍵移動" onPointerLeave={()=>setHovered('')}>
                 {rows.map((row, i) => (
                   <div className="fr-row" key={row}>
                     <span>{row}</span>
@@ -270,7 +246,6 @@ export default function Frame() {
                           aria-label={`${row} 排 ${n} 號${locked ? '，已售' : ''}`} title={id + (locked ? ' 已售' : '')}
                           tabIndex={id === active ? 0 : -1} data-preview={id===preview}
                           onPointerEnter={e=>{if (e.pointerType !== 'touch' && !locked) setHovered(id)}}
-                          onPointerLeave={()=>setHovered('')}
                           onFocus={() => view(id)} onKeyDown={event => moveFocus(event, i, n)}
                           onClick={() => toggleSeat(id)}>
                           <span>{locked ? <X size={13} /> : selected ? <Check size={16} strokeWidth={3} /> : n}</span>

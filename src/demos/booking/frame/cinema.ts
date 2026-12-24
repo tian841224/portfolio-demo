@@ -1,9 +1,9 @@
-import { camera, centre, halfScreen, level, rowDepth, screen, screenTop, type Point } from './auditorium.ts'
+import { type camera, centre, halfScreen, level, rowDepth, screen, screenTop, type Point } from './auditorium.ts'
 
 type Fill = string | CanvasGradient
 
-export function paintHall(ctx: CanvasRenderingContext2D, seat: string, width: number, height: number) {
-  const { eye, project: p } = camera(seat, width, height)
+export function paintHall(ctx: CanvasRenderingContext2D, view: ReturnType<typeof camera>, width: number, height: number) {
+  const { eye, project: p } = view
   const unit = width / 1060
   const edge = 5.48, ceiling = 5.42
 
@@ -52,7 +52,7 @@ export function paintHall(ctx: CanvasRenderingContext2D, seat: string, width: nu
     for (let i = 0; i < back; i += 1.1) {
       const end = i + 1.08
       const c = p(x, 2, i), d = p(x, 2, end)
-      if (c[2] < .15) break
+      if (c[2] < .15 || (side < 0 ? c[0] < -width * .08 : c[0] > width * 1.08)) break
       const panel = gradient(c, [d[0], c[1], d[2]], [[0, '#131319'], [.08, '#262329'], [.82, '#16151b'], [1, '#09090d']])
       polygon(panel, p(x, 0, i), p(x, ceiling, i), p(x, ceiling, end), p(x, 0, end))
       for (let j = 1; j < 8; j++) {
@@ -110,7 +110,7 @@ export function paintHall(ctx: CanvasRenderingContext2D, seat: string, width: nu
   ctx.globalCompositeOperation = 'source-over'
 
   // Draw the raked steps and upholstery from the front row towards the viewer.
-  for (let row = 0; row < eye.row; row++) {
+  for (let row = 0; rowDepth(row) + .12 < eye.z; row++) {
     const z = rowDepth(row) + .12, y = level(row)
     for (const side of [-1, 1]) {
       const x = side * 2.84

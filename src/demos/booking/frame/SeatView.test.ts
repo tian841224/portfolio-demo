@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { camera, centre, filmMatrix, halfScreen, screen, screenTop, spectator } from './auditorium.ts'
+import { advance, still, rowDepth, level, camera, centre, filmMatrix, halfScreen, screen, screenTop, spectator } from './auditorium.ts'
 
 test('前排銀幕較大、後排視點較高，走道兩側距離大於相鄰座位', () => {
   let previous = Infinity
@@ -46,4 +46,36 @@ test('全部 80 席在手機及寬螢幕均保留完整四角，劇照投影與 
       }
     }
   }
+})
+
+test('相機從現有位置移動，切換目的地保留連續速度且沿階梯上升', () => {
+  const origin = spectator('A1')
+  const back = spectator('H10')
+  const front = spectator('A5')
+  let motion = still(origin)
+  for (let i=0;i<9;i++) motion = advance(motion, back, 1/60, 14)
+  expect(motion.eye.x).toBeGreaterThan(origin.x)
+  expect(motion.eye.x).toBeLessThan(back.x)
+  expect(motion.eye.z).toBeCloseTo(rowDepth(motion.eye.row))
+  expect(motion.eye.y).toBeCloseTo(level(motion.eye.row)+1.2)
+  const reverse = advance(motion,front,0,14)
+  expect(reverse.eye.x).toBeCloseTo(motion.eye.x)
+  expect(reverse.vr).toBeCloseTo(motion.vr)
+  expect(reverse.vx).toBeCloseTo(motion.vx)
+  for (let i=0;i<65;i++) motion = advance(motion,front,1/60,14)
+  expect(motion.eye).toBe(front)
+})
+
+test('同時間下，60 與 120 Hz 的銀幕位置及前排座椅視差一致', () => {
+  function sample(rate:number) {
+    let motion = still(spectator('E4'))
+    for (let i=0;i<rate/10;i++) motion = advance(motion,spectator('E9'),1/rate,16)
+    const {project}=camera(motion.eye,1100,590)
+    return [project(0,screenTop,0)[0],project(centre(6),1.34,rowDepth(2))[0]]
+  }
+  const [screen60, seat60]=sample(60), [screen120, seat120]=sample(120)
+  expect(screen60).toBeCloseTo(screen120)
+  expect(seat60).toBeCloseTo(seat120)
+  const {project}=camera('E4',1100,590)
+  expect(Math.abs(project(centre(6),1.34,rowDepth(2))[0]-seat60)).toBeGreaterThan(Math.abs(project(0,screenTop,0)[0]-screen60))
 })

@@ -55,8 +55,9 @@ test('切換場次清除選位與優惠，推薦連座不跨走道', () => {
 })
 
 const fromSeat = (id: string) => {
-  const camera = screen.getByLabelText('放大 ' + id[0] + ' 排 ' + id.slice(1) + ' 號 視角')
-  expect(camera.querySelector('[role=img]')?.getAttribute('aria-label')).toContain(id + ' 座位')
+  expect(screen.getByLabelText(id + ' 座位的模擬觀影視角')).toBeTruthy()
+  expect(screen.getByLabelText('預覽排數')).toHaveProperty('value', String(id.charCodeAt(0) - 65))
+  expect(screen.getByLabelText('預覽座號')).toHaveProperty('value', id.slice(1))
   expect(document.querySelector('[data-preview=true]')?.getAttribute('data-seat')).toBe(id)
 }
 
@@ -66,7 +67,7 @@ test('滑過空位可暫看視角，離開回復；方向鍵移動視角，不�
   const front = screen.getByLabelText('A 排 1 號')
   fireEvent.pointerEnter(front, { pointerType: 'mouse' })
   fromSeat('A1')
-  fireEvent.pointerLeave(front)
+  fireEvent.pointerLeave(screen.getByLabelText('座位圖，可用方向鍵移動'))
   fromSeat('E5')
   fireEvent.keyDown(screen.getByLabelText('E 排 6 號'), { key: 'ArrowRight' })
   fromSeat('E9')
@@ -90,4 +91,18 @@ test('已選座位可分別試看，移除目前位置會切回其餘座位，�
   expect(current).toHaveProperty('disabled',false)
   press('推薦雙人座')
   fromSeat(screen.getAllByLabelText(/^移除 /)[0].textContent!)
+})
+
+test('選位直接顯示影院，可換排、號與比對而不更動張數', () => {
+  render(<Frame />)
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.queryByLabelText(/放大/)).toBeNull()
+  fromSeat('E5')
+  fireEvent.change(screen.getByLabelText('預覽排數'), {target:{value:'0'}})
+  fromSeat('A5')
+  fireEvent.change(screen.getByLabelText('預覽座號'), {target:{value:'10'}})
+  fromSeat('A10')
+  click('預覽 E6')
+  fromSeat('E6')
+  expect(screen.getByText('NT$ 680')).toBeTruthy()
 })

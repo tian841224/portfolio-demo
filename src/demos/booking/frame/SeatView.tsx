@@ -1,44 +1,78 @@
 import { useLayoutEffect, useRef } from 'react'
 import poster from './orbit.webp'
-import { camera, filmMatrix } from './auditorium.ts'
+import { advance, camera, filmMatrix, spectator, still } from './auditorium.ts'
 import { paintHall } from './cinema.ts'
 
 export default function SeatView({ seat }: { seat: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const image = useRef<HTMLImageElement>(null)
+  const travel = useRef<(destination:string)=>void>(null)
 
   useLayoutEffect(() => {
-    const layer = canvas.current
-    const picture = image.current
-    if (!layer || !picture) return
-    let lastWidth = 0, lastHeight = 0, lastScale = 0
+    const layer = canvas.current!
+    const picture = image.current!
+    if (!layer.clientWidth || !layer.clientHeight) return
+    const ctx = layer.getContext('2d')
+    if (!ctx) return
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let target = spectator(seat)
+    let motion = still(target)
+    let frame = 0, previous = 0, frequency = 0
+    let width = 0, height = 0
+
     function draw() {
-      if (!layer || !picture) return
-      const { clientWidth: width, clientHeight: height } = layer
+      const view = camera(motion.eye, width, height)
+      picture.style.transform = 'matrix3d(' + filmMatrix(view.project).join(',') + ')'
+      paintHall(ctx!, view, width, height)
+    }
+    function resize() {
+      width = layer.clientWidth
+      height = layer.clientHeight
       if (!width || !height) return
-      const scale = Math.min(window.devicePixelRatio || 1, 2, 2400 / width)
-      if (width === lastWidth && height === lastHeight && scale === lastScale) return
-      lastWidth = width
-      lastHeight = height
-      lastScale = scale
+      const scale = Math.min(window.devicePixelRatio || 1, 2, 1920 / width)
       layer.width = Math.round(width * scale)
       layer.height = Math.round(height * scale)
-      const ctx = layer.getContext('2d')
-      if (!ctx) return
-      ctx.setTransform(layer.width / width, 0, 0, layer.height / height, 0, 0)
-      const matrix = filmMatrix(camera(seat, width, height).project)
-      picture.style.transform = 'matrix3d(' + matrix.join(',') + ')'
-      paintHall(ctx, seat, width, height)
+      ctx!.setTransform(layer.width / width, 0, 0, layer.height / height, 0, 0)
+      draw()
     }
-    draw()
-    if (typeof ResizeObserver !== 'undefined') {
-      const observer = new ResizeObserver(draw)
-      observer.observe(layer)
-      return () => observer.disconnect()
+    function tick(now: number) {
+      frame = 0
+      motion = advance(motion, target, Math.max(0, now - previous) / 1000, frequency)
+      previous = now
+      draw()
+      if (motion.eye !== target) frame = requestAnimationFrame(tick)
     }
-    window.addEventListener('resize', draw)
-    return () => window.removeEventListener('resize', draw)
-  }, [seat])
+    function settle() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      motion = still(target)
+      draw()
+    }
+    travel.current = destination => {
+      const next = spectator(destination)
+      if (target.x === next.x && target.row === next.row) return
+      target = next
+      if (preference.matches) return settle()
+      const distance = Math.hypot(target.x-motion.eye.x, target.z-motion.eye.z)
+      frequency = 12 + 11 / (1 + distance * .45)
+      if (!frame) {
+        previous = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
+    }
+    resize()
+    const observer = new ResizeObserver(resize)
+    observer.observe(layer)
+    preference.addEventListener('change',settle)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      preference.removeEventListener('change',settle)
+      travel.current = null
+    }
+  }, [])
+
+  useLayoutEffect(()=>{ travel.current?.(seat) }, [seat])
 
   return (
     <span role="img" aria-label={seat + ' 座位的模擬觀影視角'}

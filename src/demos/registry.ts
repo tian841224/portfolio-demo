@@ -224,7 +224,7 @@ export const demos: Demo[] = [
     style: ['沉浸', '暗色'],
     color: ['螢光橙', '午夜紫'],
     layout: '影廳座位圖',
-    features: ['場次切換', '線上選位', '座位視角模擬', '推薦雙人座', '票價試算', '模擬訂票', '電子票根'],
+    features: ['場次切換', '線上選位', '座位視角模擬', '影廳視角轉場', '推薦雙人座', '票價試算', '模擬訂票', '電子票根'],
     Preview: systemPreview('frame'),
     Page: lazy(() => import('./booking/frame/Frame.tsx')),
   },
