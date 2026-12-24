@@ -2,14 +2,14 @@
 
 照片保存在 `public/identity/`，依網站分目錄。檔名結尾的 `-sm` 為同一張照片的目錄縮圖。圖片已轉為 WebP，瀏覽時由網站直接提供。
 
-照片遵循 [Unsplash License](https://unsplash.com/license) 或 [Pexels License](https://www.pexels.com/license/)。作者欄依攝影平台或原始圖片中能確認的資訊登錄。圖中人物、場地與車廠均與示範品牌無合作或代言關係。
+標示「原創生成」的圖像由本專案使用 OpenAI 圖像工具製作，人物與場景均為虛構。其他圖像的來源、作者及 [Unsplash 授權](https://unsplash.com/license) 或 [Pexels 授權](https://www.pexels.com/license/) 見下表。
 
-| 站點與圖檔 | 來源與授權 | 作者 |
+| 站點與圖檔 | 來源 | 場景或攝影者 |
 | --- | --- | --- |
-| `brasa/fire.webp` | [Unsplash](https://images.unsplash.com/photo-1558030006-450675393462) | — |
-| `brasa/chef.webp` | [Pexels](https://www.pexels.com/photo/4253312/) | cottonbro studio |
-| `brasa/table.webp` | [Unsplash](https://images.unsplash.com/photo-1414235077428-338989a2e8c0) | — |
-| `brasa/cellar.webp` | [Unsplash](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4) | — |
+| `brasa/fire.webp` | 原創生成 | 炭火上的肋眼 |
+| `brasa/chef.webp` | 原創生成 | 主廚在開放式廚房擺盤 |
+| `brasa/table.webp` | 原創生成 | 季節料理與搭餐酒 |
+| `brasa/cellar.webp` | 原創生成 | 餐廳長窗與木桌 |
 | `luma/terrace.webp` | [Unsplash](https://images.unsplash.com/photo-1582719508461-905c673771fd) | — |
 | `luma/ocean.webp` | [Unsplash](https://images.unsplash.com/photo-1602002418082-a4443e081dd1) | — |
 | `luma/garden.webp` | [Unsplash](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b) | — |
