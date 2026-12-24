@@ -16,6 +16,7 @@
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的三幅海報、色環練習、票券與導覽排版、文字對比、收藏與 CSS 下載 |
 | `#/demos/course/iris` | 入鏡 Iris 的五堂曝光與對焦課、亮度直方圖、逐次講評、底片對照及重拍 |
+| `#/demos/media/tideland` | 潮間 TIDELAND 的岩岸專題、互動潮位、物種辨識、閱讀收藏與觀察紀錄 |
 | `#/demos/ai-chat/folio` | 逐頁 Folio 的兩個採購案、文件問答、引用原文、比價查核及 CSV 匯出 |
 | `#/demos/finance/yun` | 沄行 YUN Bank 的個人帳戶、轉帳、到期扣款、交易憑證、金融卡授權與異常核對 |
 | `#/demos/property/roam` | 近居 ROAM 的通勤地圖、八戶租屋成本比較、看屋筆記、約看衝突與房源下架 |

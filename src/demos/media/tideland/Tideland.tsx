@@ -1,114 +1,359 @@
-import { useState } from 'react'
-import { ArrowUp, ArrowUpRight, Check, NotebookPen, Waves } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { useSearchParams, useLocation } from 'react-router'
+import { ArrowUpRight, ArrowRight, NotebookPen, Waves } from 'lucide-react'
 import coast from './coast.webp'
 import TideChart from './TideChart'
-import Notebook, { type Mark } from './Notebook'
-import { bands, specimens, tide, type Specimen } from './guide'
+import { RecordForm, EntryPage, Log } from './Notebook'
+import { Index, Story } from './Reader'
+import { bands, specimens, tide } from './guide'
+import {
+  sites,
+  validId,
+  newDraft,
+  details,
+  storeEntry,
+  removeEntry,
+  load,
+  storageKey,
+  type Journal,
+  type Draft,
+  type Entry,
+} from './observations'
 import './tideland.css'
 
 function Seal() {
-  return <svg className="tl-seal" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-    <circle cx="32" cy="32" r="29"/>
-    <path d="M3 33Q14 40 31 30T61 31 M5 40Q14 46 32 36T60 38 M9 48Q17 51 33 42T58 44 M16 56Q21 57 34 48T54 51 M25 60Q29 60 36 54T49 55"/>
-    <path d="M9 27Q17 31 28 25M16 22Q21 23 25 20M36 22a9 9 0 1 1 16 1"/>
-  </svg>
+  return (
+    <svg
+      className="tl-seal"
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="32" r="29" />
+      <path d="M3 33Q14 40 31 30T61 31 M5 40Q14 46 32 36T60 38 M9 48Q17 51 33 42T58 44 M16 56Q21 57 34 48T54 51 M25 60Q29 60 36 54T49 55" />
+      <path d="M9 27Q17 31 28 25M16 22Q21 23 25 20M36 22a9 9 0 1 1 16 1" />
+    </svg>
+  )
 }
 
-function scrollTo(id: string) {
-  document.getElementById('tl-'+id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant':'smooth'})
+type Page = 'shore' | 'guide' | 'story' | 'shelf' | 'form' | 'log' | 'note'
+const names = {
+  shore: '岩岸',
+  guide: '生物圖鑑',
+  shelf: '閱讀收藏',
+  log: '觀察簿',
+  form: '返回草稿',
+  note: '回到紀錄',
+  story: '圖鑑',
 }
-
-export default function Tideland() {
-  const [hour, setHour] = useState(10)
-  const [zone, setZone] = useState(1)
-  const [filter, setFilter] = useState(-1)
-  const [book, setBook] = useState<Specimen | 'list' | null>(null)
-  const [marks, setMarks] = useState<Mark[]>([])
+type CoverProps = {
+  j: Journal
+  update: (patch: Partial<Journal>) => void
+  open: (index: number) => void
+  start: () => void
+  guide: () => void
+}
+function Cover({ j, update, open, start, guide }: CoverProps) {
+  const { hour, place } = j
   const { exposed } = tide(hour)
-  function changeTime(value: number) {
-    setHour(value)
-    setZone(Math.max(0, tide(value).exposed - 1))
-  }
-  function toggle(animal: Specimen) {
-    setMarks(prev => prev.some(m => m.animal === animal)
-      ? prev.filter(m => m.animal !== animal) : [...prev, { animal, hour }])
-  }
-  return <main className="tl" id="tl-shore">
-    <header>
-      <div className="tl-name"><Seal/>潮間<span>TIDELAND</span></div>
-      <nav aria-label="自然誌導覽">
-        <button onClick={()=>scrollTo('guide')}>生物圖鑑</button>
-        <button onClick={()=>setBook('list')}><NotebookPen size={17}/>觀察清單 <span>{marks.length}</span></button>
-      </nav>
-    </header>
-    <section className="tl-issue" aria-label="岩岸分帶導覽">
-      <div className="tl-landscape">
-        <img src={coast} alt="東北角岩岸示意，浪花拍在平坦的海蝕平台，近岸有砂岩和潮池"/>
+  return (
+    <>
+      <section className="tl-panorama" aria-label="岩岸分帶導覽">
+        <img src={coast} alt="東北角岩岸示意，浪花拍在平坦的海蝕平台，近岸有砂岩和潮池" />
         <div className="tl-cover">
-          <div>東北角岩岸 <span>FIELD JOURNAL　01</span></div>
+          <div>東北角岩岸誌　／　01</div>
           <h1>退潮以後</h1>
-        </div>
-        <div role="group" aria-label="選擇潮間帶">
-          {bands.map((band, i)=><button key={i} aria-pressed={zone === i} onClick={()=>setZone(i)}>
-            <i aria-hidden="true"/>{band.name}
-          </button>)}
-        </div>
-      </div>
-      <aside>
-        <TideChart hour={hour} change={changeTime}/>
-        <div className="tl-zone" aria-live="polite">
-          <div className="tl-line">
-            <h2><span>0{zone+1}</span>{bands[zone].name}</h2>
-            <small><Waves size={18}/>{exposed > zone ? '岩面露出' : '海水覆蓋'}</small>
-          </div>
-          <p>{bands[zone].detail}</p>
-        </div>
-        <div className="tl-find">
-          {specimens.filter(s=>s.band === zone).map(s=>
-            <button key={s.name} onClick={()=>setBook(s)}>
-              <img src={s.photo} alt=""/>{s.name}<ArrowUpRight size={15}/>
-            </button>
-          )}
-        </div>
-        <small className="tl-notice">分帶與潮位為教學示意，請勿作為下海依據。</small>
-      </aside>
-    </section>
-    <section className="tl-guide" id="tl-guide">
-      <div className="tl-heading">
-        <h2>岩岸圖鑑 <span>Field Guide</span></h2>
-        <div role="group" aria-label="依潮間帶篩選">
-          {['全部',...bands.map(b=>b.name)].map((label,i)=>
-            <button key={label} onClick={()=>setFilter(i-1)} aria-pressed={filter === i-1}>{label}</button>
-          )}
-        </div>
-      </div>
-      <div className="tl-plates">
-        {specimens.map((item,i)=> {
-          if (filter >= 0 && filter !== item.band) return null
-          const marked = marks.some(m=>m.animal === item)
-          const id = 'tl-plate-'+i
-          return <button key={item.name} onClick={()=>setBook(item)}
-            aria-labelledby={(marked ? id+'-marked ' : '')+id+'-name '+id+'-legend'}
-            aria-describedby={id+'-photo'}>
-            <span className="tl-image"><img id={id+'-photo'} src={item.photo} alt={item.alt} loading="lazy"/>
-              {marked && <span id={id+'-marked'}><Check size={15}/> 已觀察</span>}
-            </span>
-            <span className="tl-label" id={id+'-name'}><span>0{i+1}</span> {item.name}<ArrowUpRight size={18}/></span>
-            <span className="tl-legend" id={id+'-legend'}><i>{item.latin}</i> {bands[item.band].name}</span>
+          <p>
+            沿著潮水留下的痕跡，
+            <br />
+            找找六種藏在岩石間的生命。
+          </p>
+          <button onClick={guide}>
+            翻閱圖鑑
+            <ArrowUpRight size={16} />
           </button>
-        })}
+        </div>
+        <div className="tl-points" role="group" aria-label="選擇潮間帶">
+          <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M315 336 Q412 301 513 251 T705 169"
+              fill="none"
+              stroke="white"
+              strokeWidth={1.2}
+              strokeDasharray="5 7"
+            />
+          </svg>
+          {bands.map((band, i) => (
+            <button
+              key={i}
+              aria-pressed={place === i}
+              data-wet={i >= exposed}
+              onClick={() => update({ place: i })}
+            >
+              <i aria-hidden="true" /> <span>{band.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <div className="tl-desk">
+        <div>
+          <TideChart
+            hour={hour}
+            change={(hour) => update({ hour, place: Math.max(0, tide(hour).exposed - 1) })}
+          />
+          <p>模擬潮位與分帶僅供教學，不能作為下海或通行依據。</p>
+        </div>
+        <div key={place} className="tl-station">
+          <div className="tl-line">
+            <span className="tl-caption">
+              站位 0{place + 1}　／　{bands[place].name}
+            </span>
+            <small>
+              <Waves size={18} />
+              {exposed > place ? '岩面露出' : '海水覆蓋'}
+            </small>
+          </div>
+          <h2>{sites[place]}</h2>
+          <p>{bands[place].detail}</p>
+          <div className="tl-find">
+            {specimens.map((s, i) =>
+              s.band !== place ? null : (
+                <button key={s.name} onClick={() => open(i)}>
+                  <img src={s.photo} alt="" />
+                  <span>
+                    {s.name}
+                    <i>{s.latin}</i>
+                  </span>
+                  <ArrowUpRight size={17} />
+                </button>
+              ),
+            )}
+          </div>
+          <button className="tl-start" onClick={start}>
+            <NotebookPen size={17} />
+            記下這個站位
+            <ArrowRight size={16} />
+          </button>
+        </div>
       </div>
-    </section>
-    <footer>
-      <Seal/>
+    </>
+  )
+}
+function Resume({ resume, replace, close }: { resume: () => void; replace: () => void; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const box = ref.current
+    if (box?.showModal) box.showModal()
+    else box?.setAttribute('open', '')
+  }, [])
+  return (
+    <dialog className="tl-resume" aria-labelledby="tl-resume-title" ref={ref} onClose={close}>
+      <h2 id="tl-resume-title">還有一份草稿</h2>
+      <p>開始另一筆會捨棄先前未儲存的草稿。</p>
       <div>
-        <h2>留在岸上，也能觀察海。</h2>
-        <p>行前查詢官方潮汐與海象，留意長浪。別翻動石塊、踩踏藻床或帶走生物。</p>
+        <button onClick={close}>返回</button>
+        <button onClick={replace}>捨棄並開始</button>
+        <button className="tl-primary" onClick={resume}>
+          繼續草稿
+        </button>
       </div>
-      <button onClick={()=>scrollTo('shore')}>回到岩岸 <ArrowUp size={16}/></button>
-      <small>潮間 TIDELAND　／　展示版　・　圖像為生成示意，辨識物種請參閱專業圖鑑。</small>
-    </footer>
-    {book && <Notebook animal={book === 'list' ? undefined:book} navigate={s=>setBook(s ?? 'list')}
-      marks={marks} toggle={toggle} hour={hour} close={()=>setBook(null)} clear={()=>setMarks([])}/>}
-  </main>
+    </dialog>
+  )
+}
+export default function Tideland() {
+  const [j, set] = useState(load)
+  const [params, nav] = useSearchParams()
+  const location = useLocation()
+  const [local, localOnly] = useState(false)
+  const [pending, request] = useState<Draft>()
+  const view = params.get('view') as Page
+  const index = Number(params.get('species')) - 1
+  const note = j.entries.find((e) => e.id === Number(params.get('id')))
+  const from = params.get('from') as Page
+  const origin: Page =
+    from === 'form' && j.draft
+      ? 'form'
+      : from === 'note' && note
+        ? 'note'
+        : from === 'shelf'
+          ? 'shelf'
+          : from === 'shore'
+            ? 'shore'
+            : 'guide'
+  const page: Page = !Object.hasOwn(names, view)
+    ? 'shore'
+    : view === 'story' && !validId(index)
+      ? 'guide'
+      : (view === 'note' && !note) || (view === 'form' && !j.draft)
+        ? 'log'
+        : view
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(j))
+      localOnly(false)
+    } catch {
+      localOnly(true)
+    }
+  }, [j])
+  useEffect(() => {
+    request(undefined)
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location.key])
+  const patch = (data: Partial<Journal>) => set({ ...j, ...data })
+  function go(view: Page, others: Record<string, string> = {}) {
+    nav(view === 'shore' ? {} : { view, ...others }, { state: location.state })
+  }
+  function read(i: number) {
+    const source = page === 'story' ? origin : page
+    const query: Record<string, string> = { species: String(i + 1), from: source }
+    if (source === 'note' && note) query.id = String(note.id)
+    go('story', query)
+  }
+  const resume = () => go('form')
+  const log = () => go('log')
+  const detail = (e: Entry) => go('note', { id: String(e.id) })
+  function begin(draft: Draft) {
+    if (j.draft) {
+      if (draft.id !== 0 && draft.id === j.draft.id) {
+        resume()
+        return
+      }
+      request(draft)
+      return
+    }
+    patch({ draft })
+    resume()
+  }
+  function save() {
+    const next = storeEntry(j)
+    if (next === j) return
+    set(next)
+    go('note', { id: String(j.draft?.id || next.serial) })
+  }
+  const active = page === 'story' ? origin : page
+  return (
+    <div className="tl">
+      <header>
+        <button className="tl-name" aria-label="潮間 TIDELAND 首頁" onClick={() => go('shore')}>
+          <Seal />
+          潮間<span>TIDELAND</span>
+        </button>
+        <nav aria-label="自然誌導覽">
+          {(['shore', 'guide', 'shelf', 'log'] as const).map((v) => (
+            <button
+              key={v}
+              aria-current={
+                active === v || (v === 'log' && (active === 'form' || active === 'note')) ? 'page' : undefined
+              }
+              onClick={() => go(v)}
+            >
+              {v === 'log' && <NotebookPen size={17} />}
+              {names[v]}
+              {v === 'log' && <span>{j.entries.length}</span>}
+            </button>
+          ))}
+        </nav>
+      </header>
+      {local && <p role="alert">此分頁無法儲存，重新整理後會清除筆記與收藏。</p>}
+      <main>
+        {page === 'shore' && (
+          <Cover
+            j={j}
+            update={patch}
+            open={read}
+            start={() => begin(newDraft(j))}
+            guide={() => go('guide')}
+          />
+        )}
+        {(page === 'guide' || page === 'shelf') && (
+          <Index j={j} shelf={page === 'shelf'} update={patch} open={read} />
+        )}
+        {page === 'story' && (
+          <Story
+            key={index}
+            j={j}
+            index={index}
+            origin={names[origin]}
+            back={() => (origin === 'note' && note ? detail(note) : go(origin))}
+            flip={(by) => read((index + by + specimens.length) % specimens.length)}
+            save={() =>
+              patch({
+                bookmarks: j.bookmarks.includes(index)
+                  ? j.bookmarks.filter((i) => i !== index)
+                  : [index, ...j.bookmarks],
+              })
+            }
+            record={() => begin(newDraft(j, index))}
+            apply={
+              origin === 'form' && j.draft
+                ? () => {
+                    patch({ draft: { ...j.draft!, species: index } })
+                    resume()
+                  }
+                : undefined
+            }
+          />
+        )}
+        {page === 'log' && (
+          <Log
+            j={j}
+            create={() => begin(newDraft(j))}
+            resume={resume}
+            clear={() => set(removeEntry(j, 'all'))}
+            show={detail}
+          />
+        )}
+        {page === 'form' && j.draft && (
+          <RecordForm
+            draft={j.draft}
+            set={(draft) => patch({ draft })}
+            save={save}
+            back={log}
+            show={read}
+            discard={() => {
+              patch({ draft: null })
+              log()
+            }}
+          />
+        )}
+        {page === 'note' && note && (
+          <EntryPage
+            key={note.id}
+            entry={note}
+            back={log}
+            show={read}
+            edit={() => begin({ ...details(note), id: note.id })}
+            beach={() => {
+              patch({ hour: note.hour, place: note.place })
+              go('shore')
+            }}
+            remove={() => {
+              set(removeEntry(j, note.id))
+              log()
+            }}
+          />
+        )}
+      </main>
+      <footer>
+        <Seal />
+        <div>
+          <h2>留在岸上，也能觀察海。</h2>
+          <p>行前查詢官方潮汐與海象，留意長浪。別翻動石塊、踩踏藻床或帶走生物。</p>
+          <small>潮間 TIDELAND　／　生成影像與潮位僅供教學，不能用於野外鑑定或出海判斷。</small>
+        </div>
+      </footer>
+      {pending && (
+        <Resume
+          resume={resume}
+          close={() => request(undefined)}
+          replace={() => {
+            patch({ draft: pending })
+            resume()
+          }}
+        />
+      )}
+    </div>
+  )
 }

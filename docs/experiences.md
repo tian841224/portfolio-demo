@@ -20,7 +20,7 @@
 | 後台管理 | [渡線 Dispatch](https://portfolio.tian1224.com/#/demos/dashboard/dispatch) | 把小島花所排進陳奕辰的車次，進入司機任務。第一站若無人應門，可先回報再配送下一站，最後從交付紀錄下載簽收憑單。 | [設計與來源](../src/demos/dashboard/dispatch/README.md) |
 | 活動報名 | [DAYBREAK 海岸路跑](https://portfolio.tian1224.com/#/demos/events/daybreak) | 查看不同組別的海拔與補給點，選紀念衣和接駁車，完成報名後下載個人號碼布。 | [設計與來源](../src/demos/events/daybreak/README.md) |
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 依陪伴和獨處時間配對，翻看貓狗生活照，收藏夥伴並模擬約見、改期或取消。 | [設計與來源](../src/demos/services/companion/README.md) |
-| 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 沿潮位曲線找到露出的岩層，放大生物特寫、回答辨識題，把發現加入觀察清單。 | [設計與來源](../src/demos/media/tideland/README.md) |
+| 數位出版 | [潮間 TIDELAND](https://portfolio.tian1224.com/#/demos/media/tideland) | 選中午 12 點記下站位，勾選「斗笠狀殼有放射紋」，和笠螺特寫比對後帶回暫定名稱。在觀察簿修訂描述，再回到原來的潮位與站位。 | [設計與來源](../src/demos/media/tideland/README.md) |
 | 線上課程 | [入鏡 Iris](https://portfolio.tian1224.com/#/demos/course/iris) | 選「點亮紙燈籠」先拍一張。按講評提示把焦點移到前方燈籠，換成 F2.8、1/60 秒、ISO 400 再拍。打開相片比較，拖動分界檢查前後景。 | [設計與來源](../src/demos/course/iris/README.md) |
 | 線上課程 | [調色研究室 HUE](https://portfolio.tian1224.com/#/demos/course/hue) | 到「類似色」把主色設成 345°、輔色設成 15°，完成小測驗。到導覽內頁切灰階，把背景及文字都調到 46%，試用明度建議，再收藏並下載 CSS。 | [設計與來源](../src/demos/course/hue/README.md) |
 | 產品客製 | [合間 MODU](https://portfolio.tian1224.com/#/demos/configurator/modu) | 將牆面到前方障礙改為 134 公分，試開掀門並查看通道還差多少。套用建議或把空間調回 135 公分，替 B1 換胡桃木，暫存比較後下載估價單。 | [設計與來源](../src/demos/configurator/modu/README.md) |
