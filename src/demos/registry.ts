@@ -506,7 +506,7 @@ export const demos: Demo[] = [
     style: ['書籍裝幀', '館藏目錄'],
     color: ['書紙白', '印泥紅', '墨黑'],
     layout: '書架陳列與館內找書地圖',
-    features: ['館藏搜尋', '依索書號找書', '借書還書', '續借', '預約到館'],
+    features: ['館藏搜尋', '條碼查詢', '複本與版本', '依索書號找書', '館內地圖', '借書還書', '續借', '跨館調書', '預約排隊', '到館取書', '借閱到期', '收藏書單', '行事曆下載', '流通紀錄'],
     Preview: systemPreview('stacks'),
     Page: lazy(() => import('./services/stacks/Stacks.tsx')),
   },
