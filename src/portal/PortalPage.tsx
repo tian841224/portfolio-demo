@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router'
 import { categories } from '../demos/registry.ts'
-import { currentType, directory, filtersFor, matches } from './catalog.ts'
+import { currentType, directory, filtersFor, keywordRoutes, matches } from './catalog.ts'
 import { DirectoryHeader } from './DirectoryHeader.tsx'
 import { DemoCard } from './DemoCard.tsx'
 import { Icon } from './Icon.tsx'
@@ -119,6 +119,7 @@ export function PortalPage() {
   const count = filterOptions.filter(({ key }) => key !== tabKey && params.has(key)).length
   const [expanded, setExpanded] = useState(count > 0)
   const results = type.entries.filter(demo => matches(demo, params))
+  const alternatives = results.length ? [] : keywordRoutes(query)
   const upcoming = !type.entries.length
 
   useEffect(() => {
@@ -208,8 +209,19 @@ export function PortalPage() {
                 {results.map(demo => <DemoCard key={demo.id} demo={demo} />)}
                 {!results.length && (
                   <div className="directory-empty">
-                    <h2>沒有符合條件的網站</h2>
-                    <p>試試其他關鍵字，或清除篩選條件。</p>
+                    <h2>{alternatives.length ? '本次篩選沒有結果' : '沒有符合條件的網站'}</h2>
+                    {alternatives.length ? (
+                      <>
+                        <p>以下類型有符合關鍵字的作品。</p>
+                        <div className="directory-suggestions">
+                          {alternatives.map(item => (
+                            <Link key={item.id} to={item.to}>
+                              {item.id === type.id && '清除篩選，查看'}{item.label}（{item.count}）
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    ) : <p>試試其他關鍵字，或清除篩選條件。</p>}
                   </div>
                 )}
               </section>

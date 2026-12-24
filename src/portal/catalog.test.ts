@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { categories, demos } from '../demos/registry.ts'
-import { matches } from './catalog.ts'
+import { keywordRoutes, matches } from './catalog.ts'
 
 test('每張作品卡的完整名稱與用途標題都能在所屬類別中搜尋', () => {
   for (const demo of demos) {
@@ -21,4 +21,15 @@ test('全形空格與英文大小寫不影響搜尋，仍比對類別與篩選�
   expect(matches(stay, params)).toBe(true)
   params.set('style', '不存在的風格')
   expect(matches(stay, params)).toBe(false)
+})
+
+test('搜尋捷徑按類型統計，保留輸入原文和特殊符號', () => {
+  const q = '　日向  ＨＩＮＡＴＡ　'
+  const result = keywordRoutes(q)
+  expect(result).toHaveLength(1)
+  expect(result[0]).toMatchObject({ id: 'property', count: 1 })
+  expect(new URL(result[0].to, 'https://example.test').searchParams.get('q')).toBe(q)
+  expect(keywordRoutes('　   ')).toEqual([])
+  expect(keywordRoutes('此關鍵字確定查無作品')).toEqual([])
+  expect(keywordRoutes('叫號').map(item => item.id)).toEqual(expect.arrayContaining(['pos', 'booking']))
 })

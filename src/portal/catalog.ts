@@ -31,6 +31,17 @@ export function matches(demo: Demo, params: URLSearchParams) {
   }
   const parent = websiteTypes.find(type => type.categories.includes(demo.category))
   const keywords = [demo.name, demo.caption, parent?.label, categories[demo.category][0] + '網站', ...facets.map(([key]) => demo[key])]
-    .flat().join(' ').toLowerCase()
-  return (params.get('q') ?? '').trim().toLowerCase().split(/\s+/).every(word => keywords.includes(word))
+    .flat().join(' ').normalize('NFKC').toLowerCase()
+  return (params.get('q') ?? '').normalize('NFKC').trim().toLowerCase().split(/\s+/).every(word => keywords.includes(word))
+}
+
+// 只在本類零筆時使用。連結保留原文，跨類型不帶原來的細分類及進階篩選。
+export function keywordRoutes(query: string) {
+  if (!query.trim()) return []
+  const params = new URLSearchParams({ q: query })
+  return directory.flatMap(({ id, label, entries }) => {
+    const count = entries.filter(demo => matches(demo, params)).length
+    const to = '/?' + new URLSearchParams({ type: id, q: query })
+    return count ? [{ id, label, to, count }] : []
+  })
 }
