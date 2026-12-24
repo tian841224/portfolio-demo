@@ -4,7 +4,7 @@
 
 ## 目前進度
 
-目前共 42 個 Demo。[跨產業互動作品](docs/experiences.md)收錄新增的網站和操作說明。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
+目前共 43 個 Demo。[跨產業互動作品](docs/experiences.md)收錄新增的網站和操作說明。先在「網站類型」選擇用途，再篩選細分主題、產業、風格、配色、版面和展示內容。手機版可左右滑動網站類型，並從「進階篩選」選擇細分類型。可以搜尋「法式 美容」、「耳機 規格」、「爵士 樂團」或「茶藝」。從 Demo 返回時會保留原本的篩選條件。
 
 | 入口 | 可體驗內容 |
 | --- | --- |
@@ -12,7 +12,7 @@
 | `#/?type=shop` | [八款購物網站](docs/shop.md)，可選購、模擬結帳、查詢與取消訂單 |
 | `#/?type=shop&industry=女裝` | 晴日 MORI 雙色試穿、FRIDAY CLUB 快速選尺寸、序衣 SÉRIE 整套搭配 |
 | `#/?type=pos` | POS 系統目錄，收錄餐廳、選物店、咖啡廳與自助點餐機 |
-| `#/?type=booking` | 預約系統目錄，收錄 LUNE 髮藝與光序影院 |
+| `#/?type=booking` | 預約系統目錄，可按髮藝、影院或鐵路等產業搜尋 |
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
 | `#/demos/dashboard/dispatch` | 渡線 Dispatch 的車隊地圖、物流派車、簽收與異常回報 |
@@ -55,7 +55,7 @@
 
 ## POS 與預約系統試用方式
 
-從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（LUNE、光序影院）。五款門市系統都有範例訂單，手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
+從「網站類型」選「POS 系統」（澄川、OUTLINE、日隅咖啡、日日堡）或「預約系統」（如 LUNE、光序影院、米徑）。五款門市系統都有範例訂單，手機版由底部按鈕展開明細。每次操作僅在當前頁面有效，右上角可重設。
 
 - **日隅咖啡 hibi** 參考 [Square 咖啡店](https://squareup.com/us/en/restaurants/coffee-shop) 的快速點單與 [iCHEF](https://www.ichefpos.com/zh-tw) 的圖像化加購。暖色照片搭配品項數量標記，選拿鐵後可換燕麥奶。客人還在考慮時可先暫存，取單時會保留當前未結訂單。
 - **澄川 SUMI** 參考 [Square 餐廳 POS](https://squareup.com/us/en/point-of-sale/restaurants) 的平面圖與桌位管理。配色參考 [TouchBistro](https://www.touchbistro.com/restaurant-pos/) 的淺底深色桌位圖與 [Toast POS](https://pos.toasttab.com/products/point-of-sale) 的暖色點餐選項。米白底圖上的白色、琥珀色、炭灰色桌面分別表示空桌、已開桌與用餐中。朱紅外框與勾號標出目前操作的桌位。選 A02 開桌、加點後切到 A03，再切回 A02 核對餐點。每桌可分別結帳。

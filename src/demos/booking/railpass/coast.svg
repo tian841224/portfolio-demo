@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 244" fill="none">
+  <title>米徑山海線紅色列車駛過稻田、海灣與山腳的高架橋</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b3d9e9"/><stop offset=".9" stop-color="#f9ebcc"/></linearGradient>
+    <g id="car">
+      <rect x="4" y="3" width="171" height="9" rx="5" fill="#445765"/>
+      <path fill="#23384b" d="M12 35H175V46H12z"/>
+      <path fill="#e43720" d="M0 10Q0 5 6 5H176Q181 5 181 10V41H0Z"/>
+      <path fill="#fff5df" d="M0 14H181V33H0z"/>
+      <path fill="#183845" d="M8 16h15v14H8zm23 0h17v14H31zm20 0h17v14H51zm20 0h17v14H71zm20 0h17v14H91zm20 0h17v14h-17zm20 0h17v14h-17zm27 0h15v14h-15z"/>
+      <path stroke="#8d351d" d="M5 41V13h21v28m129 0V13h21v28"/>
+      <path stroke="#fff" opacity=".4" stroke-width="3" d="m9 24 8-8m15 12 12-12m8 12 12-12m8 12 12-12m8 12 12-12m8 12 12-12m8 12 12-12m16 12 12-12"/>
+      <path stroke="#758291" stroke-width="3" d="M49 1h41m14 0h31"/>
+    </g>
+    <g id="pier"><path fill="#647e84" d="M0 0h71L53 14l-4 76H22l-4-76z"/><path d="M0 0h49L35 14l-2 76H22l-4-76z" fill="#325665"/></g>
+    <g id="tree">
+      <path d="m0 0 11-24H7l12-29 10 29h-4L36 0z" fill="#175a53"/>
+      <path d="M18 0V-48L7-24h4L0 0z" fill="#154653"/>
+    </g>
+    <g id="house">
+      <path fill="#f9ebcc" d="M0-22h45V0H0z"/>
+      <path d="M0-22h18V0H0z" fill="#759794"/>
+      <path d="M-6-18 10-32h30l11 14H17l-8-8-8 8z" fill="#174b57"/>
+      <path d="M22-15h6v7h-6zm11 0h6v7h-6z" fill="#467574"/>
+    </g>
+    <pattern id="field" width="9" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)">
+      <path d="M0 2H9" stroke="#ba9d44" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1500v244H0Z"/>
+  <circle cx="945" cy="91" r="66" fill="#fa6a33"/>
+  <path fill="#fffaed" d="M0 74Q72 73 118 79T298 76L91 91H0zm741-22 168 2-126 3zm-52 12 252-3-79 6zm279 12 306 4-230 3zM412 21l156 4-240 1z"/>
+  <path fill="#90bec5" d="m144 160 49-13 74-25 46 1 30-6 32 6 109-35 35 4 54-16 35 3 49-17 78 32 63 13 34 12 46-14 35-22 61 19 36-2 74-32 33 1 17-12 33 1 21-7 103 17 105-42 104-9v170H0Z"/>
+  <path fill="#5896ab" d="m0 114 114-4 98 23 166 11 110-36 23 3 65-21 22 6 51-22 76 40 65 22 103 21 107-18 111-54 44 3 91-28 58 19 44-11 148-23v141H0z"/>
+  <path fill="#dcead8" d="m622 86 27-12 14 7 15 17-15-8-11 5-4-10-6 11-2-9zM412 126l171 2-78 4zm592-6 126-5-76 8Z"/>
+  <path fill="#36797f" d="M0 123 149 125l230 5 44-9 63 3 140-13 80 6 36 12 27 1 74 27h-843zm881 57 199-50 75-4 24-17 60-2 66-32 27 7 45-30L1500 0v193z"/>
+  <path fill="#52a5ab" d="M0 152h1500v92H0z"/>
+  <path fill="#ffedb7" d="M690 161h430l-156 4zm-47 15h180l-102 3zm299 23 90 3-220 2zm-199 7h193l-61 4zm-51 7h90l-50 2z"/>
+  <path fill="#26716a" d="M0 132 203 138l217 4 69 14 40 3 19 8 102 7-26 31H0zm1500-145-30 72-32 12-34 7-57 43-34 4-115 51-162 29 464 15z"/>
+  <path fill="#e9c66c" d="M0 140 218 171l84-2 114 8 121-3 100 11 143 34 124 25H0Z"/>
+  <path fill="url(#field)" d="M0 157 380 182l180-4 214 41 130 25H0Z"/>
+  <g stroke-width="4" stroke="#569278">
+    <path d="M0 141l279 35 269 3 326 64m-735 0 68-72m189 73 78-68m113 19-103 49m83-22 141-12"/>
+  </g>
+  <use href="#house" x="371" y="174"/><use href="#house" x="331" y="184"/><use href="#house" x="421" y="174"/>
+  <use href="#tree" x="388" y="180"/><use href="#tree" x="309" y="184"/>
+  <path d="M452 161h991v12H452Z" fill="#1b4052"/>
+  <use href="#pier" x="571" y="171"/><use href="#pier" x="753" y="171"/><use href="#pier" x="935" y="171"/><use href="#pier" x="1117" y="171"/>
+  <path fill="#e0d7b9" d="M453 163h907v4H453z"/>
+  <g stroke="#23384b" stroke-width="1.6">
+    <path d="M510 78q125 29 250 0 125 29 250 0 125 29 250 0M504 103h786"/>
+    <path stroke-width="4" d="M510 176V65m250 111V65m250 111V65m250 111V65"/>
+    <path d="M510 78h36m-13 0-23 13M760 78h36m-13 0-23 13M1010 78h36m-13 0-23 13M1260 78h36m-13 0-23 13M902 116l12-12h17l-12 12"/>
+  </g>
+  <use href="#car" x="1037" y="115"/><use href="#car" x="852" y="115"/><use href="#car" x="667" y="115"/>
+  <path fill="#e43720" d="M493 156v-15l14-18q4-3 13-3h143v36z"/>
+  <path fill="#fff5df" d="M493 141l9-12h161v19H493z"/>
+  <path fill="#143848" d="m494 141 12-17h20l-9 17zm32 4 7-14h11v14zm24-14h16v14h-16zm20 0h16v14h-16zm20 0h16v14h-16zm20 0h16v14h-16zm27 0h15v14h-15zm-138 25h170v5H499z"/>
+  <path stroke="#8d351d" d="M634 156v-28h21v28"/>
+  <path fill="#fff5df" d="M494 146h8v4h-8z"/>
+  <path fill="#357960" d="M0 193 96 183l82 14 68-1 56 10 124-10 61-8 78 19 73 37H0zm1500-86-108 24-54-9-96 21-51 31-148 33-90 37h547z"/>
+  <path fill="#aaba60" d="M0 185Q182 178 361 244H0Zm1003 59q230-83 497-78v78z"/>
+  <path fill="#f2c25b" d="M0 199q211-5 302 45H0zm1095 45q190-58 405-62v62z"/>
+  <path fill="url(#field)" d="M0 199q211-5 302 45H0zm1095 45q190-58 405-62v62z"/>
+  <use href="#tree" x="463" y="211"/><use href="#tree" x="505" y="199"/><use href="#tree" x="444" y="213"/>
+  <use href="#tree" x="1238" y="168"/><use href="#tree" x="1261" y="178"/><use href="#house" x="1313" y="179"/>
+  <path fill="#164b54" d="M0 196l50 17 70 4 58 27H0zm1500-16-25 12-57 8-59 30-33 14h174z"/>
+  <g stroke="#1b4052" stroke-width="2"><path d="M533 45q6-3 12 2 6-7 15-6M577 28q6-1 10 4 7-6 12-4M632 48q4 0 6 4 7-4 11-3"/></g>
+</svg>

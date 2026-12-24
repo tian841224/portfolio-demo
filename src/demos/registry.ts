@@ -306,6 +306,19 @@ export const demos: Demo[] = [
     Preview: systemPreview('folio'),
     Page: lazy(() => import('./ai-chat/folio/Folio.tsx')),
   },
+  {
+    id: 'booking-railpass',
+    category: 'booking',
+    name: '米徑 Railpass',
+    path: '/demos/booking/railpass',
+    industry: ['交通運輸', '鐵路', '旅遊'],
+    style: ['交通導視', '復古海報'],
+    color: ['深藍', '湖綠'],
+    layout: '站序與時刻表',
+    features: ['鐵路購票', '來回票', '座位偏好', '兒童票', '改票', '退票', '電子車票'],
+    Preview: systemPreview('railpass'),
+    Page: lazy(() => import('./booking/railpass/Railpass.tsx')),
+  },
 ]
 
 // 主目錄按用途分組，category 則保留每個版型的題材與既有網址。
