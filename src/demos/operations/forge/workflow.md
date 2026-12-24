@@ -28,3 +28,10 @@
 - 僅參考公開文件與介面，以現有原創工件與機台向量圖、繁體中文製造案例重建示範，沒有匯入外部圖像或程式。
 - 機台計畫延用 [frePPLe 甘特圖調整](https://github.com/frePPLe/frepple/blob/master/doc/a-day-in-the-life/production-planning/optimize-plan-in-gantt-chart.rst)和[替代資源](https://github.com/frePPLe/frepple/blob/master/doc/a-day-in-the-life/production-planning/reassign-resource.rst)的資源比較與試排操作。
 - 機台維修參照 [Odoo 維修申請](https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/maintenance/maintenance_requests.rst)與[維護行事曆](https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/maintenance/maintenance_calendar.rst)，區分預防保養及故障修復。
+
+## 終檢判廢與後續補製
+
+- [Odoo 19 品管異常隔離](https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/quality/quality_management/failure_locations.rst) 將檢查失敗和不良數量、隔離位置分開。工序把終檢隔離視為暫時不可入庫，待品管確認是量測問題還是零件損壞。
+- [Odoo 19 生產報廢](https://github.com/odoo/documentation/blob/19.0/content/applications/inventory_and_mrp/manufacturing/workflows/scrap_manufacturing.rst) 留下報廢時間、品項和數量，可再安排補料。此示範針對尚未入庫的成品，核准後直接轉列待補製，不扣成品庫存，保留原報工與處置日期。
+
+首件異常先調機再複驗。終檢隔離可以記錄處置後複驗，也可以由品管核准判廢實際不合格件。第二種作法會減少可交付良品，增加同量報廢，等待生管追加補製、倉庫補料和重新報工。後續須終檢確認整批符合原單件數，才能全批入庫。

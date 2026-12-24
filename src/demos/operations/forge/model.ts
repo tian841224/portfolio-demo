@@ -5,7 +5,8 @@ export type View=typeof views[number]
 export type Stage='待排程'|'已排程'|'待首件'|'加工中'|'暫停'|'待補製'|'待終檢'|'隔離中'|'待入庫'|'已入庫'|'已結案'|'已撤銷'
 export type Checkpoint='首件'|'終檢'
 export type Report={at:number,worker:string,good:number,scrap:number,reason:string}
-export type Inspection={at:number,phase:Checkpoint,inspector:string,value:number,pass:boolean,reason:string,resolution?:string}
+export type Rejection={at:number,approver:string,qty:number,reason:string}
+export type Inspection={rejection?:Rejection,at:number,phase:Checkpoint,inspector:string,value:number,pass:boolean,reason:string,resolution?:string}
 export type Job={
   sales:string,customer:string,status:Stage,
   worker:string,carried?:boolean,started?:number,lastRun?:number,paused?:string,finished?:number,
@@ -38,6 +39,7 @@ export type Action=
   | {type:'start',id:string,worker:string}
   | {type:'pause'|'resolve',id:string,reason:string}
   | {type:'report',id:string,good:number,scrap:number,reason:string,at?:number}
+  | {type:'reject',id:string,qty:number,reason:string,approver:string}
   | {type:'inspect',id:string,inspector:string,value:number,reason:string}
   | {type:'plan',order:Order}
   | {type:'undo'}
@@ -80,7 +82,10 @@ export function bom(s:Factory,o:Order){
   })
 }
 export function ready(s:Factory,o:Order){return bom(s,o).every(m=>m.issued===m.required)}
-export function locked(s:Factory,o:Order){return s.jobs[o.id].started!==undefined||s.jobs[o.id].status==='已撤銷'}
+export function locked(s:Factory,o:Order){
+  const j=s.jobs[o.id]
+  return (j.started!==undefined&&j.status!=='待排程')||j.status==='已撤銷'
+}
 export const stamp=(minute:number,withDate=false)=>
   (minute>=1440||withDate?calendar(Math.floor(minute/1440)).slice(5)+' ':'')+
   String(Math.floor(minute%1440/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')

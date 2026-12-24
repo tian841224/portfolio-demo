@@ -59,18 +59,49 @@ function Correct({state,order,apply}:ForgeProps){
   const job=state.jobs[order.id]
   const record=job.checks.at(-1)!
   const [action,setAction]=useState('')
+  const [reject,decide]=useState(false)
+  const [qty,setQty]=useState('1')
+  const [reason,setReason]=useState('')
+  const [approver,approve]=useState('')
+  const count=Number(qty)
+  const valid=Number.isInteger(count)&&count>0&&count<=job.good
+  const allowed=reject?valid&&!!reason.trim()&&!!approver:!!action.trim()
   return <form className="fs-next" onSubmit={e=>{
     e.preventDefault()
-    if(action.trim())apply({type:'resolve',id:order.id,reason:action})
+    if(allowed)apply(reject?
+      {type:'reject',id:order.id,qty:count,reason,approver}:
+      {type:'resolve',id:order.id,reason:action})
   }}>
     <h3>{record.phase}異常處置</h3>
     <p>{stamp(record.at,dayOf(state)>0)}　{record.inspector}　{record.value} mm</p>
     <b className="f-warn">{record.reason}</b>
-    <label className="f-field">處置紀錄
-      <textarea rows={2} required value={action} onChange={e=>setAction(e.target.value)} placeholder="如已校正量具，重新取樣"/>
-    </label>
-    <p>處置後須重新量測，符合公差才可放行。</p>
-    <button type="submit" className="f-primary" disabled={!action.trim()}>送交複驗 <ArrowRight size={18}/></button>
+    {record.phase==='終檢'&&<div className="fs-disposition" role="group" aria-label="終檢處置方式">
+      <button type="button" aria-pressed={!reject} onClick={()=>decide(false)}>處置後複驗</button>
+      <button type="button" aria-pressed={reject} onClick={()=>decide(true)}>判廢補製</button>
+    </div>}
+    {reject?<>
+      <div className="fw-fields">
+        <label className="f-field">判廢件數<input type="number" min={1} max={job.good} required
+          value={qty} inputMode="numeric" onChange={e=>setQty(e.target.value)}/></label>
+        <label className="f-field">核准人<select value={approver} required onChange={e=>approve(e.target.value)}>
+          <option value="">請選擇</option>
+          {inspectors.map(by=><option key={by}>{by}</option>)}
+        </select></label>
+      </div>
+      <label className="f-field">判廢原因
+        <textarea rows={2} maxLength={160} required value={reason} placeholder="例如內徑過大，無法修復" onChange={e=>setReason(e.target.value)}/>
+      </label>
+      {valid?<p>原報工保留。可用良品減為 {job.good-count} 件，需補製 {count} 件並重新終檢，核准後不能撤銷。</p>:
+        <p className="f-warn" role="alert">請輸入 1 至 {job.good} 件的整數。</p>}
+    </>:<>
+      <label className="f-field">處置紀錄
+        <textarea rows={2} required value={action} onChange={e=>setAction(e.target.value)} placeholder="如已校正量具，重新取樣"/>
+      </label>
+      <p>處置後須重新量測，符合公差才可放行。</p>
+    </>}
+    <button type="submit" className="f-primary" disabled={!allowed}>
+      {reject?'確認判廢並轉補製':'送交複驗'} <ArrowRight size={18}/>
+    </button>
   </form>
 }
 
@@ -105,6 +136,8 @@ export default function Quality(props:ForgeProps){
         <b className={c.pass?'':'f-warn'}>{c.value} mm　{c.phase}{c.pass?'合格':'隔離'}</b>
         {c.reason&&<p>原因　{c.reason}</p>}
         {c.resolution&&<p>處置　{c.resolution}</p>}
+        {c.rejection&&<p>判廢 {c.rejection.qty} 件，補製 {c.rejection.qty} 件 · {c.rejection.reason}
+          <br/>{stamp(c.rejection.at,dayOf(state)>0)}　{c.rejection.approver} 核准</p>}
       </div>)}
     </div>}
   </Station>

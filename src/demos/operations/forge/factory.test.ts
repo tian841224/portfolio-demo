@@ -253,3 +253,59 @@ test('跨班保留未排除故障、原班保養、暫停原因和品質隔離�
   damaged.handovers![0].baseline[0].part='invalid' as never
   expect(validSnapshot(damaged)).toBe(false)
 })
+
+test('終檢判廢轉列原良品，保留報工，補製及再次終檢才可出貨',()=>{
+  const f=shift()
+  const id='F-257'
+  f.issue(id)
+  f.start(id)
+  const fail:Action={type:'inspect',id,inspector:inspectors[0],value:32.04,reason:'內徑超差'}
+  const reject:Action={type:'reject',id,qty:2,approver:inspectors[1],reason:'超出加工餘量'}
+  f.run(fail)
+  f.rejected(reject,/終檢/)
+  f.run({type:'resolve',id,reason:'調整治具'})
+  f.pass(id)
+  f.run({type:'report',id,good:30,scrap:0,reason:''})
+  const records=structuredClone(f.s.jobs[id].reports)
+  f.run(fail)
+  f.run({type:'handover',id})
+  for(const qty of [31,.5,-2,0,NaN])f.rejected({...reject,qty},/件數/)
+  f.rejected({...reject,reason:' '},/原因/)
+  f.rejected({...reject,approver:' '},/核准/)
+  f.run(reject)
+  f.rejected(reject,/終檢/)
+  expect(f.s.jobs[id]).toMatchObject({status:'待補製',good:28,scrap:2,reports:records})
+  expect(f.s.jobs[id].checks.at(-1)?.rejection).toMatchObject({at:1920,approver:inspectors[1],qty:2})
+  f.run({type:'startMakeup',id})
+  f.issue(id);f.start(id);f.pass(id)
+  f.run({type:'report',id,good:2,scrap:0,reason:''})
+  const store:Action={type:'store',id,lot:'QUAL-257',qty:30}
+  f.rejected(store,/終檢/)
+  f.pass(id);f.run(store);f.run({type:'ship',id})
+  expect(f.s.jobs[id]).toMatchObject({status:'已結案',good:30,scrap:2,stored:30})
+  expect(issued(f.s,id,'S45C')).toBe(32)
+  expect(f.s.jobs[id].reports[0]).toEqual(records[0])
+})
+
+test('舊班送驗、次日判廢遇機台全停，保留原工單，修復後只排補件工時',()=>{
+  const f=shift()
+  const id='F-257'
+  f.issue(id);f.start(id);f.pass(id)
+  f.run({type:'report',id,good:30,scrap:0,reason:''})
+  f.run({type:'handover',id})
+  f.run({type:'inspect',id,inspector:inspectors[1],value:32.03,reason:'超差'})
+  f.run({type:'reject',id,approver:inspectors[0],qty:1,reason:'變形'})
+  for(const machine of [0,1])f.run({type:'breakdown',machine,note:'待修'})
+  f.run({type:'startMakeup',id})
+  expect(f.s.jobs[id].status).toBe('待排程')
+  f.rejected({type:'cancel',id},/投產/)
+  f.run({type:'repair',machine:1,note:'更換馬達'})
+  const next=f.order(id)
+  const slot=earliest([...planned(f.s),next],next,[],f.s.faults,0,false)!
+  expect(slot).toMatchObject({machine:1,duration:1})
+  f.run({type:'plan',order:slot})
+  f.issue(id);f.start(id);f.pass(id)
+  f.run({type:'report',id,good:1,scrap:0,reason:''})
+  f.pass(id)
+  expect(f.s.jobs[id]).toMatchObject({good:30,scrap:1,status:'待入庫'})
+})

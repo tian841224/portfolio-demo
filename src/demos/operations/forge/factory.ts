@@ -1,4 +1,4 @@
-import { calendar, check, finish, machines, maintenance, now, original, time, type Order } from './plan'
+import { calendar, check, earliest, finish, machines, maintenance, now, original, time, type Order } from './plan'
 import {
   bom, dated, dayOf, issued, locked, materials, planned, products, ready, shiftStart,
   type Action, type Factory, type Job, type Move, type Sale, type Shift, type ShiftRow, type View,
@@ -35,7 +35,7 @@ export function earliestReport(s:Factory,o:Order,qty:number,from=runFrom(s,o)){
   return at
 }
 export const inspectionPass=(o:Order,value:number)=>Math.abs(value-recipe(o).nominal)<=recipe(o).tolerance+1e-8
-export const canEdit=(s:Factory,o:Order)=>!locked(s,o)&&bom(s,o).every(m=>!m.issued)
+export const canEdit=(s:Factory,o:Order)=>s.jobs[o.id].started===undefined&&!locked(s,o)&&bom(s,o).every(m=>!m.issued)
 export const held=(s:Factory,o:Order)=>['待首件','加工中','暫停'].includes(s.jobs[o.id].status)||
   (s.jobs[o.id].status==='隔離中'&&s.jobs[o.id].checks.at(-1)?.phase==='首件')
 export const needsMachine = (j:Job) =>
@@ -69,7 +69,7 @@ function closeShift(s:Factory){
   const rows=shiftRows(s)
   const shift:Shift={rows,maintenance:s.maintenance,faults:{...s.faults},baseline:[]}
   const next=dayOf(s)+1
-  const pending=s.work.filter(o=>needsMachine(s.jobs[o.id])).sort((a,b)=>
+  const pending=s.work.filter(o=>(o.day??0)===dayOf(s)&&needsMachine(s.jobs[o.id])).sort((a,b)=>
     Number(held(s,b))-Number(held(s,a))||
     Number(locked(s,b))-Number(locked(s,a))||a.start-b.start)
   const free=machines.map(()=>0)
@@ -100,7 +100,7 @@ function closeShift(s:Factory){
     if(['已結案','已撤銷'].includes(row.status))continue
     const id=row.order.id
     const o=s.work.find(t=>t.id===id)!
-    const destination=row.remaining && s.jobs[id].status!=='待排程'
+    const destination=row.remaining && o.day===next && s.jobs[id].status!=='待排程'
       ?'，'+machines[o.machine]+' '+time(o.start)+' 續作'+(s.faults[o.machine]?'（停機待修）':'')
       :row.remaining?'，次班待排程':''
     s.events.push({at:dated(s,1200),orderId:id,actor:'生管',action:'交班',
@@ -293,7 +293,7 @@ function commit(s:Factory,a:Action) {
       const problem=check([...planned(s).filter(o=>o.id!==id),old],{...old,machine:next.machine,start:next.start,extra:next.extra},activeMaint,s.faults,minimum,false)
       ensure(!problem,problem)
     }else ensure(canEdit(s,old),'已領料，請先退料')
-    if(a.type==='plan')s.history.push({order:{...old},status:j.status})
+    if(a.type==='plan'){if(j.started===undefined)s.history.push({order:{...old},status:j.status})}
     else s.history.pop()
     Object.assign(old,{machine:next.machine,start:next.start,extra:next.extra})
     j.status=unplan?'待排程':'已排程'
@@ -332,8 +332,26 @@ function commit(s:Factory,a:Action) {
   }
   if(a.type==='startMakeup'){
     ensure(j.status==='待補製'&&j.good<o.quantity,'沒有待補製的缺件')
-    j.extra+=o.quantity-j.good
+    const shortage=o.quantity-j.good
+    j.extra+=shortage
     j.status='已排程'
+    // A previous day's isolated lot had no reservation for today's machines.
+    // Reserve only the replacement pieces. The original runs remain in history.
+    if((o.day??0)!==dayOf(s)){
+      const other=planned(s)
+      o.cycleMinutes??=(o.duration+o.extra)*15
+      o.duration=Math.ceil(machineMinutes(o,shortage)/15)
+      o.extra=0
+      o.day=dayOf(s)
+      o.start=minimum
+      const slot=earliest([...other,o],o,activeMaint,s.faults,minimum,false)
+      if(!slot){
+        j.status='待排程'
+        return log('生管','追加補製',id+' 缺 '+shortage+' 件，請先安排機台')
+      }
+      Object.assign(o,slot)
+      log('生管','補製排程',machines[o.machine]+' '+time(o.start)+' – '+time(finish(o)))
+    }
     return log('生管','追加補製',id+' 缺 '+(o.quantity-j.good)+' 件，請補領物料')
   }
   if(a.type==='start'||a.type==='resume'){
@@ -391,6 +409,21 @@ function commit(s:Factory,a:Action) {
     j.status=pass?(phase==='首件'?'加工中':'待入庫'):'隔離中'
     return log(a.inspector,phase+(pass?'合格':'隔離'),a.value+' mm '+(pass?'':a.reason.trim()))
   }
+  if(a.type==='reject'){
+    const record=j.checks.at(-1)
+    ensure(j.status==='隔離中'&&record?.phase==='終檢'&&!record.pass&&!record.rejection,'只可處理終檢隔離中的工單')
+    ensure(whole(a.qty,j.good),'判廢件數須為正整數，不能超過本批良品')
+    ensure(a.reason.trim(),'請填寫判廢原因')
+    ensure(inspectors.includes(a.approver),'請指定品管核准人')
+    // A disposition adjusts the current balance without rewriting any earlier
+    // operator's report or a closed shift. No finished-stock move has occurred.
+    record.rejection={at:dated(s),approver:a.approver,qty:a.qty,reason:a.reason.trim()}
+    j.good-=a.qty
+    j.scrap+=a.qty
+    j.finished=undefined
+    j.status='待補製'
+    return log(a.approver,'終檢判廢',a.qty+' 件轉列報廢，待補製 '+a.qty+' 件 · '+a.reason.trim())
+  }
   if(a.type==='resolve'){
     const record=j.checks.at(-1)
     ensure(j.status==='隔離中'&&record&&!record.pass&&a.reason.trim(),'請先選擇隔離中的案件及處置方式')
@@ -443,7 +476,9 @@ export function validSnapshot(s:Factory){
       (!j.paused||text(j.paused))&&Array.isArray(j.reports)&&Array.isArray(j.checks)&&
       j.reports.every(r=>[r.at,r.good,r.scrap].every(num)&&text(r.worker)&&text(r.reason))&&
       j.checks.every(c=>num(c.at)&&text(c.phase)&&text(c.inspector)&&Number.isFinite(c.value)&&
-        typeof c.pass==='boolean'&&text(c.reason)&&(!c.resolution||text(c.resolution)))
+        typeof c.pass==='boolean'&&text(c.reason)&&(!c.resolution||text(c.resolution))&&
+        (!c.rejection||(c.phase==='終檢'&&!c.pass&&whole(c.rejection.qty,o.quantity)&&
+          num(c.rejection.at)&&c.rejection.at>=c.at&&inspectors.includes(c.rejection.approver)&&text(c.rejection.reason))))
   })&&s.events.every(e=>(!e.orderId||ids.has(e.orderId))&&[e.action,e.detail,e.actor,e.orderId].every(text)&&num(e.at))&&
     s.maintenance.every(validMachineStop)&&
     Object.values(s.faults).every(text)&&s.history.every(h=>validOrder(h.order)&&statuses.includes(h.status))&&

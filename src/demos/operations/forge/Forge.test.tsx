@@ -154,3 +154,30 @@ test('末班只在工時不足時顯示交接，取消、確認和重新載入�
   tap('追加補製')
   expect(screen.getByRole('button',{name:'領取物料'})).toBeTruthy()
 })
+
+test('終檢隔離可改判報廢，保留複驗草稿和原始實測，核准後記錄待補量',()=>{
+  const id='F-241'
+  const reported=execute(seed(),{type:'report',id,good:8,scrap:0,reason:''}).state
+  const failing=execute(reported,{type:'inspect',id,inspector:inspectors[0],value:140.1,reason:'超差'}).state
+  sessionStorage.setItem(sessionKey,JSON.stringify(failing))
+  render(<MemoryRouter initialEntries={['/?view=quality&order=F-241']}><Forge/></MemoryRouter>)
+  const live=within(document.querySelector<HTMLElement>('.fs-live')!)
+  const update=(field:string,value:string)=>fireEvent.change(live.getByLabelText(field),{target:{value}})
+  const press=(name:string)=>fireEvent.click(live.getByRole('button',{name}))
+  update('處置紀錄','待重新量測')
+  press('判廢補製')
+  update('判廢原因','毛胚破損')
+  update('判廢件數','25')
+  update('核准人',inspectors[1])
+  const submit='確認判廢並轉補製'
+  expect(live.getByRole('button',{name:submit})).toHaveProperty('disabled',true)
+  update('判廢件數','2')
+  press('處置後複驗')
+  expect(live.getByLabelText('處置紀錄')).toHaveProperty('value','待重新量測')
+  press('判廢補製')
+  press(submit)
+  expect(live.getByText(/判廢 2 件，補製 2 件/)).toBeTruthy()
+  expect(live.getByText(/140.1 mm/)).toBeTruthy()
+  press('安排補製')
+  expect(screen.getByText('缺 2 件')).toBeTruthy()
+})
