@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from 'react'
 
-// Demo 是分開下載的；重新部署後的舊分頁或斷網時下載會失敗，避免整頁空白
-export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+// 重新部署後的舊分頁或斷網時可能下載失敗。保留使用者手動重載的選擇。
+export class ErrorBoundary extends Component<{ children: ReactNode; exit?: ReactNode }, { failed: boolean }> {
   state = { failed: false }
 
   static getDerivedStateFromError() {
@@ -11,12 +11,13 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   render() {
     if (!this.state.failed) return this.props.children
     return (
-      <div className="flex flex-col items-center gap-4 p-16 text-center">
-        <p>頁面載入失敗。</p>
-        <button type="button" className="cursor-pointer underline" onClick={() => window.location.reload()}>
-          重新整理
-        </button>
-      </div>
+      <main className="demo-recovery">
+        <p role="alert">頁面載入失敗。</p>
+        <div>
+          <button type="button" onClick={() => window.location.reload()}>重新整理</button>
+          {this.props.exit}
+        </div>
+      </main>
     )
   }
 }

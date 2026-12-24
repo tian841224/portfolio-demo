@@ -1,0 +1,51 @@
+.demo-recovery {
+  min-height: min(72svh, 580px);
+  padding: 28px max(20px, 5vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #18191b;
+  background: #fff;
+  font: 500 16px/1.7 'Noto Sans TC', sans-serif;
+  text-align: center;
+}
+.demo-recovery [role='status']::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #d9d9d9;
+  border-top-color: #18191b;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: -1px;
+}
+.demo-recovery > div {
+  display: flex;
+  gap: 6px 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.demo-recovery :is(a, button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.demo-recovery :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-recovery [role='status']::before {
+    animation: demo-recovery-turn .9s linear infinite;
+  }
+  @keyframes demo-recovery-turn {
+    to { transform: rotate(1turn); }
+  }
+}
