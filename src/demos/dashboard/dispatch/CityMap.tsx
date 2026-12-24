@@ -1,5 +1,6 @@
 import { useRef, useState, useLayoutEffect, memo } from 'react'
 import { Check, Crosshair, Layers, Minus, Plus, Warehouse } from 'lucide-react'
+import { schedule, type Run } from './route'
 import { depot, drivers, routeColor, statusOf, type Task } from './work'
 
 const river = 'M252 -370 C247 87 355 48 378 167 S558 265 559 391 S790 444 628 666 S554 820 703 1030'
@@ -26,8 +27,8 @@ const Streets = memo(function Streets() {
       <defs>
         <pattern id="dx-blocks" width="145" height="91" patternUnits="userSpaceOnUse">
           <rect width="145" height="91" fill="#ebeeef" />
-          <path d="M0 0H145V91H0Z M0 39H145 M53 0V91 M89 0V39 M111 39V91 M0 66H53" stroke="#fff" strokeWidth="4" fill="none" />
-          <path d="M14 6H48V14H23V22H14Z M59 7H73V30H62Z M95 15H110V27H95Z M64 47H104V58H82V78H64Z M118 50H138V69H118Z" fill="#e2e6e7"/>
+          <path d="M0 0H145V91H0Z M0 39H145 M53 0V91 M89 0V39 M111 39V91 M0 66H53 M89 39V69H111 M74 0V18H53" stroke="#fff" strokeWidth="4" fill="none" />
+          <path d="M9 5H48V14H23V22H9Z M8 28H26V34H8Z M8 45H30V60H8Z M12 73H40V86H12Z M62 76H82V85H62Z M120 75H143V86H120Z M59 7H73V30H62Z M95 15H110V27H95Z M64 47H104V58H82V78H64Z M118 50H138V69H118Z" fill="#e2e6e7"/>
           <rect x="126" y="6" width="12" height="17" rx="3" fill="#d4e8df" />
         </pattern>
         <pattern id="dx-east" width="145" height="91" patternUnits="userSpaceOnUse" patternTransform="rotate(24) scale(.85)">
@@ -53,6 +54,9 @@ const Streets = memo(function Streets() {
         <path d={river} stroke="white" strokeWidth="78"/>
         <path d={river} stroke="#a8cce1" strokeWidth="70"/>
         <path d={river} stroke="#afd1e6" strokeWidth="62"/>
+        <path d="M18-90V214Q18 225 36 225H200V315M119-42V89H338L372 145M86 253V386M411 18L484 158L549 127M860 70V201L1124 304M469 345H506M620 355L685 420M800 435L920 297M602 404L696 507" strokeWidth="7" stroke="#fff"/>
+        <path d="M259 314H924L1058 199" stroke="#acbbc5" strokeWidth="18"/>
+        <path d="M413 295L462 228L534 197" stroke="#acbbc5" strokeWidth="14"/>
         {roads.map((d,i) => <g key={d} strokeLinejoin="round">
           <path d={d} stroke="#d3d9db" strokeWidth={i===3 ? 13 : 9} />
           <path d={d} stroke="white" strokeWidth={i===3 ? 11 : 7} />
@@ -61,6 +65,19 @@ const Streets = memo(function Streets() {
       </g>
       <g textAnchor="middle" fill="#8a9397" stroke="#f7f9fc" strokeWidth="4" paintOrder="stroke" fontSize="17" fontWeight="600">
         {districts.map(([name,x,y]) => <text x={x} y={y} key={name}>{name}</text>)}
+        <g fontSize="12" fill="#657676" fontWeight="500">
+          <text x="495" y="303">河港大橋</text>
+          <text x="742" y="282" transform="rotate(90 742 282)">濱海路</text>
+          <text x="499" y="206" transform="rotate(-23 499 206)">長安橋</text>
+          <text x="191" y="306">民生東路</text>
+          <text x="174" y="174">北城車站</text>
+          <text x="680" y="211" transform="rotate(24 680 211)">青松街</text>
+          <text x="281" y="365" transform="rotate(90 281 365)">永安路</text>
+          <text x="404" y="512">堤外步道</text>
+          <text x="329" y="125" transform="rotate(52 329 125)">廣福路</text>
+          <text x="803" y="467">東港公園</text>
+          <text x="585" y="150" transform="rotate(-24 585 150)">敦化路</text>
+        </g>
         <g fontSize="12" fill="#7a858c" fontWeight="500">
           <text x="47" y="245">中正路</text>
           <text x="80" y="107">明德路</text>
@@ -77,9 +94,9 @@ const Streets = memo(function Streets() {
   )
 })
 
-type Props = { tasks: Task[], active: Task, select: (id: number) => void }
+type Props = { tasks: Task[], active: Task, select: (id: number) => void, run: Run, preview?: number }
 
-export default function CityMap({tasks, active, select}: Props) {
+export default function CityMap({tasks, active, select, run, preview}: Props) {
   const map = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 900, h: 600 })
   const [focus, setFocus] = useState(false)
@@ -94,7 +111,7 @@ export default function CityMap({tasks, active, select}: Props) {
   }, [])
 
   const {w,h} = size
-  const scale = Math.max(.1, Math.min((w-85)/660, (h-96)/407)) * 1.36 ** zoom
+  const scale = Math.max(.1, Math.min((w-85)/660, (h-(h<225?60:96))/407)) * 1.36 ** zoom
   const cx = (zoom ? active.point[0] : 449) + pan.x
   const cy = (zoom ? active.point[1] : 300) + pan.y
   function position([x,y]: readonly number[]) {
@@ -105,12 +122,10 @@ export default function CityMap({tasks, active, select}: Props) {
     setPan({x:0,y:0})
   }
   useLayoutEffect(() => { setPan({x:0,y:0}) }, [active.id])
-  const routes = tasks.filter(t => t.id === active.id || (!focus && t.driver !== undefined && !t.receipt))
-    .sort((a,b) => Number(a.id === active.id) - Number(b.id === active.id))
-
+  const runs = drivers.map((_, i) => i === preview ? run : schedule(tasks, i))
   const vehicles = drivers.flatMap((driver, i)=>{
-    const next = routes.filter(t=>t.driver===i && !t.receipt).sort((a,b)=>a.id-b.id)[0]
-    if (!next) return []
+    const next = runs[i].stops[0]?.task
+    if (!next || next.receipt || (focus && i !== preview)) return []
     return [{driver,next}]
   })
   return <div className="dx-map" ref={map} role="region" aria-label="配送地圖">
@@ -129,15 +144,15 @@ export default function CityMap({tasks, active, select}: Props) {
       aria-hidden="true">
       <Streets/>
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {routes.filter(task=>task.id !== active.id).map(task =>
-          <path key={task.id} d={task.road} stroke={routeColor(task)} opacity=".65" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
-        )}
-        <g key={active.id}>
-          <path d={active.road} stroke="white" strokeWidth="10" vectorEffect="non-scaling-stroke"/>
-          <path d={active.road} stroke="var(--blue)" strokeWidth="6" vectorEffect="non-scaling-stroke"/>
-          {!active.receipt && <path d={active.road} stroke="white" pathLength={100} strokeDasharray="3 97" opacity=".65"
-            className="dx-direction" strokeWidth="2" vectorEffect="non-scaling-stroke"/>}
-        </g>
+        {!focus && runs.map((other,i)=>i!==preview && other.stops.map(({task,path})=>
+          <path key={task.id} d={path} stroke={drivers[i].color} opacity=".64" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+        ))}
+        {run.stops.map(({task,path})=><g key={task.id}>
+          <path d={path} stroke="white" strokeWidth="9" vectorEffect="non-scaling-stroke"/>
+          <path d={path} stroke={active.receipt?'#6e7c86':'var(--blue)'} strokeWidth={task===active?5.5:4} vectorEffect="non-scaling-stroke"/>
+          {!active.receipt&&task===active&&<path d={path} stroke="white" pathLength={100} strokeDasharray="5 95"
+            className="dx-direction" opacity=".72" strokeWidth="2" vectorEffect="non-scaling-stroke"/>}
+        </g>)}
       </g>
     </svg>
     {scale > .85 && vehicles.map(({driver,next})=>
@@ -149,22 +164,22 @@ export default function CityMap({tasks, active, select}: Props) {
     <div className="dx-hub" style={position(depot)}><Warehouse size={17}/><span>河港站</span></div>
     {tasks.map(task => {
       const {left,top}=position(task.point)
-      const shift=left<0 || left>w ? 0 : Math.min(w-68-left, Math.max(0, 68-left))
-      return <button className="dx-pin" key={task.id} aria-label={`第 ${task.id} 站，${task.customer}，${statusOf(task)}`}
+      const shift=left<0 || left>w ? 0 : Math.min(w-78-left, Math.max(0, 78-left))
+      return <button className="dx-pin" key={task.id} aria-label={`${task.id} ${task.customer}，${statusOf(task)}`}
       aria-pressed={active.id===task.id} onClick={()=>select(task.id)}
-      style={{left,top, color:active.id === task.id ? undefined : routeColor(task)}}>
+      style={{left,top, color:active.id === task.id ? undefined : run.stops.some(s=>s.task===task)?'var(--blue)':routeColor(task)}}>
       {task.receipt ? <Check size={16}/> : task.id}
-      <span className={top < 68 || (top < 124 && left < 165) ? 'dx-below' : ''}
+      <span className={top < 66 || (top < 115 && left < 144) ? 'dx-below' : ''}
         style={{marginLeft:shift}}>{task.customer}<i style={{marginLeft: -shift}}/></span>
     </button>})}
     <button className="dx-focus" aria-pressed={focus} onClick={()=>setFocus(!focus)}>
-      <Layers size={15}/>{focus ? '單站路線' : '全車隊路線'}
+      <Layers size={15}/>{focus ? '本車次路線' : '全車隊路線'}
     </button>
     <div className="dx-tools">
       <button aria-label="放大地圖" disabled={zoom===4} onClick={()=>magnify(zoom+1)}><Plus size={17}/></button>
       <button aria-label="縮小地圖" disabled={!zoom} onClick={()=>magnify(zoom-1)}><Minus size={17}/></button>
       <button aria-label="顯示全區" onClick={()=>magnify(0)}><Crosshair size={17}/></button>
     </div>
-    <div className="dx-legend"><i/> 所選路線 <Check size={13}/> 已送達</div>
+    <div className="dx-legend"><i/> 本次配送 <Check size={13}/> 已送達</div>
   </div>
 }

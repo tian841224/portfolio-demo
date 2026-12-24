@@ -15,7 +15,7 @@
 | `#/?type=booking` | 預約系統目錄，可按髮藝、影院或鐵路等產業搜尋 |
 | `#/?type=dashboard` | 後台管理目錄，可按產業篩選 |
 | `#/demos/course/hue` | 調色研究室 HUE 的互補色、類似色與明度練習，包含即時海報及課後測驗 |
-| `#/demos/dashboard/dispatch` | 渡線 Dispatch 的車隊地圖、物流派車、簽收與異常回報 |
+| `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運單、車次試排、物流派車、異常重派與簽收 |
 | `#/demos/dashboard/tide` | 泊岸旅宿 TIDE 的排房日曆、入住退房與房務管理 |
 | `#/demos/pos/cafe` | 日隅咖啡 hibi 的照片點餐、加料、內用外帶及暫存取單 |
 | `#/demos/pos/restaurant` | 澄川 SUMI 的兩層桌位圖、開桌、分桌加點及結帳 |
@@ -45,7 +45,7 @@
 
 ## 後台管理試用方式
 
-**渡線 Dispatch** 模擬物流站的午後班。從清單或地圖點選「小島花所」，按「指派司機」查看車輛負載。派車後可按「確認送達」選擇簽收方式，或回報「無人應門」讓任務退回待派車。切換「司機」可看每人分配到的站點。右上角「重設」可還原所有任務。
+**渡線 Dispatch** 模擬物流站的午後班。開啟「小島花所」託運單，按「指派司機」，比較陳奕辰和郭志遠的車次、預計到達時間和剩餘站數。確認派車後可試著回報「地址有誤」，重派給另一位司機，展開調度紀錄查看交接，再按「確認送達」記錄簽收。切換「司機車次」可看每人負責的站點。[操作與路線試排](src/demos/dashboard/dispatch/README.md)記錄了模擬時間、里程算法和介面設計。
 
 地圖與任務清單的並列方式參考 [Fleetbase Fleet-Ops](https://github.com/fleetbase/fleetbase)，路線配色與站點標籤參考 [FleetOS](https://github.com/SumanKumar5/fleet-tracking-dashboard)。街道、河道與路線均為本專案原創 SVG（`src/demos/dashboard/dispatch/CityMap.tsx`），兩張目錄圖取自模擬畫面。所有地址及車輛位置都是示意資料，不使用定位服務。
 
