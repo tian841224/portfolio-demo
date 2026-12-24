@@ -84,6 +84,14 @@ void init(string src) {
         Sample &s = tex[y * W + x];
         s.n = (a.n * (1 - u - v) + b.n * u + c.n * v).unit();
         s.p = a.p + e * u + f * v + s.n * .024f;
+        // Prevent samples in a hidden wall return from seeing the sky above
+        // an adjacent plane and pulling that light into the visible edge.
+        if (abs(s.n.x) < .03f && s.p.x > 45 && s.p.x < 354)
+          s.p.x = clamp(s.p.x, 47.03f, 351.97f);
+        if (abs(s.n.z) < .03f && s.p.z > 28 && s.p.z < 240)
+          s.p.z = clamp(s.p.z, 30.03f, 237.97f);
+        if (abs(s.n.y) < .03f && s.p.y >= 0)
+          s.p.y = clamp(s.p.y, .04f, (east ? 94.f : 85.f) - .2f);
         s.c = a.color;
         s.count = 1;
       }
@@ -144,16 +152,32 @@ struct Lamp {
 void source(vector<V> &light, int samples) {
   V sun = (east ? V{-.51, .92, -1} : V{-.61, .57, -1}).unit();
   const V warm{1, .66, .37}, soft{1, .84, .68};
-  const Lamp lamps[] = {{{82, 52, 43}, 480, 9, warm},
-                        {{119, 57, 169}, 579, 9, warm},
-                        {{east ? 275.f : 270.f, 25, 42}, 235, 5, warm},
-                        {{east ? 331.f : 307.f, 37, east ? 229.f : 166.f}, 120, 4, warm},
+  const Lamp lamps[] = {{{85, 52, 43}, 423, 9, warm},
+                        {{119, 57, 166}, 579, 9, warm},
+                        {{344, 25, 39}, 211, 5, warm},
+                        {{338, 69, 49}, 128, 8, soft},
+                        {{338, 69, 75}, 175, 8, soft},
+                        {{338, 69, 101}, 128, 8, soft},
+                        {{347, 41, 55}, 56, 5, warm},
+                        {{347, 41, 75}, 56, 5, warm},
+                        {{347, 41, 95}, 56, 5, warm},
+                        {{253, 77, 59}, 262, 5, soft},
+                        {{251, 77, 96}, 224, 5, soft},
+                        {{225, 74, 140}, 391, 4, soft},
+                        {{289, 74, 140}, 356, 4, soft},
+                        {{338, 74, 140}, 314, 4, warm},
+                        {{167, 78, 212}, 365, 6, soft},
+                        {{186, 49, 209}, 122, 5, warm},
+                        {{185, 4, 209}, 89, 4, warm},
+                        {{east ? 331.f : 307.f, 36, east ? 229.f : 169.f}, 145, 4, warm},
+                        {{341, 42, 220}, east ? 0.f : 157.f, 6, warm},
                         {{207, 61, 175}, 400, 4, soft},
-                        {{227, 77, 221}, 680, 5, soft},
+                        {{227, 77, 219}, 675, 5, soft},
                         {{92, 45, 224}, 128, 5, warm},
                         {{171, 80, 85}, 206, 3, soft},
                         {{75, 79, 203}, 161, 3, soft},
-                        {{279, 79, 202}, 344, 3, soft}};
+                        {{279, 79, 202}, east ? 352.f : 635.f, 5, soft},
+                        {{318, 75, 183}, east ? 100.f : 367.f, 5, soft}};
 #pragma omp parallel for schedule(dynamic, 256)
   for (int j = 0; j < (int)used.size(); j++) {
     int i = used[j];
@@ -164,9 +188,9 @@ void source(vector<V> &light, int samples) {
     if (cos > 0) {
       int hits = 0;
       for (int k = 0; k < samples; k++)
-        if (clear(p, sun + rng.offset() * .074f))
+        if (clear(p, sun + rng.offset() * .108f))
           hits++;
-      v = (east ? V{2.72, 2.52, 2.29} : V{3.55, 2.83, 2.17}) * (cos * hits / samples);
+      v = (east ? V{2.18, 2.11, 2.02} : V{2.85, 2.32, 1.89}) * (cos * hits / samples);
     }
     for (auto l : lamps) {
       V d = l.p - p;
@@ -176,7 +200,7 @@ void source(vector<V> &light, int samples) {
       float visible = 0;
       for (int k = 0; k < samples; k++) {
         V target = d + rng.offset() * l.r;
-        if (clear(p, target, .958f))
+        if (clear(p, target, .996f))
           visible += max(0.f, n.dot(target.unit()));
       }
       float gain = l.strength / (D + l.r * l.r * 1.4f);
@@ -305,6 +329,32 @@ int main(int argc, char **argv) {
   vector<V> light(N);
   source(light, max(1, samples / 8));
   diffuse(light, samples);
+  // Bilateral blur avoids stippled penumbrae around finite lamps. Reject
+  // neighbours on different faces or at a sharp illumination boundary.
+  vector<V> pass = light;
+  for (int step = 1; step <= 2; step++) {
+#pragma omp parallel for schedule(static)
+    for (int j = 0; j < (int)used.size(); j++) {
+      int i = used[j];
+      V energy = light[i] * 2;
+      float total = 2;
+      for (int dx = -1; dx <= 1; dx++)
+        for (int dy = -1; dy <= 1; dy++) {
+          int k = i + step * (dx + dy * W);
+          if ((dx == 0 && dy == 0) || k < 0 || k >= N || !tex[k].count || tex[i].n.dot(tex[k].n) < .88f)
+            continue;
+          V dp = tex[i].p - tex[k].p;
+          if (dp.dot(dp) > step * step * 3.f)
+            continue;
+          V diff = light[i] - light[k];
+          float w = 1.f / (1.f + diff.dot(diff) * 2.f);
+          total += w;
+          energy = energy + light[k] * w;
+        }
+      pass[i] = energy * (1.f / total);
+    }
+    light.swap(pass);
+  }
   save(name, light);
   cerr << (omp_get_wtime() - start) << " seconds\n";
 }

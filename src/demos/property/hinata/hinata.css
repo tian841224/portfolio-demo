@@ -33,12 +33,13 @@
 .hi-gallery { display: flex; flex-direction: column; min-width: 0; }
 .hi-photo { position: relative; isolation: isolate; overflow: hidden; background: #e6dfd2; touch-action: pan-y; }
 .hi-main .hi-photo { flex: 1; min-height: clamp(410px, 62svh, 720px); }
+.hi-film { position:absolute;inset:0;display:block;background-size:cover;background-position:center }
 .hi-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; max-width: none; }
-.hi-photo button {
+.hi-photo > button {
   position: absolute; top: 22px; right: 22px; width: 42px; height: 42px;
-  justify-content: center; background: #20170666; color: white; border-radius: 50%;
+  justify-content: center; background: #2017068a; color: white; border-radius: 50%;
 }
-.hi-photo button:hover { background: #201706aa; }
+.hi-photo > button:hover { background: #201706aa; }
 .hi-gallery figcaption { justify-content: space-between; gap: 12px; padding-top: 20px; }
 .hi-gallery figcaption > div:first-child { gap: 18px; }
 .hi-gallery figcaption strong { white-space: nowrap; font: 500 20px/1.5 var(--serif); letter-spacing: .09em; }
@@ -117,8 +118,9 @@ body:has(.hi-panel[open]) { overflow: hidden; }
 .hi-zoom .hi-photo { aspect-ratio: 1.5; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hi-photo img { animation: hinata-photo .45s ease; }
-  @keyframes hinata-photo { from { opacity: .45; } }
+  .hi-photo img { opacity:0 }
+  .hi-photo img.hi-loaded { opacity:1;animation: hinata-photo .32s ease; }
+  @keyframes hinata-photo { from { opacity: 0; } }
   .hinata button { transition: color .18s, background-color .18s, border-color .18s; }
 }
 @media (max-width: 1050px) {
@@ -143,7 +145,7 @@ body:has(.hi-panel[open]) { overflow: hidden; }
   .hi-head nav button { font-size: 13px; gap: 5px; letter-spacing: 0; }
   .hi-main { display: flex; flex-direction: column; gap: 18px; }
   .hi-main .hi-photo { min-height: unset; flex: none; aspect-ratio: 1.38; }
-  .hi-photo button { top: 10px; right: 10px; }
+  .hi-photo > button { top: 10px; right: 10px; }
   .hi-gallery figcaption { padding-top: 10px; }
   .hi-gallery figcaption span { font-size: 12px; }
   .hi-gallery figcaption button { width: 36px; }

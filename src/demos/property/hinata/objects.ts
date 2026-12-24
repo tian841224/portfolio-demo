@@ -1,3 +1,4 @@
+import { dining } from './dimensions'
 import * as T from 'three'
 import { Atelier, brass, ink, paper } from './atelier'
 import { books } from './details'
@@ -95,21 +96,20 @@ export function cooking(a: Atelier) {
     box(66.72, y, z, 0.23, 2.64, 3.3, y === 48 ? 0x9f6256 : 0x496257, 'plain', 0, [0.154, 0, 0])
     a.ball(66.93, y + 2.21, z, 0.31, 0.48, 0.48, y === 52 ? 0xb74c34 : 0x674b36)
   }
-  for (const x of [107, 131])
-    for (const z of [163, 177]) {
-      const dir = z > 169 ? 1 : -1
-      for (const sign of [-1, 1]) {
-        a.rod(
-          [x - 5 + sign * 0.35, 26.18, z - 3.35 * dir],
-          [x - 5 + sign * 0.21, 26.18, z + 3.6 * dir],
-          0.087,
-          0x4b3724,
-          0.14,
-          'wood',
-        )
-      }
-      box(x - 5, 26.12, z - 1.24 * dir, 2, 0.31, 0.86, 0x98967f, 'plain', 0.09)
+  for (const { x, back: dir } of dining.chairs) {
+    const z = 166 + dir * 6.25
+    for (const sign of [-1, 1]) {
+      a.rod(
+        [x - 5 + sign * 0.35, 26.18, z - 3.35 * dir],
+        [x - 5 + sign * 0.21, 26.18, z + 3.6 * dir],
+        0.087,
+        0x4b3724,
+        0.14,
+        'wood',
+      )
     }
+    box(x - 5, 26.12, z - 1.24 * dir, 2, 0.31, 0.86, 0x98967f, 'plain', 0.09)
+  }
 }
 
 export function bathroom(a: Atelier) {
@@ -129,12 +129,14 @@ export function bathroom(a: Atelier) {
   box(216, 17.8, 175, 1, 1.51, 7, chrome, 'metal', 0.31)
   a.rod([238, 1.06, 228], [238, 1.2, 228], 2.25, chrome, 2.25, 'metal', 24)
   for (let i = -1; i <= 1; i++) box(238, 1.26, 228 + i, 2.9, 0.12, 0.22, ink)
-  a.rod([234, 45, 234], [252, 45, 234], 0.31, chrome, 0.31, 'metal')
-  box(245, 37, 233.45, 9.1, 16.73, 0.91, 0x77877a, 'cloth', 0.32)
-  box(246, 32, 232.89, 6.2, 0.3, 0.21, paper)
+  // Towel rail opposite the basin, outside the splash zone.
+  a.rod([251.4, 43, 169], [251.4, 43, 191], 0.31, chrome, 0.31, 'metal')
+  for (const z of [169, 191]) a.rod([251.4, 43, z], [254, 43, z], 0.48, chrome, 0.48, 'metal')
+  box(250.86, 35.17, 178, 1.21, 16.73, 11.91, 0x77877a, 'cloth', 0.32)
+  box(250.21, 28.14, 178, 0.24, 0.3, 11.7, paper)
   box(228, 0.83, 185, 16, 0.53, 21, 0xada795, 'cloth', 0.2)
   for (const x of [221, 222, 234, 235]) box(x, 1.16, 185, 0.46, 0.15, 20, paper)
-  a.rod([248, 26.93, 195], [248, 27.42, 195], 1.08, chrome, 1.08, 'metal')
+  a.rod([204, 26.93, 198], [204, 27.42, 198], 1.08, chrome, 1.08, 'metal')
   box(237, 48, 237, 2.17, 1.67, 1.32, chrome, 'metal', 0.3)
 }
 

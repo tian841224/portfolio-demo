@@ -33,6 +33,20 @@ export class Atelier {
     this.height = east ? 94 : 85
   }
 
+  // Author recurring furniture in local coordinates. Apply its real footprint
+  // to every surface before collecting geometry for lighting and rendering.
+  place(origin: Point, yaw: number, scale: Point, build: () => void) {
+    const first = new Map([...this.groups].map(([name, list]) => [name, list.length]))
+    build()
+    for (const [name, list] of this.groups) {
+      for (let i = first.get(name) ?? 0; i < list.length; i++)
+        list[i]
+          .scale(...scale)
+          .rotateY(yaw)
+          .translate(...origin)
+    }
+  }
+
   random() {
     this.seed = (1664525 * this.seed + 1013904223) >>> 0
     return this.seed / 4294967296
@@ -196,9 +210,9 @@ export class Atelier {
 
     const mirror = new Reflector(new T.CircleGeometry(11.36, 48), {
       color: 0xb4b9b8,
-      textureWidth: 416,
-      textureHeight: 416,
-      multisample: 0,
+      textureWidth: 480,
+      textureHeight: 480,
+      multisample: 4,
     })
     mirror.getRenderTarget().texture.type = T.UnsignedByteType
     mirror.rotation.y = Math.PI / 2

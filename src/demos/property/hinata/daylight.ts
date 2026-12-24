@@ -26,7 +26,7 @@ export function finishMaterial(
     vertexColors: true,
     transparent,
     depthWrite: !transparent,
-    side: key === 'leaf' || transparent ? T.DoubleSide : T.FrontSide,
+    side: key === 'leaf' || key === 'cloth' || transparent ? T.DoubleSide : T.FrontSide,
     uniforms: {
       surface: { value: map },
       irradiance: { value: light },
@@ -60,12 +60,12 @@ export function finishMaterial(
         float t=(28.-p.z)/min(-.02,r.z);
         vec2 xy=p.xy+r.xy*t;
         float dist=2.+grit*t*.43;
-        float k=(pane(xy,vec2(128,43),vec2(35,39),dist)+pane(xy,vec2(297,53),vec2(33,31),dist))*step(r.z,-.02);
+        float k=(pane(xy,vec2(128,43),vec2(35,39),dist)+pane(xy,vec2(285,55),vec2(35,28),dist))*step(r.z,-.02);
         t=(45.-p.x)/min(-.02,r.x);
         vec2 zy=p.zy+r.zy*t;
-        k+=pane(zy,vec2(90,43),vec2(41,39),2.+grit*t*.43)*step(r.x,-.02)*step(p.x,211.);
+        k+=pane(zy,vec2(90,58),vec2(41,25),2.+grit*t*.43)*step(r.x,-.02)*step(p.x,211.);
         t=(354.-p.x)/max(.02,r.x);zy=p.zy+r.zy*t;
-        k+=pane(zy,vec2(80,53),vec2(30,31),2.+grit*t*.43)*step(.02,r.x)*step(211.,p.x);
+        k+=pane(zy,vec2(198,58),vec2(27,25),2.+grit*t*.43)*step(.02,r.x)*step(258.,p.x)*step(160.,p.z);
         return vec3(.065,.057,.048)+vec3(1.65,1.81,2.)*min(1.,k);
       }
       vec3 finish(vec3 c){
@@ -101,6 +101,13 @@ export function finishMaterial(
         vec3 env=reflection(R,gloss);
         vec3 spec=env*(.046+.91*edge)*pow(1.-gloss,1.5)*smoothstep(.02,.56,diffuse.g);
         vec3 rgb=base*diffuse+spec;
+        // Suppress sky bleed along floor and wall UV borders. Surface normals
+        // exclude their own support plane from the contact falloff.
+        vec3 dist=min(p-vec3(47.,0.,30.),vec3(352.,${east ? 94 : 85}.,238.)-p);
+        dist += abs(N)*5.;
+        float corner=min(dist.x,min(dist.y,dist.z));
+        float seam=.74+.26*smoothstep(.01,1.54,corner);
+        rgb*=seam;
         #ifdef METAL
           rgb=base*(env*.78+diffuse*.24);
         #elif defined(CLOTH)

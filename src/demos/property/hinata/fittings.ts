@@ -47,6 +47,7 @@ export function finishing(a: Atelier) {
   const box = a.box.bind(a)
   const h = a.height
   airUnit(a, 187.5, 34)
+  a.place([303, 0, 119], Math.PI, [0.92, 0.93, 0.92], () => airUnit(a, 0, 4.1))
   // Dropped perimeter beams, a curtain pocket, shadow lines and recessed air vents.
   for (const [left, right] of [
     [47, 210],
@@ -76,7 +77,7 @@ export function finishing(a: Atelier) {
     [184, 11, 30],
     [202, 40, 30],
     [96, 36, 238],
-    [247, 12, 30],
+    [244, 12, 30],
     [302, 32, 238],
     [346, 34, 238],
   ]) {

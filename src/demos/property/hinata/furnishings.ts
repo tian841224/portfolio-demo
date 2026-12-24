@@ -1,3 +1,5 @@
+import { centre, dining, fixtures, type Rect } from './dimensions'
+import { headboard, closetDoors } from './resident'
 import { bathroom, cooking, livingDetails, study } from './objects'
 import * as T from 'three'
 import { Atelier, brass, ink, paper, taupe, type Point } from './atelier'
@@ -88,17 +90,19 @@ export function living(a: Atelier) {
   // Flat woven rug and a three-piece low modular sofa.
   box(110, 0.37, 96, 77, 0.69, 91, 0xf8edde, 'cloth', 0.2)
   for (const x of [73, 74, 146, 147]) box(x, 0.744, 96, 0.31, 0.07, 89, 0xad8759)
-  box(63, 1.6, 86, 21, 2.4, 77, 0x947459, 'wood')
-  box(64, 6.1, 86, 27, 8.5, 85, sofa, 'cloth', 2)
-  box(53.5, 17.5, 86, 8, 21, 83, sofa, 'cloth', 3)
-  for (const z of [46, 126]) box(64, 14, z, 27, 13, 6.6, sofa, 'cloth', 2.1)
-  for (const z of [61.5, 86, 110.5]) {
-    box(66, 11.5, z, 22.8, 6.7, 24.3, sofa, 'cloth', 2.5)
-    cushion(a, 58.9, 22, z, 9.1, 20.4, 26.5, sofa, 0.19)
-  }
-  cushion(a, 63, 20, 109, 7.8, 15.7, 17, a.east ? 0xbb7649 : 0xc89865, 0.4)
-  cushion(a, 64, 21, 64, 8.1, 16.4, 17, a.east ? 0xe9d4ac : 0xffedd3, 0.26)
-  throwCloth(a, 63.7, 15.9, 84, 17.6, 14.6, 11, a.east ? 0xaf936f : 0xbaa990)
+  a.place([3.5, 0, 0], 0, [1, 1, 1], () => {
+    box(63, 1.6, 86, 21, 2.4, 77, 0x947459, 'wood')
+    box(64, 6.1, 86, 27, 8.5, 85, sofa, 'cloth', 2)
+    box(53.5, 17.5, 86, 8, 21, 83, sofa, 'cloth', 3)
+    for (const z of [46, 126]) box(64, 14, z, 27, 13, 6.6, sofa, 'cloth', 2.1)
+    for (const z of [61.5, 86, 110.5]) {
+      box(66, 11.5, z, 22.8, 6.7, 24.3, sofa, 'cloth', 2.5)
+      cushion(a, 58.9, 22, z, 9.1, 20.4, 26.5, sofa, 0.19)
+    }
+    cushion(a, 63, 20, 109, 7.8, 15.7, 17, a.east ? 0xbb7649 : 0xc89865, 0.4)
+    cushion(a, 64, 21, 64, 8.1, 16.4, 17, a.east ? 0xe9d4ac : 0xffedd3, 0.26)
+    throwCloth(a, 63.7, 15.9, 84, 17.6, 14.6, 11, a.east ? 0xaf936f : 0xbaa990)
+  })
   box(106, 13.9, 91, 30, 2.4, 50, dark, 'wood', 1.1)
   for (const x of [95, 117])
     for (const z of [71, 111]) {
@@ -107,22 +111,25 @@ export function living(a: Atelier) {
   books(a, 108, 15.1, 105, 2, false)
   livingDetails(a)
   foliage(a, 102, 15, 82, 21, true)
-  lantern(a, 82, 52, 43, 9)
+  lantern(a, 85, 52, 43, 9)
   foliage(a, 168, 0, 48, 54)
   foliage(a, 29, 0, 91, 37)
   foliage(a, 29, 0, 74, 21)
   // Suspended oak media unit, framed artwork and ceramics.
-  box(201, 9, 90, 18, 13, 74, dark, 'wood', 0.5)
-  for (const z of [62.4, 80.8, 99.2, 117.6]) box(191.8, 9.8, z, 0.7, 10.5, 18, 0xfffcf1, 'wood', 0.22)
-  box(208.9, 42, 90, 1.9, 36, 54, dark, 'wood', 0.4)
-  box(207.8, 42, 90, 0.45, 34.2, 52, 0xf8eedf, 'stone')
-  a.ball(207.35, 47, 82, 0.15, 7, 7, 0xc97856)
-  a.ball(207.27, 39, 98, 0.19, 10, 9, 0x737e68)
-  box(206.99, 34, 90, 0.15, 0.5, 39, 0x9c7951)
-  box(208.22, 53, 79, 0.82, 0.76, 4.5, brass)
-  foliage(a, 199, 15.5, 62, 22)
-  bowl(a, 198, 15.6, 115, 4.6, 0xaba590)
-  books(a, 197, 15.6, 104, 2, false)
+  const media = centre(fixtures.east.media)
+  box(media.x, 9, media.z, media.w, 13, media.d, dark, 'wood', 0.5)
+  for (const z of [54, 70, 86, 102]) box(193.2, 9.8, z, 0.7, 10.5, 15.8, 0xfffcf1, 'wood', 0.22)
+  a.place([0, 0, -10], 0, [1, 1, 1], () => {
+    box(208.9, 42, 90, 1.9, 36, 54, dark, 'wood', 0.4)
+    box(207.8, 42, 90, 0.45, 34.2, 52, 0xf8eedf, 'stone')
+    a.ball(207.35, 47, 82, 0.15, 7, 7, 0xc97856)
+    a.ball(207.27, 39, 98, 0.19, 10, 9, 0x737e68)
+    box(206.99, 34, 90, 0.15, 0.5, 39, 0x9c7951)
+    box(208.22, 53, 79, 0.82, 0.76, 4.5, brass)
+  })
+  foliage(a, 199, 15.5, 55, 22)
+  bowl(a, 198, 15.6, 104, 4.6, 0xaba590)
+  books(a, 197, 15.6, 69, 2, false)
 }
 
 function table(a: Atelier, x: number, z: number, w: number, d: number, y: number) {
@@ -139,25 +146,24 @@ function table(a: Atelier, x: number, z: number, w: number, d: number, y: number
 }
 export function kitchen(a: Atelier) {
   const box = a.box.bind(a)
-  table(a, 119, 170, 50, 26, 26)
-  for (const x of [107, 131]) {
-    chair(a, x, 155, -1)
-    chair(a, x, 184, 1)
-    for (const z of [163, 177]) {
-      a.rod([x, 26.01, z], [x, 26.55, z], 3.45, paper, 4.04, 'stone', 32)
-      bowl(a, x + 6, 26.1, z, 1.49, 0xbab0a1)
-    }
+  const top = centre(dining.top)
+  table(a, top.x, top.z, top.w, top.d, 26)
+  for (const { x, z, back } of dining.chairs) {
+    chair(a, x, z, back)
+    const setting = top.z + back * 6.25
+    a.rod([x, 26.01, setting], [x, 26.55, setting], 3.45, paper, 4.04, 'stone', 32)
+    bowl(a, x + 6, 26.1, setting, 1.49, 0xbab0a1)
   }
-  foliage(a, 115, 26, 170, 17, true)
-  bowl(a, 125, 26, 170, 3.91, paper)
+  foliage(a, 115, 26, 166, 17, true)
+  bowl(a, 125, 26, 166, 3.91, paper)
   for (const [x, z] of [
-    [123.6, 169],
-    [126, 169],
-    [125, 171],
-    [125, 169],
+    [123.6, 165],
+    [126, 165],
+    [125, 167],
+    [125, 165],
   ])
-    a.ball(x, z === 171 ? 29 : 30, z, 1.61, 1.43, 1.5, 0xffba28)
-  lantern(a, 119, 57, 169, 9, true)
+    a.ball(x, z === 167 ? 29 : 30, z, 1.61, 1.43, 1.5, 0xffba28)
+  lantern(a, 119, 57, 166, 9, true)
   cooking(a)
   // Continuous L kitchen with porcelain worktop, hob, inset sink and backsplash.
   box(56, 14, 196, 18, 28, 78, 0xc4ac8b, 'wood')
@@ -250,17 +256,19 @@ function bed(a: Atelier, x: number, z: number, single: boolean) {
     p.setXYZ(
       i,
       x + 64 + u * 19 + Math.sin(v * 0.31) * 0.51,
-      22.2 - drape + wrinkle * 0.77,
-      z + v + Math.sign(v) * (drape ? 3.6 - drape + wrinkle : 0),
+      21.63 - drape * 1.08 + wrinkle * 0.62,
+      z + v + Math.sign(v) * (Math.min(1, drape / 4) * (3.54 + wrinkle) - drape),
     )
   }
   runner.computeVertexNormals()
   a.add(runner, blanket, 'cloth', 2, [[19, width + 25]])
-  if (!single) {
-    box(x + 7.5, 7, 42, 15, 14, 16, paper, 'wood', 0.32)
-    box(x + 15.4, 10, 42, 1, 6, 15.8, 0xe5d9bf, 'wood')
-    lantern(a, x + 8, 25, 42, 5.6)
-  }
+}
+function placedBed(a: Atelier, area: Rect, single: boolean) {
+  const { z, w, d } = centre(area)
+  a.place([area[2], 0, z], Math.PI, [w / 83, a.east ? 1 : 0.92, d / (single ? 42 : 66)], () =>
+    bed(a, 0, 0, single),
+  )
+  headboard(a, area, single)
 }
 
 function shelf(a: Atelier, x: number, z: number, width: number) {
@@ -299,34 +307,20 @@ function taskLamp(a: Atelier, x: number, y: number, z: number) {
 
 export function bedrooms(a: Atelier) {
   const box = a.box.bind(a)
-  // Sliding doors keep an 82–90 cm clear aisle behind the freestanding headboard.
-  const end = a.east ? 267 : 262
-  bed(a, end, 85, false)
-  box(225, a.height / 2, 67, 21, a.height, 74, 0xa59377, 'wood')
-  for (const [z, x] of [
-    [49, 236],
-    [85, 235.4],
-  ]) {
-    box(x, a.height / 2, z, 1, a.height - 1.7, 36.3, 0xf8f5eb, 'stone', 0.18)
-    for (const side of [-1, 1])
-      box(x + 0.55, a.height / 2, z + side * 17.6, 0.5, a.height - 1.7, 0.75, 0xb89c78, 'wood')
-    box(x + 0.51, 32, z + 14.2, 0.32, 11, 1, 0x695948, 'metal', 0.1)
-  }
-  box(236.2, 0.7, 67, 1, 1.4, 74, 0x786553, 'wood')
-  box(236.2, a.height - 0.7, 67, 1, 1.4, 74, 0x786553, 'wood')
-  box(end + 0.16, 17.9, 84, 1.73, 35.2, 72, 0xd5c1a8, 'wood', 0.52)
-  box(end + 1, 35.62, 84, 4.45, 0.87, 72.3, 0xc5ac95, 'wood', 0.28)
-  books(a, end + 1.1, 36, 65, 3, true, true)
-  for (let i = 0; i < 7; i++) box(end - 0.22, 19, 108 + i, 1.41, 32, 0.39, 0xc3ab91, 'wood')
+  const f = fixtures[a.east ? 'east' : 'west']
+  placedBed(a, f.master, false)
+  closetDoors(a, f.closet)
+  const desk = centre(f.desk)
+  table(a, desk.x, desk.z, desk.w, desk.d, a.east ? 26 : 25)
+  chair(a, f.chair.x, f.chair.z, f.chair.back)
   if (a.east) {
-    table(a, 311, 226, 78, 20, 26)
-    chair(a, 315, 208, -1)
     books(a, 290, 26, 226, 4, false)
     taskLamp(a, 335, 26, 229)
     foliage(a, 280, 26, 226, 23, true)
     bowl(a, 325, 26, 226, 1.8, paper)
     study(a)
-    shelf(a, 351, 185, 42)
+    const rack = centre(f.shelf)
+    a.place([rack.x, 0, 161.5], Math.PI / 2, [1, 1, 1], () => shelf(a, 0, 0, rack.w - 1))
     for (const y of [56, 72]) {
       box(301, y, 232, 55, 1, 10, 0xe9d5bd, 'wood')
       books(a, 282, y + 0.55, 233, 14, false, true)
@@ -334,15 +328,13 @@ export function bedrooms(a: Atelier) {
       books(a, 319, y + 0.55, 231, 3, false)
     }
   } else {
-    bed(a, 266, 213, true)
-    table(a, 327, 167, 46, 15, 25)
-    chair(a, 325, 177, 1)
-    books(a, 339, 25, 167, 3, false)
-    taskLamp(a, 311, 25, 166)
+    placedBed(a, f.secondary, true)
+    books(a, 339, 25, 168, 3, false)
+    taskLamp(a, 311, 25, 169)
     for (const y of [48, 62, 76]) {
-      box(326, y, 162, 50, 1.1, 10, paper, 'wood')
-      books(a, 305, y + 0.55, 162, 16, false, true)
-      bowl(a, 337, y + 0.55, 162, 3, taupe)
+      box(326, y, 166, 50, 1.1, 10, paper, 'wood')
+      books(a, 305, y + 0.55, 166, 16, false, true)
+      bowl(a, 337, y + 0.55, 166, 3, taupe)
     }
   }
 }
@@ -353,9 +345,9 @@ export function bath(a: Atelier) {
   for (let x = 204.5; x < 254; x += 9) {
     for (let z = 161.5; z < 238; z += 9) box(x, 0.26, z, 8.92, 0.54, 8.92, 0xd0c9bd, 'stone')
   }
-  for (let z = 162; z < 238; z += 10) {
-    for (let y = 5; y < a.height; y += 10) box(253.85, y, z, 0.4, 9.95, 9.93, 0xf8f3e7, 'stone')
-  }
+  // Continuous microcement side wall avoids specular pinholes in the mirror.
+  box(253.8, a.height * 0.5, 199.5, 0.47, a.height, 77, 0xf2efe8, 'stone')
+  for (const y of [22, 43, 64]) box(253.55, y, 199.5, 0.12, 0.07, 77, 0xcdc9be, 'stone')
   box(208.5, 17.5, 175, 16.5, 21, 22, 0xe5dbcf, 'wood')
   box(208.5, 28.5, 175, 17, 1, 22.5, paper, 'stone')
   for (const y of [12.5, 22.9]) box(217, y, 175, 1, 10, 21.7, 0xffefdf, 'wood')
@@ -366,15 +358,48 @@ export function bath(a: Atelier) {
   a.rod([200, 51, 175], [201, 51, 175], 12, brass, 12, 'plain', 36)
   a.rod([201, 51, 175], [201.5, 51, 175], 11.5, 0xdcd8cf, 11.5, 'plain', 36)
   box(202, 66, 175, 1.6, 1.6, 21, 0xffecae, 'lit')
-  box(250, 13.5, 195, 6, 27, 12, 0xfffcf6, 'plain', 0.8)
-  a.ball(242, 10, 195, 8.6, 5.8, 6, 0xfffcf6)
-  a.ball(241, 15.5, 195, 8.3, 1.11, 6.25, 0xfffdf7)
-  a.rod([242, 1, 195], [242, 9, 195], 5.3, 0xfffcf6)
+  // Short-projection toilet and vanity share one service wall.
+  box(204, 13.5, 198, 7, 27, 12, 0xfffcf6, 'plain', 0.8)
+  a.ball(213, 10, 198, 9.16, 5.8, 6, 0xfffcf6)
+  a.ball(213, 15.5, 198, 9.03, 1.11, 6.25, 0xfffdf7)
+  a.rod([213, 1, 198], [213, 9, 198], 5.3, 0xfffcf6)
+  a.rod([200, 25, 189.5], [204, 25, 189.5], 0.41, brass, 0.41, 'metal')
+  a.rod([204, 25, 187.7], [204, 25, 191.7], 1.39, paper, 1.39, 'cloth', 24)
   box(227, 1.1, 210, 54, 1.2, 1.5, taupe, 'stone')
-  a.rod([212, 30, 236], [212, 73, 236], 0.44, brass)
-  a.rod([212, 73, 236], [212, 73, 223], 0.44, brass)
-  a.rod([212, 71, 223], [212, 73, 223], 4.8, ink, 2.4, 'plain', 28)
-  box(212, 33, 236, 9, 2, 3, ink)
+  const chrome = 0xe2ded3
+  // Rain head and sliding handset with a gravity-hung steel hose.
+  const y = a.east ? 69 : 64
+  a.rod([212, 33, 236], [212, y, 236], 0.44, chrome, 0.44, 'metal')
+  a.rod([212, y, 236], [212, y, 223], 0.44, chrome, 0.44, 'metal')
+  a.rod([212, y - 1.1, 223], [212, y, 223], 4.46, ink, 2.4, 'plain', 32)
+  a.rod([212, y - 1.29, 223], [212, y - 1.09, 223], 4.37, chrome, 4.37, 'metal', 32)
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 10; j++) {
+      const az = j * 0.628 + i
+      const x = 212 + (i + 1) * 1.21 * Math.sin(az),
+        z = 223 + (i + 1) * 1.21 * Math.cos(az)
+      a.rod([x, y - 1.39, z], [x, y - 1.24, z], 0.106, ink)
+    }
+  }
+  a.rod([206, 34.5, 235], [218, 34.5, 235], 1.07, chrome, 1.07, 'metal', 24)
+  for (const x of [208, 216]) a.rod([x, 34.5, 238], [x, 34.5, 235], 0.91, chrome, 0.91, 'metal')
+  a.rod([212, 33.89, 235], [212, 33.89, 229.3], 0.68, chrome, 0.71, 'metal')
+  a.rod([212, 33.89, 229.3], [212, 32.8, 229.3], 0.66, chrome, 0.66, 'metal')
+  a.rod([212, 51, 236], [216, 51, 234], 0.39, brass, 0.47, 'metal')
+  a.rod([216, 45, 234], [217.6, 55, 233], 0.56, chrome, 0.99, 'metal')
+  a.rod([217.6, 55, 233.5], [217.6, 55, 232.4], 1.9, chrome, 2.26, 'metal', 24)
+  a.rod([217.6, 55, 232.4], [217.6, 55, 232.1], 1.83, ink, 1.83, 'plain', 24)
+  const path = new T.CatmullRomCurve3(
+    [
+      [216, 45, 234],
+      [217.5, 35, 232],
+      [216, 19, 231],
+      [211, 15, 231],
+      [206.8, 19, 231],
+      [207, 33.9, 235],
+    ].map((p) => new T.Vector3(...p)),
+  )
+  a.add(new T.TubeGeometry(path, 42, 0.29, 8, false), chrome, 'metal', 1, [[51, 2]])
   box(245, 33, 234, 15, 1, 8, 0xcfbc97, 'stone')
   for (const x of [241, 246, 250]) {
     a.rod([x, 33, 234], [x, 40, 234], 1.35, x === 246 ? 0x79978e : 0xaf8856)
