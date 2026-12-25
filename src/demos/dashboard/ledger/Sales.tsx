@@ -1,5 +1,8 @@
 import {
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
+  ArrowUpDown,
   CalendarDays,
   Check,
   ChevronRight,
@@ -55,12 +58,79 @@ export function rows(w: Pick<Workspace, 'params' | 'data' | 'day'>) {
       matches(params.get('q') || '', d.id, d.title, d.owner, findClient(data, d).name, d.brief),
   )
   const sort = params.get('sort')
-  if (sort === '金額') list.sort((a, b) => income(b) - income(a))
+  const direction = params.get('reverse') === '1' ? -1 : 1
+  if (sort === '金額') list.sort((a, b) => direction * (income(b) - income(a)))
   if (sort === '日期') list.sort((a, b) => a.close.localeCompare(b.close))
   if (sort === '跟進')
-    list.sort((a, b) => (nextTask(a)?.due || 'z').localeCompare(nextTask(b)?.due || 'z'))
+    list.sort((a, b) => {
+      const left = nextTask(a)?.due,
+        right = nextTask(b)?.due
+      if (!left || !right) return Number(!left) - Number(!right)
+      return direction * left.localeCompare(right)
+    })
   return list
 }
+
+const sortOptions = [
+  { key: '跟進', label: '下次跟進', normal: '由早到晚', reversed: '由晚到早' },
+  { key: '金額', label: '未稅金額', normal: '由大到小', reversed: '由小到大' },
+]
+function SortHeader({ params, patch }: Pick<Workspace, 'params' | 'patch'>) {
+  const current = sortOptions.find((field) => field.key === params.get('sort'))
+  const reversed = params.get('reverse') === '1'
+  const direction = reversed ? current?.reversed : current?.normal
+  const next = reversed ? '再按還原' : '再按反向'
+  return (
+    <div className="ld-table-head" role="group" aria-label="商機清單排序">
+      <div>
+        <span className="ld-column">客戶與商機</span>
+        {!current && <span className="ld-mobile-sort">排序</span>}
+        <span className="ld-sort-note" role="status">
+          {current && (
+            <>
+              <span className="sr-only">{current.label}</span>
+              {direction}
+              <span>{next}</span>
+            </>
+          )}
+        </span>
+      </div>
+      <span className="ld-column">階段</span>
+      {sortOptions.map((field) => {
+        const active = field === current
+        const Icon = !active ? ArrowUpDown : (field.key === '跟進') !== reversed ? ArrowUp : ArrowDown
+        return (
+          <button
+            key={field.key}
+            type="button"
+            aria-pressed={active}
+            aria-controls="ld-leads"
+            title={active ? direction + '，' + next : '依' + field.label + field.normal + '排序'}
+            onClick={(event) => {
+              // 捲到清單中段再排序時，讓第一筆落在固定欄頭下方。
+              const list = document.getElementById('ld-leads')
+              if (
+                list &&
+                list.getBoundingClientRect().top <
+                  event.currentTarget.getBoundingClientRect().bottom - 1
+              ) {
+                list.scrollIntoView({ block: 'start' })
+              }
+              patch({
+                sort: active && reversed ? '' : field.key,
+                reverse: active && !reversed ? '1' : '',
+              })
+            }}
+          >
+            {field.label}
+            <Icon size={15} aria-hidden="true" />
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 function Opportunity({ w, d }: { w: Workspace; d: Deal }) {
   const { data, go, show, day, patch, params } = w
   const q = latest(d),
@@ -245,7 +315,6 @@ function Board({ w, list }: { w: Workspace; list: Deal[] }) {
 
 export function Pipeline({ w }: { w: Workspace }) {
   const { patch, params, deal, show, day, data } = w
-  const sort = params.get('sort')
   const board = params.get('board') === '1'
   const list = rows(w)
   const first = deal || list[0]
@@ -335,17 +404,8 @@ export function Pipeline({ w }: { w: Workspace }) {
           <Board w={w} list={list} />
         ) : (
           <>
-            <div className="ld-table-head">
-              <span>客戶與商機</span>
-              <span>階段</span>
-              <button onClick={() => patch({ sort: sort === '跟進' ? '' : '跟進' })}>
-                下次跟進{sort === '跟進' ? ' ↑' : ''}
-              </button>
-              <button onClick={() => patch({ sort: sort === '金額' ? '' : '金額' })}>
-                未稅金額{sort === '金額' ? ' ↓' : ''}
-              </button>
-            </div>
-            <div className="ld-leads">
+            <SortHeader params={params} patch={patch} />
+            <div id="ld-leads" className="ld-leads">
               {list.map((d) => {
                 const t = nextTask(d)
                 const client = findClient(data, d)

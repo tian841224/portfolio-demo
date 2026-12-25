@@ -17,3 +17,9 @@
 ## 版面與驗收
 
 以工作室的裝訂樣本冊為視覺參考，欄首定位線、自繪企業記號、黑色細字和少量磚紅標示，搭配紙張與檔案頁籤。待處理動作隨案件階段改變。完整流程要涵蓋新增、跟進、退回、修訂、過期、列印、簽回、訂單、未成交和重開，另驗證直接連結、手機操作、重新整理後狀態及重設。上述網路畫面與文件只供研究，不引入任何外部圖片。
+
+## 商機清單排序
+
+對照 [Odoo 清單表頭](https://github.com/odoo/odoo/blob/19.0/addons/web/static/src/views/list/list_renderer.xml)和[方向圖示](https://github.com/odoo/odoo/blob/19.0/addons/web/static/src/views/list/list_renderer.js)，整欄表頭都能操作，選擇後圖示反映目前方向。[Frappe CRM 行動版](https://github.com/frappe/crm/blob/develop/frontend/src/components/ListViews/phone/PhoneSortSheet.vue)將欄位和方向保留給手機使用者。格尺只有兩個常用排序，在小螢幕改用精簡的雙按鈕列，指示目前順序及再按時的結果。參考 [W3C 可排序表格操作](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)，用原生按鈕覆蓋整個欄頭，圖示與文字共用焦點。這裡的商機是整列可選清單，排序採具名按鈕群組、按下狀態及即時文字回饋。
+
+跟進優先處理最早到期的工作，沒有安排的案件兩種方向都排最後。金額預設先看大案。再按同一欄反向，第三次還原原清單順序。網址的 `sort` 保留既有欄位，`reverse=1` 表示反向。切換排序不清除篩選與已選商機。
