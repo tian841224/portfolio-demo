@@ -3,7 +3,7 @@ import { useLocation, useSearchParams } from 'react-router'
 import { ClipboardList, Map, PackageCheck, Plus, RotateCcw, Truck, X } from 'lucide-react'
 import { type Command, type Tools, type View, post } from './manifest'
 import { drivers, eventsOf, openTasks, sample, type Task, waybill } from './work'
-import { schedule } from './route'
+import { lastStop, schedule } from './route'
 import { WaybillForm, Dialog, ResultForm, History, Ledger } from './Ledger'
 import { Board, Driver } from './Board'
 import './dispatch.css'
@@ -17,8 +17,11 @@ const pages = [
 type Popup = { name: Parameters<Tools['show']>[0] | 'reset'; id?: number }
 
 function driverFocus(tasks: Task[], driver: number) {
-  const next = schedule(tasks, driver).stops[0]
-  if (next) return next.task
+  const run = schedule(tasks, driver)
+  if (run.returningNow) return run.returns[0] ?? run.back?.anchor
+  if (run.stops[0]) return run.stops[0].task
+  const returned = lastStop(tasks, driver).anchor
+  if (returned?.driver === undefined && returned?.exception) return returned
   return tasks
     .filter((t) => t.driver === driver && t.receipt)
     .sort((a, b) => eventsOf(b).at(-1)!.at - eventsOf(a).at(-1)!.at)[0]
@@ -64,7 +67,7 @@ export default function Dispatch() {
   const driver = Number(params.get('driver') ?? candidate.driver ?? 0)
   const van = drivers[driver] ? driver : 0
   const task =
-    view === 'driver' && selected?.driver !== van ? driverFocus(tasks, van) ?? candidate : candidate
+    view === 'driver' && selected?.driver !== van ? (driverFocus(tasks, van) ?? candidate) : candidate
   const record = tasks.find((t) => t.id === popup?.id) ?? task
   const done = live.filter((t) => t.receipt).length
   const lastRecord = data.commands
@@ -86,7 +89,7 @@ export default function Dispatch() {
   function go(next: View, id?: number, vehicle = van) {
     const requested = id === undefined ? task : tasks.find((t) => t.id === id)
     const followRun = next === 'driver' && (requested?.driver !== vehicle || requested.receipt)
-    const target = followRun ? driverFocus(tasks, vehicle)?.id : id ?? task.id
+    const target = followRun ? driverFocus(tasks, vehicle)?.id : (id ?? task.id)
     close()
     announce('')
     setParams(
@@ -111,8 +114,12 @@ export default function Dispatch() {
       if (command.type === 'save' || command.type === 'assign') go('dispatch', item.id)
       if (command.type === 'cancel') go('orders', item.id)
       if (command.type === 'proof' || command.type === 'exception') {
-        const next = schedule(updated, command.driver).stops[0]
-        go('driver', next?.task.id ?? item.id, command.driver)
+        const next = driverFocus(updated, command.driver)
+        go('driver', next?.id ?? item.id, command.driver)
+      }
+      if (command.type === 'back') {
+        if (item.exception) go('dispatch', item.id)
+        else go('driver', driverFocus(updated, command.driver)?.id ?? item.id, command.driver)
       }
       saveState({ commands, tasks: updated }, waybill(item) + ' · ' + item.events!.at(-1)!.text)
     } catch (e) {

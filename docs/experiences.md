@@ -30,7 +30,7 @@
 | 後台管理 | [合席設計家具](https://portfolio.tian1224.com/#/demos/dashboard/hire) | 替林緯真選一個可約時段。送出後切換應徵者提出改期，再回招募週曆重新邀請。完成面談後並排查看作品，等兩位面試官各自提交意見再預覽聘書。 | [設計與來源](../src/demos/dashboard/hire/README.md) |
 | 後台管理 | [格尺 Ledger](https://portfolio.tian1224.com/#/demos/dashboard/ledger) | 在「春茶禮盒改版」修訂報價，移除第 4 列攝影費後比較兩版差額。送交客戶並切換到簽回頁，回到工作室檢查新訂單與營收預測。 | [設計與來源](../src/demos/dashboard/ledger/README.md) |
 | 後台管理 | [泊岸旅宿 TIDE](https://portfolio.tian1224.com/#/demos/dashboard/tide) | 從 201 房新旅客回看待退房訂單，為前房客加購兩份早餐，分兩次收清。辦理退房、指派清掃與驗收後，再讓新客人入住。 | [設計與來源](../src/demos/dashboard/tide/README.md) |
-| 後台管理 | [渡線 Dispatch](https://portfolio.tian1224.com/#/demos/dashboard/dispatch) | 把小島花所排進陳奕辰的車次，進入司機任務。第一站若無人應門，可先回報再配送下一站，最後從交付紀錄下載簽收憑單。 | [設計與來源](../src/demos/dashboard/dispatch/README.md) |
+| 後台管理 | [渡線 Dispatch](https://portfolio.tian1224.com/#/demos/dashboard/dispatch) | 將小島花所併入陳奕辰車次。裝車出發，在第一站回報收件人改期。繼續完成車上其餘站，再將貨物交回河港站，重派並查閱交付紀錄。 | [設計與來源](../src/demos/dashboard/dispatch/README.md) |
 | 活動報名 | [DAYBREAK 海岸路跑](https://portfolio.tian1224.com/#/demos/events/daybreak) | 每公里選 5 分 30 秒，拖動里程看往返時間。報半馬加接駁，轉帳後改成 5K，再用新號碼布領取物資並報到。 | [設計與來源](../src/demos/events/daybreak/README.md) |
 | 公共服務 | [適居 小動物中途之家](https://portfolio.tian1224.com/#/demos/services/companion) | 在「生活配對」選每天 20 分鐘、外出 8 小時、家有貓咪。比較霧霧和米糕的照顧費用，安排見面，模擬到場並完成試養準備。日記可以中途儲存。 | [設計與來源](../src/demos/services/companion/README.md) |
 | 公共服務 | [庭間 COURT](https://portfolio.tian1224.com/#/demos/services/neighbors) | 替 C02 的冷藏件授權代領，撤回後在管理室驗證舊碼。再通報閱覽包廂的燈具故障，排修 18 至 20 點，逐戶安排改約或退點，完工後切回住戶驗收。 | [設計與來源](../src/demos/services/neighbors/README.md) |

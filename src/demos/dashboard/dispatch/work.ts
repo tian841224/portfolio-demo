@@ -15,10 +15,10 @@ export type Task = {
   stop?: string
   note?: string
   kg?: number
+  loaded?: boolean
   step?: '出發' | '抵達'
   cancelled?: boolean
   finished?: number
-  van: [number, number, number]
   driver?: number
   receipt?: string
   exception?: string
@@ -30,7 +30,6 @@ export const depot = [404, 315] as const
 export const sample: Task[] = [
   {
     id: 1,
-    van: [573, 315, 90],
     customer: '小島花所',
     address: '東港區濱海路 12 號',
     time: '14:30–15:00',
@@ -39,7 +38,6 @@ export const sample: Task[] = [
   },
   {
     id: 2,
-    van: [268, 200, 0],
     customer: '日和生活選物',
     address: '北城區明德路 78 號',
     time: '15:00–16:00',
@@ -48,7 +46,6 @@ export const sample: Task[] = [
   },
   {
     id: 3,
-    van: [500, 223, 67],
     customer: '田野烘焙研究室',
     address: '河東區青松街 63 號',
     time: '14:00–14:30',
@@ -58,7 +55,6 @@ export const sample: Task[] = [
   },
   {
     id: 4,
-    van: [631, 168, 67],
     customer: '雲山設計',
     address: '松原區林蔭路 96 號',
     time: '14:30–15:30',
@@ -68,7 +64,6 @@ export const sample: Task[] = [
   },
   {
     id: 5,
-    van: [261, 253, -90],
     customer: '大橋書店',
     address: '橋西區中正路 31 號',
     time: '14:00–14:30',
@@ -78,7 +73,6 @@ export const sample: Task[] = [
   },
   {
     id: 6,
-    van: [228, 326, -132],
     customer: '午後製所',
     address: '西門區玉泉街 52 號',
     time: '14:30–15:00',
@@ -88,7 +82,6 @@ export const sample: Task[] = [
   },
   {
     id: 7,
-    van: [430, 412, 135],
     customer: '汀州咖啡',
     address: '南堤區環堤路 20 號',
     time: '15:00–16:00',
@@ -98,7 +91,6 @@ export const sample: Task[] = [
   },
   {
     id: 8,
-    van: [361, 386, -90],
     customer: '木序家居',
     address: '西門區永安路 137 號',
     time: '13:00–14:00',
@@ -109,7 +101,6 @@ export const sample: Task[] = [
   },
   {
     id: 9,
-    van: [560, 134, -26],
     customer: '森嶼工作室',
     address: '河東區日新街 8 號',
     time: '13:00–14:00',
@@ -120,9 +111,31 @@ export const sample: Task[] = [
   },
 ]
 
-export const filters = ['全部', '待派車', '配送中', '已送達', '異常'] as const
-export const statusOf = (task: Task) =>
-  task.cancelled ? '已作廢' : task.receipt ? '已送達' : task.driver === undefined ? '待派車' : '配送中'
+export const filters = ['全部', '待派車', '待裝車', '配送中', '已送達', '異常'] as const
+export const returning = (task: Task) => !!task.loaded && !!task.exception
+export function statusOf(task: Task) {
+  if (task.cancelled) return '已作廢'
+  if (task.receipt) return '已送達'
+  if (task.driver === undefined) return '待派車'
+  if (returning(task)) return '待退回'
+  return task.loaded ? '配送中' : '待裝車'
+}
+export function custody(task: Task) {
+  if (task.cancelled) return '河港站 · 已作廢'
+  if (task.receipt) return '已交付 · ' + task.receipt
+  if (task.loaded)
+    return (
+      drivers[task.driver!].vehicle +
+      ' 車上 · ' +
+      (task.exception ? '待回站交接' : task.step === '抵達' ? '已抵達' : '配送中')
+    )
+  return '河港站 · ' + (task.driver !== undefined ? '待裝車' : task.exception ? '待重送' : '已收貨')
+}
+export const reservedFor = (tasks: Task[], i: number) =>
+  tasks.filter((t) => t.driver === i && !t.receipt && !t.loaded)
+export const carriedBy = (tasks: Task[], i: number) =>
+  tasks.filter((t) => t.driver === i && !t.receipt && t.loaded)
+export const totalKg = (rows: Task[]) => rows.reduce((sum, t) => sum + weight(t), 0)
 export const countActive = (tasks: Task[], driver: number) =>
   tasks.filter((t) => t.driver === driver && !t.receipt).length
 export const waybill = (task: Task) => 'DL-628' + task.id
@@ -140,51 +153,44 @@ export const sites = [
     customer: '原野花藝',
     address: '北城區新生路 30 號',
     point: [458, 241],
-    van: [442, 263, 35],
   },
   {
     stop: 'f',
     customer: '東港茶行',
     address: '東港區建國大道 109 號',
     point: [663, 315],
-    van: [573, 315, 90],
   },
   {
     stop: 'i',
     customer: '立方事務所',
     address: '橋西區中正路 68 號',
     point: [268, 253],
-    van: [324, 253, -90],
   },
   {
     stop: 'l',
     customer: '松禾工作室',
     address: '南堤區環堤路 11 號',
     point: [460, 442],
-    van: [430, 412, 135],
   },
   {
     stop: 'd',
     customer: '濱宅眼鏡',
     address: '松原區林蔭路 28 號',
     point: [748, 173],
-    van: [631, 168, 67],
   },
   {
     stop: 'j',
     customer: '西門文具行',
     address: '西門區建國大道 25 號',
     point: [240, 315],
-    van: [324, 315, -90],
   },
   {
     stop: 'b',
     customer: '橋岸咖啡',
     address: '河東區青松街 99 號',
     point: [586, 187],
-    van: [500, 223, 67],
   },
-] satisfies Pick<Task, 'stop' | 'customer' | 'address' | 'point' | 'van'>[]
+] satisfies Pick<Task, 'stop' | 'customer' | 'address' | 'point'>[]
 const notes = [
   '紙箱保持直立，交由一樓店員簽收。',
   '由明德路側門卸貨。',
@@ -198,8 +204,7 @@ const notes = [
 ]
 export const noteOf = (t: Task) => t.note ?? notes[t.id - 1]
 export const weight = (t: Task) => t.kg ?? [8, 21, 18, 6, 40, 20, 12, 18, 5][t.id - 1]
-export const loadOf = (tasks: Task[], driver: number) =>
-  tasks.filter((t) => t.driver === driver && !t.receipt).reduce((n, t) => n + weight(t), 0)
+export const loadOf = (tasks: Task[], driver: number) => totalKg(carriedBy(tasks, driver))
 export const stopOf = (t: Task) => t.stop ?? String(t.id)
 export const openTasks = (tasks: Task[]) => tasks.filter((t) => !t.cancelled)
 export const eventsOf = (t: Task): Entry[] => {
@@ -263,7 +268,6 @@ export function choicesFor(t?: Task) {
       customer: t.customer,
       address: t.address,
       point: t.point,
-      van: t.van,
     })
   return stores
 }

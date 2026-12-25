@@ -52,6 +52,25 @@ for (const chain of links) {
 }
 const distance = (a: string, b: string) =>
   Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1])
+// The navigation arrow follows the actual current leg, including trips
+// between two customers. It is an illustration, not a GPS observation.
+function midpoint(points: string[], length: number) {
+  let left = length / 2
+  for (let i = 1; i < points.length; i++) {
+    const segment = distance(points[i - 1], points[i])
+    if (left <= segment && segment > 0) {
+      const [x, y] = nodes[points[i - 1]]
+      const dx = nodes[points[i]][0] - x,
+        dy = nodes[points[i]][1] - y
+      return [
+        x + (dx * left) / segment,
+        y + (dy * left) / segment,
+        (Math.atan2(dx, -dy) * 180) / Math.PI,
+      ] as const
+    }
+    left -= segment
+  }
+}
 function leg(from: string, to: string) {
   const pending = new Set(network.keys())
   const dist: Record<string, number> = { [from]: 0 }
@@ -78,7 +97,11 @@ function leg(from: string, to: string) {
   const points = [to]
   while (points[0] !== from) points.unshift(prev[points[0]])
   const km = Math.round(dist[to] / 10) / 10
-  return { km, path: 'M' + points.map((id) => nodes[id].join(' ')).join('L') }
+  return {
+    km,
+    marker: midpoint(points, dist[to]),
+    path: 'M' + points.map((id) => nodes[id].join(' ')).join('L'),
+  }
 }
 export const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
 export const clock = (t: number) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
@@ -87,42 +110,71 @@ export function lastStop(tasks: Task[], driver?: number) {
     driver === undefined
       ? undefined
       : tasks
-          .flatMap(eventsOf)
-          .filter((e) => e.driver === driver && e.end)
-          .sort((a, b) => b.at - a.at)[0]
-  return { from: last?.end ?? 'hub', start: last ? last.at + 6 : 840 }
+          .flatMap((task) =>
+            eventsOf(task)
+              .filter((e) => e.driver === driver && e.end)
+              .map((e) => ({ event: e, task })),
+          )
+          .sort((a, b) => b.event.at - a.event.at)[0]
+  return { from: last?.event.end ?? 'hub', start: last ? last.event.at + 6 : 840, anchor: last?.task }
 }
+
 export function schedule(tasks: Task[], driver?: number, extra?: Task) {
   const list = tasks.filter(
-    (t) => driver !== undefined && t.driver === driver && !t.receipt && t.id !== extra?.id,
+    (t) =>
+      driver !== undefined && t.driver === driver && !t.receipt && !t.exception && t.id !== extra?.id,
   )
-  if (extra) list.push(extra)
+  if (extra && (!extra.loaded || !extra.exception)) list.push(extra)
   list.sort(
     (a, b) =>
       Number(!!b.step) - Number(!!a.step) ||
       a.time.slice(-5).localeCompare(b.time.slice(-5)) ||
       a.id - b.id,
   )
+  const onboard = list.filter((t) => t.loaded)
+  const reserved = list.filter((t) => !t.loaded)
+  const returns = tasks.filter(
+    (t) => driver !== undefined && t.driver === driver && t.loaded && t.exception,
+  )
   const last = lastStop(tasks, driver)
   let from = last.from,
     time = last.start,
     km = 0
-  const stops = list.map((task) => {
+  const accepted = (task: Task) =>
+    eventsOf(task)
+      .filter((e) => e.end || e.actor === '調度員' || e.actor === '河港站')
+      .at(-1)?.at ?? 840
+  function visit(task: Task) {
     const trip = leg(from, stopOf(task))
     const [open, close] = task.time.split('–').map(minutes)
-    // A returned or revised order can only travel after the latest handoff.
-    // Ignore the in-progress driver's departure and arrival, or travel would
-    // be charged twice when rendering a route that has already started.
-    const accepted =
-      eventsOf(task)
-        .filter((e) => e.end || e.actor === '調度員' || e.actor === '河港站')
-        .at(-1)?.at ?? 840
-    const arrival = Math.max(open, Math.max(time, accepted) + Math.ceil(trip.km * 3))
+    const arrival = Math.max(open, Math.max(time, accepted(task)) + Math.ceil(trip.km * 3))
     time = arrival + 6
     km += trip.km
     from = stopOf(task)
     return { task, ...trip, arrival: clock(arrival), at: arrival, late: arrival > close }
-  })
-  return { stops, km: km.toFixed(1) }
+  }
+  const stops = onboard.map(visit)
+  const home = from === 'hub' ? undefined : leg(from, 'hub')
+  const back = home && { ...home, at: time + Math.ceil(home.km * 3), anchor: last.anchor }
+  if (back) {
+    km += back.km
+    from = 'hub'
+    time = back.at + 6
+  }
+  // Waiting consignments at the dock share one departure. No item can leave
+  // before its last revision, transfer or return to this station.
+  const departure = Math.max(time, ...reserved.map(accepted))
+  time = departure
+  stops.push(...reserved.map(visit))
+  return {
+    stops,
+    km: km.toFixed(1),
+    departure,
+    returns,
+    onboard,
+    reserved,
+    back,
+    returningNow: !!back && !onboard.length,
+  }
 }
 export type Run = ReturnType<typeof schedule>

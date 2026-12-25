@@ -3,6 +3,7 @@ import { ArrowRight, ChevronRight, Download, Search, X } from 'lucide-react'
 import { editable, type Tools } from './manifest'
 import {
   cargos,
+  custody,
   choicesFor,
   description,
   drivers,
@@ -202,7 +203,7 @@ export function ResultForm({
         {waybill(target)}　{target.customer} ・ {target.cargo}
       </p>
       <fieldset>
-        <legend>{proof ? '依現場交付情形選擇簽收方式' : '異常原因，確認後退回待派車並保留紀錄'}</legend>
+        <legend>{proof ? '依現場交付情形選擇簽收方式' : '貨物先留在車上，回站交接後才能重派'}</legend>
         {options.map((label) => (
           <label key={label}>
             <input type="radio" name="result" onChange={() => pick(label)} checked={choice === label} />
@@ -266,10 +267,11 @@ export function History({ task }: { task: Task }) {
           <br />
           {task.cargo} ・ {weight(task)} kg　{task.time}
         </p>
+        {!task.receipt && <p>{custody(task)}</p>}
         {task.receipt && (
           <div className="dx-stamp">
             {task.receipt}
-            <small>{clock(entries.at(-1)!.at)}</small>
+            <small>{clock(task.finished ?? entries.at(-1)!.at)}</small>
           </div>
         )}
       </div>
@@ -301,7 +303,7 @@ export function Ledger({ tasks, task, go, show, proof }: Tools & { proof: boolea
   const [filter, select] = useState('全部')
   const options = proof
     ? ['全部', '已送達', '異常', '已作廢']
-    : ['全部', '待派車', '配送中', '已送達', '異常', '已作廢']
+    : ['全部', '待派車', '待裝車', '配送中', '待退回', '已送達', '異常', '已作廢']
   const rows = tasks
     .slice()
     .reverse()

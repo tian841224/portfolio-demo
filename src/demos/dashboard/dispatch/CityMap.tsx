@@ -212,11 +212,18 @@ export default function CityMap({ tasks, active, select, run, preview, single }:
   const { w, h } = size
   const compact = h < 190
   const focus = mode ?? (!!single || compact)
-  const scale =
-    Math.max(0.1, Math.min((w - 85) / 660, (h - (compact ? 36 : h < 225 ? 60 : 96)) / 407)) *
-    1.36 ** zoom
-  const cx = (zoom ? active.point[0] : 449) + pan.x
-  const cy = (zoom ? active.point[1] : 300) + pan.y
+  const fit = compact && focus
+  const points = [depot, active.point, ...run.stops.map((s) => s.task.point)]
+  const xs = points.map((point) => point[0]),
+    ys = points.map((point) => point[1])
+  const extent = (values: number[]) => Math.max(...values) - Math.min(...values)
+  const center = (values: number[]) => (Math.max(...values) + Math.min(...values)) / 2
+  const base = fit
+    ? Math.min(1.3, (w - 189) / Math.max(1, extent(xs)), (h - 38) / Math.max(1, extent(ys)))
+    : Math.min((w - 85) / 660, (h - (compact ? 36 : h < 225 ? 60 : 96)) / 407)
+  const scale = Math.max(0.1, base) * 1.36 ** zoom
+  const cx = (zoom ? active.point[0] : fit ? center(xs) - 28 / scale : 449) + pan.x
+  const cy = (zoom ? active.point[1] : fit ? center(ys) : 300) + pan.y
   function position([x, y]: readonly number[]) {
     return { left: w / 2 + (x - cx) * scale, top: h / 2 + (y - cy) * scale }
   }
@@ -227,11 +234,18 @@ export default function CityMap({ tasks, active, select, run, preview, single }:
   useLayoutEffect(() => {
     setPan({ x: 0, y: 0 })
   }, [active.id])
-  const runs = drivers.map((_, i) => (i === preview ? run : schedule(tasks, i)))
+  const rerouted =
+    preview !== undefined &&
+    active.driver !== undefined &&
+    preview !== active.driver &&
+    !active.loaded &&
+    !active.receipt
+  const rest = rerouted ? tasks.filter((t) => t !== active) : tasks
+  const runs = drivers.map((_, i) => (i === preview ? run : schedule(rest, i)))
   const vehicles = drivers.flatMap((driver, i) => {
-    const next = runs[i].stops[0]?.task
-    if (!next || next.receipt || (focus && i !== preview)) return []
-    return [{ driver, next }]
+    const next = runs[i].stops[0]
+    if (!next?.marker || next.task.step !== '出發' || (focus && i !== preview)) return []
+    return [{ driver, marker: next.marker }]
   })
   return (
     <div className="dx-map" data-compact={compact} ref={map} role="region" aria-label="配送地圖">
@@ -270,6 +284,15 @@ export default function CityMap({ tasks, active, select, run, preview, single }:
                   />
                 )),
             )}
+          {run.back && (
+            <path
+              d={run.back.path}
+              stroke="#ab4d14"
+              strokeWidth="4"
+              strokeDasharray="8 6"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
           {run.stops.map(({ task, path }) => (
             <g key={task.id}>
               <path d={path} stroke="white" strokeWidth="9" vectorEffect="non-scaling-stroke" />
@@ -296,18 +319,18 @@ export default function CityMap({ tasks, active, select, run, preview, single }:
         </g>
       </svg>
       {scale > 0.85 &&
-        vehicles.map(({ driver, next }) => (
+        vehicles.map(({ driver, marker }) => (
           <div
             key={driver.name}
             className="dx-van"
-            style={{ ...position(next.van), background: driver.color }}
+            style={{ ...position(marker), background: driver.color }}
             title={driver.name}
           >
             <svg
               width="16"
               height="16"
               viewBox="0 0 16 16"
-              style={{ rotate: next.van[2] + 'deg' }}
+              style={{ rotate: marker[2] + 'deg' }}
               aria-hidden="true"
             >
               <path d="M8 1L14 14L8 11L2 14Z" fill="#fff" />
@@ -319,7 +342,7 @@ export default function CityMap({ tasks, active, select, run, preview, single }:
         <span>河港站</span>
       </div>
       {tasks
-        .filter((t) => !focus || run.stops.some((s) => s.task.id === t.id))
+        .filter((t) => !focus || active.id === t.id || run.stops.some((s) => s.task.id === t.id))
         .filter(
           (task) =>
             task === active ||

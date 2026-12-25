@@ -15,9 +15,11 @@ import {
   Truck,
 } from 'lucide-react'
 import CityMap from './CityMap'
-import { available, type Tools } from './manifest'
+import { assignable, available, type Tools } from './manifest'
 import {
-  countActive,
+  custody,
+  returning,
+  totalKg,
   drivers,
   filters,
   loadOf,
@@ -29,10 +31,20 @@ import {
   weight,
   type Task,
 } from './work'
-import { schedule, type Run } from './route'
+import { clock, schedule, type Run } from './route'
 import { State } from './Ledger'
 
-function ListPane({ tasks, task, pick }: { tasks: Task[]; task: Task; pick: (id: number) => void }) {
+function ListPane({
+  tasks,
+  task,
+  pick,
+  go,
+}: {
+  tasks: Task[]
+  task: Task
+  pick: (id: number) => void
+  go: Tools['go']
+}) {
   const [fleet, show] = useState(false)
   const [filter, setFilter] = useState<(typeof filters)[number]>('全部')
   const [query, search] = useState('')
@@ -60,10 +72,27 @@ function ListPane({ tasks, task, pick }: { tasks: Task[]; task: Task; pick: (id:
                   <Truck color={d.color} size={18} />
                   {d.name}
                   <span>{d.vehicle}</span>
-                  <small>
-                    {run.stops.length}/{d.limit} 站
-                  </small>
+                  <small>車上 {loadOf(tasks, i)} kg</small>
                 </header>
+                <button className="dx-direct" onClick={() => go('driver', undefined, i)}>
+                  {run.returningNow
+                    ? '回站交接'
+                    : run.onboard.length
+                      ? '配送中'
+                      : run.reserved.length
+                        ? '河港站待裝車'
+                        : '河港站待命'}
+                  <span>
+                    司機任務 <ChevronRight size={14} />
+                  </span>
+                </button>
+                {run.returns.map((t) => (
+                  <button key={t.id} onClick={() => pick(t.id)} aria-current={task === t}>
+                    <CircleX size={15} />
+                    {t.customer}
+                    <span>待退回</span>
+                  </button>
+                ))}
                 {run.stops.map((s) => (
                   <button
                     key={s.task.id}
@@ -72,7 +101,10 @@ function ListPane({ tasks, task, pick }: { tasks: Task[]; task: Task; pick: (id:
                   >
                     <MapPin size={15} />
                     {s.task.customer}
-                    <span>{s.arrival}</span>
+                    <span>
+                      {!s.task.loaded && '待裝車 · '}
+                      {s.arrival}
+                    </span>
                   </button>
                 ))}
                 {tasks
@@ -177,7 +209,8 @@ function Compare({
           const blocked = available(tasks, i, task)
           const test = schedule(tasks, i, task)
           const eta = test.stops.find((s) => s.task.id === task.id)!
-          const extra = Number(test.km) - Number(schedule(tasks, i).km)
+          const actual = schedule(tasks, i)
+          const extra = Number(test.km) - Number(actual.km)
           return (
             <label key={d.name} className={blocked ? 'dx-full' : ''}>
               <input
@@ -193,13 +226,13 @@ function Compare({
                   {d.vehicle}　{d.kind}
                 </small>
                 <small>
-                  已載 {loadOf(tasks, i)} / {d.kg} kg
+                  {actual.back ? '下趟' : '待裝'} {totalKg(actual.reserved)} / {d.kg} kg
                 </small>
               </span>
               <span>
                 <b>{blocked || eta.arrival + ' 到'}</b>
                 <small>
-                  {countActive(tasks, i)} / {d.limit} 站
+                  {actual.reserved.length} / {d.limit} 站
                 </small>
                 {!blocked && (
                   <small>
@@ -214,23 +247,23 @@ function Compare({
       </fieldset>
       {drivers.every((_, i) => available(tasks, i, task)) && (
         <div className="dx-none">
-          需先完成現有車次，或核對貨物重量。
+          {task.driver === undefined
+            ? '請先送出現有車次，或核對貨物重量。'
+            : '其餘車次已滿，取消可保留原車。'}
           <div>
-            <button
-              onClick={() => {
-                close()
-                show('edit')
-              }}
-            >
-              修改託運單
-            </button>
+            {task.driver === undefined && (
+              <button
+                onClick={() => {
+                  close()
+                  show('edit')
+                }}
+              >
+                修改託運單
+              </button>
+            )}
             <button
               onClick={() =>
-                go(
-                  'driver',
-                  task.id,
-                  drivers.findIndex((d) => d.kg >= weight(task)),
-                )
+                go('driver', task.id, task.driver ?? drivers.findIndex((d) => d.kg >= weight(task)))
               }
             >
               前往司機任務
@@ -261,6 +294,9 @@ function Stops({ run, current }: { run: Run; current: Task }) {
     <ol className="dx-stops" aria-label="車次站序">
       {run.stops.map(({ task, late, arrival }) => (
         <li key={task.id} aria-current={task.id === current.id}>
+          {!task.loaded && run.back && run.reserved[0] === task && (
+            <span className="dx-return-at">{clock(run.back.at)} 回站裝下一趟</span>
+          )}
           <b>{arrival}</b> {task.customer}
           {late && <em>可能逾時</em>}
         </li>
@@ -278,9 +314,10 @@ export function Board(props: Tools) {
     setMode(undefined)
     choose(undefined)
   }, [task.id])
-  const assigning = mode === task.id && task.driver === undefined
+  const assigning = mode === task.id && assignable(task)
   const preview = task.receipt ? undefined : assigning ? choice : task.driver
   const run = schedule(all, preview, task)
+  const pending = returning(task)
   const eta = run.stops.find((s) => s.task.id === task.id)!
   const person = preview === undefined ? undefined : drivers[preview]
   const capacity = drivers.filter((_, i) => !available(all, i, task)).length
@@ -311,7 +348,7 @@ export function Board(props: Tools) {
             }}
           />
         ) : (
-          <ListPane tasks={tasks} task={task} pick={pick} />
+          <ListPane tasks={tasks} task={task} pick={pick} go={go} />
         )}
       </aside>
       <div className="dx-stage">
@@ -343,12 +380,21 @@ export function Board(props: Tools) {
             <small>{noteOf(task)}</small>
           </div>
           <div className="dx-action">
-            {person ? (
+            {pending ? (
+              <>
+                <h3>{task.exception} · 待退回</h3>
+                <p>{custody(task)}</p>
+                <p>
+                  {person?.name} {run.back && '預計 ' + clock(run.back.at) + ' 回站'}，交接後可重派。
+                </p>
+              </>
+            ) : person ? (
               <>
                 <h3>
                   {person.name}
                   <small>
-                    {person.vehicle} ・ {person.kind}
+                    {person.vehicle} ・{' '}
+                    {task.loaded ? '貨在車上' : run.back ? '下趟回站裝車' : '河港站待裝車'}
                   </small>
                 </h3>
                 <p>
@@ -366,7 +412,13 @@ export function Board(props: Tools) {
               </>
             ) : (
               <>
-                <h3>{task.exception ? task.exception + ' · 待重送' : '等待派車'}</h3>
+                <h3>
+                  {task.exception
+                    ? task.exception + ' · 待重送'
+                    : task.driver !== undefined
+                      ? '選擇改派車次'
+                      : '河港站已收貨'}
+                </h3>
                 <p>{capacity ? capacity + ' 位司機可接單' : '目前無可用載量'}</p>
               </>
             )}
@@ -380,13 +432,18 @@ export function Board(props: Tools) {
                 </button>
               ) : task.driver !== undefined ? (
                 <button className="dx-main" onClick={() => go('driver', task.id, task.driver)}>
-                  前往司機任務 <ArrowRight size={18} />
+                  {pending ? '追蹤退回' : '前往司機任務'} <ArrowRight size={18} />
                 </button>
               ) : (
                 <button className="dx-main" onClick={() => setMode(task.id)}>
                   指派司機 <ArrowRight size={18} />
                 </button>
               ))}
+            {!assigning && task.driver !== undefined && assignable(task) && (
+              <button className="dx-secondary" onClick={() => setMode(task.id)}>
+                改派司機
+              </button>
+            )}
             {!task.receipt && (
               <button className="dx-secondary" onClick={() => show('history')}>
                 <History size={16} />
@@ -408,6 +465,18 @@ export function Driver({ tasks, driver, submit, go, show, task: selected }: Tool
   const requested = run.stops.findIndex((s) => s.task.id === selected.id)
   const assigned = tasks.filter((t) => t.driver === driver && t.receipt)
   const count = assigned.length
+  const home = run.returningNow ? run.back : undefined
+  const anchor = home?.anchor
+  const actual = loadOf(tasks, driver)
+  const waiting = totalKg(run.reserved)
+  const restaged = tasks.filter(
+    (t) =>
+      t.driver === undefined &&
+      t.exception &&
+      !t.cancelled &&
+      t.events?.filter((e) => e.end === 'hub').at(-1)?.driver === driver,
+  )
+
   return (
     <div className="dx-cab">
       <div className="dx-vehicle">
@@ -424,13 +493,77 @@ export function Driver({ tasks, driver, submit, go, show, task: selected }: Tool
           ))}
         </select>
         <span>
-          {person.kind} ・ {loadOf(tasks, driver)} kg
+          {person.kind} ・ 已送 {count} 站 ・ {run.returns.length} 單待退回
         </span>
         <small>
-          已送 {count} 站　待送 {run.stops.length} 站
+          車上 {actual} kg　待裝 {waiting} kg
         </small>
       </div>
-      {stop ? (
+      {home && anchor ? (
+        <>
+          <CityMap
+            key={driver}
+            tasks={[anchor]}
+            active={anchor}
+            run={{ ...run, stops: [] }}
+            preview={driver}
+            single
+            select={(id) => go('dispatch', id)}
+          />
+          <div className="dx-next" key={'back-' + driver}>
+            <div className="dx-leg">
+              <Navigation size={18} />
+              返程
+              <b>
+                {home.km} km　{clock(home.at)}
+              </b>
+            </div>
+            <h2>河港轉運站</h2>
+            <p>
+              從{anchor.customer}返回{actual ? '，交回異常件' : '，空車回站'}
+            </p>
+            <dl>
+              <div>
+                <dt>待退回</dt>
+                <dd>
+                  {run.returns.length} 單 ・ {actual} kg
+                </dd>
+              </div>
+              <div>
+                <dt>下趟裝車</dt>
+                <dd>
+                  {run.reserved.length} 單 ・ {waiting} kg
+                </dd>
+              </div>
+            </dl>
+            {run.returns.map((t) => (
+              <button key={t.id} className="dx-return-detail" onClick={() => show('history', t.id)}>
+                <span>
+                  <b>{t.customer}</b> · {t.exception}
+                  <small>
+                    {waybill(t)}　{t.cargo} · {weight(t)} kg
+                  </small>
+                </span>
+                <ChevronRight size={16} />
+              </button>
+            ))}
+            <footer>
+              <button
+                className="dx-main"
+                onClick={() => submit({ type: 'back', driver, id: anchor.id })}
+              >
+                {actual ? '回站交接' : '空車回站'} <ArrowRight size={18} />
+              </button>
+            </footer>
+            {run.stops.length > 0 && (
+              <>
+                <h3>河港站待裝車</h3>
+                <Stops run={{ ...run, back: undefined }} current={run.stops[0].task} />
+              </>
+            )}
+          </div>
+        </>
+      ) : stop ? (
         <>
           <CityMap
             key={driver}
@@ -442,14 +575,28 @@ export function Driver({ tasks, driver, submit, go, show, task: selected }: Tool
             select={(id) => go('dispatch', id)}
           />
           <div className="dx-next" key={task.id}>
+            {run.returns.length > 0 && (
+              <p className="dx-later">
+                {run.returns.map((t) => t.customer).join('、')}待退回，請先送完車上貨物。
+              </p>
+            )}
             {requested > 0 && (
               <p className="dx-later">
-                {selected.customer} 排在第 {requested + 1} 站，請先配送本站。
+                {selected.customer}
+                {run.back && !selected.loaded
+                  ? '是下趟貨物，回站後裝車。'
+                  : '排在第 ' + (requested + 1) + ' 站，請先配送本站。'}
               </p>
             )}
             <div className="dx-leg">
               <Navigation size={18} />
-              {task.step === '抵達' ? '已抵達' : task.step ? '前往下一站' : '下一站'}
+              {task.step === '抵達'
+                ? '已抵達'
+                : task.step
+                  ? '前往下一站'
+                  : task.loaded
+                    ? '下一站'
+                    : '河港站待裝車'}
               <b>
                 {stop.km} km　{stop.arrival}
               </b>
@@ -478,6 +625,11 @@ export function Driver({ tasks, driver, submit, go, show, task: selected }: Tool
                 <dd>{noteOf(task)}</dd>
               </div>
             </dl>
+            {!task.loaded && (
+              <p className="dx-loadline">
+                {clock(run.departure)} 起　核對本趟 {run.reserved.length} 單 ・ {waiting} kg
+              </p>
+            )}
             <footer>
               {task.step === '抵達' ? (
                 <>
@@ -494,7 +646,7 @@ export function Driver({ tasks, driver, submit, go, show, task: selected }: Tool
                   className="dx-main"
                   onClick={() => submit({ type: task.step ? 'arrive' : 'depart', id: task.id, driver })}
                 >
-                  {task.step ? '確認抵達' : '出發前往 ' + task.customer}
+                  {task.step ? '確認抵達' : task.loaded ? '出發前往 ' + task.customer : '裝車並出發'}
                   <ArrowRight size={18} />
                 </button>
               )}
@@ -509,9 +661,25 @@ export function Driver({ tasks, driver, submit, go, show, task: selected }: Tool
       ) : (
         <div className="dx-empty">
           <CircleCheck size={42} />
-          本車次已完成
+          河港站 · 空車待命
+          {restaged.map((t) => (
+            <button key={t.id} onClick={() => go('dispatch', t.id)}>
+              {t.customer} · 已退回待重送
+            </button>
+          ))}
           <button onClick={() => go('dispatch')}>返回調度台</button>
-          <button onClick={() => go('proof', assigned.at(-1)?.id)}>查看交付紀錄</button>
+          {!!assigned.length && (
+            <button
+              onClick={() =>
+                go(
+                  'proof',
+                  assigned.slice().sort((a, b) => (b.finished ?? 0) - (a.finished ?? 0))[0].id,
+                )
+              }
+            >
+              查看交付紀錄
+            </button>
+          )}
         </div>
       )}
     </div>

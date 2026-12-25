@@ -13,7 +13,11 @@ const open = (params = '') =>
       <Dispatch />
     </MemoryRouter>,
   )
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+const click = (name: string) => {
+  const labels = screen.queryAllByText(name, { selector: 'button' })
+  const area = labels.length === 1 && labels[0].parentElement
+  return fireEvent.click((area ? within(area) : screen).getByRole('button', { name }))
+}
 const ticket = () => within(screen.getByRole('region', { name: '任務詳情' }))
 const choose = (name: RegExp) => fireEvent.click(screen.getByRole('radio', { name }))
 const tab = (name: string) =>
@@ -33,7 +37,7 @@ test('不同車次試排、取消不派車，超載時無法選擇', () => {
   click('指派司機')
   choose(/陳奕辰/)
   click('確認派車')
-  expect(ticket().getByText('配送中')).toBeTruthy()
+  expect(ticket().getByText('待裝車')).toBeTruthy()
   expect(ticket().getAllByRole('listitem')).toHaveLength(3)
 })
 
@@ -50,7 +54,7 @@ test('搜尋與清單、地圖與已送達參考路線連動，其餘在途繼�
   expect(
     screen.getByRole('region', { name: '配送地圖' }).querySelectorAll('path[stroke="#45628c"]'),
   ).toHaveLength(2)
-  click('3 田野烘焙研究室，配送中')
+  click('3 田野烘焙研究室，待裝車')
   expect(screen.getByText('陳奕辰 的車次')).toBeTruthy()
   expect(ticket().getAllByRole('listitem')).toHaveLength(2)
   click('放大地圖')
@@ -59,16 +63,24 @@ test('搜尋與清單、地圖與已送達參考路線連動，其餘在途繼�
   expect(screen.getByRole('button', { name: '縮小地圖' })).toHaveProperty('disabled', true)
 })
 
-test('司機以站序逐站回報，異常釋出容量，重派後保留事件', () => {
+test('司機以站序逐站回報，異常保留在車上，回站重派後保留事件', () => {
   open('?view=driver&driver=1')
-  click('出發前往 大橋書店')
+  click('裝車並出發')
   click('確認抵達')
   click('回報異常')
   choose(/無人應門/)
   click('確認回報')
   expect(screen.getByRole('heading', { name: '午後製所' })).toBeTruthy()
   tab('配送調度')
-  click('5 大橋書店，待派車')
+  click('5 大橋書店，待退回')
+  expect(ticket().queryByText('指派司機')).toBeNull()
+  click('追蹤退回')
+  click('出發前往 午後製所')
+  click('確認抵達')
+  click('確認送達')
+  choose(/本人簽收/)
+  click('完成配送')
+  click('回站交接')
   expect(ticket().getByText('無人應門 · 待重送')).toBeTruthy()
   click('指派司機')
   expect(screen.getByRole('radio', { name: /方可晴/ })).toHaveProperty('disabled', false)
@@ -89,7 +101,8 @@ test('開單指派與司機回報可跨重新整理，簽收完成後由憑單�
   choose(/郭志遠/)
   click('確認派車')
   tab('司機任務')
-  click('出發前往 原野花藝')
+  expect(screen.getByRole('heading', { name: '原野花藝' })).toBeTruthy()
+  click('裝車並出發')
   first.unmount()
   open('?view=driver&driver=2')
   click('確認抵達')
@@ -135,4 +148,27 @@ test('插入另一張託運單後，上一張的試派司機與確認狀態不�
   expect(screen.getByRole('heading', { name: '大橋書店' })).toBeTruthy()
   tab('配送調度')
   expect(ticket().getByText('DL-6285')).toBeTruthy()
+})
+
+test('裝車前改派和結趟空車回站，簽收憑單維持交付時間', () => {
+  open('?view=dispatch&id=7')
+  click('改派司機')
+  expect(screen.getByRole('radio', { name: /郭志遠/ })).toHaveProperty('disabled', true)
+  choose(/陳奕辰/)
+  click('確認派車')
+  expect(ticket().getByText('待裝車')).toBeTruthy()
+  click('改派司機')
+  choose(/郭志遠/)
+  click('確認派車')
+  click('前往司機任務')
+  click('裝車並出發')
+  click('確認抵達')
+  click('確認送達')
+  choose(/本人簽收/)
+  click('完成配送')
+  click('空車回站')
+  expect(screen.getByText(/空車待命/)).toBeTruthy()
+  click('查看交付紀錄')
+  expect(document.querySelector('.dx-stamp small')?.textContent).toBe('15:00')
+  expect(screen.getByText(/郭志遠 空車回站/)).toBeTruthy()
 })

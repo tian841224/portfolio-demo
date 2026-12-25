@@ -1230,11 +1230,11 @@
     display: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 930px) and (max-height: 540px) {
   .dx-app {
     grid-template-columns: 70px minmax(0, 1fr);
     grid-template-rows: 54px minmax(0, 1fr) 60px;
-    min-height: 635px;
+    min-height: 528px;
   }
   .dx-brand {
     background: white;
@@ -1704,5 +1704,206 @@
   }
   .dx-compare label {
     padding-block: 4px;
+  }
+}
+
+.dx-state.dx-待裝車 {
+  color: #2e5d80;
+}
+.dx-state.dx-待退回 {
+  color: #a23812;
+}
+.dx-filters {
+  grid-template-columns: 0.7fr repeat(4, 1fr) 0.7fr;
+}
+.dx-person .dx-direct {
+  color: #245e92;
+  font-weight: 650;
+}
+.dx-direct span,
+.dx-next .dx-return-detail {
+  display: flex;
+  align-items: center;
+}
+.dx-next .dx-return-detail {
+  width: 100%;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  text-align: left;
+}
+.dx-return-detail small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.dx-return-detail + footer {
+  margin-top: 14px;
+}
+.dx-next .dx-loadline {
+  font-size: 14px;
+  color: #245e92;
+  margin-bottom: 8px;
+}
+.dx-return-at {
+  display: block;
+  font-size: 12px;
+  color: #974316;
+  font-weight: 600;
+  margin: 2px 0;
+}
+.dx-next .dx-later {
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .dx-app .dx-controls {
+    flex-wrap: wrap;
+  }
+  .dx-controls button {
+    padding-inline: 10px;
+  }
+  .dx-app .dx-controls button {
+    font-size: 13px;
+  }
+  .dx-controls .dx-main {
+    white-space: nowrap;
+  }
+  .dx-next .dx-loadline {
+    margin-bottom: 0;
+  }
+  .dx-vehicle small {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 365px) {
+  .dx-vehicle > svg {
+    display: none;
+  }
+  .dx-vehicle small {
+    font-size: 11px;
+  }
+  .dx-vehicle select {
+    font-size: 13px;
+  }
+  .dx-vehicle {
+    padding-inline: 10px;
+  }
+  .dx-app .dx-controls {
+    gap: 5px;
+  }
+  .dx-app .dx-controls button {
+    padding-inline: 6px;
+  }
+}
+
+/* Keep the current action and the workspace switcher in view on short phones. */
+@media (max-width: 760px) {
+  .dx-board:not([data-panel='assign']) .dx-action {
+    max-height: min(31dvh, 234px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 760px) and (max-height: 675px) {
+  .dx-board[data-panel='assign'] {
+    grid-template-rows: minmax(100px, 1fr) minmax(0, 288px);
+  }
+  .dx-board[data-panel='assign'] .dx-stops {
+    max-height: 44px;
+    overflow-y: auto;
+  }
+  .dx-compare-foot {
+    padding-block: 6px;
+  }
+  .dx-compare legend {
+    padding-block: 4px;
+  }
+}
+@media (min-width: 596px) and (max-width: 930px) and (max-height: 540px) {
+  .dx-app {
+    min-height: 300px;
+    grid-template-rows: 45px auto minmax(0, 1fr) 40px;
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .dx-rail button {
+    flex-direction: row;
+    gap: 6px;
+  }
+  .dx-rail svg {
+    width: 16px;
+    height: 16px;
+  }
+  .dx-toast {
+    padding-block: 0;
+  }
+  .dx-stage {
+    grid-template-columns: minmax(0, 1fr) 50%;
+    grid-template-rows: 37px minmax(0, 1fr);
+  }
+  .dx-ticket {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    padding: 10px;
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+  }
+  .dx-bill h2 {
+    font-size: 17px;
+  }
+  .dx-maphead {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .dx-app .dx-controls {
+    gap: 5px;
+  }
+  .dx-app .dx-controls button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .dx-cab .dx-pin span,
+  .dx-cab .dx-hub span {
+    display: none;
+  }
+  .dx-board:not([data-panel='assign']) .dx-action {
+    max-height: min(41dvh, 210px);
+    overflow-y: auto;
+  }
+  .dx-board:not([data-panel='assign']) .dx-controls {
+    position: sticky;
+    bottom: -10px;
+    padding-block: 6px;
+    background: white;
+  }
+  .dx-board[data-panel='assign'] {
+    grid-template-columns: 1fr 48%;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .dx-board[data-panel='assign'] .dx-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dx-board[data-panel='assign'] .dx-sidebar {
+    grid-area: 1 / 2;
+  }
+  .dx-board[data-panel='assign'] .dx-ticket {
+    grid-column: 1;
+  }
+  .dx-compare-foot {
+    padding-block: 5px;
+  }
+  .dx-cab {
+    grid-template-columns: 1fr 50%;
+    grid-template-rows: 38px minmax(0, 1fr);
+  }
+  .dx-next {
+    max-height: none;
+    padding: 10px 14px;
+  }
+  .dx-next footer {
+    bottom: -10px;
+    padding-block: 5px;
+  }
+  .dx-next footer button {
+    min-height: 40px;
   }
 }

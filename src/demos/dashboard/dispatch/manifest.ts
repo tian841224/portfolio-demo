@@ -1,9 +1,9 @@
 import {
-  countActive,
+  reservedFor,
+  totalKg,
   drivers,
   eventsOf,
   instructions,
-  loadOf,
   proofOptions,
   reasons,
   choicesFor,
@@ -30,14 +30,15 @@ export type Command =
   | { type: 'save'; data: Freight; id?: number }
   | { type: 'cancel'; id: number }
   | { type: 'assign'; id: number; driver: number }
-  | { type: 'depart' | 'arrive'; id: number; driver: number }
+  | { type: 'depart' | 'arrive' | 'back'; id: number; driver: number }
   | { type: 'proof' | 'exception'; id: number; driver: number; choice: string }
-export const available = (tasks: Task[], i: number, t: Task) =>
-  countActive(tasks, i) >= drivers[i].limit
-    ? '已滿載'
-    : loadOf(tasks, i) + weight(t) > drivers[i].kg
-      ? '超出載重'
-      : ''
+export function available(tasks: Task[], i: number, t: Task) {
+  if (t.driver === i) return '原車次'
+  const waiting = reservedFor(tasks, i)
+  if (waiting.length >= drivers[i].limit) return '已滿載'
+  return totalKg(waiting) + weight(t) > drivers[i].kg ? '超出載重' : ''
+}
+export const assignable = (t: Task) => !t.cancelled && !t.receipt && !t.loaded
 export const editable = (t: Task) => !t.cancelled && t.driver === undefined
 const stamp = (t: Task) => eventsOf(t).at(-1)!.at
 function verify(valid: unknown, message: string): asserts valid {
@@ -106,7 +107,36 @@ export function post(tasks: Task[], cmd: Command) {
       },
     )
   }
-  verify(t && !t.receipt && !t.cancelled, '已結束的託運單不能重複處理')
+  verify(t, '找不到託運單')
+  if (cmd.type === 'back') {
+    const d = drivers[cmd.driver]
+    verify(d, '請選擇司機')
+    const run = schedule(tasks, cmd.driver)
+    const leg = run.back
+    verify(leg && run.returningNow && leg.anchor?.id === cmd.id, '請先送完車上貨物或確認目前車次')
+    const pending = run.returns
+    const refs = pending.length ? pending : [leg.anchor]
+    const items = tasks.map((item) => {
+      if (!refs.includes(item)) return item
+      const entry: Entry = {
+        driver: cmd.driver,
+        actor: '河港站',
+        at: leg.at,
+        end: 'hub',
+        text: pending.length
+          ? d.name + ' 退回交接 · ' + item.exception + '，待重送'
+          : d.name + ' 空車回站',
+      }
+      return {
+        ...item,
+        ...(pending.length ? { driver: undefined, loaded: false } : {}),
+        events: [...eventsOf(item), entry],
+      }
+    })
+    const task = items.find((row) => row.id === refs[0].id)!
+    return { task, tasks: items }
+  }
+  verify(!t.receipt && !t.cancelled, '已結束的託運單不能重複處理')
   if (cmd.type === 'cancel') {
     verify(editable(t), '已派車不可作廢')
     return changed(
@@ -120,23 +150,49 @@ export function post(tasks: Task[], cmd: Command) {
   verify(d, '請選擇司機')
   const start = Math.max(at, lastStop(tasks, i).start)
   if (cmd.type === 'assign') {
-    verify(editable(t), '已派車')
+    verify(assignable(t), '車上貨物須先回站交接')
     const problem = available(tasks, i, t)
     verify(!problem, problem)
     return changed(
       t,
       { driver: i, exception: undefined },
-      { at: start, actor: '調度員', driver: i, text: '已指派給' + d.name },
+      {
+        at: start,
+        actor: '調度員',
+        driver: i,
+        text:
+          t.driver === undefined
+            ? '已指派給' + d.name
+            : '裝車前改派 · ' + drivers[t.driver].name + ' → ' + d.name,
+      },
     )
   }
   verify(t.driver === i, '非本車次的託運單')
-  const stop = schedule(tasks, i).stops[0]
+  const run = schedule(tasks, i)
+  const stop = run.stops[0]
   verify(stop?.task.id === t.id, '請依車次順序處理下一站')
+  verify(!run.returningNow, '請先回站交接再裝下一趟')
   const log = { driver: i, actor: d.name }
   if (cmd.type === 'depart') {
     verify(!t.step, '本車次已出發')
+    if (!t.loaded) {
+      verify(!run.onboard.length && !run.returns.length, '車上仍有未交接貨物')
+      verify(run.reserved.length <= d.limit && totalKg(run.reserved) <= d.kg, '車次超出載量')
+      const at = run.departure
+      const items = tasks.map((item) => {
+        if (!run.reserved.includes(item)) return item
+        const events: Entry[] = [
+          ...eventsOf(item),
+          { at, actor: '河港站', driver: i, text: '交給' + d.name + ' 裝車 · ' + weight(item) + ' kg' },
+        ]
+        if (item === t) events.push({ ...log, at, text: '出發前往 ' + t.customer })
+        return { ...item, loaded: true, step: item === t ? ('出發' as const) : undefined, events }
+      })
+      return { task: items.find((row) => row.id === t.id)!, tasks: items }
+    }
     return changed(t, { step: '出發' }, { ...log, at: start, text: '出發前往 ' + t.customer })
   }
+  verify(t.loaded, '貨物尚未裝車')
   const arrival = Math.max(start, stop.at)
   if (cmd.type === 'arrive') {
     verify(t.step === '出發', '請先出發')
@@ -148,14 +204,14 @@ export function post(tasks: Task[], cmd: Command) {
     verify(reasons.includes(cmd.choice), '請確認異常原因')
     return changed(
       t,
-      { driver: undefined, step: undefined, exception: cmd.choice },
-      { ...record, text: '回報' + cmd.choice + '，退回待派車' },
+      { step: undefined, exception: cmd.choice },
+      { ...record, text: '回報' + cmd.choice + '，待回站交接' },
     )
   }
   verify(cmd.type === 'proof' && proofOptions(t).includes(cmd.choice), '簽收方式不符')
   return changed(
     t,
-    { step: undefined, receipt: cmd.choice, finished: arrival },
+    { step: undefined, loaded: false, receipt: cmd.choice, finished: arrival },
     { ...record, text: '完成配送 · ' + cmd.choice },
   )
 }

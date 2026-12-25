@@ -38,7 +38,7 @@
 | `#/demos/operations/inspect` | 築點驗收的裝修平面圖、缺失照片圈註、工班改派、前後比對、複驗退回及分區交屋報告 |
 | `#/demos/configurator/modu` | 合間 MODU 的空間丈量、立體模組櫃、開門及走道檢查、版本比較與估價單 |
 | `#/demos/configurator/press` | 摺作製盒 PRESS 的立體折盒、六面檢視、刀模與圖文編排、用紙估價、校稿及核可下載 |
-| `#/demos/dashboard/dispatch` | 渡線 Dispatch 的託運開單、地圖派車、司機任務、異常重派與簽收憑單 |
+| `#/demos/dashboard/dispatch` | 渡線 Dispatch 的開單試派、整車裝貨、送達簽收、退回交接、下趟預排與憑單 |
 | `#/demos/dashboard/flux` | 電境 Flux 的全屋用電、跨夜充電計畫、儲能與電價設定、費用比較及充電紀錄 |
 | `#/demos/dashboard/ledger` | 格尺 Ledger 的客戶名冊、商機看板、跟進紀錄、報價修訂、客戶簽回、交付和營收預測 |
 | `#/demos/dashboard/hire` | 合席設計家具的面試週曆、職缺投遞、改期回覆、作品對照、雙人評核和聘書確認 |
@@ -92,7 +92,7 @@
 
 ## 後台管理試用方式
 
-**渡線 Dispatch** 以河港轉運站的午後班為例。從[配送調度](https://portfolio.tian1224.com/#/demos/dashboard/dispatch?view=dispatch&id=1)將小島花所排給陳奕辰，查看繞行里程、載重和抵達時間。前往司機任務，第一站田野烘焙研究室抵達後先回報「無人應門」，接著再前往小島花所簽收。在交付紀錄下載憑單，搜尋異常單並重派。也可新開 120 公斤的託運單，試試可載貨的車已滿時如何調整。[操作與路線試排](src/demos/dashboard/dispatch/README.md)記錄了模擬時間與里程算法。
+**渡線 Dispatch** 以河港轉運站的午後班為例。從[配送調度](https://portfolio.tian1224.com/#/demos/dashboard/dispatch?view=dispatch&id=1)將小島花所排給陳奕辰。進入司機任務，按「裝車並出發」。第一站若無人應門，先回報，車上會保留這件貨和重量。完成其餘兩站，回站交接後才能重派。途中可試開新單，指給在外的車輛，核對下趟預留重量。[操作與路線試排](src/demos/dashboard/dispatch/README.md)說明里程與預計抵達時間。
 
 地圖與任務清單的並列方式參考 [Fleetbase Fleet-Ops](https://github.com/fleetbase/fleetbase)，路線配色與站點標籤參考 [FleetOS](https://github.com/SumanKumar5/fleet-tracking-dashboard)。街道、河道與路線均為本專案原創 SVG（`src/demos/dashboard/dispatch/CityMap.tsx`），兩張目錄圖取自模擬畫面。所有地址及車輛位置都是示意資料，不使用定位服務。
 
