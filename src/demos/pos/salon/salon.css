@@ -32,7 +32,14 @@
 .stylist-1{background-image:url(./photos/kai.webp)}
 .stylist-2{background-image:url(./photos/zoe.webp)}
 .lu-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-.lu-grid{--left:65px;--top:77px;display:grid;grid-template-columns:var(--left) repeat(var(--count),minmax(152px,1fr));grid-template-rows:var(--top) repeat(18,minmax(43px,1fr));position:relative;overflow:auto;border-block:1px solid var(--line);isolation:isolate;flex:1;}
+.lu-grid{
+ --left:65px;--top:77px;display:grid;
+ grid-template-columns:var(--left) repeat(var(--count),minmax(152px,1fr));
+ grid-template-rows:var(--top) repeat(18,minmax(43px,1fr));
+ position:relative;overflow:auto;border-block:1px solid var(--line);isolation:isolate;flex:1;
+ /* 鍵盤定位時避開固定的設計師列與時刻欄。 */
+ scroll-padding-block-start:var(--top);scroll-padding-inline-start:var(--left);
+}
 .lu-column{display:contents;}
 .lu-corner,.lu-designer{position:sticky;top:0;grid-row:1;z-index:4;background:#fffdfa;padding:0 13px;border-bottom:1px solid #bfb8b3;}
 .lu-corner{grid-column:1;left:0;z-index:6;display:grid;place-items:center;color:var(--muted);}
@@ -86,7 +93,7 @@
 .lu-plus,.lu-link{color:var(--accent);min-height:46px;font-size:14px;font-weight:650;}
 .lu-lines .lu-note{width:100%;display:grid;text-align:left;justify-content:start;border-top:1px solid var(--line);font-size:14px;padding:17px 0;color:var(--muted);overflow-wrap:anywhere;}
 .lu-total{border-top:1px solid var(--line);padding-block:18px;}
-.lu-total button{font-size:14px;}
+.lu-total button{font-size:14px;min-height:42px;margin-block:-6px;}
 .lu-total>span{margin-left:auto;}
 .lu-total>strong{font-size:24px;}
 .lune-form label,.lu-summary label{font-weight:600;font-size:14px;display:block;margin-bottom:15px;}
