@@ -430,3 +430,25 @@
  .sumi-legend { display:none; }
  .pos-restaurant .sumi-head nav { width:auto; }
 }
+
+/* The dashed focus outline extends 10px beyond the table. */
+.sumi-plan .sumi-table { scroll-margin-block:12px; }
+@media (min-width:601px) and (max-width:900px) and (max-height:390px) {
+  .pos-restaurant .sumi-plan.plan-1 { min-height:272px; }
+}
+@media (min-width:560px) and (max-width:900px) and (max-height:355px) {
+  /* Share the bottom row so the first and last tables both fit when scrolling stops. */
+  .pos-restaurant[data-view=floor] .pos-work:has(.sm-reserved) {
+    position:relative;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  .pos-restaurant[data-view=floor] .pos-main:has(.sm-reserved) { display:contents; }
+  .pos-main:has(.sm-reserved) :is(.sumi-title,.sumi-plan-scroll) { grid-column:1/-1; }
+  .pos-restaurant[data-view=floor] .pos-work:has(.sm-reserved) .pos-dock { grid-column:2; }
+  .pos-restaurant .pos-dock button { padding-inline:10px; gap:5px; font-size:14px; }
+  .pos-restaurant .sm-reserved { min-width:0; margin-right:0; }
+}
+@media (min-width:560px) and (max-width:600px) and (max-height:520px) {
+  .pos-restaurant .sumi-plan { min-height:max-content; padding-block:42px; }
+}
