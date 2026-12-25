@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useLayoutEffect, useRef } from 'react'
 import { Link, MemoryRouter, useLocation } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { App } from '../App.tsx'
@@ -15,7 +16,10 @@ function Counter() {
 vi.mock('../demos/pos/salon/SalonPage.tsx', () => ({ default: Counter }))
 vi.mock('../demos/pos/restaurant/RestaurantPage.tsx', () => ({ default: Counter }))
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  document.documentElement.scrollTop = 0
+})
 
 test.each([
   ['/demos/pos/salon', 'booking', '預約系統', ''],
@@ -27,8 +31,9 @@ test.each([
   const original = document.title
   const entry = { pathname, state: portalSearch ? { portalSearch } : null }
   render(<MemoryRouter initialEntries={[entry]}><App /></MemoryRouter>)
-  const link = await screen.findByRole('link', { name: /返回展示中心/ }, { timeout: 5000 })
-  expect(document.title).toContain(demo.name)
+  // 延遲載入畫面也有返回連結，等到作品本身掛載後才驗證。
+  await waitFor(() => expect(document.title).toContain(demo.name), { timeout: 5000 })
+  const link = screen.getByRole('link', { name: /返回展示中心/ })
   expect(document.title).toContain(label)
   expect(link.getAttribute('href')).toBe('/' + (portalSearch || '?type=' + type))
   fireEvent.click(link)
@@ -56,4 +61,44 @@ test('從直訂切到櫃檯後，返回原搜尋結果並聚焦原本的直訂�
   expect(back.getAttribute('href')).toBe('/' + search)
   fireEvent.click(back)
   await waitFor(() => expect(document.activeElement?.id).toBe('work-booking-stay'))
+})
+
+function JobForm() {
+  const { search, state } = useLocation()
+  const field = useRef<HTMLInputElement>(null)
+  useLayoutEffect(() => {
+    if (search === '?view=apply') {
+      field.current?.focus()
+      document.documentElement.scrollTop = 420
+    }
+  }, [search])
+  return <>
+    <input aria-label="應徵職務" ref={field} />
+    <Link to="?view=week" state={state}>切換週曆</Link>
+    {search === '?view=week' && <h1>本週面試</h1>}
+  </>
+}
+vi.mock('../demos/dashboard/hire/Hire.tsx', () => ({ default: JobForm }))
+
+test('從已捲動的目錄進場會回到頁首，作品內換查詢參數仍保留原位置', async () => {
+  const search = '?type=dashboard&q=' + encodeURIComponent('合席')
+  render(<MemoryRouter initialEntries={['/' + search]}><App /></MemoryRouter>)
+  const card = await screen.findByRole('link', { name: /體驗 合席設計家具/ })
+  document.documentElement.scrollTop = 579
+  fireEvent.click(card)
+  const week = await screen.findByRole('link', { name: '切換週曆' })
+  expect(document.documentElement.scrollTop).toBe(0)
+  document.documentElement.scrollTop = 175
+  fireEvent.click(week)
+  await screen.findByRole('heading', { name: '本週面試' })
+  expect(document.documentElement.scrollTop).toBe(175)
+  fireEvent.click(screen.getByRole('link', { name: /返回展示中心/ }))
+  await waitFor(() => expect(document.activeElement?.id).toBe('work-dashboard-hire'))
+})
+
+test('直達作品的表單時，保留表單在掛載時主動設定的焦點和捲動位置', async () => {
+  render(<MemoryRouter initialEntries={['/demos/dashboard/hire?view=apply']}><App /></MemoryRouter>)
+  const field = await screen.findByRole('textbox', { name: '應徵職務' })
+  expect(document.activeElement).toBe(field)
+  expect(document.documentElement.scrollTop).toBe(420)
 })

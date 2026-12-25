@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, matchPath, useLocation } from 'react-router'
 import { ErrorBoundary } from './demos/ErrorBoundary.tsx'
 import { PortalPage } from './portal/PortalPage.tsx'
@@ -44,6 +44,18 @@ function LoadingDemo({ demo }: { demo: Demo }) {
   )
 }
 
+// 等待作品載入完成，在作品本身的焦點及版面操作之前歸零。
+// 同一作品變更查詢條件或 Suspense 再次顯示時，保留當前位置。
+function DemoEntry() {
+  const entered = useRef(false)
+  useLayoutEffect(() => {
+    if (entered.current) return
+    entered.current = true
+    document.documentElement.scrollTop = 0
+  }, [])
+  return null
+}
+
 function DemoPage({ demo }: { demo: Demo }) {
   const type = typeOf(demo)
   useLayoutEffect(() => {
@@ -53,6 +65,7 @@ function DemoPage({ demo }: { demo: Demo }) {
   }, [demo, type])
   return (
     <DemoOrigin.Provider value={{ id: demo.id, type: type.id }}>
+      <DemoEntry />
       {!demo.path.startsWith('/demos/pos/') && <DemoReturn />}
       <demo.Page />
     </DemoOrigin.Provider>
