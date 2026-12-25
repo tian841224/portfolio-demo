@@ -101,7 +101,10 @@ function Retail({ reset }: { reset: () => void }) {
               </button>
               <button aria-pressed={view === 'stock'} onClick={() => find('470013')}>
                 <Boxes />
-                調貨{pending > 0 && <b>{pending}</b>}
+                <span>
+                  <span className="ot-stock-extra">查庫存與</span>調貨
+                </span>
+                {pending > 0 && <b>{pending}</b>}
               </button>
               <button onClick={() => r.show({ name: 'held' })}>
                 <PauseCircle />

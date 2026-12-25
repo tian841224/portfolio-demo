@@ -6,6 +6,7 @@
 - [Odoo 19 商店結帳與條碼](https://github.com/odoo/documentation/blob/19.0/content/applications/sales/point_of_sale/shop.rst)、[收銀工作畫面](https://github.com/odoo/documentation/blob/19.0/content/applications/sales/point_of_sale/use/pos-register.png)將收銀明細、商品查找與條碼並列。此店重點是衣架旁比對尺寸，桌機將單品與同款各色列成尺碼矩陣，手機依款式和色號縱向排列。
 - [Odoo 商品規格](https://github.com/odoo/documentation/blob/19.0/content/applications/sales/sales/products_prices/products/variants.rst)與[變體清單](https://github.com/odoo/documentation/blob/19.0/content/applications/sales/sales/products_prices/products/variants/variants-page.png)按顏色、尺寸區分不同可售量。一個條碼對應一個顏色和一個尺寸，任何倉別或銷售操作都要指定到這一層。
 - [Odoo Return and refund products](https://github.com/odoo/documentation/blob/19.0/content/applications/sales/point_of_sale/use.rst)從已付款原單選商品和件數，確認退款再產生關聯憑證。此案採原路退款，換貨可指定替代商品並確認差額。保留原單和各次退換單，限未退數量。
+- [Odoo 手機收銀介面](https://github.com/odoo/odoo/blob/19.0/addons/point_of_sale/static/src/app/screens/product_screen/product_screen.xml)讓品項獨立捲動，底列保留訂單操作。OUTLINE 在橫向短畫面將查庫存與調貨併入上方門市選單，讓清單多容納一排尺碼。依照 [W3C C43](https://github.com/w3c/wcag/blob/main/techniques/css/C43.html) 保留固定表頭與鍵盤焦點框的捲動空間。
 
 ## 角色與狀態
 

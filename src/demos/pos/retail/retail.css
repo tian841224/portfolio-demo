@@ -13,6 +13,7 @@
 .ot-mast nav {align-self:stretch;gap:5px;margin-inline:auto;}
 .ot-mast nav button {height:100%;padding:0 clamp(10px,1.4vw,28px);font-size:15px;border-bottom:3px solid transparent;position:relative;}
 .ot-mast nav svg{width:19px;}
+.ot-stock-extra{display:none;}
 .ot-mast nav :is(button[aria-pressed=true],button:hover){background:#1036b3;border-bottom-color:#fff;}
 .ot-mast nav .pos-open-admin{--admin-fill:transparent;}
 .ot-mast nav b {font:700 12px/18px 'Manrope Variable',sans-serif;min-width:18px;color:var(--accent);background:#fff;border-radius:2px;}
@@ -39,9 +40,13 @@
 .ot-tabs div button[aria-pressed=true]{color:var(--accent);font-weight:750;border-bottom-color:currentColor;}
 .ot-tabs>button {width:36px;}
 .ot-tabs>button[aria-pressed=true]{background:var(--tint);color:var(--accent);}
-.ot-shelf{flex:1;min-height:0;overflow:auto;border-block:1px solid var(--line);background:white;}
+.ot-shelf{flex:1;min-height:0;overflow:auto;border-block:1px solid var(--line);background:white;--ot-label-height:41px;scroll-padding-block:4px;}
+/* 反向 Tab 捲入商品時，讓出表頭和 4px 焦點框。 */
+@media(min-width:616px){
+ .ot-shelf[data-grid=false]{scroll-padding-block-start:calc(var(--ot-label-height) + 4px);}
+}
 .ot-shelf .ot-label,.ot-shelf .ot-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,35%) 99px;gap:10px;align-items:center;}
-.ot-shelf .ot-label {position:sticky;z-index:2;top:0;background:#f2f3f5;color:#414b56;border-bottom:1px solid var(--line);font-size:13px;padding:10px;}
+.ot-shelf .ot-label {position:sticky;z-index:2;top:0;background:#f2f3f5;color:#414b56;border-bottom:1px solid var(--line);font-size:13px;min-height:var(--ot-label-height);padding-inline:10px;}
 .ot-label h1 {font-size:inherit;}
 .ot-label span:last-child{text-align:right;padding-right:20px;}
 .ot-shelf .ot-row {padding:14px 10px;}
@@ -226,7 +231,7 @@
  .ot-lookup .pos-search,.ot-lookup>button { height:37px; }
  .ot-tabs { margin-block:3px; }
  .ot-tabs button { min-height:34px; font-size:14px; }
- .ot-shelf .ot-label { padding-block:4px; }
+ .ot-shelf { --ot-label-height:29px; }
  .ot-shelf .ot-row { padding-block:6px; }
  .ot-shelf .ot-row .pos-photo { height:54px; }
  .ot-shelf .ot-sizes button { min-height:49px; }
@@ -237,7 +242,8 @@
  .ot-shelf[data-grid=true] .ot-row .ot-cost { align-self:end; margin-bottom:2px; }
  .ot-shelf[data-grid=true] .ot-row .ot-color { font-size:12px; }
  .ot-shelf[data-grid=true] .ot-sizes { padding-inline:6px; }
- .ot-foot,.ot-foot button { min-height:37px; }
+ .ot-stock-extra { display:inline; }
+ .ot-foot { display:none; }
  .ot-shelf[data-grid=true] .ot-style-name>span:nth-child(2),.ot-shelf[data-grid=true] .ot-cost { font-size:12px; }
  .ot-shelf[data-grid=true] .ot-cost { min-height:26px; }
  .ot-shelf[data-grid=true] .ot-sizes button { flex-direction:row; min-height:36px; gap:4px; }
@@ -248,4 +254,8 @@
  .pos-retail .pos-basket .ticket-summary { margin-block:8px; padding-top:8px; }
  .pos-retail .pos-basket .ticket-head { padding-bottom:8px; }
  .pos-retail .ot-work,.pos-retail .ot-after { padding-block:10px; }
+}
+@media(min-width:560px) and (max-width:615px) and (max-height:340px){
+ .ot-shelf[data-grid=false] .ot-row { padding-block:5px; row-gap:4px; }
+ .ot-shelf[data-grid=false] .ot-row .pos-photo { height:44px; }
 }
