@@ -1,12 +1,4 @@
-import {
-  ArrowRight,
-  ChevronRight,
-  CornerUpRight,
-  Printer,
-  ReceiptText,
-  Ticket,
-  TrainFront,
-} from 'lucide-react'
+import { ArrowRight, ChevronRight, CornerUpRight, Printer, ReceiptText, Ticket, TrainFront } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import { journeys, settlement, type Event } from './booking'
 import {
@@ -67,13 +59,7 @@ export function Wallet({
           </small>
         </div>
         <span>
-          {e.kind === '退票'
-            ? '已退票'
-            : departed(out, now)
-              ? '已發車'
-              : e.kind === '改票'
-                ? '已改票'
-                : '查看車票'}
+          {e.kind === '退票' ? '已退票' : departed(out, now) ? '已發車' : e.kind === '改票' ? '已改票' : '查看車票'}
         </span>
         <ChevronRight size={19} />
       </button>
@@ -132,7 +118,7 @@ export function Pass({ event: e, index }: { event: Event; index: number }) {
           <b>{at(l.departure)}</b>
         </strong>
         <div>
-          <b>
+          <b data-rapid={l.kind === '山海快'}>
             {l.kind} {l.code}
           </b>
           <ArrowRight size={24} />
@@ -164,7 +150,7 @@ export function Pass({ event: e, index }: { event: Event; index: number }) {
             title={(index ? '回程' : '去程') + '展示用車票碼'}
             value={`RAILPASS-DEMO/MR${t.id}/${e.revision}/${l.day}/${l.code}/${stationCode(l.from)}-${stationCode(l.to)}/${l.seats.join('-')}`}
             size={103}
-            fgColor="#0c3639"
+            fgColor="#12254d"
             bgColor="transparent"
           />
         )}

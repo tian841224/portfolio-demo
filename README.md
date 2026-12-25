@@ -49,7 +49,7 @@
 | `#/demos/pos/restaurant` | 澄川 SUMI 的顧客選桌、候補、店家接待、雙樓層桌位、分道出單、轉桌、廚房與依席分帳 |
 | `#/demos/pos/retail` | OUTLINE 選物的尺碼庫存、條碼、調貨點收與退換貨 |
 | `#/demos/pos/salon` | LUNE 髮藝的顧客預約、設計師日程、加購與服務紀錄、回訪及抽成結算 |
-| `#/demos/booking/railpass` | 米徑 Railpass 的站序與時刻表、來回配位、指定座位、改票及退票 |
+| `#/demos/booking/railpass` | 米徑 Railpass 的路線站牌、跨日餘席、快慢車比較、來回配位、改退票與行動票夾 |
 | `#/demos/booking/stay` | 泊岸旅宿 TIDE 直訂的日期與房型、授權與訂金、改退訂、個人明細和櫃檯交接 |
 | `#/demos/booking/clinic` | 禾晴門診的家庭掛號、分齡可約時段、最近看診提醒、櫃檯叫號與匿名候診看板 |
 | `#/demos/booking/frame` | 光序影院 FRAME 的三部放映作品、27 個場次、影廳試坐、餐點加購、電子票夾與退票 |

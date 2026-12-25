@@ -1,0 +1,1188 @@
+/* Mountain and Coast line. The same amber line connects the selected stations
+   and the active date on the departure board. */
+.rp-search {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 4.6vw, 70px);
+  padding-top: clamp(24px, 4vh, 58px);
+}
+.rp-control {
+  min-width: 0;
+}
+.rp-coast {
+  position: relative;
+  aspect-ratio: 2.5;
+  overflow: hidden;
+  background: linear-gradient(#93cbe1, #b3d9e9 var(--rp-sky, 37%));
+  border-radius: 10px 10px 0 0;
+}
+.rp-coast img {
+  width: 155%;
+  max-width: none;
+  position: absolute;
+  bottom: 0;
+  left: -24%;
+  transition: transform 0.55s cubic-bezier(0.2, 0.74, 0.24, 1);
+}
+.rp-coast[data-west='true'] img {
+  transform: translateX(-3%);
+}
+.rp-coast h1 {
+  position: absolute;
+  left: 6%;
+  top: 12%;
+  color: #112957;
+  font-size: clamp(27px, 2.7vw, 40px);
+  font-weight: 825;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+.rp-coast small {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  margin-top: 7px;
+}
+.rp-coast small::before {
+  content: '';
+  width: 17px;
+  height: 3px;
+  background: #c72b16;
+}
+.rp-stations {
+  background: var(--rp-ink);
+  color: #fff;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 13px 3% 15px;
+}
+.rp-stations button {
+  flex-direction: column;
+  position: relative;
+  gap: 5px;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  isolation: isolate;
+  min-height: 44px;
+}
+.rp-stations button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  top: 11px;
+  height: 2px;
+  background: #8296b7;
+  z-index: -1;
+  transition: background 0.24s;
+}
+.rp-stations button:last-child::before {
+  display: none;
+}
+.rp-stations .rp-on::before {
+  background: var(--rp-sun);
+}
+.rp-stations span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rp-sun);
+  color: var(--rp-ink);
+  width: 24px;
+  height: 24px;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 740;
+  transition:
+    width 0.2s,
+    height 0.2s,
+    margin 0.2s;
+}
+.rp-stations button span:empty {
+  width: 12px;
+  height: 12px;
+  margin-block: 6px;
+  background: var(--rp-ink);
+  border: 2px solid #b1c1dd;
+}
+.rp-stations button.rp-on span:empty {
+  border-color: var(--rp-sun);
+}
+.rp-stations button:enabled:hover {
+  color: var(--rp-sun);
+}
+.rp-stations button:focus-visible {
+  outline-color: var(--rp-sun);
+}
+.rp-fields {
+  padding: 0 6% 6%;
+  background: white;
+  border: 1px solid var(--rp-line);
+  border-radius: 0 0 10px 10px;
+  border-top: 0;
+}
+.rp-ends {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 7%;
+  padding: 24px 0 20px;
+  border-bottom: 1px dashed #acbcd4;
+}
+.rp-ends label,
+.rp-pair label {
+  display: block;
+  min-width: 0;
+  position: relative;
+  font-size: 14px;
+  color: var(--rp-dim);
+  font-weight: 530;
+  cursor: pointer;
+}
+.rp-ends span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rp-ends b {
+  font-size: 12px;
+  font-weight: 740;
+  color: var(--rp-sea);
+  background: var(--rp-mist);
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.045em;
+}
+.rp-ends select,
+.rp-pair :is(select, input) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--rp-ink);
+  background: transparent;
+  font-size: 17px;
+  font-weight: 675;
+  min-height: 44px;
+}
+.rp-ends select {
+  font-size: clamp(23px, 2.1vw, 30px);
+  letter-spacing: 0.055em;
+  line-height: 1.3;
+  font-weight: 740;
+}
+.rp-ends select:hover,
+.rp-pair select:hover {
+  color: var(--rp-sea);
+}
+.rp-ends label svg,
+.rp-pair label svg {
+  position: absolute;
+  right: 1px;
+  bottom: 13px;
+  pointer-events: none;
+}
+.rp-ends .rp-swap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rp-sun);
+  color: var(--rp-ink);
+  transition: background 0.2s;
+}
+.rp-ends .rp-swap svg {
+  animation: rp-turn 0.28s ease;
+}
+.rp-ends .rp-swap:hover {
+  background: #ffae26;
+}
+.rp-fields .rp-adjust,
+.rp-fields .rp-show {
+  display: none;
+}
+.rp-options {
+  padding-top: 23px;
+}
+.rp-fields .rp-switch {
+  gap: 0;
+}
+.rp-fields .rp-switch button {
+  border-radius: 0;
+  padding: 9px 24px;
+  color: var(--rp-ink);
+  border: 1px solid #adc0db;
+  background: white;
+  min-height: 44px;
+}
+.rp-fields .rp-switch button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.rp-fields .rp-switch button:nth-child(2) {
+  border-radius: 0 6px 6px 0;
+}
+.rp-fields .rp-switch button:hover {
+  background: var(--rp-mist);
+}
+.rp-fields .rp-switch button[aria-pressed='true'] {
+  background: var(--rp-ink);
+  color: white;
+  border-color: var(--rp-ink);
+}
+.rp-pair {
+  display: flex;
+  gap: 7%;
+  align-items: center;
+  margin-top: 21px;
+}
+.rp-pair label {
+  flex: 1;
+  border-bottom: 1px solid #9babc3;
+}
+.rp-date-value {
+  position: relative;
+  display: block;
+}
+.rp-local-date b {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  font-size: 16px;
+  font-weight: 660;
+  white-space: nowrap;
+  color: var(--rp-ink);
+  pointer-events: none;
+}
+.rp-local-date input[type='date'] {
+  font-size: 16px;
+  padding: 0;
+  opacity: 0;
+  position: relative;
+}
+.rp-local-date input:focus {
+  opacity: 1;
+}
+.rp-local-date input:focus ~ :is(b, svg) {
+  visibility: hidden;
+}
+.rp-local-date input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 10px 0 10px 6px;
+  margin: 0;
+}
+.rp-options small {
+  display: block;
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+@keyframes rp-turn {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+
+.rp-board {
+  min-width: 0;
+  scroll-margin-top: calc(var(--demo-bar, 0px) + 12px);
+}
+.rp-board:focus {
+  outline: none;
+}
+.rp-board > header,
+.rp-section-label,
+.rp-dates,
+.rp-filter,
+.rp-filter label,
+.rp-board > footer,
+.rp-board > footer span {
+  display: flex;
+  align-items: center;
+}
+.rp-board > header {
+  padding-bottom: 16px;
+  gap: 17px;
+}
+.rp-board > header h2 {
+  font-size: clamp(23px, 2.15vw, 31px);
+  font-weight: 740;
+}
+.rp-section-label {
+  font-size: 18px;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--rp-sea);
+}
+.rp-board > header > span {
+  margin-left: auto;
+  color: var(--rp-dim);
+  font-size: 14px;
+}
+.rp-dates {
+  align-items: stretch;
+  border-block: 1px solid var(--rp-line);
+  background: white;
+  margin-bottom: 2px;
+}
+.rp-dates > button {
+  flex: none;
+  width: 40px;
+  color: var(--rp-sea);
+}
+.rp-dates > button:disabled {
+  color: #9aa7bd;
+}
+.rp-dates > div {
+  flex: 1;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+.rp-dates > div button {
+  border-left: 1px solid var(--rp-line);
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  white-space: nowrap;
+  padding: 13px 0;
+}
+.rp-dates b {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 740;
+}
+.rp-dates b span {
+  font-size: 13px;
+  font-weight: 560;
+}
+.rp-dates button:hover:enabled {
+  background: #eef3fb;
+}
+.rp-dates > button:last-child {
+  border-left: 1px solid var(--rp-line);
+}
+.rp-dates button small {
+  font-size: 13px;
+  font-weight: 560;
+}
+.rp-dates button[aria-pressed='true'],
+.rp-dates button[aria-pressed='true']:enabled:hover {
+  color: white;
+  background: var(--rp-ink);
+  border-color: var(--rp-ink);
+}
+.rp-dates button[aria-pressed='true'] small {
+  color: #e4ebff;
+}
+.rp-dates button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--rp-sun);
+  transform-origin: center;
+  animation: rp-date 0.2s ease;
+}
+@keyframes rp-date {
+  from {
+    transform: scaleX(0.15);
+  }
+}
+.rp-filter {
+  gap: 22px;
+  min-height: 56px;
+}
+.rp-filter label {
+  gap: 6px;
+  position: relative;
+  cursor: pointer;
+  font-weight: 610;
+  color: var(--rp-sea);
+  font-size: 14px;
+  min-height: 42px;
+}
+.rp-filter label:last-child {
+  margin-left: auto;
+}
+.rp-filter select {
+  min-height: 42px;
+  background: transparent;
+  padding-right: 20px;
+}
+.rp-filter svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.rp-filter input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+}
+.rp-board p {
+  margin: 4px 0 12px;
+}
+.rp-list {
+  border-top: 2px solid var(--rp-ink);
+  animation: rp-arrive 0.22s cubic-bezier(0.22, 0.76, 0.3, 1);
+}
+@keyframes rp-arrive {
+  from {
+    opacity: 0.66;
+    transform: translateY(5px);
+  }
+}
+.rp-line {
+  display: grid;
+  grid-template-columns: 15% minmax(0, 1fr);
+  align-items: stretch;
+  border-bottom: 1px solid var(--rp-line);
+  transition: background 0.18s;
+}
+.rp-line:has(.rp-service:enabled:hover) {
+  background: #edf3fe;
+}
+.rp-line .rp-map-link {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 0 8px 3px;
+}
+.rp-map-link span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 7px;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 665;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  color: var(--rp-sea);
+  border: 1px solid currentColor;
+}
+.rp-map-link [data-rapid='true'] {
+  color: #fff;
+  background: var(--rp-vermilion);
+  border-color: var(--rp-vermilion);
+}
+.rp-map-link small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  color: var(--rp-dim);
+  padding-left: 3px;
+}
+.rp-map-link:hover small {
+  color: var(--rp-sea);
+  text-decoration: underline;
+}
+.rp-line .rp-service {
+  display: grid;
+  grid-template-columns: auto minmax(48px, 1fr) auto minmax(95px, 22%) 18px;
+  gap: clamp(9px, 1.1vw, 17px);
+  min-height: clamp(76px, 8.6vh, 99px);
+  padding: 11px 6px 11px 0;
+  text-align: left;
+}
+.rp-service strong {
+  font-size: clamp(24px, 2.14vw, 32px);
+  font-weight: 735;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+.rp-service small {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  padding-bottom: 10px;
+}
+.rp-service i {
+  display: block;
+  position: relative;
+  margin: 5px 4px 0;
+  height: 1px;
+  background: #8c9bb1;
+}
+.rp-service i::before,
+.rp-service i::after {
+  position: absolute;
+  content: '';
+  width: 7px;
+  height: 7px;
+  left: -4px;
+  top: -3px;
+  border: 1px solid #7d8ea8;
+  background: var(--rp-paper);
+  border-radius: 50%;
+}
+.rp-service i::after {
+  left: auto;
+  right: -4px;
+  background: #7489a9;
+}
+.rp-service > span {
+  text-align: right;
+  font-size: 17px;
+  font-weight: 725;
+  white-space: nowrap;
+}
+.rp-service b {
+  display: block;
+  font-size: 14px;
+  font-weight: 570;
+  color: var(--rp-sea);
+  margin-top: 2px;
+}
+.rp-service b[data-warning='true'] {
+  color: var(--rp-vermilion);
+}
+.rp-service svg {
+  transition: transform 0.18s;
+}
+.rp-service:enabled:hover svg {
+  transform: translateX(4px);
+}
+.rp-service:disabled,
+.rp-service:disabled b {
+  color: #5e6b83;
+}
+.rp-service:disabled svg {
+  visibility: hidden;
+}
+.rp-line:has(.rp-service:disabled) .rp-map-link span {
+  background: #eaf0fa;
+  color: #566580;
+  border-color: #c4cdde;
+}
+.rp-board > footer {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--rp-dim);
+  padding-top: 16px;
+}
+.rp-board > footer span {
+  gap: 6px;
+}
+.rp-board .rp-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.rp-missed {
+  color: var(--rp-dim);
+  border-bottom: 1px solid var(--rp-line);
+}
+.rp-missed summary {
+  min-height: 46px;
+  list-style: none;
+  color: var(--rp-sea);
+  font-size: 14px;
+  font-weight: 620;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.rp-missed summary::-webkit-details-marker {
+  display: none;
+}
+.rp-missed summary svg {
+  transition: transform 0.2s;
+}
+.rp-missed[open] summary svg {
+  transform: rotate(180deg);
+}
+.rp-missed summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rp-missed .rp-line:first-of-type {
+  border-top: 1px solid var(--rp-line);
+}
+.rp-missed .rp-line:last-child {
+  border-bottom: 0;
+}
+.railpass .rp-board .rp-missed p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 369px), (max-width: 850px) and (max-height: 500px) {
+  .rp-ends[data-outbound='true'] b {
+    display: none;
+  }
+}
+.rp-board .rp-alert {
+  width: 100%;
+  margin-bottom: 14px;
+}
+@media (max-width: 1100px) {
+  .rp-ends {
+    gap: 5%;
+    padding-block: 18px 14px;
+  }
+  .rp-fields {
+    padding-inline: 4.8%;
+  }
+  .rp-pair {
+    gap: 5%;
+  }
+  .rp-local-date b {
+    font-size: 14px;
+  }
+  .rp-stations button {
+    font-size: 13px;
+  }
+  .rp-dates b {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .rp-dates button small {
+    font-size: 12px;
+  }
+  .rp-search {
+    gap: 3%;
+  }
+  .rp-line .rp-service {
+    gap: 10px;
+    grid-template-columns: auto minmax(43px, 1fr) auto minmax(87px, 23%) 15px;
+  }
+  .rp-line .rp-service > span {
+    font-size: 16px;
+  }
+  .rp-map-link span {
+    font-size: 13px;
+    padding: 0 5px;
+  }
+}
+@media (max-width: 900px) {
+  .rp-search {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+    padding-top: 18px;
+  }
+  .rp-coast {
+    aspect-ratio: 4.7;
+    --rp-sky: 15%;
+  }
+  .rp-coast img {
+    width: 110%;
+    left: -4%;
+  }
+  .rp-coast h1 {
+    font-size: clamp(25px, 4.3vw, 33px);
+    left: 5%;
+  }
+  .rp-stations {
+    padding: 9px 3% 10px;
+  }
+  .rp-stations button {
+    font-size: 14px;
+  }
+  .rp-fields {
+    padding: 0 5%;
+  }
+  .rp-ends {
+    gap: 10%;
+    padding-block: 13px 7px;
+  }
+  .rp-ends label {
+    font-size: 13px;
+  }
+  .rp-ends select {
+    font-size: 24px;
+  }
+  .rp-fields .rp-adjust {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    gap: 8px;
+    font-weight: 570;
+    color: var(--rp-ink);
+    font-size: 14px;
+  }
+  .rp-adjust b {
+    margin-left: auto;
+    color: var(--rp-sea);
+    font-weight: 655;
+  }
+  .rp-adjust svg:last-child {
+    transition: transform 0.2s;
+    color: var(--rp-sea);
+  }
+  .rp-adjust[aria-expanded='true'] svg:last-child {
+    transform: rotate(180deg);
+  }
+  .rp-options {
+    padding: 10px 0 18px;
+  }
+  .rp-options[data-open='false'] {
+    display: none;
+  }
+  .rp-pair {
+    margin-top: 14px;
+  }
+  .rp-local-date b {
+    font-size: 16px;
+  }
+  .rp-options small {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .rp-fields .rp-show {
+    display: flex;
+    min-height: 46px;
+    background: var(--rp-ink);
+    color: white;
+    padding: 10px 18px;
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 17px;
+    font-weight: 630;
+  }
+  .rp-board > header {
+    padding-bottom: 10px;
+  }
+  .rp-section-label {
+    font-size: 16px;
+  }
+  .rp-filter {
+    min-height: 51px;
+  }
+  .rp-dates > div button {
+    padding: 10px 0;
+  }
+  .rp-dates b {
+    font-size: 16px;
+  }
+  .rp-dates button small {
+    font-size: 13px;
+  }
+  .rp-line .rp-service {
+    min-height: 76px;
+  }
+}
+@media (min-width: 716px) and (max-width: 900px) and (min-height: 501px) {
+  .rp-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 0 5%;
+    align-items: center;
+    padding: 0 4%;
+  }
+  .rp-fields .rp-adjust {
+    border-left: 1px solid var(--rp-line);
+    padding-left: 8%;
+    gap: 7px;
+  }
+  .rp-adjust span {
+    font-size: 13px;
+  }
+  .rp-adjust svg:first-child {
+    display: none;
+  }
+  .rp-ends {
+    border-bottom: 0;
+    padding: 11px 0 8px;
+    gap: 8%;
+  }
+  .rp-options {
+    grid-column: 1/-1;
+    border-top: 1px dashed var(--rp-line);
+    padding-top: 16px;
+  }
+}
+@media (max-width: 550px) {
+  .rp-search {
+    gap: 14px;
+    padding-top: 10px;
+  }
+  .rp-coast {
+    aspect-ratio: 3.58;
+    --rp-sky: 17%;
+  }
+  .rp-coast img {
+    width: 142%;
+    left: -17%;
+  }
+  .rp-coast h1 {
+    font-size: clamp(21px, 6vw, 27px);
+    top: 9%;
+  }
+  .rp-coast small {
+    margin-top: 3px;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+  .rp-coast small::before {
+    width: 10px;
+    height: 2px;
+  }
+  .rp-stations {
+    padding: 6px 1%;
+  }
+  .rp-stations button {
+    gap: 2px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .rp-fields {
+    padding-inline: 4%;
+  }
+  .rp-ends {
+    padding: 9px 0 2px;
+    gap: 7%;
+  }
+  .rp-ends span {
+    gap: 7px;
+  }
+  .rp-ends b {
+    font-size: 11px;
+  }
+  .rp-ends select {
+    font-size: 22px;
+    min-height: 40px;
+  }
+  .rp-ends label svg {
+    bottom: 10px;
+  }
+  .rp-fields .rp-adjust {
+    font-size: 13px;
+    min-height: 43px;
+  }
+  .rp-adjust span {
+    text-align: left;
+  }
+  .rp-adjust b {
+    white-space: nowrap;
+  }
+  .rp-ends .rp-swap {
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+  }
+  .rp-options {
+    padding-block: 8px 14px;
+  }
+  .rp-local-date b {
+    font-size: 14px;
+  }
+  .rp-board > header {
+    gap: 10px;
+    padding-bottom: 9px;
+  }
+  .rp-board > header h2 {
+    font-size: 19px;
+    letter-spacing: 0;
+  }
+  .rp-section-label {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .rp-board > header > span {
+    font-size: 13px;
+  }
+  .rp-dates > div button {
+    gap: 3px;
+    padding-block: 8px 10px;
+  }
+  .rp-dates > div button[data-compact='false'] {
+    display: none;
+  }
+  .rp-dates b {
+    font-size: 15px;
+  }
+  .rp-dates button small {
+    font-size: 12px;
+  }
+  .rp-filter {
+    min-height: 46px;
+    gap: 18px;
+    margin: 0;
+  }
+  .rp-filter label {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .rp-line {
+    grid-template-columns: 18% minmax(0, 1fr);
+  }
+  .rp-line .rp-map-link {
+    padding: 7px 0;
+    gap: 3px;
+  }
+  .rp-map-link span {
+    font-size: 12px;
+    letter-spacing: 0.025em;
+    padding: 0 4px;
+  }
+  .rp-map-link small {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .rp-line .rp-service {
+    grid-template-columns: auto minmax(41px, 1fr) auto minmax(71px, 26%);
+    gap: 7px;
+    min-height: 67px;
+    padding: 8px 0;
+  }
+  .rp-line .rp-service > span {
+    font-size: 14px;
+  }
+  .rp-service b,
+  .rp-service small {
+    font-size: 12px;
+  }
+  .rp-service svg {
+    display: none;
+  }
+  .rp-service strong {
+    font-size: clamp(18px, 5.35vw, 23px);
+    letter-spacing: -0.03em;
+  }
+  .rp-board > footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .rp-dates b {
+    font-size: 14px;
+  }
+  .rp-dates button small {
+    letter-spacing: -0.035em;
+  }
+  .rp-stations button {
+    font-size: 12px;
+  }
+  .rp-local-date b {
+    font-size: 13px;
+  }
+  .rp-coast h1 {
+    top: 7%;
+    font-size: 20px;
+  }
+  .rp-coast small::before {
+    display: none;
+  }
+  .rp-options input[type='date'] {
+    font-size: 14px;
+  }
+  .rp-pair {
+    gap: 4%;
+  }
+  .rp-pair label svg {
+    width: 14px;
+  }
+  .rp-ends {
+    gap: 5%;
+  }
+  .rp-ends select {
+    font-size: 20px;
+  }
+  .rp-ends span {
+    font-size: 12px;
+  }
+  .rp-line .rp-service {
+    gap: 5px;
+  }
+  .rp-filter {
+    gap: 11px;
+  }
+  .rp-filter label {
+    font-size: 13px;
+  }
+  .rp-board > header h2 {
+    font-size: 18px;
+  }
+  .rp-section-label {
+    font-size: 13px;
+  }
+  .rp-board > header > span {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) and (min-width: 600px) and (max-width: 900px) {
+  .railpass {
+    --rp-width: 95%;
+  }
+  .rp-header {
+    height: 51px;
+  }
+  .rp-search {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 3%;
+    padding-top: 12px;
+  }
+  .rp-coast {
+    aspect-ratio: 3.65;
+    --rp-sky: 13%;
+  }
+  .rp-coast h1 {
+    font-size: 19px;
+    top: 7%;
+  }
+  .rp-coast small {
+    display: none;
+  }
+  .rp-coast img {
+    width: 146%;
+    left: -17%;
+  }
+  .rp-stations {
+    padding: 4px 0;
+  }
+  .rp-stations button {
+    font-size: 12px;
+    gap: 2px;
+    letter-spacing: 0;
+  }
+  .rp-ends {
+    gap: 5%;
+    padding: 9px 0 3px;
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  }
+  .rp-ends .rp-swap {
+    width: 40px;
+    height: 40px;
+  }
+  .rp-ends select {
+    font-size: 18px;
+    letter-spacing: 0;
+    min-height: 39px;
+  }
+  .rp-ends label svg {
+    width: 14px;
+  }
+  .rp-ends span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .rp-ends b {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+  .rp-fields .rp-adjust {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .rp-adjust b {
+    white-space: nowrap;
+  }
+  .rp-adjust svg:first-child {
+    display: none;
+  }
+  .rp-options .rp-switch button {
+    padding: 8px 16px;
+  }
+  .rp-travel-dates {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .rp-board > header {
+    padding-bottom: 7px;
+    gap: 10px;
+  }
+  .rp-board > header h2 {
+    font-size: 19px;
+  }
+  .rp-section-label,
+  .rp-board > header > span {
+    font-size: 13px;
+  }
+  .rp-dates > div button {
+    padding: 6px 0;
+    gap: 3px;
+  }
+  .rp-dates > div button[data-compact='false'] {
+    display: none;
+  }
+  .rp-dates button b {
+    font-size: 14px;
+  }
+  .rp-dates button small,
+  .rp-map-link span {
+    font-size: 12px;
+  }
+  .rp-filter {
+    min-height: 43px;
+  }
+  .rp-filter label {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .rp-line {
+    grid-template-columns: 18% minmax(0, 1fr);
+  }
+  .rp-line .rp-map-link {
+    padding: 6px 0 5px;
+  }
+  .rp-line .rp-service {
+    grid-template-columns: auto minmax(40px, 1fr) auto minmax(72px, 24%);
+    min-height: 57px;
+    padding: 6px 0;
+    gap: 8px;
+  }
+  .rp-service strong {
+    font-size: 19px;
+  }
+  .rp-service svg {
+    display: none;
+  }
+  .rp-line .rp-service > span {
+    font-size: 14px;
+  }
+  .rp-service b,
+  .rp-service small {
+    font-size: 12px;
+  }
+}
+/* On the second leg keep the origin sign and selected journey in view. */
+@media (max-width: 715px) and (min-height: 501px), (max-width: 599px) {
+  .railpass[data-view='return'] .rp-coast {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .railpass[data-view='return'] .rp-stations {
+    border-radius: 9px 9px 0 0;
+  }
+  .rp-board .rp-first {
+    margin-bottom: 12px;
+  }
+  .rp-board .rp-first button {
+    min-height: 40px;
+  }
+}
+@media (max-height: 500px) and (min-width: 600px) and (max-width: 900px) {
+  .rp-board .rp-first {
+    padding: 3px 9px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .rp-board > p {
+    font-size: 13px;
+    margin: 2px 0 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-search *,
+  .rp-search *::before,
+  .rp-search *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

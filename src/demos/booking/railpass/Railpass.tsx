@@ -35,6 +35,7 @@ import SearchPage, { LineDetail } from './Search'
 import { Review, SeatChoice } from './Travel'
 import { TripRecord, Wallet } from './Tickets'
 import './railpass.css'
+import './board.css'
 
 type View = 'outbound' | 'return' | 'seats' | 'review' | 'tickets' | 'pass' | 'refund'
 type Modal = 'reset' | Train
@@ -106,9 +107,7 @@ export default function Railpass() {
           : 'outbound'
   const index = trains.length === 2 && params.get('leg') === '2' ? 1 : 0
   const expired = !validSearch(q, now) || trains.length < draft.legs.length
-  const upcoming = journeys(history).filter(
-    (e) => e.kind !== '退票' && !departed(e.ticket.legs[0], now),
-  ).length
+  const upcoming = journeys(history).filter((e) => e.kind !== '退票' && !departed(e.ticket.legs[0], now)).length
   useEffect(() => {
     const update = () => clock(Date.now())
     const id = setInterval(update, 15000)
@@ -121,13 +120,12 @@ export default function Railpass() {
   useLayoutEffect(() => {
     popup(undefined)
     warn('')
-    const board =
-      page === 'return' || (page === 'outbound' && ['return', 'seats'].includes(priorPage.current))
+    const board = page === 'return' || (page === 'outbound' && ['return', 'seats'].includes(priorPage.current))
     const section = document.getElementById('rp-board')
     priorPage.current = page
-    if (board && window.innerWidth <= 900) {
-      section?.scrollIntoView?.({ block: 'start' })
-    } else document.documentElement.scrollTop = 0
+    // Mobile now opens with compact controls. Align the top of each page
+    // so the sticky demo bar cannot cover a partially scrolled header.
+    document.documentElement.scrollTop = 0
     if (board) section?.focus({ preventScroll: true })
   }, [page, index, event?.revision, event?.ticket.id])
   function save(next: Ledger) {
@@ -254,6 +252,7 @@ export default function Railpass() {
       )}
       {(page === 'outbound' || page === 'return') && (
         <SearchPage
+          key={page}
           book={book}
           now={now}
           first={page === 'return' ? trains[0] : undefined}

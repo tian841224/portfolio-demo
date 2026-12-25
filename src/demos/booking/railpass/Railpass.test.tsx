@@ -1,12 +1,13 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { storageKey, type Ledger } from './booking'
 import Railpass from './Railpass'
 import { initialSearch, reserve, timetable } from './timetable'
 
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
   sessionStorage.clear()
 })
 
@@ -18,8 +19,7 @@ const start = (entry = '/') =>
   )
 const press = (text: string) => fireEvent.click(screen.getByText(text))
 const click = (label: string) => fireEvent.click(screen.getByLabelText(label))
-const change = (label: string, value: string) =>
-  fireEvent.change(screen.getByLabelText(label), { target: { value } })
+const change = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
 const read = (): Ledger => JSON.parse(sessionStorage.getItem(storageKey)!)
 
 test('兒童半價，依偏好配位，僅重疊區間須保留原票座位', () => {
@@ -145,4 +145,56 @@ test('散座班次購完即滿，退票後恢復，再次回到付款連結不�
   press('確認退票')
   press('再次查詢相同行程')
   expect(screen.getByText('08:30').closest('button')?.disabled).toBe(false)
+})
+
+test('相鄰日重算時段總餘席，跨年換日與原生日期同步', () => {
+  vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-25T07:30:00+08:00'))
+  start()
+  change('去程日期', '2027-01-02')
+  expect(screen.getByText('2027年1月2日')).toBeTruthy()
+  change('出發時段', '1')
+  expect(screen.getByTitle(/^2027\/01\/02/).textContent).toContain('3 班 · 31 席')
+  expect(screen.getByTitle(/^2027\/01\/01/).textContent).toContain('2 班 · 20 席')
+  fireEvent.click(screen.getByTitle(/^2027\/01\/01/))
+  click('前一天')
+  expect(screen.getByLabelText('去程日期')).toHaveProperty('value', '2026-12-31')
+  expect(screen.queryByText('08:52')).toBeNull()
+  fireEvent.click(screen.getByTitle(/^2027\/01\/02/))
+  expect(screen.getByLabelText('去程日期')).toHaveProperty('value', '2027-01-02')
+  change('全票', '3')
+  expect(screen.getByTitle(/^2027\/01\/02/).textContent).toContain('2 班 · 29 席')
+  expect(screen.getByText('不足').closest('button')?.disabled).toBe(true)
+})
+
+test('回程只改時段時保留去程，同日上午趕不上能一鍵改看全天', () => {
+  vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-25T07:30:00+08:00'))
+  start()
+  press('來回')
+  change('回程日期', '2026-12-26')
+  change('出發站', '1')
+  change('抵達站', '4')
+  click('對調起迄站')
+  change('班次排序', 'arrival')
+  const fast = screen.getByText('09:37').closest('button')!
+  const local = screen.getByText('09:25').closest('button')!
+  expect(fast.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  fireEvent.click(fast)
+  change('出發時段', '1')
+  expect(screen.getByRole('alert').textContent).toContain('這個時段沒有合適班次')
+  press('顯示全天班次')
+  expect(read().draft.legs[0].code).toBe('216')
+  expect(screen.getByLabelText('去程起站')).toHaveProperty('value', '4')
+  expect(screen.getByLabelText('去程迄站')).toHaveProperty('value', '1')
+  const summary = screen.getByText(/無法銜接的 4 班/)
+  expect(summary.closest('details')?.open).toBe(false)
+  fireEvent.click(summary)
+  expect(summary.closest('details')?.open).toBe(true)
+  expect(screen.getByText('07:27').closest('button')?.disabled).toBe(true)
+  expect(screen.getByText(/照常行駛/)).toBeTruthy()
+  click('後一天')
+  expect(screen.queryByText(/無法銜接的/)).toBeNull()
+  expect(read().draft.query.back).toBe('2026-12-27')
+  expect(screen.getByText('07:27').closest('button')?.disabled).toBe(false)
+  press('07:27')
+  expect(read().draft.legs.map((item) => item.code)).toEqual(['216', '201'])
 })

@@ -1,7 +1,7 @@
 export const stops = ['港新城', '木川', '稻原', '青嶺', '鹽津', '東岬']
 export const km = [0, 16, 49, 78, 107, 139]
 export const stationCode = (index: number) => 'S0' + (index + 1)
-const schedule = [
+const baseSchedule = [
   { start: 435, rapid: true, seats: 18 },
   { start: 510, rapid: false, seats: 2 },
   { start: 632, rapid: true, seats: 0 },
@@ -9,6 +9,16 @@ const schedule = [
   { start: 957, rapid: true, seats: 12 },
   { start: 1125, rapid: true, seats: 8 },
 ]
+// Extra fast services can arrive before the preceding local train. Append here so
+// the six existing train numbers and their carriage layouts cannot be renumbered.
+const expressSeats = [6, 15, 14, 17, 13, 8, 5]
+function scheduleFor(day: string) {
+  const weekday = new Date(day).getUTCDay()
+  const extra = { start: 808, rapid: true, seats: expressSeats[weekday] }
+  const weekend = { start: 532, rapid: true, seats: weekday === 6 ? 11 : 8 }
+  return weekday === 6 || weekday === 0 ? [...baseSchedule, extra, weekend] : [...baseSchedule, extra]
+}
+
 export type Search = {
   from: number
   to: number
@@ -91,40 +101,41 @@ export function timetable(query: Search, existing: Ticket[], outward?: Train): T
     : [query.from, query.to, query.day]
   const west = from > to
   const origin = west ? km[5] : 0
-  return schedule.map(({ start, rapid, seats }, i) => {
-    const code = String((rapid ? 200 : 100) + i * 2 + (west ? 2 : 1))
-    const times = km.map(
-      (distance) => start + (west ? 20 : 0) + Math.round(Math.abs(distance - origin) * (rapid ? 0.77 : 1.08)),
-    )
-    const fare = 20 + Math.round(Math.abs(km[to] - km[from]) * (rapid ? 0.26 : 0.17)) * 10
-    const taken = new Set(
-      existing
-        .flatMap((ticket) => ticket.legs)
-        .filter(
-          (leg) =>
-            leg.code === code &&
-            leg.day === day &&
-            Math.max(Math.min(from, to), Math.min(leg.from, leg.to)) <
-              Math.min(Math.max(from, to), Math.max(leg.from, leg.to)),
-        )
-        .flatMap((leg) => leg.seats),
-    )
-    const available =
-      seats === 2 ? ['01A', '04C'] : seatMap.filter((_, n) => (n + i * 4) % seatMap.length < seats)
-    return {
-      from,
-      to,
-      day,
-      code,
-      kind: rapid ? '山海快' : '區間車',
-      departure: times[from],
-      arrival: times[to],
-      times,
-      fare,
-      total: adults * fare + (children * fare) / 2,
-      seats: available.filter((id) => !taken.has(id)),
-    }
-  })
+  return scheduleFor(day)
+    .map(({ start, rapid, seats }, i) => {
+      const code = String((rapid ? 200 : 100) + i * 2 + (west ? 2 : 1))
+      const times = km.map(
+        (distance) => start + (west ? 20 : 0) + Math.round(Math.abs(distance - origin) * (rapid ? 0.77 : 1.08)),
+      )
+      const fare = 20 + Math.round(Math.abs(km[to] - km[from]) * (rapid ? 0.26 : 0.17)) * 10
+      const taken = new Set(
+        existing
+          .flatMap((ticket) => ticket.legs)
+          .filter(
+            (leg) =>
+              leg.code === code &&
+              leg.day === day &&
+              Math.max(Math.min(from, to), Math.min(leg.from, leg.to)) <
+                Math.min(Math.max(from, to), Math.max(leg.from, leg.to)),
+          )
+          .flatMap((leg) => leg.seats),
+      )
+      const available = seats === 2 ? ['01A', '04C'] : seatMap.filter((_, n) => (n + i * 4) % seatMap.length < seats)
+      return {
+        from,
+        to,
+        day,
+        code,
+        kind: rapid ? '山海快' : '區間車',
+        departure: times[from],
+        arrival: times[to],
+        times,
+        fare,
+        total: adults * fare + (children * fare) / 2,
+        seats: available.filter((id) => !taken.has(id)),
+      }
+    })
+    .sort((a, b) => a.departure - b.departure || a.arrival - b.arrival)
 }
 export const departed = (train: Train, now: number) =>
   Date.parse(train.day + 'T' + at(train.departure) + ':00+08:00') <= now
@@ -142,9 +153,7 @@ export function together(group: string[]) {
   if (group.length < 2) return true
   if (group.some((id) => id.slice(0, 2) !== first.slice(0, 2))) return false
   if (group.length === 2) return group.every((id) => /[AB]$/.test(id) === /[AB]$/.test(first))
-  return (
-    group.length === 4 || !group.includes(first.slice(0, 2) + 'A') || !group.includes(first.slice(0, 2) + 'D')
-  )
+  return group.length === 4 || !group.includes(first.slice(0, 2) + 'A') || !group.includes(first.slice(0, 2) + 'D')
 }
 export function reserve(legs: Train[], count: number, preference: string) {
   const priority = (id: string) => Number(seatType(id) === preference)
