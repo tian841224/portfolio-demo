@@ -12,6 +12,7 @@ import {
   Navigation,
   PanelsTopLeft,
   RotateCcw,
+  Ruler,
   SlidersHorizontal,
 } from 'lucide-react'
 import '@fontsource/noto-serif-tc/500.css'
@@ -115,6 +116,7 @@ export default function Hinata() {
   const [available, setAvailable] = useState(() => typeof window.WebGL2RenderingContext !== 'undefined')
   const walking = available && params.get('mode') === 'walk'
   const [ready, setReady] = useState(false)
+  const measuring = params.get('measure') === '1'
   const walk = useRef<WalkHandle>(null)
   const [camera, setCamera] = useState<{ unit: string; pose: Pose }>()
   const start = entrance(home.layout, room)
@@ -139,7 +141,8 @@ export default function Hinata() {
     else next.set('view', target)
     next.set('unit', unit.id)
     if (unit !== home) {
-      next.delete('room')
+      if (measuring && target === 'tour' && page === 'tour') next.set('room', codes[pose.room])
+      else next.delete('room')
       setCamera(undefined)
     } else next.set('room', codes[pose.room])
     if (other) next.set('other', other.id)
@@ -152,6 +155,12 @@ export default function Hinata() {
     next.set('room', codes[index])
     if (free) next.set('mode', 'walk')
     else next.delete('mode')
+    setParams(next, { replace: true, state })
+  }
+  function toggleMeasurements() {
+    const next = new URLSearchParams(params)
+    if (measuring) next.delete('measure')
+    else next.set('measure', '1')
     setParams(next, { replace: true, state })
   }
   function switchMode(free: boolean) {
@@ -216,7 +225,8 @@ export default function Hinata() {
   useEffect(() => {
     setDialog(undefined)
     setReady(false)
-    if (main.current && main.current.getBoundingClientRect().top < 0)
+    const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    if (main.current && main.current.getBoundingClientRect().top < top)
       main.current.scrollIntoView?.({ block: 'start' })
   }, [page, home.id])
   const gallery = (enlarged = false) => (
@@ -363,7 +373,7 @@ export default function Hinata() {
               gallery()
             )}
           </section>
-          <section className="hi-info" aria-label="戶別介紹">
+          <section className={measuring ? 'hi-info hi-measuring' : 'hi-info'} aria-label="戶別介紹">
             <div className="hi-types">
               {[homes[0], homes[3]].map((h) => (
                 <button
@@ -398,8 +408,19 @@ export default function Hinata() {
                 {walking ? '目前位置' : '鏡頭位置'}　<strong>{spaces[pose.room]}</strong>
               </span>
               <small>點選房間即可前往</small>
+              <button type="button" aria-expanded={measuring} onClick={toggleMeasurements}>
+                <Ruler size={16} />
+                {measuring ? '收起尺寸' : '看尺寸'}
+              </button>
             </div>
-            <Plan layout={home.layout} rooms={spaces} room={pose.room} pose={pose} onSelect={choose} />
+            <Plan
+              layout={home.layout}
+              rooms={spaces}
+              room={pose.room}
+              pose={pose}
+              onSelect={choose}
+              measuring={measuring}
+            />
             <footer>
               <div>
                 <span>總價</span>

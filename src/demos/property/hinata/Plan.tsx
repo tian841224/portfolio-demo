@@ -1,4 +1,5 @@
-import { memo, useId } from 'react'
+import { memo, useEffect, useId, useMemo, useState } from 'react'
+import { measurements, type Clearance } from './measurements'
 import type { Pose } from './floorplan'
 import { bearing } from './bearing'
 import type { Layout } from './homes'
@@ -38,7 +39,14 @@ function Bed({ area, single = false }: { area: Rect; single?: boolean }) {
       <rect width={w} height={d} rx={1} fill="#fcfaf5" />
       <rect x={w - 3} width={3} height={d} fill="#cfbfa7" />
       {(single ? [0] : [0, 1]).map((i) => (
-        <rect key={i} x={w - 18} y={2 + (i * d) / 2} width={13} height={d / (single ? 1 : 2) - 4} rx={3} />
+        <rect
+          key={i}
+          x={w - 18}
+          y={2 + (i * d) / 2}
+          width={13}
+          height={d / (single ? 1 : 2) - 4}
+          rx={3}
+        />
       ))}
       <path d={`M${w - 22} 0v${d}M${w - 25} 0v${d}`} />
       <rect x={3} width={11} height={d} fill="#d9cebb" />
@@ -161,36 +169,99 @@ function Marker({ layout, pose }: { layout: Layout; pose: Pose }) {
   )
 }
 
+function DimensionLine({ reading }: { reading: Clearance }) {
+  const {
+    from: [x1, z1],
+    to: [x2, z2],
+    offset,
+  } = reading
+  const y = z1 + offset
+  const ticks =
+    z1 === z2 ? `M${x1} ${y - 6}v12 M${x2} ${y - 6}v12` : `M${x1 - 6} ${z1}h12 M${x2 - 6} ${z2}h12`
+  const path = `M${x1} ${y}L${x2} ${z2 + offset} ${ticks}`
+  return (
+    <svg className="hi-dimension" viewBox="0 0 400 262" fill="none" aria-hidden="true">
+      {!!offset && (
+        <path
+          stroke="currentColor"
+          strokeWidth={1.25}
+          vectorEffect="non-scaling-stroke"
+          d={`M${x1} ${z1}V${y} M${x2} ${z2}V${y}`}
+        />
+      )}
+      <path d={path} stroke="white" strokeWidth={4.5} vectorEffect="non-scaling-stroke" />
+      <path d={path} stroke="currentColor" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
+
 export default function Plan({
   layout,
   rooms,
   room,
   pose,
   onSelect,
+  measuring = false,
 }: {
   layout: Layout
   rooms: string[]
   room: number
   pose?: Pose
   onSelect: (i: number) => void
+  measuring?: boolean
 }) {
+  const [selected, setSelected] = useState(0)
+  const lengths = useMemo(() => (measuring ? measurements(layout, room) : []), [layout, room, measuring])
+  useEffect(() => setSelected(0), [measuring, room])
+  // Keep the active dimension clear of every room label, even on short phones.
+  const points = measuring
+    ? [
+        [75, 86],
+        [110, 166],
+        [326, 75],
+        [layout === 'east' ? 296 : 327, 220],
+        [226, 220],
+        [335, 140],
+      ]
+    : labels
   return (
-    <div className="hi-plan" role="group" aria-label="平面圖選擇空間">
-      <Drawing layout={layout} />
-      {rooms.map((name, i) => (
-        <button
-          key={name}
-          style={{
-            left: (layout === 'east' ? labels[i][0] : 400 - labels[i][0]) / 4 + '%',
-            top: labels[i][1] / 2.62 + '%',
-          }}
-          aria-pressed={room === i}
-          onClick={() => onSelect(i)}
-        >
-          {name}
-        </button>
-      ))}
-      {pose && <Marker layout={layout} pose={pose} />}
-    </div>
+    <>
+      <div className="hi-plan" role="group" aria-label="平面圖選擇空間">
+        <Drawing layout={layout} />
+        {rooms.map((name, i) => (
+          <button
+            key={name}
+            style={{
+              left: (layout === 'east' ? points[i][0] : 400 - points[i][0]) / 4 + '%',
+              top: points[i][1] / 2.62 + '%',
+            }}
+            aria-pressed={room === i}
+            onClick={() => onSelect(i)}
+          >
+            {name}
+          </button>
+        ))}
+        {lengths[selected] && <DimensionLine reading={lengths[selected]} />}
+        {pose && <Marker layout={layout} pose={pose} />}
+      </div>
+      {measuring && (
+        <div className="hi-clearance" role="group" aria-label={rooms[room] + '淨距'} aria-live="polite">
+          {lengths.map(({ label, cm }, i) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={i === selected}
+              onClick={() => setSelected(i)}
+            >
+              <span>{label}</span>
+              <strong>
+                {cm} <small>cm</small>
+              </strong>
+            </button>
+          ))}
+          <p>模型估算，非實屋丈量</p>
+        </div>
+      )}
+    </>
   )
 }

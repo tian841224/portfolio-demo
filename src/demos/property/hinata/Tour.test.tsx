@@ -1,4 +1,4 @@
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useLocation, useNavigationType } from 'react-router'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { bearing } from './bearing'
@@ -67,4 +67,53 @@ test('沒有 WebGL 的裝置可直接操作照片與原本的房間熱點', () =
   expect(screen.getByRole('button', { name: '空間照片' }).getAttribute('aria-pressed')).toBe('true')
   fireEvent.click(screen.getByRole('button', { name: '主臥' }))
   expect(screen.getByAltText('朝木・主臥空間示意')).toBeTruthy()
+})
+
+test('尺寸連結還原房間，切換戶型對照相同淨距，開合保留返回目錄條件', () => {
+  function Route() {
+    const { search, state } = useLocation()
+    const type = useNavigationType()
+    return (
+      <output data-testid="location">
+        {type} {search} {state.portalSearch}
+      </output>
+    )
+  }
+  const entry = {
+    pathname: '/',
+    search: '?unit=A5&room=bedroom&measure=1',
+    state: { portalSearch: '?type=property&q=HINATA' },
+  }
+  const { container } = render(
+    <MemoryRouter initialEntries={[entry]}>
+      <Hinata />
+      <Route />
+    </MemoryRouter>,
+  )
+  const pressed = () => container.querySelector('.hi-clearance button[aria-pressed=true]')?.textContent
+  const line = () => container.querySelector('.hi-dimension path:last-child')?.getAttribute('d')
+  const marker = () => container.querySelector('.hi-bearing g')?.getAttribute('transform')
+  const route = () => screen.getByTestId('location').textContent
+  const initial = line()
+  expect(pressed()).toMatch(/床尾至衣櫃119 cm/)
+  fireEvent.click(screen.getByText('房門淨寬'))
+  expect(line()).not.toEqual(initial)
+  expect(pressed()).toMatch(/房門淨寬89 cm/)
+  fireEvent.click(screen.getByText(/B 型/))
+  expect(pressed()).toMatch(/房門淨寬99 cm/)
+  expect(screen.getByAltText('暮禾・主臥空間示意')).toBeTruthy()
+  fireEvent.click(screen.getByText('床尾至衣櫃'))
+  expect(pressed()).toMatch(/床尾至衣櫃163 cm/)
+  fireEvent.click(screen.getByText('走廊', { selector: 'button' }))
+  expect(pressed()).toMatch(/走廊淨寬107 cm/)
+  const current = marker()
+  fireEvent.click(screen.getByText('收起尺寸'))
+  expect(line()).toBeUndefined()
+  expect(marker()).toBe(current)
+  expect(route()).toEqual('REPLACE ?unit=B7&room=hall ?type=property&q=HINATA')
+  fireEvent.click(screen.getByText('看尺寸'))
+  expect(route()).toEqual('REPLACE ?unit=B7&room=hall&measure=1 ?type=property&q=HINATA')
+  expect(marker()).toBe(current)
+  fireEvent.keyDown(window, { key: 'ArrowRight' })
+  expect(pressed()).toMatch(/洗手台前方115 cm/)
 })

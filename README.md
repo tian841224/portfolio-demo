@@ -30,7 +30,7 @@
 | `#/demos/finance/yun` | 沄行 YUN Bank 的個人帳戶、轉帳、到期扣款、交易憑證、金融卡授權與異常核對 |
 | `#/demos/finance/books` | 核帳所的銀行流水比對、跨單分配、部分沖抵、折讓與撤回、逾期追蹤及核對紀錄 |
 | `#/demos/property/roam` | 近居 ROAM 的通勤地圖、八戶租屋成本比較、看屋筆記、約看衝突與房源下架 |
-| `#/demos/property/hinata` | 日向小宅的兩種格局、照片和 3D 室內導覽、戶別比較、房貸試算與預約看屋 |
+| `#/demos/property/hinata` | 日向小宅的兩種格局、室內漫遊、尺寸與定位、戶別比較、房貸試算與預約看屋 |
 | `#/demos/takeout/sip` | 三時茶務的門市自取、個人和團體點餐、逐人分帳、逐杯製作與叫號取餐 |
 | `#/demos/operations/forge` | 工序 FORGE 的訂單與工單、生產排程、分批報工、交接班、品檢、庫存、維修和批號追溯 |
 | `#/demos/operations/depot` | 倉廊 LANE 的物流收貨、立體儲位、批次揀貨、分箱出貨、盤點及庫存履歷 |
@@ -75,6 +75,10 @@
 - [售後客服、招募與工程驗收](docs/support-and-projects.md)比較多人如何查證資料、補件與覆核。
 - [網店出退貨、紙盒打樣與城市旅行](docs/fulfillment-and-planning.md)說明運費、估價與行程時間如何隨操作更新。
 - [Demo 開發手冊](docs/demo-guide.md)說明如何加入新版本、共用功能、隔離示範資料，以及核對圖片與驗收流程。
+
+## 室內看屋試用方式
+
+打開[日向小宅的朝木主臥](https://portfolio.tian1224.com/#/demos/property/hinata?unit=A5&room=bedroom&mode=walk&measure=1)，床頭靠實牆，窗戶在床側。平面圖上標出床尾到衣櫃的距離，切到 B 型可對照同一處。沿走廊前進時，圖上的箭頭與量測線會隨目前位置更新。也能從[暮禾走廊](https://portfolio.tian1224.com/#/demos/property/hinata?unit=B7&room=hall&mode=walk&measure=1)點選「主臥門淨寬」，再轉進房間。按「收起尺寸」隱藏量測線。尺寸依模型換算，詳見[格局、操作與測試](src/demos/property/hinata/README.md)。
 
 ## 線上課程試用方式
 

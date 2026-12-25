@@ -16,3 +16,9 @@
 - [永和住宅](https://github.com/twd040517-a11y/nagi-design/blob/HEAD/Images/yonghe-residence-serene-light-5.jpg)和[木柵住宅](https://github.com/yulife1289-dev/chihchiehlai-portfolio/blob/HEAD/assets/projects/muzha-yuanli/15.jpg)的廚房、門面與餐椅尺度作為次序參考。餐桌與椅背之間、玄關門的開啟、爐台前通道均按實際配置核對。
 
 以上圖面與照片僅做研究。兩種住宅、線稿、渲染、可步行模型及相機參數均由本案重設。
+
+## 屋內淨距與尺寸線
+
+- [新竹住宅 1:50 配置圖](https://github.com/acstep/hsinchu-house-3d/blob/HEAD/floorplan_1to50.jpg)的床、櫃與出入口能直接對照旁邊的標註，圖面邊緣另有整體尺寸。手機上保持完整位置圖，一次強調使用者選中的一段，將數字與部位名稱放在圖下，避免壓住房間操作。
+- [House Planner 的平面編輯器](https://github.com/egmalt/house-planner/blob/HEAD/docs/screenshots/plan.png)將格局、家具、比例尺與分室讀值一起呈現。[功能介紹](https://github.com/egmalt/house-planner#readme)中平面和立體共用幾何資料。日向以同一戶型的室內坪數換算圖面單位，門距扣除兩側門框，床尾量至櫃面，走道量兩側牆的內緣。
+- [Sweet Home 3D 的尺寸工具說明](https://github.com/ralic/sweethome-3d/blob/HEAD/SweetHome3D/src/com/eteks/sweethome3d/viewcontroller/resources/help/en/drawingDimensions.html)可吸附牆或家具邊界，必要時用延伸線移開標註。看屋者無須自己點兩次找邊界。每間房預選兩段有實際用途的距離，點讀值即定位，跟著相片與漫遊換房。開啟尺寸後切換 A、B 型可對照相同位置。所有數值均為虛構模型的公分估算，不能用來決定實屋施工尺寸或作為法規判定。

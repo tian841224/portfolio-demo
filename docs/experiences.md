@@ -2,7 +2,7 @@
 
 點選作品名稱即可進入示範。預約、交易與文件處理都在瀏覽器中模擬。部分多頁作品會在當前瀏覽器分頁保留進度，可從作品內重設。每件作品的說明列出同業參考與原創素材。
 
-從[日向小宅的朝木主臥](https://portfolio.tian1224.com/#/demos/property/hinata?unit=A5&room=bedroom&mode=walk)開始，拖曳環視，按 ↑ ↓ 前進後退，按 ← → 轉向。切到[暮禾走廊](https://portfolio.tian1224.com/#/demos/property/hinata?unit=B7&room=hall&mode=walk)，對照平面圖找出主臥、次臥及衛浴的入口。裝置不支援 3D 時可看相同鏡位的照片。
+從[日向小宅的朝木主臥](https://portfolio.tian1224.com/#/demos/property/hinata?unit=A5&room=bedroom&mode=walk&measure=1)開始，按「床尾至衣櫃」或「房門淨寬」查看圖上的量測線。拖曳環視，按 ↑ ↓ 前進後退，按 ← → 轉向。沿走廊回到客廳，再從[暮禾走廊](https://portfolio.tian1224.com/#/demos/property/hinata?unit=B7&room=hall&mode=walk&measure=1)找主臥、次臥與衛浴。可按「收起尺寸」只看位置與方向。若裝置不支援 3D，仍可在空間照片旁查看尺寸。
 
 到[光序影院的選位畫面](https://portfolio.tian1224.com/#/demos/booking/frame?view=seats&movie=orbit&day=1&time=1)，先試前排靠側邊的位置，再選後排中間，比較銀幕大小和視角。
 
@@ -13,7 +13,7 @@
 | POS 系統 | [OUTLINE 選物](https://portfolio.tian1224.com/#/demos/pos/retail) | 試掃 470013，從中山倉調入缺貨的鈷藍 L 號。點收、結帳，再從原單替換顏色或退回一件，核對可售量與會員點數。 | [設計與來源](../src/demos/pos/retail/README.md) |
 | POS 系統 | [日日堡 BUN DAY](https://portfolio.tian1224.com/#/demos/pos/kiosk) | 外帶魚排堡套餐，改雞塊與巧克力奶昔再加起司。模擬感應失敗後重試，到出餐站逐項備妥，再看 K037 從製作中移到請取餐。 | [設計與來源](../src/demos/pos/kiosk/README.md) |
 | POS 系統 | [澄川 SUMI](https://portfolio.tian1224.com/#/demos/pos/restaurant) | 用[顧客訂位](https://portfolio.tian1224.com/#/demos/pos/restaurant?view=reserve)預約今天 12:30 的窗邊雙人座，選擇候補。切到店家取消林以安的訂位並通知候補，回顧客端接受，再帶位、點餐與收款。 | [設計與來源](../src/demos/pos/restaurant/README.md) |
-| 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 在照片點選主臥，切到「3D 漫遊」用方向鍵從床邊走回客廳。比較兩戶的月付金額，再預約、改期或取消看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |
+| 房地產 | [日向小宅 HINATA](https://portfolio.tian1224.com/#/demos/property/hinata) | 從主臥點「看尺寸」，切換兩種戶型對照床尾到衣櫃的距離。沿走廊走到客廳，再比較兩戶的月付金額，試著預約、改期或取消看屋。 | [設計與來源](../src/demos/property/hinata/README.md) |
 | AI 助理 | [逐頁 Folio](https://portfolio.tian1224.com/#/demos/ai-chat/folio) | 問「誰可以比較早交？」點第二份報價的頁碼，標記「詢價待回覆」。到比較頁複核、勾選簽約檢查並匯出 CSV。切換專案能獨立查問印刷報價。 | [設計與來源](../src/demos/ai-chat/folio/README.md) |
 | AI 助理 | [湧器 YURA](https://portfolio.tian1224.com/#/demos/ai-chat/care) | 依序選「咖啡機不出水」、「橘燈一直閃」和「正常水位」，轉交客服。寫一則內部筆記再公開回覆，提出收件方案。切回顧客端改約、收回檢測，完成後可評分或重開原單。 | [設計與來源](../src/demos/ai-chat/care/README.md) |
 | 預約系統 | [米徑 Railpass](https://portfolio.tian1224.com/#/demos/booking/railpass) | 選週六鹽津到木川，全票和兒童票各一張。改按「抵達最早」排序，比較 216 與 104。搭 216 去、213 回，去程改搭 104 後核對退回的 135 元。 | [設計與來源](../src/demos/booking/railpass/README.md) |
